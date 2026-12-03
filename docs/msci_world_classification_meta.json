@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "source_url": "https://www.ishares.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=holdings.all&locale=de_DE&portfolioId=251882&targetSite=de-ishares-v2&userType=individual&excludeContent=true&includeConfig=true",
   "n_tickers": 1212,
   "label": "World",
@@ -8,9 +8,9 @@
     "Japan": 162,
     "Kanada": 82,
     "Vereinigtes Königreich": 64,
-    "Frankreich": 53,
+    "Frankreich": 52,
     "Deutschland": 50,
-    "Australien": 40,
+    "Australien": 41,
     "Schweiz": 39,
     "Schweden": 38,
     "Niederlande": 25,
