@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "source_url": "https://www.ishares.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=holdings.all&locale=de_DE&portfolioId=251858&targetSite=de-ishares-v2&userType=individual&excludeContent=true&includeConfig=true",
-  "n_tickers": 725,
+  "n_tickers": 724,
   "label": "EM",
   "countries": {
     "Indien": 168,
     "China": 146,
     "Korea": 74,
     "Taiwan": 72,
-    "Brasilien": 45,
+    "Brasilien": 44,
     "Saudi-Arabien": 26,
     "Südafrika": 25,
-    "Mexiko": 21,
+    "Mexiko": 22,
     "Malaysia": 21,
     "Thailand": 18,
     "Ver. Arabische Emirate": 16,
     "Polen": 15,
-    "Griechenland": 11,
+    "Griechenland": 10,
     "Chile": 10,
     "Türkei": 10,
     "Qatar": 9,
@@ -29,7 +29,7 @@
     "Tschechien": 3,
     "Ägypten": 3,
     "Deutschland": 1,
-    "Vereinigte Staaten": 1,
+    "Schweiz": 1,
     "Russland": 1
   }
 }
