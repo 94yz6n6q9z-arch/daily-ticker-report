@@ -136,10 +136,10 @@
     "2601.HK|EARLY_RECT_BREAKOUT",
     "5110.SR|EARLY_IHS_BREAKOUT",
     "6098.T|EARLY_DESC_TRIANGLE_BREAKOUT",
-    "6098.T|EARLY_DESC_TRIANGLE_BREAKDOWN",
     "6446.TW|CONFIRMED_MOMO_TREND_BREAKOUT",
-    "7974.T|EARLY_RECT_TOP_BREAKOUT",
-    "9433.T|EARLY_RECT_TOP_BREAKOUT",
+    "8697.T|EARLY_RECT_TOP_BREAKOUT",
+    "9433.T|EARLY_RECT_BREAKOUT",
+    "ALKEM.NS|EARLY_RECT_BOTTOM_BREAKOUT",
     "ATD.TO|EARLY_ASC_TRIANGLE_BREAKOUT",
     "BMPS.MI|EARLY_RECT_BOTTOM_BREAKOUT",
     "CDR.WA|VALIDATED_IHS_BREAKOUT",
@@ -152,7 +152,9 @@
     "GFL.TO|EARLY_DESC_TRIANGLE_BREAKDOWN",
     "GGBR4.SA|EARLY_RECT_BREAKDOWN",
     "H78.SI|EARLY_RECT_TOP_BREAKOUT",
-    "KFH.KW|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "ISCTR.IS|CONFIRMED_DESC_TRIANGLE_BREAKOUT",
+    "ITX.MC|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "KFH.KW|EARLY_ASC_TRIANGLE_BREAKDOWN",
     "MCD|EARLY_IHS_BREAKOUT",
     "MICC.AS|EARLY_RECT_TOP_BREAKOUT",
     "MRO.L|VALIDATED_IHS_BREAKOUT",
@@ -165,7 +167,7 @@
     "SY1.DE|EARLY_ASC_TRIANGLE_BREAKDOWN",
     "TEL|EARLY_RECT_BREAKOUT",
     "TMO|EARLY_ASC_TRIANGLE_BREAKOUT",
-    "TORNTPOWER.NS|EARLY_DESC_TRIANGLE_BREAKDOWN",
+    "TORNTPOWER.NS|EARLY_DESC_TRIANGLE_BREAKOUT",
     "TROW|VALIDATED_RECT_BOTTOM_BREAKDOWN",
     "UAL|EARLY_RECT_BOTTOM_BREAKOUT",
     "Z74.SI|VALIDATED_IHS_BREAKOUT"
@@ -173,31 +175,32 @@
   "early": [
     "TEL|EARLY_RECT_BREAKOUT",
     "2057.HK|EARLY_RECT_BOTTOM_BREAKOUT",
-    "6098.T|EARLY_DESC_TRIANGLE_BREAKOUT",
-    "7974.T|EARLY_RECT_TOP_BREAKOUT",
-    "TORNTPOWER.NS|EARLY_DESC_TRIANGLE_BREAKDOWN",
-    "9433.T|EARLY_RECT_TOP_BREAKOUT",
-    "KFH.KW|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "SIEMENS.NS|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "KFH.KW|EARLY_ASC_TRIANGLE_BREAKDOWN",
     "MTZ|EARLY_IHS_BREAKOUT",
-    "SIEMENS.NS|EARLY_ASC_TRIANGLE_BREAKDOWN",
+    "8697.T|EARLY_RECT_TOP_BREAKOUT",
     "UAL|EARLY_RECT_BOTTOM_BREAKOUT",
     "EQX.TO|EARLY_IHS_BREAKOUT",
+    "ALKEM.NS|EARLY_RECT_BOTTOM_BREAKOUT",
     "TMO|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "TORNTPOWER.NS|EARLY_DESC_TRIANGLE_BREAKOUT",
     "GGBR4.SA|EARLY_RECT_BREAKDOWN",
-    "DIM.PA|EARLY_ASC_TRIANGLE_BREAKOUT",
     "RMD|EARLY_RECT_TOP_BREAKOUT",
-    "MICC.AS|EARLY_RECT_TOP_BREAKOUT",
+    "ITX.MC|EARLY_ASC_TRIANGLE_BREAKOUT",
     "ATD.TO|EARLY_ASC_TRIANGLE_BREAKOUT",
     "BMPS.MI|EARLY_RECT_BOTTOM_BREAKOUT",
     "1919.HK|EARLY_RECT_TOP_BREAKOUT",
     "DG|EARLY_ASC_TRIANGLE_BREAKDOWN",
-    "6098.T|EARLY_DESC_TRIANGLE_BREAKDOWN",
     "2601.HK|EARLY_RECT_BREAKOUT",
+    "DIM.PA|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "MICC.AS|EARLY_RECT_TOP_BREAKOUT",
     "H78.SI|EARLY_RECT_TOP_BREAKOUT",
-    "SIEMENS.NS|EARLY_ASC_TRIANGLE_BREAKOUT",
+    "6098.T|EARLY_DESC_TRIANGLE_BREAKOUT",
     "COALINDIA.NS|EARLY_DESC_TRIANGLE_BREAKDOWN",
     "MCD|EARLY_IHS_BREAKOUT",
     "CRWD|EARLY_RECT_TOP_BREAKOUT",
+    "9433.T|EARLY_RECT_BREAKOUT",
+    "SIEMENS.NS|EARLY_ASC_TRIANGLE_BREAKDOWN",
     "GFL.TO|EARLY_DESC_TRIANGLE_BREAKDOWN",
     "SY1.DE|EARLY_ASC_TRIANGLE_BREAKDOWN",
     "5110.SR|EARLY_IHS_BREAKOUT"
@@ -2036,7 +2039,7 @@
     "RYA.IR": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 21.932726715550277,
+      "level": 21.919999440511067,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -2046,35 +2049,35 @@
             "p": 25.579999923706055,
             "label": "LS",
             "kind": "point",
-            "i": 39
+            "i": 38
           },
           {
             "t": "2026-07-02T00:00:00",
             "p": 27.600000381469727,
             "label": "H",
             "kind": "point",
-            "i": 65
+            "i": 64
           },
           {
             "t": "2026-08-05T00:00:00",
             "p": 25.459999084472656,
             "label": "RS",
             "kind": "point",
-            "i": 89
+            "i": 88
           },
           {
             "t": "2026-06-08T00:00:00",
             "p": 23.739999771118164,
             "label": "T1",
             "kind": "point",
-            "i": 47
+            "i": 46
           },
           {
             "t": "2026-07-23T00:00:00",
             "p": 23.31999969482422,
             "label": "T2",
             "kind": "point",
-            "i": 80
+            "i": 79
           }
         ],
         "lines": [
@@ -2084,15 +2087,15 @@
             "t2": "2026-07-23T00:00:00",
             "y2": 23.31999969482422,
             "label": "Neckline",
-            "i1": 47,
-            "i2": 80
+            "i1": 46,
+            "i2": 79
           }
         ],
-        "pattern_start_i": 39,
-        "pattern_end_i": 89,
+        "pattern_start_i": 38,
+        "pattern_end_i": 88,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "ISP.MI": {
       "pattern": "IHS",
@@ -25521,7 +25524,7 @@
     "PTT.BK": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 39.60483870967742,
+      "level": 39.596774193548384,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -25531,35 +25534,35 @@
             "p": 41.0,
             "label": "LS",
             "kind": "point",
-            "i": 107
+            "i": 106
           },
           {
             "t": "2026-09-24T00:00:00",
             "p": 43.25,
             "label": "H",
             "kind": "point",
-            "i": 130
+            "i": 129
           },
           {
             "t": "2026-10-29T00:00:00",
             "p": 42.25,
             "label": "RS",
             "kind": "point",
-            "i": 152
+            "i": 151
           },
           {
             "t": "2026-08-26T00:00:00",
             "p": 40.25,
             "label": "T1",
             "kind": "point",
-            "i": 109
+            "i": 108
           },
           {
             "t": "2026-10-08T00:00:00",
             "p": 40.0,
             "label": "T2",
             "kind": "point",
-            "i": 140
+            "i": 139
           }
         ],
         "lines": [
@@ -25569,15 +25572,15 @@
             "t2": "2026-10-08T00:00:00",
             "y2": 40.0,
             "label": "Neckline",
-            "i1": 109,
-            "i2": 140
+            "i1": 108,
+            "i2": 139
           }
         ],
-        "pattern_start_i": 107,
-        "pattern_end_i": 152,
+        "pattern_start_i": 106,
+        "pattern_end_i": 151,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "WN.TO": {
       "pattern": "HS_TOP",
@@ -26009,7 +26012,7 @@
     "TMGH.CA": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 107.66545289935488,
+      "level": 107.79090742631392,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -26019,35 +26022,35 @@
             "p": 97.0,
             "label": "LS",
             "kind": "point",
-            "i": 61
+            "i": 60
           },
           {
             "t": "2026-07-20T00:00:00",
             "p": 101.87000274658203,
             "label": "H",
             "kind": "point",
-            "i": 81
+            "i": 80
           },
           {
             "t": "2026-08-25T00:00:00",
             "p": 98.5,
             "label": "RS",
             "kind": "point",
-            "i": 106
+            "i": 105
           },
           {
             "t": "2026-06-29T00:00:00",
             "p": 92.36000061035156,
             "label": "T1",
             "kind": "point",
-            "i": 67
+            "i": 66
           },
           {
             "t": "2026-08-17T00:00:00",
             "p": 96.5,
             "label": "T2",
             "kind": "point",
-            "i": 100
+            "i": 99
           }
         ],
         "lines": [
@@ -26057,15 +26060,15 @@
             "t2": "2026-08-17T00:00:00",
             "y2": 96.5,
             "label": "Neckline",
-            "i1": 67,
-            "i2": 100
+            "i1": 66,
+            "i2": 99
           }
         ],
-        "pattern_start_i": 61,
-        "pattern_end_i": 106,
+        "pattern_start_i": 60,
+        "pattern_end_i": 105,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "X.TO": {
       "pattern": "HS_TOP",
@@ -26446,35 +26449,35 @@
             "p": 18.094999313354492,
             "label": "LS",
             "kind": "point",
-            "i": 11
+            "i": 10
           },
           {
             "t": "2026-05-19T00:00:00",
             "p": 18.739999771118164,
             "label": "H",
             "kind": "point",
-            "i": 33
+            "i": 32
           },
           {
             "t": "2026-06-10T00:00:00",
             "p": 18.020000457763672,
             "label": "RS",
             "kind": "point",
-            "i": 49
+            "i": 48
           },
           {
             "t": "2026-04-17T00:00:00",
             "p": 17.139999389648438,
             "label": "T1",
             "kind": "point",
-            "i": 12
+            "i": 11
           },
           {
             "t": "2026-06-05T00:00:00",
             "p": 17.434999465942383,
             "label": "T2",
             "kind": "point",
-            "i": 46
+            "i": 45
           }
         ],
         "lines": [
@@ -26484,15 +26487,15 @@
             "t2": "2026-06-05T00:00:00",
             "y2": 17.434999465942383,
             "label": "Neckline",
-            "i1": 12,
-            "i2": 46
+            "i1": 11,
+            "i2": 45
           }
         ],
-        "pattern_start_i": 11,
-        "pattern_end_i": 49,
+        "pattern_start_i": 10,
+        "pattern_end_i": 48,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "RBA.TO": {
       "pattern": "IHS",
@@ -28825,35 +28828,35 @@
             "p": 20.0,
             "label": "LS",
             "kind": "point",
-            "i": 1
+            "i": 0
           },
           {
             "t": "2026-04-16T00:00:00",
             "p": 20.84000015258789,
             "label": "H",
             "kind": "point",
-            "i": 17
+            "i": 16
           },
           {
             "t": "2026-05-11T00:00:00",
             "p": 19.6200008392334,
             "label": "RS",
             "kind": "point",
-            "i": 34
+            "i": 33
           },
           {
             "t": "2026-03-29T00:00:00",
             "p": 19.3799991607666,
             "label": "T1",
             "kind": "point",
-            "i": 3
+            "i": 2
           },
           {
             "t": "2026-05-03T00:00:00",
             "p": 19.079999923706055,
             "label": "T2",
             "kind": "point",
-            "i": 28
+            "i": 27
           }
         ],
         "lines": [
@@ -28863,15 +28866,15 @@
             "t2": "2026-05-03T00:00:00",
             "y2": 19.079999923706055,
             "label": "Neckline",
-            "i1": 3,
-            "i2": 28
+            "i1": 2,
+            "i2": 27
           }
         ],
-        "pattern_start_i": 1,
-        "pattern_end_i": 34,
+        "pattern_start_i": 0,
+        "pattern_end_i": 33,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "RJF": {
       "pattern": "IHS",
@@ -29786,7 +29789,7 @@
         "pattern_end_i": 48,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "U96.SI": {
       "pattern": "HS_TOP",
@@ -29913,7 +29916,7 @@
     "TUPRS.IS": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 381.9230769230769,
+      "level": 382.0192307692308,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -29923,35 +29926,35 @@
             "p": 406.75,
             "label": "LS",
             "kind": "point",
-            "i": 102
+            "i": 101
           },
           {
             "t": "2026-09-18T00:00:00",
             "p": 417.25,
             "label": "H",
             "kind": "point",
-            "i": 122
+            "i": 121
           },
           {
             "t": "2026-10-08T00:00:00",
             "p": 392.25,
             "label": "RS",
             "kind": "point",
-            "i": 136
+            "i": 135
           },
           {
             "t": "2026-08-25T00:00:00",
             "p": 373.75,
             "label": "T1",
             "kind": "point",
-            "i": 104
+            "i": 103
           },
           {
             "t": "2026-09-30T00:00:00",
             "p": 376.25,
             "label": "T2",
             "kind": "point",
-            "i": 130
+            "i": 129
           }
         ],
         "lines": [
@@ -29961,15 +29964,15 @@
             "t2": "2026-09-30T00:00:00",
             "y2": 376.25,
             "label": "Neckline",
-            "i1": 104,
-            "i2": 130
+            "i1": 103,
+            "i2": 129
           }
         ],
-        "pattern_start_i": 102,
-        "pattern_end_i": 136,
+        "pattern_start_i": 101,
+        "pattern_end_i": 135,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "IREN": {
       "pattern": "IHS",
@@ -30401,7 +30404,7 @@
     "TRUE.BK": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 14.266669591267904,
+      "level": 14.271431514195033,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -30411,35 +30414,35 @@
             "p": 14.5,
             "label": "LS",
             "kind": "point",
-            "i": 15
+            "i": 14
           },
           {
             "t": "2026-05-14T00:00:00",
             "p": 14.800000190734863,
             "label": "H",
             "kind": "point",
-            "i": 40
+            "i": 39
           },
           {
             "t": "2026-06-12T00:00:00",
             "p": 14.0,
             "label": "RS",
             "kind": "point",
-            "i": 59
+            "i": 58
           },
           {
             "t": "2026-04-24T00:00:00",
             "p": 13.5,
             "label": "T1",
             "kind": "point",
-            "i": 28
+            "i": 27
           },
           {
             "t": "2026-05-27T00:00:00",
             "p": 13.600000381469727,
             "label": "T2",
             "kind": "point",
-            "i": 49
+            "i": 48
           }
         ],
         "lines": [
@@ -30449,15 +30452,15 @@
             "t2": "2026-05-27T00:00:00",
             "y2": 13.600000381469727,
             "label": "Neckline",
-            "i1": 28,
-            "i2": 49
+            "i1": 27,
+            "i2": 48
           }
         ],
-        "pattern_start_i": 15,
-        "pattern_end_i": 59,
+        "pattern_start_i": 14,
+        "pattern_end_i": 58,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "0270.HK": {
       "pattern": "HS_TOP",
@@ -30838,35 +30841,35 @@
             "p": 67.37999725341797,
             "label": "LS",
             "kind": "point",
-            "i": 10
+            "i": 9
           },
           {
             "t": "2026-05-13T00:00:00",
             "p": 64.45999908447266,
             "label": "H",
             "kind": "point",
-            "i": 29
+            "i": 28
           },
           {
             "t": "2026-06-19T00:00:00",
             "p": 69.94000244140625,
             "label": "RS",
             "kind": "point",
-            "i": 56
+            "i": 55
           },
           {
             "t": "2026-04-20T00:00:00",
             "p": 69.08000183105469,
             "label": "R1",
             "kind": "point",
-            "i": 13
+            "i": 12
           },
           {
             "t": "2026-05-27T00:00:00",
             "p": 71.0199966430664,
             "label": "R2",
             "kind": "point",
-            "i": 39
+            "i": 38
           }
         ],
         "lines": [
@@ -30876,15 +30879,15 @@
             "t2": "2026-05-27T00:00:00",
             "y2": 71.0199966430664,
             "label": "Neckline",
-            "i1": 13,
-            "i2": 39
+            "i1": 12,
+            "i2": 38
           }
         ],
-        "pattern_start_i": 10,
-        "pattern_end_i": 56,
+        "pattern_start_i": 9,
+        "pattern_end_i": 55,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "FSV.TO": {
       "pattern": "IHS",
@@ -31682,7 +31685,7 @@
     "DEWA.AE": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 3.4200006326039634,
+      "level": 3.430000642935435,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -31692,35 +31695,35 @@
             "p": 2.6500000953674316,
             "label": "LS",
             "kind": "point",
-            "i": 55
+            "i": 53
           },
           {
             "t": "2026-06-03T00:00:00",
             "p": 2.549999952316284,
             "label": "H",
             "kind": "point",
-            "i": 74
+            "i": 72
           },
           {
             "t": "2026-07-02T00:00:00",
             "p": 2.75,
             "label": "RS",
             "kind": "point",
-            "i": 90
+            "i": 88
           },
           {
             "t": "2026-05-12T00:00:00",
             "p": 2.7799999713897705,
             "label": "R1",
             "kind": "point",
-            "i": 61
+            "i": 59
           },
           {
             "t": "2026-06-24T00:00:00",
             "p": 2.9000000953674316,
             "label": "R2",
             "kind": "point",
-            "i": 85
+            "i": 83
           }
         ],
         "lines": [
@@ -31730,15 +31733,15 @@
             "t2": "2026-06-24T00:00:00",
             "y2": 2.9000000953674316,
             "label": "Neckline",
-            "i1": 61,
-            "i2": 85
+            "i1": 59,
+            "i2": 83
           }
         ],
-        "pattern_start_i": 55,
-        "pattern_end_i": 90,
+        "pattern_start_i": 53,
+        "pattern_end_i": 88,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "P911.DE": {
       "pattern": "HS_TOP",
@@ -32597,7 +32600,7 @@
     "3659.T": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 2310.875,
+      "level": 2310.6458333333335,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -32653,7 +32656,7 @@
         "pattern_end_i": 80,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "4263.SR": {
       "pattern": "HS_TOP",
@@ -34122,7 +34125,7 @@
     "WKL.AS": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 82.87257963611233,
+      "level": 82.9561280281313,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -34132,35 +34135,35 @@
             "p": 65.77999877929688,
             "label": "LS",
             "kind": "point",
-            "i": 16
+            "i": 15
           },
           {
             "t": "2026-06-25T00:00:00",
             "p": 55.81999969482422,
             "label": "H",
             "kind": "point",
-            "i": 60
+            "i": 59
           },
           {
             "t": "2026-08-13T00:00:00",
             "p": 68.31999969482422,
             "label": "RS",
             "kind": "point",
-            "i": 95
+            "i": 94
           },
           {
             "t": "2026-05-04T00:00:00",
             "p": 68.91999816894531,
             "label": "R1",
             "kind": "point",
-            "i": 22
+            "i": 21
           },
           {
             "t": "2026-07-29T00:00:00",
             "p": 74.0999984741211,
             "label": "R2",
             "kind": "point",
-            "i": 84
+            "i": 83
           }
         ],
         "lines": [
@@ -34170,20 +34173,20 @@
             "t2": "2026-07-29T00:00:00",
             "y2": 74.0999984741211,
             "label": "Neckline",
-            "i1": 22,
-            "i2": 84
+            "i1": 21,
+            "i2": 83
           }
         ],
-        "pattern_start_i": 16,
-        "pattern_end_i": 95,
+        "pattern_start_i": 15,
+        "pattern_end_i": 94,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "BVI.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 28.573953229327532,
+      "level": 28.583720672962276,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -34193,35 +34196,35 @@
             "p": 25.850000381469727,
             "label": "LS",
             "kind": "point",
-            "i": 26
+            "i": 25
           },
           {
             "t": "2026-06-11T00:00:00",
             "p": 25.040000915527344,
             "label": "H",
             "kind": "point",
-            "i": 50
+            "i": 49
           },
           {
             "t": "2026-07-24T00:00:00",
             "p": 26.979999542236328,
             "label": "RS",
             "kind": "point",
-            "i": 81
+            "i": 80
           },
           {
             "t": "2026-05-20T00:00:00",
             "p": 27.059999465942383,
             "label": "R1",
             "kind": "point",
-            "i": 34
+            "i": 33
           },
           {
             "t": "2026-07-20T00:00:00",
             "p": 27.479999542236328,
             "label": "R2",
             "kind": "point",
-            "i": 77
+            "i": 76
           }
         ],
         "lines": [
@@ -34231,15 +34234,15 @@
             "t2": "2026-07-20T00:00:00",
             "y2": 27.479999542236328,
             "label": "Neckline",
-            "i1": 34,
-            "i2": 77
+            "i1": 33,
+            "i2": 76
           }
         ],
-        "pattern_start_i": 26,
-        "pattern_end_i": 81,
+        "pattern_start_i": 25,
+        "pattern_end_i": 80,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "MOTV3.SA": {
       "pattern": "IHS",
@@ -34610,7 +34613,7 @@
     "BN.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 71.58789191447514,
+      "level": 71.62225814604423,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -34620,35 +34623,35 @@
             "p": 67.5199966430664,
             "label": "LS",
             "kind": "point",
-            "i": 86
+            "i": 85
           },
           {
             "t": "2026-10-01T00:00:00",
             "p": 57.58000183105469,
             "label": "H",
             "kind": "point",
-            "i": 130
+            "i": 129
           },
           {
             "t": "2026-11-19T00:00:00",
             "p": 67.77999877929688,
             "label": "RS",
             "kind": "point",
-            "i": 165
+            "i": 164
           },
           {
             "t": "2026-08-07T00:00:00",
             "p": 68.22000122070312,
             "label": "R1",
             "kind": "point",
-            "i": 91
+            "i": 90
           },
           {
             "t": "2026-11-16T00:00:00",
             "p": 70.66000366210938,
             "label": "R2",
             "kind": "point",
-            "i": 162
+            "i": 161
           }
         ],
         "lines": [
@@ -34658,15 +34661,15 @@
             "t2": "2026-11-16T00:00:00",
             "y2": 70.66000366210938,
             "label": "Neckline",
-            "i1": 91,
-            "i2": 162
+            "i1": 90,
+            "i2": 161
           }
         ],
-        "pattern_start_i": 86,
-        "pattern_end_i": 165,
+        "pattern_start_i": 85,
+        "pattern_end_i": 164,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "G1A.DE": {
       "pattern": "IHS",
@@ -34854,7 +34857,7 @@
     "9434.T": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 248.96797576904297,
+      "level": 249.0999755859375,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -34910,7 +34913,7 @@
         "pattern_end_i": 93,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "C": {
       "pattern": "HS_TOP",
@@ -35342,7 +35345,7 @@
     "4190.SR": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 15.837994384765626,
+      "level": 15.835994338989256,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -35352,35 +35355,35 @@
             "p": 16.809999465942383,
             "label": "LS",
             "kind": "point",
-            "i": 56
+            "i": 55
           },
           {
             "t": "2026-07-15T00:00:00",
             "p": 18.100000381469727,
             "label": "H",
             "kind": "point",
-            "i": 76
+            "i": 75
           },
           {
             "t": "2026-08-10T00:00:00",
             "p": 17.34000015258789,
             "label": "RS",
             "kind": "point",
-            "i": 94
+            "i": 93
           },
           {
             "t": "2026-06-21T00:00:00",
             "p": 16.100000381469727,
             "label": "T1",
             "kind": "point",
-            "i": 58
+            "i": 57
           },
           {
             "t": "2026-07-26T00:00:00",
             "p": 16.049999237060547,
             "label": "T2",
             "kind": "point",
-            "i": 83
+            "i": 82
           }
         ],
         "lines": [
@@ -35390,15 +35393,15 @@
             "t2": "2026-07-26T00:00:00",
             "y2": 16.049999237060547,
             "label": "Neckline",
-            "i1": 58,
-            "i2": 83
+            "i1": 57,
+            "i2": 82
           }
         ],
-        "pattern_start_i": 56,
-        "pattern_end_i": 94,
+        "pattern_start_i": 55,
+        "pattern_end_i": 93,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "L.TO": {
       "pattern": "IHS",
@@ -37050,7 +37053,7 @@
     "RNO.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 29.26980519762226,
+      "level": 29.264315025479185,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -37060,35 +37063,35 @@
             "p": 27.219999313354492,
             "label": "LS",
             "kind": "point",
-            "i": 104
+            "i": 103
           },
           {
             "t": "2026-10-02T00:00:00",
             "p": 24.68000030517578,
             "label": "H",
             "kind": "point",
-            "i": 131
+            "i": 130
           },
           {
             "t": "2026-11-20T00:00:00",
             "p": 26.1299991607666,
             "label": "RS",
             "kind": "point",
-            "i": 166
+            "i": 165
           },
           {
             "t": "2026-08-31T00:00:00",
             "p": 29.719999313354492,
             "label": "R1",
             "kind": "point",
-            "i": 107
+            "i": 106
           },
           {
             "t": "2026-11-10T00:00:00",
             "p": 29.440000534057617,
             "label": "R2",
             "kind": "point",
-            "i": 158
+            "i": 157
           }
         ],
         "lines": [
@@ -37098,15 +37101,15 @@
             "t2": "2026-11-10T00:00:00",
             "y2": 29.440000534057617,
             "label": "Neckline",
-            "i1": 107,
-            "i2": 158
+            "i1": 106,
+            "i2": 157
           }
         ],
-        "pattern_start_i": 104,
-        "pattern_end_i": 166,
+        "pattern_start_i": 103,
+        "pattern_end_i": 165,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "VOLV-B.ST": {
       "pattern": "HS_TOP",
@@ -37914,35 +37917,35 @@
             "p": 5.03000020980835,
             "label": "LS",
             "kind": "point",
-            "i": 4
+            "i": 2
           },
           {
             "t": "2026-03-24T00:00:00",
             "p": 3.890000104904175,
             "label": "H",
             "kind": "point",
-            "i": 33
+            "i": 31
           },
           {
             "t": "2026-05-05T00:00:00",
             "p": 4.849999904632568,
             "label": "RS",
             "kind": "point",
-            "i": 57
+            "i": 55
           },
           {
             "t": "2026-02-18T00:00:00",
             "p": 5.610000133514404,
             "label": "R1",
             "kind": "point",
-            "i": 15
+            "i": 13
           },
           {
             "t": "2026-04-16T00:00:00",
             "p": 5.289999961853027,
             "label": "R2",
             "kind": "point",
-            "i": 47
+            "i": 45
           }
         ],
         "lines": [
@@ -37952,15 +37955,15 @@
             "t2": "2026-04-16T00:00:00",
             "y2": 5.289999961853027,
             "label": "Neckline",
-            "i1": 15,
-            "i2": 47
+            "i1": 13,
+            "i2": 45
           }
         ],
-        "pattern_start_i": 4,
-        "pattern_end_i": 57,
+        "pattern_start_i": 2,
+        "pattern_end_i": 55,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "ALL.AX": {
       "pattern": "HS_TOP",
@@ -38026,7 +38029,7 @@
     "NBK.KW": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 877.3676470588235,
+      "level": 877.3823529411765,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -38036,35 +38039,35 @@
             "p": 860.0,
             "label": "LS",
             "kind": "point",
-            "i": 27
+            "i": 26
           },
           {
             "t": "2026-07-14T00:00:00",
             "p": 803.0,
             "label": "H",
             "kind": "point",
-            "i": 75
+            "i": 74
           },
           {
             "t": "2026-09-03T00:00:00",
             "p": 861.0,
             "label": "RS",
             "kind": "point",
-            "i": 111
+            "i": 110
           },
           {
             "t": "2026-05-03T00:00:00",
             "p": 875.0,
             "label": "R1",
             "kind": "point",
-            "i": 28
+            "i": 27
           },
           {
             "t": "2026-08-12T00:00:00",
             "p": 876.0,
             "label": "R2",
             "kind": "point",
-            "i": 96
+            "i": 95
           }
         ],
         "lines": [
@@ -38074,15 +38077,15 @@
             "t2": "2026-08-12T00:00:00",
             "y2": 876.0,
             "label": "Neckline",
-            "i1": 28,
-            "i2": 96
+            "i1": 27,
+            "i2": 95
           }
         ],
-        "pattern_start_i": 27,
-        "pattern_end_i": 111,
+        "pattern_start_i": 26,
+        "pattern_end_i": 110,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "RTX": {
       "pattern": "IHS",
@@ -38514,7 +38517,7 @@
     "BNP.PA": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 106.23668670654297,
+      "level": 106.30307579040527,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -38524,35 +38527,35 @@
             "p": 103.5999984741211,
             "label": "LS",
             "kind": "point",
-            "i": 67
+            "i": 66
           },
           {
             "t": "2026-08-10T00:00:00",
             "p": 112.80000305175781,
             "label": "H",
             "kind": "point",
-            "i": 92
+            "i": 91
           },
           {
             "t": "2026-09-04T00:00:00",
             "p": 104.54000091552734,
             "label": "RS",
             "kind": "point",
-            "i": 111
+            "i": 110
           },
           {
             "t": "2026-07-08T00:00:00",
             "p": 98.2699966430664,
             "label": "T1",
             "kind": "point",
-            "i": 69
+            "i": 68
           },
           {
             "t": "2026-08-27T00:00:00",
             "p": 100.66000366210938,
             "label": "T2",
             "kind": "point",
-            "i": 105
+            "i": 104
           }
         ],
         "lines": [
@@ -38562,15 +38565,15 @@
             "t2": "2026-08-27T00:00:00",
             "y2": 100.66000366210938,
             "label": "Neckline",
-            "i1": 69,
-            "i2": 105
+            "i1": 68,
+            "i2": 104
           }
         ],
-        "pattern_start_i": 67,
-        "pattern_end_i": 111,
+        "pattern_start_i": 66,
+        "pattern_end_i": 110,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "SALM.OL": {
       "pattern": "IHS",
@@ -38758,7 +38761,7 @@
     "GLE.PA": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 70.39998881022136,
+      "level": 70.39248869154189,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -38768,35 +38771,35 @@
             "p": 77.76000213623047,
             "label": "LS",
             "kind": "point",
-            "i": 67
+            "i": 66
           },
           {
             "t": "2026-08-06T00:00:00",
             "p": 84.2300033569336,
             "label": "H",
             "kind": "point",
-            "i": 90
+            "i": 89
           },
           {
             "t": "2026-09-07T00:00:00",
             "p": 75.06999969482422,
             "label": "RS",
             "kind": "point",
-            "i": 112
+            "i": 111
           },
           {
             "t": "2026-07-08T00:00:00",
             "p": 71.30000305175781,
             "label": "T1",
             "kind": "point",
-            "i": 69
+            "i": 68
           },
           {
             "t": "2026-08-27T00:00:00",
             "p": 71.02999877929688,
             "label": "T2",
             "kind": "point",
-            "i": 105
+            "i": 104
           }
         ],
         "lines": [
@@ -38806,15 +38809,15 @@
             "t2": "2026-08-27T00:00:00",
             "y2": 71.02999877929688,
             "label": "Neckline",
-            "i1": 69,
-            "i2": 105
+            "i1": 68,
+            "i2": 104
           }
         ],
-        "pattern_start_i": 67,
-        "pattern_end_i": 112,
+        "pattern_start_i": 66,
+        "pattern_end_i": 111,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "AME": {
       "pattern": "HS_TOP",
@@ -39378,35 +39381,35 @@
             "p": 241.10000610351562,
             "label": "LS",
             "kind": "point",
-            "i": 67
+            "i": 66
           },
           {
             "t": "2026-08-12T00:00:00",
             "p": 271.8999938964844,
             "label": "H",
             "kind": "point",
-            "i": 94
+            "i": 93
           },
           {
             "t": "2026-09-16T00:00:00",
             "p": 240.89999389648438,
             "label": "RS",
             "kind": "point",
-            "i": 119
+            "i": 118
           },
           {
             "t": "2026-07-14T00:00:00",
             "p": 220.0,
             "label": "T1",
             "kind": "point",
-            "i": 73
+            "i": 72
           },
           {
             "t": "2026-09-10T00:00:00",
             "p": 225.10000610351562,
             "label": "T2",
             "kind": "point",
-            "i": 115
+            "i": 114
           }
         ],
         "lines": [
@@ -39416,20 +39419,20 @@
             "t2": "2026-09-10T00:00:00",
             "y2": 225.10000610351562,
             "label": "Neckline",
-            "i1": 73,
-            "i2": 115
+            "i1": 72,
+            "i2": 114
           }
         ],
-        "pattern_start_i": 67,
-        "pattern_end_i": 119,
+        "pattern_start_i": 66,
+        "pattern_end_i": 118,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "JMT.LS": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 17.919746471356742,
+      "level": 17.913164187081254,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -39439,35 +39442,35 @@
             "p": 18.040000915527344,
             "label": "LS",
             "kind": "point",
-            "i": 28
+            "i": 27
           },
           {
             "t": "2026-07-08T00:00:00",
             "p": 16.18000030517578,
             "label": "H",
             "kind": "point",
-            "i": 69
+            "i": 68
           },
           {
             "t": "2026-09-14T00:00:00",
             "p": 17.65999984741211,
             "label": "RS",
             "kind": "point",
-            "i": 117
+            "i": 116
           },
           {
             "t": "2026-05-20T00:00:00",
             "p": 18.940000534057617,
             "label": "R1",
             "kind": "point",
-            "i": 34
+            "i": 33
           },
           {
             "t": "2026-09-08T00:00:00",
             "p": 18.420000076293945,
             "label": "R2",
             "kind": "point",
-            "i": 113
+            "i": 112
           }
         ],
         "lines": [
@@ -39477,15 +39480,15 @@
             "t2": "2026-09-08T00:00:00",
             "y2": 18.420000076293945,
             "label": "Neckline",
-            "i1": 34,
-            "i2": 113
+            "i1": 33,
+            "i2": 112
           }
         ],
-        "pattern_start_i": 28,
-        "pattern_end_i": 117,
+        "pattern_start_i": 27,
+        "pattern_end_i": 116,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "KGH.WA": {
       "pattern": "IHS",
@@ -39734,7 +39737,7 @@
     "AOT.BK": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 59.145833333333336,
+      "level": 59.125,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -39744,35 +39747,35 @@
             "p": 64.25,
             "label": "LS",
             "kind": "point",
-            "i": 83
+            "i": 82
           },
           {
             "t": "2026-08-21T00:00:00",
             "p": 67.0,
             "label": "H",
             "kind": "point",
-            "i": 106
+            "i": 105
           },
           {
             "t": "2026-09-23T00:00:00",
             "p": 62.5,
             "label": "RS",
             "kind": "point",
-            "i": 129
+            "i": 128
           },
           {
             "t": "2026-07-23T00:00:00",
             "p": 61.25,
             "label": "T1",
             "kind": "point",
-            "i": 88
+            "i": 87
           },
           {
             "t": "2026-09-16T00:00:00",
             "p": 60.5,
             "label": "T2",
             "kind": "point",
-            "i": 124
+            "i": 123
           }
         ],
         "lines": [
@@ -39782,15 +39785,15 @@
             "t2": "2026-09-16T00:00:00",
             "y2": 60.5,
             "label": "Neckline",
-            "i1": 88,
-            "i2": 124
+            "i1": 87,
+            "i2": 123
           }
         ],
-        "pattern_start_i": 83,
-        "pattern_end_i": 129,
+        "pattern_start_i": 82,
+        "pattern_end_i": 128,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "BBDC3.SA": {
       "pattern": "IHS",
@@ -40171,35 +40174,35 @@
             "p": 62.650001525878906,
             "label": "LS",
             "kind": "point",
-            "i": 30
+            "i": 29
           },
           {
             "t": "2026-07-16T00:00:00",
             "p": 56.150001525878906,
             "label": "H",
             "kind": "point",
-            "i": 77
+            "i": 76
           },
           {
             "t": "2026-09-02T00:00:00",
             "p": 65.69999694824219,
             "label": "RS",
             "kind": "point",
-            "i": 111
+            "i": 110
           },
           {
             "t": "2026-05-10T00:00:00",
             "p": 66.5,
             "label": "R1",
             "kind": "point",
-            "i": 33
+            "i": 32
           },
           {
             "t": "2026-08-26T00:00:00",
             "p": 70.4000015258789,
             "label": "R2",
             "kind": "point",
-            "i": 106
+            "i": 105
           }
         ],
         "lines": [
@@ -40209,15 +40212,15 @@
             "t2": "2026-08-26T00:00:00",
             "y2": 70.4000015258789,
             "label": "Neckline",
-            "i1": 33,
-            "i2": 106
+            "i1": 32,
+            "i2": 105
           }
         ],
-        "pattern_start_i": 30,
-        "pattern_end_i": 111,
+        "pattern_start_i": 29,
+        "pattern_end_i": 110,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "BOUBYAN.KW": {
       "pattern": "HS_TOP",
@@ -40710,7 +40713,7 @@
     "1150.SR": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 25.652000130547417,
+      "level": 25.676000128851996,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -40720,35 +40723,35 @@
             "p": 24.600000381469727,
             "label": "LS",
             "kind": "point",
-            "i": 79
+            "i": 78
           },
           {
             "t": "2026-08-26T00:00:00",
             "p": 25.899999618530273,
             "label": "H",
             "kind": "point",
-            "i": 106
+            "i": 105
           },
           {
             "t": "2026-10-06T00:00:00",
             "p": 24.700000762939453,
             "label": "RS",
             "kind": "point",
-            "i": 134
+            "i": 133
           },
           {
             "t": "2026-07-29T00:00:00",
             "p": 23.18000030517578,
             "label": "T1",
             "kind": "point",
-            "i": 86
+            "i": 85
           },
           {
             "t": "2026-10-01T00:00:00",
             "p": 24.260000228881836,
             "label": "T2",
             "kind": "point",
-            "i": 131
+            "i": 130
           }
         ],
         "lines": [
@@ -40758,15 +40761,15 @@
             "t2": "2026-10-01T00:00:00",
             "y2": 24.260000228881836,
             "label": "Neckline",
-            "i1": 86,
-            "i2": 131
+            "i1": 85,
+            "i2": 130
           }
         ],
-        "pattern_start_i": 79,
-        "pattern_end_i": 134,
+        "pattern_start_i": 78,
+        "pattern_end_i": 133,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "METSO.HE": {
       "pattern": "HS_TOP",
@@ -40964,35 +40967,35 @@
             "p": 32.900001525878906,
             "label": "LS",
             "kind": "point",
-            "i": 123
+            "i": 122
           },
           {
             "t": "2026-10-22T00:00:00",
             "p": 30.979999542236328,
             "label": "H",
             "kind": "point",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-11-26T00:00:00",
             "p": 31.719999313354492,
             "label": "RS",
             "kind": "point",
-            "i": 170
+            "i": 169
           },
           {
             "t": "2026-10-07T00:00:00",
             "p": 34.34000015258789,
             "label": "R1",
             "kind": "point",
-            "i": 135
+            "i": 134
           },
           {
             "t": "2026-11-11T00:00:00",
             "p": 33.31999969482422,
             "label": "R2",
             "kind": "point",
-            "i": 160
+            "i": 159
           }
         ],
         "lines": [
@@ -41002,15 +41005,15 @@
             "t2": "2026-11-11T00:00:00",
             "y2": 33.31999969482422,
             "label": "Neckline",
-            "i1": 135,
-            "i2": 160
+            "i1": 134,
+            "i2": 159
           }
         ],
-        "pattern_start_i": 123,
-        "pattern_end_i": 170,
+        "pattern_start_i": 122,
+        "pattern_end_i": 169,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "0267.HK": {
       "pattern": "HS_TOP",
@@ -41198,7 +41201,7 @@
     "8113.T": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 1027.527919921875,
+      "level": 1027.829919433594,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -41254,12 +41257,12 @@
         "pattern_end_i": 86,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "GLEN.L": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 524.2439794921875,
+      "level": 523.9759790039062,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -41269,35 +41272,35 @@
             "p": 574.2000122070312,
             "label": "LS",
             "kind": "point",
-            "i": 94
+            "i": 93
           },
           {
             "t": "2026-09-08T00:00:00",
             "p": 629.0,
             "label": "H",
             "kind": "point",
-            "i": 113
+            "i": 112
           },
           {
             "t": "2026-10-12T00:00:00",
             "p": 586.2999877929688,
             "label": "RS",
             "kind": "point",
-            "i": 137
+            "i": 136
           },
           {
             "t": "2026-08-14T00:00:00",
             "p": 548.9000244140625,
             "label": "T1",
             "kind": "point",
-            "i": 97
+            "i": 96
           },
           {
             "t": "2026-09-21T00:00:00",
             "p": 542.2000122070312,
             "label": "T2",
             "kind": "point",
-            "i": 122
+            "i": 121
           }
         ],
         "lines": [
@@ -41307,15 +41310,15 @@
             "t2": "2026-09-21T00:00:00",
             "y2": 542.2000122070312,
             "label": "Neckline",
-            "i1": 97,
-            "i2": 122
+            "i1": 96,
+            "i2": 121
           }
         ],
-        "pattern_start_i": 94,
-        "pattern_end_i": 137,
+        "pattern_start_i": 93,
+        "pattern_end_i": 136,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "2388.HK": {
       "pattern": "HS_TOP",
@@ -42113,7 +42116,7 @@
     "TSCO.L": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 465.66004638671876,
+      "level": 465.4900466918946,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -42123,35 +42126,35 @@
             "p": 470.04998779296875,
             "label": "LS",
             "kind": "point",
-            "i": 11
+            "i": 10
           },
           {
             "t": "2026-05-29T00:00:00",
             "p": 430.20001220703125,
             "label": "H",
             "kind": "point",
-            "i": 42
+            "i": 41
           },
           {
             "t": "2026-07-23T00:00:00",
             "p": 475.20001220703125,
             "label": "RS",
             "kind": "point",
-            "i": 81
+            "i": 80
           },
           {
             "t": "2026-04-22T00:00:00",
             "p": 494.8999938964844,
             "label": "R1",
             "kind": "point",
-            "i": 17
+            "i": 16
           },
           {
             "t": "2026-07-17T00:00:00",
             "p": 484.70001220703125,
             "label": "R2",
             "kind": "point",
-            "i": 77
+            "i": 76
           }
         ],
         "lines": [
@@ -42161,15 +42164,15 @@
             "t2": "2026-07-17T00:00:00",
             "y2": 484.70001220703125,
             "label": "Neckline",
-            "i1": 17,
-            "i2": 77
+            "i1": 16,
+            "i2": 76
           }
         ],
-        "pattern_start_i": 11,
-        "pattern_end_i": 81,
+        "pattern_start_i": 10,
+        "pattern_end_i": 80,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "APD": {
       "pattern": "IHS",
@@ -42367,35 +42370,35 @@
             "p": 11.716666221618652,
             "label": "LS",
             "kind": "point",
-            "i": 90
+            "i": 89
           },
           {
             "t": "2026-09-10T00:00:00",
             "p": 12.408332824707031,
             "label": "H",
             "kind": "point",
-            "i": 117
+            "i": 116
           },
           {
             "t": "2026-10-27T00:00:00",
             "p": 11.489999771118164,
             "label": "RS",
             "kind": "point",
-            "i": 149
+            "i": 148
           },
           {
             "t": "2026-08-09T00:00:00",
             "p": 11.324999809265137,
             "label": "T1",
             "kind": "point",
-            "i": 93
+            "i": 92
           },
           {
             "t": "2026-10-25T00:00:00",
             "p": 10.920000076293945,
             "label": "T2",
             "kind": "point",
-            "i": 147
+            "i": 146
           }
         ],
         "lines": [
@@ -42405,15 +42408,15 @@
             "t2": "2026-10-25T00:00:00",
             "y2": 10.920000076293945,
             "label": "Neckline",
-            "i1": 93,
-            "i2": 147
+            "i1": 92,
+            "i2": 146
           }
         ],
-        "pattern_start_i": 90,
-        "pattern_end_i": 149,
+        "pattern_start_i": 89,
+        "pattern_end_i": 148,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "1109.HK": {
       "pattern": "IHS",
@@ -42540,7 +42543,7 @@
     "KTB.BK": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 36.21739130434783,
+      "level": 36.13043478260869,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -42550,35 +42553,35 @@
             "p": 44.5,
             "label": "LS",
             "kind": "point",
-            "i": 108
+            "i": 107
           },
           {
             "t": "2026-09-21T00:00:00",
             "p": 45.5,
             "label": "H",
             "kind": "point",
-            "i": 127
+            "i": 126
           },
           {
             "t": "2026-10-28T00:00:00",
             "p": 44.5,
             "label": "RS",
             "kind": "point",
-            "i": 151
+            "i": 150
           },
           {
             "t": "2026-08-28T00:00:00",
             "p": 43.0,
             "label": "T1",
             "kind": "point",
-            "i": 111
+            "i": 110
           },
           {
             "t": "2026-09-30T00:00:00",
             "p": 41.0,
             "label": "T2",
             "kind": "point",
-            "i": 134
+            "i": 133
           }
         ],
         "lines": [
@@ -42588,15 +42591,15 @@
             "t2": "2026-09-30T00:00:00",
             "y2": 41.0,
             "label": "Neckline",
-            "i1": 111,
-            "i2": 134
+            "i1": 110,
+            "i2": 133
           }
         ],
-        "pattern_start_i": 108,
-        "pattern_end_i": 151,
+        "pattern_start_i": 107,
+        "pattern_end_i": 150,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "STZ": {
       "pattern": "IHS",
@@ -42906,7 +42909,7 @@
     "CPALL.BK": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 42.07857142857143,
+      "level": 42.02142857142857,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -42916,35 +42919,35 @@
             "p": 45.5,
             "label": "LS",
             "kind": "point",
-            "i": 113
+            "i": 112
           },
           {
             "t": "2026-10-01T00:00:00",
             "p": 42.25,
             "label": "H",
             "kind": "point",
-            "i": 135
+            "i": 134
           },
           {
             "t": "2026-10-30T00:00:00",
             "p": 43.75,
             "label": "RS",
             "kind": "point",
-            "i": 153
+            "i": 152
           },
           {
             "t": "2026-09-04T00:00:00",
             "p": 46.25,
             "label": "R1",
             "kind": "point",
-            "i": 116
+            "i": 115
           },
           {
             "t": "2026-10-28T00:00:00",
             "p": 44.25,
             "label": "R2",
             "kind": "point",
-            "i": 151
+            "i": 150
           }
         ],
         "lines": [
@@ -42954,15 +42957,15 @@
             "t2": "2026-10-28T00:00:00",
             "y2": 44.25,
             "label": "Neckline",
-            "i1": 116,
-            "i2": 151
+            "i1": 115,
+            "i2": 150
           }
         ],
-        "pattern_start_i": 113,
-        "pattern_end_i": 153,
+        "pattern_start_i": 112,
+        "pattern_end_i": 152,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "OMV.VI": {
       "pattern": "HS_TOP",
@@ -43089,7 +43092,7 @@
     "900948.SS": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 2.1865717002323697,
+      "level": 2.170285991259984,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -43145,12 +43148,12 @@
         "pattern_end_i": 152,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "BP.L": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 541.7077167217548,
+      "level": 541.5795115935496,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -43160,35 +43163,35 @@
             "p": 571.7999877929688,
             "label": "LS",
             "kind": "point",
-            "i": 125
+            "i": 124
           },
           {
             "t": "2026-10-23T00:00:00",
             "p": 638.5,
             "label": "H",
             "kind": "point",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-12-02T00:00:00",
             "p": 577.2999877929688,
             "label": "RS",
             "kind": "point",
-            "i": 174
+            "i": 173
           },
           {
             "t": "2026-09-30T00:00:00",
             "p": 549.4000244140625,
             "label": "T1",
             "kind": "point",
-            "i": 129
+            "i": 128
           },
           {
             "t": "2026-11-24T00:00:00",
             "p": 544.4000244140625,
             "label": "T2",
             "kind": "point",
-            "i": 168
+            "i": 167
           }
         ],
         "lines": [
@@ -43198,15 +43201,15 @@
             "t2": "2026-11-24T00:00:00",
             "y2": 544.4000244140625,
             "label": "Neckline",
-            "i1": 129,
-            "i2": 168
+            "i1": 128,
+            "i2": 167
           }
         ],
-        "pattern_start_i": 125,
-        "pattern_end_i": 174,
+        "pattern_start_i": 124,
+        "pattern_end_i": 173,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "HBAN": {
       "pattern": "HS_TOP",
@@ -43577,7 +43580,7 @@
     "MRO.L": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 494.7143118722098,
+      "level": 494.81907435825894,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -43587,35 +43590,35 @@
             "p": 467.0,
             "label": "LS",
             "kind": "point",
-            "i": 117
+            "i": 116
           },
           {
             "t": "2026-10-08T00:00:00",
             "p": 438.29998779296875,
             "label": "H",
             "kind": "point",
-            "i": 135
+            "i": 134
           },
           {
             "t": "2026-11-06T00:00:00",
             "p": 465.29998779296875,
             "label": "RS",
             "kind": "point",
-            "i": 156
+            "i": 155
           },
           {
             "t": "2026-09-22T00:00:00",
             "p": 487.79998779296875,
             "label": "R1",
             "kind": "point",
-            "i": 123
+            "i": 122
           },
           {
             "t": "2026-10-21T00:00:00",
             "p": 490.0,
             "label": "R2",
             "kind": "point",
-            "i": 144
+            "i": 143
           }
         ],
         "lines": [
@@ -43625,15 +43628,15 @@
             "t2": "2026-10-21T00:00:00",
             "y2": 490.0,
             "label": "Neckline",
-            "i1": 123,
-            "i2": 144
+            "i1": 122,
+            "i2": 143
           }
         ],
-        "pattern_start_i": 117,
-        "pattern_end_i": 156,
+        "pattern_start_i": 116,
+        "pattern_end_i": 155,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "IDFCFIRSTB.NS": {
       "pattern": "IHS",
@@ -44797,7 +44800,7 @@
     "PTTEP.BK": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 146.0108695652174,
+      "level": 145.95652173913044,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -44807,35 +44810,35 @@
             "p": 147.5,
             "label": "LS",
             "kind": "point",
-            "i": 35
+            "i": 34
           },
           {
             "t": "2026-06-25T00:00:00",
             "p": 129.5,
             "label": "H",
             "kind": "point",
-            "i": 68
+            "i": 67
           },
           {
             "t": "2026-08-05T00:00:00",
             "p": 146.5,
             "label": "RS",
             "kind": "point",
-            "i": 95
+            "i": 94
           },
           {
             "t": "2026-05-18T00:00:00",
             "p": 154.0,
             "label": "R1",
             "kind": "point",
-            "i": 42
+            "i": 41
           },
           {
             "t": "2026-07-23T00:00:00",
             "p": 151.5,
             "label": "R2",
             "kind": "point",
-            "i": 88
+            "i": 87
           }
         ],
         "lines": [
@@ -44845,15 +44848,15 @@
             "t2": "2026-07-23T00:00:00",
             "y2": 151.5,
             "label": "Neckline",
-            "i1": 42,
-            "i2": 88
+            "i1": 41,
+            "i2": 87
           }
         ],
-        "pattern_start_i": 35,
-        "pattern_end_i": 95,
+        "pattern_start_i": 34,
+        "pattern_end_i": 94,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "LNT": {
       "pattern": "IHS",
@@ -45590,7 +45593,7 @@
     "FER.MC": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 48.483530156752636,
+      "level": 48.429412505205946,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -45600,35 +45603,35 @@
             "p": 59.619998931884766,
             "label": "LS",
             "kind": "point",
-            "i": 37
+            "i": 36
           },
           {
             "t": "2026-06-24T00:00:00",
             "p": 61.84000015258789,
             "label": "H",
             "kind": "point",
-            "i": 59
+            "i": 58
           },
           {
             "t": "2026-08-05T00:00:00",
             "p": 57.779998779296875,
             "label": "RS",
             "kind": "point",
-            "i": 89
+            "i": 88
           },
           {
             "t": "2026-06-10T00:00:00",
             "p": 56.060001373291016,
             "label": "T1",
             "kind": "point",
-            "i": 49
+            "i": 48
           },
           {
             "t": "2026-07-28T00:00:00",
             "p": 54.220001220703125,
             "label": "T2",
             "kind": "point",
-            "i": 83
+            "i": 82
           }
         ],
         "lines": [
@@ -45638,15 +45641,15 @@
             "t2": "2026-07-28T00:00:00",
             "y2": 54.220001220703125,
             "label": "Neckline",
-            "i1": 49,
-            "i2": 83
+            "i1": 48,
+            "i2": 82
           }
         ],
-        "pattern_start_i": 37,
-        "pattern_end_i": 89,
+        "pattern_start_i": 36,
+        "pattern_end_i": 88,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "HD": {
       "pattern": "IHS",
@@ -45956,68 +45959,68 @@
     "FGR.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 111.28571428571429,
+      "level": 115.08852499039446,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
         "points": [
           {
-            "t": "2026-09-15T00:00:00",
-            "p": 105.69999694824219,
+            "t": "2026-09-02T00:00:00",
+            "p": 107.19999694824219,
             "label": "LS",
             "kind": "point",
-            "i": 118
+            "i": 108
           },
           {
             "t": "2026-10-23T00:00:00",
             "p": 97.41999816894531,
             "label": "H",
             "kind": "point",
-            "i": 146
+            "i": 145
           },
           {
-            "t": "2026-11-20T00:00:00",
-            "p": 105.80000305175781,
+            "t": "2026-12-17T00:00:00",
+            "p": 109.6500015258789,
             "label": "RS",
             "kind": "point",
-            "i": 166
+            "i": 184
           },
           {
-            "t": "2026-09-17T00:00:00",
-            "p": 108.0,
+            "t": "2026-09-08T00:00:00",
+            "p": 109.8499984741211,
             "label": "R1",
             "kind": "point",
-            "i": 120
+            "i": 112
           },
           {
-            "t": "2026-11-16T00:00:00",
-            "p": 110.0,
+            "t": "2026-12-02T00:00:00",
+            "p": 114.0,
             "label": "R2",
             "kind": "point",
-            "i": 162
+            "i": 173
           }
         ],
         "lines": [
           {
-            "t1": "2026-09-17T00:00:00",
-            "y1": 108.0,
-            "t2": "2026-11-16T00:00:00",
-            "y2": 110.0,
+            "t1": "2026-09-08T00:00:00",
+            "y1": 109.8499984741211,
+            "t2": "2026-12-02T00:00:00",
+            "y2": 114.0,
             "label": "Neckline",
-            "i1": 120,
-            "i2": 162
+            "i1": 112,
+            "i2": 173
           }
         ],
-        "pattern_start_i": 118,
-        "pattern_end_i": 166,
+        "pattern_start_i": 108,
+        "pattern_end_i": 184,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "IPN.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 166.5473608719675,
+      "level": 166.51578187105946,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -46027,35 +46030,35 @@
             "p": 155.39999389648438,
             "label": "LS",
             "kind": "point",
-            "i": 93
+            "i": 92
           },
           {
             "t": "2026-10-02T00:00:00",
             "p": 139.60000610351562,
             "label": "H",
             "kind": "point",
-            "i": 131
+            "i": 130
           },
           {
             "t": "2026-11-20T00:00:00",
             "p": 161.60000610351562,
             "label": "RS",
             "kind": "point",
-            "i": 166
+            "i": 165
           },
           {
             "t": "2026-08-27T00:00:00",
             "p": 169.1999969482422,
             "label": "R1",
             "kind": "point",
-            "i": 105
+            "i": 104
           },
           {
             "t": "2026-11-16T00:00:00",
             "p": 167.39999389648438,
             "label": "R2",
             "kind": "point",
-            "i": 162
+            "i": 161
           }
         ],
         "lines": [
@@ -46065,15 +46068,15 @@
             "t2": "2026-11-16T00:00:00",
             "y2": 167.39999389648438,
             "label": "Neckline",
-            "i1": 105,
-            "i2": 162
+            "i1": 104,
+            "i2": 161
           }
         ],
-        "pattern_start_i": 93,
-        "pattern_end_i": 166,
+        "pattern_start_i": 92,
+        "pattern_end_i": 165,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "RAA.DE": {
       "pattern": "IHS",
@@ -46139,7 +46142,7 @@
     "VIE.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 35.242949376340775,
+      "level": 35.25376904597048,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -46149,35 +46152,35 @@
             "p": 33.84000015258789,
             "label": "LS",
             "kind": "point",
-            "i": 97
+            "i": 96
           },
           {
             "t": "2026-10-05T00:00:00",
             "p": 30.459999084472656,
             "label": "H",
             "kind": "point",
-            "i": 132
+            "i": 131
           },
           {
             "t": "2026-11-20T00:00:00",
             "p": 33.75,
             "label": "RS",
             "kind": "point",
-            "i": 166
+            "i": 165
           },
           {
             "t": "2026-08-20T00:00:00",
             "p": 34.279998779296875,
             "label": "R1",
             "kind": "point",
-            "i": 100
+            "i": 99
           },
           {
             "t": "2026-11-13T00:00:00",
             "p": 34.939998626708984,
             "label": "R2",
             "kind": "point",
-            "i": 161
+            "i": 160
           }
         ],
         "lines": [
@@ -46187,15 +46190,15 @@
             "t2": "2026-11-13T00:00:00",
             "y2": 34.939998626708984,
             "label": "Neckline",
-            "i1": 100,
-            "i2": 161
+            "i1": 99,
+            "i2": 160
           }
         ],
-        "pattern_start_i": 97,
-        "pattern_end_i": 166,
+        "pattern_start_i": 96,
+        "pattern_end_i": 165,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "2382.SR": {
       "pattern": "IHS",
@@ -46261,7 +46264,7 @@
     "8010.SR": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 92.32407718234592,
+      "level": 92.34815131293402,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -46271,35 +46274,35 @@
             "p": 88.5,
             "label": "LS",
             "kind": "point",
-            "i": 124
+            "i": 123
           },
           {
             "t": "2026-10-25T00:00:00",
             "p": 72.25,
             "label": "H",
             "kind": "point",
-            "i": 147
+            "i": 146
           },
           {
             "t": "2026-11-23T00:00:00",
             "p": 85.8499984741211,
             "label": "RS",
             "kind": "point",
-            "i": 167
+            "i": 166
           },
           {
             "t": "2026-10-06T00:00:00",
             "p": 91.0,
             "label": "R1",
             "kind": "point",
-            "i": 134
+            "i": 133
           },
           {
             "t": "2026-11-12T00:00:00",
             "p": 91.6500015258789,
             "label": "R2",
             "kind": "point",
-            "i": 161
+            "i": 160
           }
         ],
         "lines": [
@@ -46309,15 +46312,15 @@
             "t2": "2026-11-12T00:00:00",
             "y2": 91.6500015258789,
             "label": "Neckline",
-            "i1": 134,
-            "i2": 161
+            "i1": 133,
+            "i2": 160
           }
         ],
-        "pattern_start_i": 124,
-        "pattern_end_i": 167,
+        "pattern_start_i": 123,
+        "pattern_end_i": 166,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "ATO": {
       "pattern": "IHS",
@@ -46627,7 +46630,7 @@
     "IQCD.QA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 11.19868456689935,
+      "level": 11.211052994979056,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -46637,35 +46640,35 @@
             "p": 9.762999534606934,
             "label": "LS",
             "kind": "point",
-            "i": 113
+            "i": 112
           },
           {
             "t": "2026-10-19T00:00:00",
             "p": 8.13700008392334,
             "label": "H",
             "kind": "point",
-            "i": 144
+            "i": 143
           },
           {
             "t": "2026-11-22T00:00:00",
             "p": 10.0,
             "label": "RS",
             "kind": "point",
-            "i": 167
+            "i": 166
           },
           {
             "t": "2026-09-17T00:00:00",
             "p": 10.369999885559082,
             "label": "R1",
             "kind": "point",
-            "i": 122
+            "i": 121
           },
           {
             "t": "2026-11-10T00:00:00",
             "p": 10.84000015258789,
             "label": "R2",
             "kind": "point",
-            "i": 160
+            "i": 159
           }
         ],
         "lines": [
@@ -46675,15 +46678,15 @@
             "t2": "2026-11-10T00:00:00",
             "y2": 10.84000015258789,
             "label": "Neckline",
-            "i1": 122,
-            "i2": 160
+            "i1": 121,
+            "i2": 159
           }
         ],
-        "pattern_start_i": 113,
-        "pattern_end_i": 167,
+        "pattern_start_i": 112,
+        "pattern_end_i": 166,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "MDLN": {
       "pattern": "IHS",
@@ -47003,35 +47006,35 @@
             "p": 3.2790000438690186,
             "label": "LS",
             "kind": "point",
-            "i": 130
+            "i": 129
           },
           {
             "t": "2026-10-26T00:00:00",
             "p": 3.197999954223633,
             "label": "H",
             "kind": "point",
-            "i": 147
+            "i": 146
           },
           {
             "t": "2026-11-23T00:00:00",
             "p": 3.319000005722046,
             "label": "RS",
             "kind": "point",
-            "i": 167
+            "i": 166
           },
           {
             "t": "2026-10-22T00:00:00",
             "p": 3.4769999980926514,
             "label": "R1",
             "kind": "point",
-            "i": 145
+            "i": 144
           },
           {
             "t": "2026-11-11T00:00:00",
             "p": 3.505000114440918,
             "label": "R2",
             "kind": "point",
-            "i": 159
+            "i": 158
           }
         ],
         "lines": [
@@ -47041,15 +47044,15 @@
             "t2": "2026-11-11T00:00:00",
             "y2": 3.505000114440918,
             "label": "Neckline",
-            "i1": 145,
-            "i2": 159
+            "i1": 144,
+            "i2": 158
           }
         ],
-        "pattern_start_i": 130,
-        "pattern_end_i": 167,
+        "pattern_start_i": 129,
+        "pattern_end_i": 166,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "TEL.OL": {
       "pattern": "IHS",
@@ -47420,7 +47423,7 @@
     "MINT.BK": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 23.6466646194458,
+      "level": 23.659997940063477,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -47430,35 +47433,35 @@
             "p": 22.899999618530273,
             "label": "LS",
             "kind": "point",
-            "i": 54
+            "i": 53
           },
           {
             "t": "2026-07-06T00:00:00",
             "p": 24.799999237060547,
             "label": "H",
             "kind": "point",
-            "i": 75
+            "i": 74
           },
           {
             "t": "2026-08-03T00:00:00",
             "p": 23.700000762939453,
             "label": "RS",
             "kind": "point",
-            "i": 93
+            "i": 92
           },
           {
             "t": "2026-06-11T00:00:00",
             "p": 21.899999618530273,
             "label": "T1",
             "kind": "point",
-            "i": 58
+            "i": 57
           },
           {
             "t": "2026-07-23T00:00:00",
             "p": 22.299999237060547,
             "label": "T2",
             "kind": "point",
-            "i": 88
+            "i": 87
           }
         ],
         "lines": [
@@ -47468,15 +47471,15 @@
             "t2": "2026-07-23T00:00:00",
             "y2": 22.299999237060547,
             "label": "Neckline",
-            "i1": 58,
-            "i2": 88
+            "i1": 57,
+            "i2": 87
           }
         ],
-        "pattern_start_i": 54,
-        "pattern_end_i": 93,
+        "pattern_start_i": 53,
+        "pattern_end_i": 92,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "SPCX": {
       "pattern": "IHS",
@@ -48274,7 +48277,7 @@
     "RI.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 75.23500442504883,
+      "level": 75.30667114257812,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -48284,35 +48287,35 @@
             "p": 67.95999908447266,
             "label": "LS",
             "kind": "point",
-            "i": 94
+            "i": 93
           },
           {
             "t": "2026-10-05T00:00:00",
             "p": 58.040000915527344,
             "label": "H",
             "kind": "point",
-            "i": 132
+            "i": 131
           },
           {
             "t": "2026-12-01T00:00:00",
             "p": 68.9000015258789,
             "label": "RS",
             "kind": "point",
-            "i": 173
+            "i": 172
           },
           {
             "t": "2026-08-24T00:00:00",
             "p": 69.0,
             "label": "R1",
             "kind": "point",
-            "i": 102
+            "i": 101
           },
           {
             "t": "2026-11-16T00:00:00",
             "p": 73.30000305175781,
             "label": "R2",
             "kind": "point",
-            "i": 162
+            "i": 161
           }
         ],
         "lines": [
@@ -48322,20 +48325,20 @@
             "t2": "2026-11-16T00:00:00",
             "y2": 73.30000305175781,
             "label": "Neckline",
-            "i1": 102,
-            "i2": 162
+            "i1": 101,
+            "i2": 161
           }
         ],
-        "pattern_start_i": 94,
-        "pattern_end_i": 173,
+        "pattern_start_i": 93,
+        "pattern_end_i": 172,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "TTE.PA": {
       "pattern": "HS_TOP",
       "direction": "BREAKDOWN",
-      "level": 78.76420914499384,
+      "level": 78.83841966327869,
       "meta": {
         "annot_type": "hs",
         "variant": "top",
@@ -48345,35 +48348,35 @@
             "p": 81.05000305175781,
             "label": "LS",
             "kind": "point",
-            "i": 125
+            "i": 124
           },
           {
             "t": "2026-10-30T00:00:00",
             "p": 85.43000030517578,
             "label": "H",
             "kind": "point",
-            "i": 151
+            "i": 150
           },
           {
             "t": "2026-12-02T00:00:00",
             "p": 82.25,
             "label": "RS",
             "kind": "point",
-            "i": 174
+            "i": 173
           },
           {
             "t": "2026-10-02T00:00:00",
             "p": 74.45999908447266,
             "label": "T1",
             "kind": "point",
-            "i": 131
+            "i": 130
           },
           {
             "t": "2026-11-25T00:00:00",
             "p": 77.27999877929688,
             "label": "T2",
             "kind": "point",
-            "i": 169
+            "i": 168
           }
         ],
         "lines": [
@@ -48383,15 +48386,15 @@
             "t2": "2026-11-25T00:00:00",
             "y2": 77.27999877929688,
             "label": "Neckline",
-            "i1": 131,
-            "i2": 169
+            "i1": 130,
+            "i2": 168
           }
         ],
-        "pattern_start_i": 125,
-        "pattern_end_i": 174,
+        "pattern_start_i": 124,
+        "pattern_end_i": 173,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "VAR.OL": {
       "pattern": "IHS",
@@ -48640,7 +48643,7 @@
     "DUBK.QA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 3.615853571310276,
+      "level": 3.6187194236894933,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -48650,35 +48653,35 @@
             "p": 3.25,
             "label": "LS",
             "kind": "point",
-            "i": 87
+            "i": 86
           },
           {
             "t": "2026-10-11T00:00:00",
             "p": 2.880000114440918,
             "label": "H",
             "kind": "point",
-            "i": 138
+            "i": 137
           },
           {
             "t": "2026-12-06T00:00:00",
             "p": 3.380000114440918,
             "label": "RS",
             "kind": "point",
-            "i": 177
+            "i": 176
           },
           {
             "t": "2026-08-05T00:00:00",
             "p": 3.3350000381469727,
             "label": "R1",
             "kind": "point",
-            "i": 91
+            "i": 90
           },
           {
             "t": "2026-11-30T00:00:00",
             "p": 3.569999933242798,
             "label": "R2",
             "kind": "point",
-            "i": 173
+            "i": 172
           }
         ],
         "lines": [
@@ -48688,15 +48691,15 @@
             "t2": "2026-11-30T00:00:00",
             "y2": 3.569999933242798,
             "label": "Neckline",
-            "i1": 91,
-            "i2": 173
+            "i1": 90,
+            "i2": 172
           }
         ],
-        "pattern_start_i": 87,
-        "pattern_end_i": 177,
+        "pattern_start_i": 86,
+        "pattern_end_i": 176,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "KLBN11.SA": {
       "pattern": "HS_TOP",
@@ -49372,7 +49375,7 @@
     "ICICILIFE.NS": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 492.17825251040256,
+      "level": 492.16520889945656,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -49382,35 +49385,35 @@
             "p": 457.6000061035156,
             "label": "LS",
             "kind": "point",
-            "i": 122
+            "i": 121
           },
           {
             "t": "2026-11-02T00:00:00",
             "p": 407.0,
             "label": "H",
             "kind": "point",
-            "i": 154
+            "i": 153
           },
           {
             "t": "2026-12-10T00:00:00",
             "p": 454.79998779296875,
             "label": "RS",
             "kind": "point",
-            "i": 180
+            "i": 179
           },
           {
             "t": "2026-09-21T00:00:00",
             "p": 493.0,
             "label": "R1",
             "kind": "point",
-            "i": 126
+            "i": 125
           },
           {
             "t": "2026-11-30T00:00:00",
             "p": 492.3999938964844,
             "label": "R2",
             "kind": "point",
-            "i": 172
+            "i": 171
           }
         ],
         "lines": [
@@ -49420,15 +49423,15 @@
             "t2": "2026-11-30T00:00:00",
             "y2": 492.3999938964844,
             "label": "Neckline",
-            "i1": 126,
-            "i2": 172
+            "i1": 125,
+            "i2": 171
           }
         ],
-        "pattern_start_i": 122,
-        "pattern_end_i": 180,
+        "pattern_start_i": 121,
+        "pattern_end_i": 179,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "NIBE-B.ST": {
       "pattern": "IHS",
@@ -49616,7 +49619,7 @@
     "5110.SR": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 15.931110382080078,
+      "level": 15.92703628540039,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -49626,35 +49629,35 @@
             "p": 15.899999618530273,
             "label": "LS",
             "kind": "point",
-            "i": 120
+            "i": 119
           },
           {
             "t": "2026-10-25T00:00:00",
             "p": 14.34000015258789,
             "label": "H",
             "kind": "point",
-            "i": 147
+            "i": 146
           },
           {
             "t": "2026-12-13T00:00:00",
             "p": 15.550000190734863,
             "label": "RS",
             "kind": "point",
-            "i": 181
+            "i": 180
           },
           {
             "t": "2026-09-20T00:00:00",
             "p": 16.200000762939453,
             "label": "R1",
             "kind": "point",
-            "i": 123
+            "i": 122
           },
           {
             "t": "2026-12-07T00:00:00",
             "p": 15.979999542236328,
             "label": "R2",
             "kind": "point",
-            "i": 177
+            "i": 176
           }
         ],
         "lines": [
@@ -49664,15 +49667,15 @@
             "t2": "2026-12-07T00:00:00",
             "y2": 15.979999542236328,
             "label": "Neckline",
-            "i1": 123,
-            "i2": 177
+            "i1": 122,
+            "i2": 176
           }
         ],
-        "pattern_start_i": 120,
-        "pattern_end_i": 181,
+        "pattern_start_i": 119,
+        "pattern_end_i": 180,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "AGI.TO": {
       "pattern": "IHS",
@@ -49982,7 +49985,7 @@
     "7259.T": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 2301.3529411764707,
+      "level": 2301.1470588235293,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -50038,7 +50041,7 @@
         "pattern_end_i": 183,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-24T00:00:00"
+      "asof": "2026-12-25T00:00:00"
     },
     "9961.HK": {
       "pattern": "IHS",
@@ -50226,7 +50229,7 @@
     "EDPR.LS": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 14.925599670410158,
+      "level": 14.9387996673584,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -50236,35 +50239,35 @@
             "p": 13.40999984741211,
             "label": "LS",
             "kind": "point",
-            "i": 99
+            "i": 98
           },
           {
             "t": "2026-10-23T00:00:00",
             "p": 11.819999694824219,
             "label": "H",
             "kind": "point",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-12-16T00:00:00",
             "p": 13.3100004196167,
             "label": "RS",
             "kind": "point",
-            "i": 184
+            "i": 183
           },
           {
             "t": "2026-08-28T00:00:00",
             "p": 13.829999923706055,
             "label": "R1",
             "kind": "point",
-            "i": 106
+            "i": 105
           },
           {
             "t": "2026-11-06T00:00:00",
             "p": 14.489999771118164,
             "label": "R2",
             "kind": "point",
-            "i": 156
+            "i": 155
           }
         ],
         "lines": [
@@ -50274,20 +50277,20 @@
             "t2": "2026-11-06T00:00:00",
             "y2": 14.489999771118164,
             "label": "Neckline",
-            "i1": 106,
-            "i2": 156
+            "i1": 105,
+            "i2": 155
           }
         ],
-        "pattern_start_i": 99,
-        "pattern_end_i": 184,
+        "pattern_start_i": 98,
+        "pattern_end_i": 183,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "EN.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 46.06927501291469,
+      "level": 46.08202865158302,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -50297,35 +50300,35 @@
             "p": 43.849998474121094,
             "label": "LS",
             "kind": "point",
-            "i": 109
+            "i": 108
           },
           {
             "t": "2026-10-22T00:00:00",
             "p": 40.13999938964844,
             "label": "H",
             "kind": "point",
-            "i": 145
+            "i": 144
           },
           {
             "t": "2026-12-16T00:00:00",
             "p": 45.290000915527344,
             "label": "RS",
             "kind": "point",
-            "i": 184
+            "i": 183
           },
           {
             "t": "2026-09-08T00:00:00",
             "p": 45.099998474121094,
             "label": "R1",
             "kind": "point",
-            "i": 113
+            "i": 112
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 45.97999954223633,
             "label": "R2",
             "kind": "point",
-            "i": 182
+            "i": 181
           }
         ],
         "lines": [
@@ -50335,20 +50338,20 @@
             "t2": "2026-12-14T00:00:00",
             "y2": 45.97999954223633,
             "label": "Neckline",
-            "i1": 113,
-            "i2": 182
+            "i1": 112,
+            "i2": 181
           }
         ],
-        "pattern_start_i": 109,
-        "pattern_end_i": 184,
+        "pattern_start_i": 108,
+        "pattern_end_i": 183,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "ENX.PA": {
       "pattern": "IHS",
       "direction": "BREAKOUT",
-      "level": 135.65557861328125,
+      "level": 135.5611343383789,
       "meta": {
         "annot_type": "hs",
         "variant": "inverse",
@@ -50358,35 +50361,35 @@
             "p": 138.60000610351562,
             "label": "LS",
             "kind": "point",
-            "i": 31
+            "i": 30
           },
           {
             "t": "2026-06-03T00:00:00",
             "p": 135.1999969482422,
             "label": "H",
             "kind": "point",
-            "i": 44
+            "i": 43
           },
           {
             "t": "2026-06-29T00:00:00",
             "p": 139.60000610351562,
             "label": "RS",
             "kind": "point",
-            "i": 62
+            "i": 61
           },
           {
             "t": "2026-05-21T00:00:00",
             "p": 150.1999969482422,
             "label": "R1",
             "kind": "point",
-            "i": 35
+            "i": 34
           },
           {
             "t": "2026-06-16T00:00:00",
             "p": 148.5,
             "label": "R2",
             "kind": "point",
-            "i": 53
+            "i": 52
           }
         ],
         "lines": [
@@ -50396,15 +50399,15 @@
             "t2": "2026-06-16T00:00:00",
             "y2": 148.5,
             "label": "Neckline",
-            "i1": 35,
-            "i2": 53
+            "i1": 34,
+            "i2": 52
           }
         ],
-        "pattern_start_i": 31,
-        "pattern_end_i": 62,
+        "pattern_start_i": 30,
+        "pattern_end_i": 61,
         "trigger_line_type": "neckline"
       },
-      "asof": "2026-12-23T00:00:00"
+      "asof": "2026-12-24T00:00:00"
     },
     "S68.SI": {
       "pattern": "IHS",
@@ -50462,6 +50465,128 @@
           }
         ],
         "pattern_start_i": 151,
+        "pattern_end_i": 184,
+        "trigger_line_type": "neckline"
+      },
+      "asof": "2026-12-24T00:00:00"
+    },
+    "2010.SR": {
+      "pattern": "IHS",
+      "direction": "BREAKOUT",
+      "level": 49.55815917567203,
+      "meta": {
+        "annot_type": "hs",
+        "variant": "inverse",
+        "points": [
+          {
+            "t": "2026-08-13T00:00:00",
+            "p": 49.20000076293945,
+            "label": "LS",
+            "kind": "point",
+            "i": 96
+          },
+          {
+            "t": "2026-10-25T00:00:00",
+            "p": 43.0,
+            "label": "H",
+            "kind": "point",
+            "i": 146
+          },
+          {
+            "t": "2026-12-17T00:00:00",
+            "p": 47.97999954223633,
+            "label": "RS",
+            "kind": "point",
+            "i": 184
+          },
+          {
+            "t": "2026-08-24T00:00:00",
+            "p": 50.95000076293945,
+            "label": "R1",
+            "kind": "point",
+            "i": 103
+          },
+          {
+            "t": "2026-12-10T00:00:00",
+            "p": 49.720001220703125,
+            "label": "R2",
+            "kind": "point",
+            "i": 179
+          }
+        ],
+        "lines": [
+          {
+            "t1": "2026-08-24T00:00:00",
+            "y1": 50.95000076293945,
+            "t2": "2026-12-10T00:00:00",
+            "y2": 49.720001220703125,
+            "label": "Neckline",
+            "i1": 103,
+            "i2": 179
+          }
+        ],
+        "pattern_start_i": 96,
+        "pattern_end_i": 184,
+        "trigger_line_type": "neckline"
+      },
+      "asof": "2026-12-24T00:00:00"
+    },
+    "QGTS.QA": {
+      "pattern": "IHS",
+      "direction": "BREAKOUT",
+      "level": 4.411000122342791,
+      "meta": {
+        "annot_type": "hs",
+        "variant": "inverse",
+        "points": [
+          {
+            "t": "2026-08-20T00:00:00",
+            "p": 4.110000133514404,
+            "label": "LS",
+            "kind": "point",
+            "i": 101
+          },
+          {
+            "t": "2026-10-19T00:00:00",
+            "p": 3.569000005722046,
+            "label": "H",
+            "kind": "point",
+            "i": 143
+          },
+          {
+            "t": "2026-12-16T00:00:00",
+            "p": 4.2779998779296875,
+            "label": "RS",
+            "kind": "point",
+            "i": 184
+          },
+          {
+            "t": "2026-08-31T00:00:00",
+            "p": 4.329999923706055,
+            "label": "R1",
+            "kind": "point",
+            "i": 108
+          },
+          {
+            "t": "2026-12-08T00:00:00",
+            "p": 4.400000095367432,
+            "label": "R2",
+            "kind": "point",
+            "i": 178
+          }
+        ],
+        "lines": [
+          {
+            "t1": "2026-08-31T00:00:00",
+            "y1": 4.329999923706055,
+            "t2": "2026-12-08T00:00:00",
+            "y2": 4.400000095367432,
+            "label": "Neckline",
+            "i1": 108,
+            "i2": 178
+          }
+        ],
+        "pattern_start_i": 101,
         "pattern_end_i": 184,
         "trigger_line_type": "neckline"
       },
@@ -54286,25 +54411,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT_TOP",
-        "start_i": 77,
+        "start_i": 76,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-08-03T00:00:00",
-            "y1": 71.91784469076073,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 76.37295055126248,
+            "y1": 71.91784469076075,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 76.41662805969878,
             "label": "Upper",
-            "i1": 77,
+            "i1": 76,
             "i2": 179
           },
           {
             "t1": "2026-08-03T00:00:00",
-            "y1": 69.22508474089229,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 68.81632319898043,
+            "y1": 69.22508474089223,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 68.81231573288318,
             "label": "Lower",
-            "i1": 77,
+            "i1": 76,
             "i2": 179
           }
         ],
@@ -54314,40 +54439,40 @@
             "p": 72.30000305175781,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 79
+            "i": 78
           },
           {
             "t": "2026-09-23T00:00:00",
             "p": 73.19999694824219,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 114
+            "i": 113
           },
           {
             "t": "2026-12-07T00:00:00",
             "p": 75.94999694824219,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 167
+            "i": 166
           },
           {
             "t": "2026-08-12T00:00:00",
             "p": 69.1500015258789,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 84
+            "i": 83
           },
           {
             "t": "2026-11-23T00:00:00",
             "p": 69.19999694824219,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 157
+            "i": 156
           }
         ],
-        "pattern_end_i": 167,
+        "pattern_end_i": 166,
         "pattern_end_t": "2026-12-07T00:00:00",
-        "containment": 0.8737864077669902,
+        "containment": 0.875,
         "alternations": 4,
         "trend_label": "TOP"
       },
@@ -60806,8 +60931,8 @@
             "t2": "2026-12-18T00:00:00",
             "y2": 3731.770807880521,
             "label": "Upper",
-            "i1": 134,
-            "i2": 186
+            "i1": 133,
+            "i2": 185
           },
           {
             "t1": "2026-10-01T00:00:00",
@@ -60815,8 +60940,8 @@
             "t2": "2026-12-18T00:00:00",
             "y2": 3716.5780066655802,
             "label": "Lower",
-            "i1": 134,
-            "i2": 186
+            "i1": 133,
+            "i2": 185
           }
         ],
         "touch_points": [
@@ -70370,69 +70495,90 @@
       "last_touch": "2026-02-02T00:00:00"
     },
     "9433.T": {
-      "pattern": "RECT_TOP",
+      "pattern": "RECT",
       "meta": {
         "annot_type": "band",
-        "pattern": "RECT_TOP",
-        "start_i": 113,
+        "pattern": "RECT",
+        "start_i": 128,
         "end_i": 179,
         "lines": [
           {
-            "t1": "2026-09-15T00:00:00",
-            "y1": 3069.290593304013,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2902.910286329772,
+            "t1": "2026-10-13T00:00:00",
+            "y1": 2992.0558893608213,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2929.155184916607,
             "label": "Upper",
-            "i1": 113,
+            "i1": 128,
             "i2": 179
           },
           {
-            "t1": "2026-09-15T00:00:00",
-            "y1": 2815.625000000001,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2741.375,
+            "t1": "2026-10-13T00:00:00",
+            "y1": 2797.6249999999986,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2740.2499999999986,
             "label": "Lower",
-            "i1": 113,
+            "i1": 128,
             "i2": 179
           }
         ],
         "touch_points": [
           {
+            "t": "2026-10-19T00:00:00",
+            "p": 2969.5,
+            "label": "H touch",
+            "kind": "touch_high",
+            "i": 132
+          },
+          {
+            "t": "2026-10-23T00:00:00",
+            "p": 2967.5,
+            "label": "H touch",
+            "kind": "touch_high",
+            "i": 136
+          },
+          {
             "t": "2026-11-06T00:00:00",
             "p": 2977.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 2920.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 171
+            "i": 170
+          },
+          {
+            "t": "2026-12-22T00:00:00",
+            "p": 2920.0,
+            "label": "H touch",
+            "kind": "touch_high",
+            "i": 176
           },
           {
             "t": "2026-11-09T00:00:00",
             "p": 2765.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 147
+            "i": 146
           },
           {
             "t": "2026-11-24T00:00:00",
             "p": 2759.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 157
+            "i": 156
           }
         ],
-        "pattern_end_i": 171,
-        "pattern_end_t": "2026-12-14T00:00:00",
-        "containment": 0.9850746268656716,
+        "pattern_end_i": 176,
+        "pattern_end_t": "2026-12-22T00:00:00",
+        "containment": 1.0,
         "alternations": 2,
-        "trend_label": "TOP"
+        "trend_label": "NEUTRAL"
       },
-      "last_touch": "2026-12-14T00:00:00"
+      "last_touch": "2026-12-22T00:00:00"
     },
     "9606.HK": {
       "pattern": "RECT",
@@ -75393,25 +75539,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "ASC_TRIANGLE",
-        "start_i": 113,
+        "start_i": 112,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-21T00:00:00",
-            "y1": 770.2480404964072,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 774.7852710646634,
+            "y1": 770.2480404964073,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 774.8540169823642,
             "label": "Upper",
-            "i1": 113,
+            "i1": 112,
             "i2": 179
           },
           {
             "t1": "2026-09-21T00:00:00",
-            "y1": 738.7086247086245,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 767.6747785547788,
+            "y1": 738.7086247086243,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 768.1136596736594,
             "label": "Lower",
-            "i1": 113,
+            "i1": 112,
             "i2": 179
           }
         ],
@@ -75421,37 +75567,37 @@
             "p": 771.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 129
+            "i": 128
           },
           {
             "t": "2026-11-30T00:00:00",
             "p": 779.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 162
+            "i": 161
           },
           {
             "t": "2026-11-22T00:00:00",
             "p": 752.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 156
+            "i": 155
           },
           {
             "t": "2026-12-20T00:00:00",
             "p": 771.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 176
+            "i": 175
           }
         ],
-        "pattern_end_i": 176,
+        "pattern_end_i": 175,
         "pattern_end_t": "2026-12-20T00:00:00",
-        "containment": 0.9402985074626866,
+        "containment": 0.9411764705882353,
         "alternations": 3,
         "trend_label": "NEUTRAL",
-        "apex_x": 198.21052763209516,
-        "progress_to_apex": 0.7745521807465093
+        "apex_x": 197.2105276320961,
+        "progress_to_apex": 0.7862878198487205
       },
       "last_touch": "2026-12-20T00:00:00"
     },
@@ -84840,8 +84986,8 @@
             "t2": "2026-12-21T00:00:00",
             "y2": 21767.03434745522,
             "label": "Upper",
-            "i1": 104,
-            "i2": 187
+            "i1": 103,
+            "i2": 186
           },
           {
             "t1": "2026-08-21T00:00:00",
@@ -84849,8 +84995,8 @@
             "t2": "2026-12-21T00:00:00",
             "y2": 21101.300561047297,
             "label": "Lower",
-            "i1": 104,
-            "i2": 187
+            "i1": 103,
+            "i2": 186
           }
         ],
         "touch_points": [
@@ -85348,8 +85494,8 @@
             "t2": "2026-12-10T00:00:00",
             "y2": 31.178639438291473,
             "label": "Upper",
-            "i1": 109,
-            "i2": 180
+            "i1": 108,
+            "i2": 179
           },
           {
             "t1": "2026-09-02T00:00:00",
@@ -85357,8 +85503,8 @@
             "t2": "2026-12-10T00:00:00",
             "y2": 29.73568783511001,
             "label": "Lower",
-            "i1": 109,
-            "i2": 180
+            "i1": 108,
+            "i2": 179
           }
         ],
         "touch_points": [
@@ -88253,92 +88399,83 @@
       "last_touch": "2026-06-03T00:00:00"
     },
     "4689.T": {
-      "pattern": "DESC_TRIANGLE",
+      "pattern": "RECT_TOP",
       "meta": {
         "annot_type": "band",
-        "pattern": "DESC_TRIANGLE",
-        "start_i": 120,
+        "pattern": "RECT_TOP",
+        "start_i": 121,
         "end_i": 179,
         "lines": [
           {
-            "t1": "2026-04-14T00:00:00",
-            "y1": 445.5748843874211,
-            "t2": "2026-07-10T00:00:00",
-            "y2": 413.3269282020866,
+            "t1": "2026-10-01T00:00:00",
+            "y1": 568.6330748016496,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 527.5684755148388,
             "label": "Upper",
-            "i1": 113,
-            "i2": 172
+            "i1": 121,
+            "i2": 179
           },
           {
-            "t1": "2026-04-14T00:00:00",
-            "y1": 405.92209741624714,
-            "t2": "2026-07-10T00:00:00",
-            "y2": 392.97892877611054,
+            "t1": "2026-10-01T00:00:00",
+            "y1": 487.64170349434244,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 509.00921354909497,
             "label": "Lower",
-            "i1": 113,
-            "i2": 172
+            "i1": 121,
+            "i2": 179
           }
         ],
         "touch_points": [
           {
-            "t": "2026-04-16T00:00:00",
-            "p": 442.0,
+            "t": "2026-11-16T00:00:00",
+            "p": 547.7999877929688,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 122
+            "i": 151
           },
           {
-            "t": "2026-06-01T00:00:00",
-            "p": 430.29998779296875,
+            "t": "2026-12-10T00:00:00",
+            "p": 536.9000244140625,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 150
+            "i": 168
           },
           {
-            "t": "2026-06-17T00:00:00",
-            "p": 420.3999938964844,
-            "label": "H touch",
-            "kind": "touch_high",
-            "i": 162
-          },
-          {
-            "t": "2026-05-14T00:00:00",
-            "p": 401.29998779296875,
+            "t": "2026-10-05T00:00:00",
+            "p": 484.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 138
+            "i": 123
           },
           {
-            "t": "2026-06-04T00:00:00",
-            "p": 397.3999938964844,
+            "t": "2026-11-02T00:00:00",
+            "p": 494.3999938964844,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 153
+            "i": 142
           },
           {
-            "t": "2026-06-12T00:00:00",
-            "p": 396.79998779296875,
-            "label": "L touch",
-            "kind": "touch_low",
-            "i": 159
-          },
-          {
-            "t": "2026-06-23T00:00:00",
-            "p": 399.0,
+            "t": "2026-12-08T00:00:00",
+            "p": 505.20001220703125,
             "label": "L touch",
             "kind": "touch_low",
             "i": 166
+          },
+          {
+            "t": "2026-12-16T00:00:00",
+            "p": 502.79998779296875,
+            "label": "L touch",
+            "kind": "touch_low",
+            "i": 172
           }
         ],
-        "pattern_end_i": 166,
-        "pattern_end_t": "2026-06-23T00:00:00",
-        "containment": 0.8166666666666667,
-        "alternations": 5,
-        "trend_label": "NEUTRAL",
-        "apex_x": 241.18830242611074,
-        "progress_to_apex": 0.48684566760040776
+        "pattern_end_i": 172,
+        "pattern_end_t": "2026-12-16T00:00:00",
+        "containment": 0.9491525423728814,
+        "alternations": 4,
+        "trend_label": "TOP"
       },
-      "last_touch": "2026-06-23T00:00:00"
+      "last_touch": "2026-12-16T00:00:00"
     },
     "4768.T": {
       "pattern": "RECT",
@@ -89289,8 +89426,8 @@
             "t2": "2026-12-17T00:00:00",
             "y2": 3.6712159982629236,
             "label": "Upper",
-            "i1": 125,
-            "i2": 185
+            "i1": 124,
+            "i2": 184
           },
           {
             "t1": "2026-09-24T00:00:00",
@@ -89298,8 +89435,8 @@
             "t2": "2026-12-17T00:00:00",
             "y2": 3.4345459399048193,
             "label": "Lower",
-            "i1": 125,
-            "i2": 185
+            "i1": 124,
+            "i2": 184
           }
         ],
         "touch_points": [
@@ -92374,25 +92511,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT",
-        "start_i": 114,
+        "start_i": 113,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-16T00:00:00",
-            "y1": 7036.971746665265,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 7562.754227497112,
+            "y1": 7036.971746665269,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 7570.843188740681,
             "label": "Upper",
-            "i1": 114,
+            "i1": 113,
             "i2": 179
           },
           {
             "t1": "2026-09-16T00:00:00",
-            "y1": 6554.065880154189,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 6932.874430557179,
+            "y1": 6554.065880154183,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 6938.702254409529,
             "label": "Lower",
-            "i1": 114,
+            "i1": 113,
             "i2": 179
           }
         ],
@@ -92402,54 +92539,54 @@
             "p": 7023.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 116
+            "i": 115
           },
           {
             "t": "2026-10-26T00:00:00",
             "p": 7176.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 138
+            "i": 137
           },
           {
             "t": "2026-11-16T00:00:00",
             "p": 7381.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 152
+            "i": 151
           },
           {
             "t": "2026-11-30T00:00:00",
             "p": 7378.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 161
+            "i": 160
           },
           {
             "t": "2026-12-04T00:00:00",
             "p": 7405.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 165
+            "i": 164
           },
           {
             "t": "2026-11-06T00:00:00",
             "p": 6754.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-11-20T00:00:00",
             "p": 6755.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 156
+            "i": 155
           }
         ],
-        "pattern_end_i": 165,
+        "pattern_end_i": 164,
         "pattern_end_t": "2026-12-04T00:00:00",
-        "containment": 0.8939393939393939,
+        "containment": 0.8955223880597015,
         "alternations": 4,
         "trend_label": "NEUTRAL"
       },
@@ -95720,8 +95857,8 @@
             "t2": "2026-12-23T00:00:00",
             "y2": 448.19177248505736,
             "label": "Upper",
-            "i1": 122,
-            "i2": 179
+            "i1": 131,
+            "i2": 188
           },
           {
             "t1": "2026-09-29T00:00:00",
@@ -95729,8 +95866,8 @@
             "t2": "2026-12-23T00:00:00",
             "y2": 416.822592886075,
             "label": "Lower",
-            "i1": 122,
-            "i2": 179
+            "i1": 131,
+            "i2": 188
           }
         ],
         "touch_points": [
@@ -101793,8 +101930,8 @@
             "t2": "2026-12-21T00:00:00",
             "y2": 5261.463209353898,
             "label": "Upper",
-            "i1": 119,
-            "i2": 187
+            "i1": 118,
+            "i2": 186
           },
           {
             "t1": "2026-09-09T00:00:00",
@@ -101802,8 +101939,8 @@
             "t2": "2026-12-21T00:00:00",
             "y2": 5042.005794701988,
             "label": "Lower",
-            "i1": 119,
-            "i2": 187
+            "i1": 118,
+            "i2": 186
           }
         ],
         "touch_points": [
@@ -105571,25 +105708,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT_TOP",
-        "start_i": 105,
+        "start_i": 104,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-03T00:00:00",
-            "y1": 4504.226253883711,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 4768.177652019532,
+            "y1": 4504.226253883714,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 4771.744562805151,
             "label": "Upper",
-            "i1": 105,
+            "i1": 104,
             "i2": 179
           },
           {
             "t1": "2026-09-03T00:00:00",
-            "y1": 4100.090744648777,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 4201.609285498944,
+            "y1": 4100.090744648779,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 4202.981157672596,
             "label": "Lower",
-            "i1": 105,
+            "i1": 104,
             "i2": 179
           }
         ],
@@ -105599,47 +105736,47 @@
             "p": 4488.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 107
+            "i": 106
           },
           {
             "t": "2026-09-17T00:00:00",
             "p": 4499.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 115
+            "i": 114
           },
           {
             "t": "2026-10-05T00:00:00",
             "p": 4519.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 124
+            "i": 123
           },
           {
             "t": "2026-09-03T00:00:00",
             "p": 4130.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 105
+            "i": 104
           },
           {
             "t": "2026-09-10T00:00:00",
             "p": 4109.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 110
+            "i": 109
           },
           {
             "t": "2026-12-04T00:00:00",
             "p": 4165.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 165
+            "i": 164
           }
         ],
-        "pattern_end_i": 165,
+        "pattern_end_i": 164,
         "pattern_end_t": "2026-12-04T00:00:00",
-        "containment": 0.9333333333333333,
+        "containment": 0.9342105263157895,
         "alternations": 4,
         "trend_label": "TOP"
       },
@@ -115004,25 +115141,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT",
-        "start_i": 99,
+        "start_i": 98,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-02T00:00:00",
-            "y1": 200.97857110377788,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 206.541914931428,
+            "y1": 200.97857110377777,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 206.61145672927364,
             "label": "Upper",
-            "i1": 99,
+            "i1": 98,
             "i2": 179
           },
           {
             "t1": "2026-09-02T00:00:00",
-            "y1": 183.50717987017848,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 192.40586961888806,
+            "y1": 183.5071798701786,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 192.51710324074705,
             "label": "Lower",
-            "i1": 99,
+            "i1": 98,
             "i2": 179
           }
         ],
@@ -115032,54 +115169,54 @@
             "p": 202.14999389648438,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 101
+            "i": 100
           },
           {
             "t": "2026-12-03T00:00:00",
             "p": 204.85000610351562,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 165
+            "i": 164
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 204.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 172
+            "i": 171
           },
           {
             "t": "2026-10-02T00:00:00",
             "p": 185.5800018310547,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 121
+            "i": 120
           },
           {
             "t": "2026-11-25T00:00:00",
             "p": 189.9199981689453,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 159
+            "i": 158
           },
           {
             "t": "2026-12-01T00:00:00",
             "p": 189.94000244140625,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 163
+            "i": 162
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 193.1199951171875,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 175
+            "i": 174
           }
         ],
-        "pattern_end_i": 175,
+        "pattern_end_i": 174,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.9382716049382716,
+        "containment": 0.926829268292683,
         "alternations": 3,
         "trend_label": "NEUTRAL"
       },
@@ -115164,25 +115301,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT",
-        "start_i": 104,
+        "start_i": 103,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-04T00:00:00",
-            "y1": 468107.87499999994,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 475994.27702702675,
+            "y1": 468107.8750000002,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 476099.4290540542,
             "label": "Upper",
-            "i1": 104,
+            "i1": 103,
             "i2": 179
           },
           {
             "t1": "2026-09-04T00:00:00",
-            "y1": 420297.8292819746,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 438844.4471765146,
+            "y1": 420297.8292819744,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 439091.7354151082,
             "label": "Lower",
-            "i1": 104,
+            "i1": 103,
             "i2": 179
           }
         ],
@@ -115192,40 +115329,40 @@
             "p": 470800.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 106
+            "i": 105
           },
           {
             "t": "2026-10-29T00:00:00",
             "p": 469333.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 142
+            "i": 141
           },
           {
             "t": "2026-11-27T00:00:00",
             "p": 475000.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 162
+            "i": 161
           },
           {
             "t": "2026-11-20T00:00:00",
             "p": 433334.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 157
+            "i": 156
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 439174.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 175
+            "i": 174
           }
         ],
-        "pattern_end_i": 175,
+        "pattern_end_i": 174,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.8552631578947368,
+        "containment": 0.8571428571428571,
         "alternations": 3,
         "trend_label": "NEUTRAL"
       },
@@ -119975,8 +120112,8 @@
             "t2": "2026-12-16T00:00:00",
             "y2": 105974.84308992156,
             "label": "Upper",
-            "i1": 117,
-            "i2": 184
+            "i1": 116,
+            "i2": 183
           },
           {
             "t1": "2026-09-04T00:00:00",
@@ -119984,8 +120121,8 @@
             "t2": "2026-12-16T00:00:00",
             "y2": 91765.27946688878,
             "label": "Lower",
-            "i1": 117,
-            "i2": 184
+            "i1": 116,
+            "i2": 183
           }
         ],
         "touch_points": [
@@ -123874,8 +124011,8 @@
             "t2": "2026-12-14T00:00:00",
             "y2": 3.3618930657820103,
             "label": "Upper",
-            "i1": 108,
-            "i2": 182
+            "i1": 107,
+            "i2": 181
           },
           {
             "t1": "2026-09-01T00:00:00",
@@ -123883,8 +124020,8 @@
             "t2": "2026-12-14T00:00:00",
             "y2": 3.354265499392097,
             "label": "Lower",
-            "i1": 108,
-            "i2": 182
+            "i1": 107,
+            "i2": 181
           }
         ],
         "touch_points": [
@@ -124020,8 +124157,8 @@
             "t2": "2026-12-20T00:00:00",
             "y2": 11.641461624619522,
             "label": "Upper",
-            "i1": 145,
-            "i2": 186
+            "i1": 144,
+            "i2": 185
           },
           {
             "t1": "2026-10-21T00:00:00",
@@ -124029,8 +124166,8 @@
             "t2": "2026-12-20T00:00:00",
             "y2": 11.612479173220116,
             "label": "Lower",
-            "i1": 145,
-            "i2": 186
+            "i1": 144,
+            "i2": 185
           }
         ],
         "touch_points": [
@@ -124493,8 +124630,8 @@
             "t2": "2026-12-18T00:00:00",
             "y2": 418.4336496232612,
             "label": "Upper",
-            "i1": 132,
-            "i2": 186
+            "i1": 131,
+            "i2": 185
           },
           {
             "t1": "2026-10-05T00:00:00",
@@ -124502,8 +124639,8 @@
             "t2": "2026-12-18T00:00:00",
             "y2": 390.7000113209019,
             "label": "Lower",
-            "i1": 132,
-            "i2": 186
+            "i1": 131,
+            "i2": 185
           }
         ],
         "touch_points": [
@@ -131403,8 +131540,8 @@
             "t2": "2026-12-18T00:00:00",
             "y2": 85.01851727109873,
             "label": "Upper",
-            "i1": 107,
-            "i2": 186
+            "i1": 106,
+            "i2": 185
           },
           {
             "t1": "2026-08-31T00:00:00",
@@ -131412,8 +131549,8 @@
             "t2": "2026-12-18T00:00:00",
             "y2": 77.81074742852402,
             "label": "Lower",
-            "i1": 107,
-            "i2": 186
+            "i1": 106,
+            "i2": 185
           }
         ],
         "touch_points": [
@@ -132367,25 +132504,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "DESC_TRIANGLE",
-        "start_i": 103,
+        "start_i": 102,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-07T00:00:00",
-            "y1": 14.394175032248388,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 11.30126850188589,
+            "y1": 14.394175032248404,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 11.260572363328498,
             "label": "Upper",
-            "i1": 103,
+            "i1": 102,
             "i2": 179
           },
           {
             "t1": "2026-09-07T00:00:00",
-            "y1": 12.327651356840542,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 10.855893462952238,
+            "y1": 12.327651356840537,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 10.836528227506337,
             "label": "Lower",
-            "i1": 103,
+            "i1": 102,
             "i2": 179
           }
         ],
@@ -132395,51 +132532,51 @@
             "p": 13.300000190734863,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 131
+            "i": 130
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 11.489999771118164,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 172
+            "i": 171
           },
           {
             "t": "2026-10-23T00:00:00",
             "p": 11.640000343322754,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 137
+            "i": 136
           },
           {
             "t": "2026-10-30T00:00:00",
             "p": 11.649999618530273,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 141
+            "i": 140
           },
           {
             "t": "2026-11-27T00:00:00",
             "p": 11.119999885559082,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 161
+            "i": 160
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 10.949999809265137,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 175
+            "i": 174
           }
         ],
-        "pattern_end_i": 175,
+        "pattern_end_i": 174,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.7922077922077922,
+        "containment": 0.782051282051282,
         "alternations": 3,
         "trend_label": "NEUTRAL",
-        "apex_x": 199.87933345370095,
-        "progress_to_apex": 0.784481037292858
+        "apex_x": 198.8793334537015,
+        "progress_to_apex": 0.7948031562046017
       },
       "last_touch": "2026-12-17T00:00:00"
     },
@@ -132996,25 +133133,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT_BOTTOM",
-        "start_i": 114,
+        "start_i": 113,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-16T00:00:00",
             "y1": 2244.598302092964,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2146.562872993191,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2145.054635622425,
             "label": "Upper",
-            "i1": 114,
+            "i1": 113,
             "i2": 179
           },
           {
             "t1": "2026-09-16T00:00:00",
-            "y1": 2034.5171506062543,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2019.2989789406515,
+            "y1": 2034.517150606254,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2019.0648532227185,
             "label": "Lower",
-            "i1": 114,
+            "i1": 113,
             "i2": 179
           }
         ],
@@ -133024,33 +133161,33 @@
             "p": 2245.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 116
+            "i": 115
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 2155.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 171
+            "i": 170
           },
           {
             "t": "2026-10-02T00:00:00",
             "p": 2019.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 123
+            "i": 122
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 2032.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 174
+            "i": 173
           }
         ],
-        "pattern_end_i": 174,
+        "pattern_end_i": 173,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.8484848484848485,
+        "containment": 0.835820895522388,
         "alternations": 3,
         "trend_label": "BOTTOM"
       },
@@ -133149,8 +133286,8 @@
             "t2": "2026-11-27T00:00:00",
             "y2": 31.795881858225165,
             "label": "Upper",
-            "i1": 108,
-            "i2": 171
+            "i1": 107,
+            "i2": 170
           },
           {
             "t1": "2026-09-01T00:00:00",
@@ -133158,8 +133295,8 @@
             "t2": "2026-11-27T00:00:00",
             "y2": 28.358892513738052,
             "label": "Lower",
-            "i1": 108,
-            "i2": 171
+            "i1": 107,
+            "i2": 170
           }
         ],
         "touch_points": [
@@ -133630,25 +133767,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "ASC_TRIANGLE",
-        "start_i": 122,
+        "start_i": 121,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-29T00:00:00",
-            "y1": 1304.6843137826493,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 1363.7261152125116,
+            "y1": 1304.6843137826488,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 1364.761936290228,
             "label": "Upper",
-            "i1": 122,
+            "i1": 121,
             "i2": 179
           },
           {
             "t1": "2026-09-29T00:00:00",
-            "y1": 1166.787717976304,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 1318.4695958019536,
+            "y1": 1166.7877179763043,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 1321.1306813778417,
             "label": "Lower",
-            "i1": 122,
+            "i1": 121,
             "i2": 179
           }
         ],
@@ -133658,37 +133795,37 @@
             "p": 1355.9000244140625,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 163
+            "i": 162
           },
           {
             "t": "2026-12-09T00:00:00",
             "p": 1360.5999755859375,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 169
+            "i": 168
           },
           {
             "t": "2026-12-04T00:00:00",
             "p": 1293.199951171875,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 166
+            "i": 165
           },
           {
             "t": "2026-12-15T00:00:00",
             "p": 1295.0999755859375,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 173
+            "i": 172
           }
         ],
-        "pattern_end_i": 173,
+        "pattern_end_i": 172,
         "pattern_end_t": "2026-12-15T00:00:00",
-        "containment": 0.7586206896551724,
+        "containment": 0.7457627118644068,
         "alternations": 3,
         "trend_label": "NEUTRAL",
-        "apex_x": 206.8456334101113,
-        "progress_to_apex": 0.6718082912350224
+        "apex_x": 205.8456334101117,
+        "progress_to_apex": 0.6835944016075635
       },
       "last_touch": "2026-12-15T00:00:00"
     },
@@ -134913,8 +135050,8 @@
             "t2": "2026-12-11T00:00:00",
             "y2": 59.918142797413104,
             "label": "Upper",
-            "i1": 91,
-            "i2": 181
+            "i1": 90,
+            "i2": 180
           },
           {
             "t1": "2026-08-07T00:00:00",
@@ -134922,8 +135059,8 @@
             "t2": "2026-12-11T00:00:00",
             "y2": 58.008662987210016,
             "label": "Lower",
-            "i1": 91,
-            "i2": 181
+            "i1": 90,
+            "i2": 180
           }
         ],
         "touch_points": [
@@ -135873,8 +136010,8 @@
             "t2": "2026-11-23T00:00:00",
             "y2": 231.70284958408305,
             "label": "Upper",
-            "i1": 110,
-            "i2": 167
+            "i1": 109,
+            "i2": 166
           },
           {
             "t1": "2026-09-03T00:00:00",
@@ -135882,8 +136019,8 @@
             "t2": "2026-11-23T00:00:00",
             "y2": 227.39676172624146,
             "label": "Lower",
-            "i1": 110,
-            "i2": 167
+            "i1": 109,
+            "i2": 166
           }
         ],
         "touch_points": [
@@ -143037,25 +143174,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "DESC_TRIANGLE",
-        "start_i": 83,
+        "start_i": 82,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-08-09T00:00:00",
             "y1": 640.3855441891667,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 567.6892503773267,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 566.9319973167867,
             "label": "Upper",
-            "i1": 83,
+            "i1": 82,
             "i2": 179
           },
           {
             "t1": "2026-08-09T00:00:00",
-            "y1": 565.0844354018316,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 564.1078331637844,
+            "y1": 565.084435401831,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 564.0976602238046,
             "label": "Lower",
-            "i1": 83,
+            "i1": 82,
             "i2": 179
           }
         ],
@@ -143065,79 +143202,79 @@
             "p": 642.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 85
+            "i": 84
           },
           {
             "t": "2026-09-23T00:00:00",
             "p": 615.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 115
+            "i": 114
           },
           {
             "t": "2026-10-28T00:00:00",
             "p": 595.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 140
+            "i": 139
           },
           {
             "t": "2026-10-15T00:00:00",
             "p": 567.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 131
+            "i": 130
           },
           {
             "t": "2026-10-22T00:00:00",
             "p": 567.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 136
+            "i": 135
           },
           {
             "t": "2026-11-02T00:00:00",
             "p": 563.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 143
+            "i": 142
           },
           {
             "t": "2026-11-22T00:00:00",
             "p": 561.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 156
+            "i": 155
           },
           {
             "t": "2026-11-29T00:00:00",
             "p": 564.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 161
+            "i": 160
           },
           {
             "t": "2026-12-10T00:00:00",
             "p": 568.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 170
+            "i": 169
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 563.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 175
+            "i": 174
           }
         ],
-        "pattern_end_i": 175,
+        "pattern_end_i": 174,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.979381443298969,
+        "containment": 0.9795918367346939,
         "alternations": 3,
         "trend_label": "NEUTRAL",
-        "apex_x": 183.79388637841964,
-        "progress_to_apex": 0.9524387187490566
+        "apex_x": 182.79388637841978,
+        "progress_to_apex": 0.9623599554026914
       },
       "last_touch": "2026-12-17T00:00:00"
     },
@@ -150987,25 +151124,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT_TOP",
-        "start_i": 118,
+        "start_i": 117,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-28T00:00:00",
-            "y1": 359.42996742671,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 354.37312703583046,
+            "y1": 359.42996742671033,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 354.2902280130293,
             "label": "Upper",
-            "i1": 118,
+            "i1": 117,
             "i2": 179
           },
           {
             "t1": "2026-09-28T00:00:00",
-            "y1": 324.3368892766498,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 326.49714467005094,
+            "y1": 324.3368892766497,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 326.53255869289336,
             "label": "Lower",
-            "i1": 118,
+            "i1": 117,
             "i2": 179
           }
         ],
@@ -151015,47 +151152,47 @@
             "p": 354.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 135
+            "i": 134
           },
           {
             "t": "2026-10-28T00:00:00",
             "p": 360.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 140
+            "i": 139
           },
           {
             "t": "2026-11-05T00:00:00",
             "p": 359.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 145
+            "i": 144
           },
           {
             "t": "2026-11-16T00:00:00",
             "p": 361.75,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 152
+            "i": 151
           },
           {
             "t": "2026-11-06T00:00:00",
             "p": 325.25,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-12-04T00:00:00",
             "p": 324.75,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 166
+            "i": 165
           }
         ],
-        "pattern_end_i": 166,
+        "pattern_end_i": 165,
         "pattern_end_t": "2026-12-04T00:00:00",
-        "containment": 0.8870967741935484,
+        "containment": 0.873015873015873,
         "alternations": 3,
         "trend_label": "TOP"
       },
@@ -157418,25 +157555,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT",
-        "start_i": 107,
+        "start_i": 106,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-07T00:00:00",
-            "y1": 2859.0966976468253,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2649.86315997627,
+            "y1": 2859.096697646825,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2646.957138619735,
             "label": "Upper",
-            "i1": 107,
+            "i1": 106,
             "i2": 179
           },
           {
             "t1": "2026-09-07T00:00:00",
             "y1": 2484.3608826320783,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2251.306153116102,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2248.0692818728253,
             "label": "Lower",
-            "i1": 107,
+            "i1": 106,
             "i2": 179
           }
         ],
@@ -157446,40 +157583,40 @@
             "p": 2826.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 109
+            "i": 108
           },
           {
             "t": "2026-10-07T00:00:00",
             "p": 2784.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 126
+            "i": 125
           },
           {
             "t": "2026-12-04T00:00:00",
             "p": 2668.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 165
+            "i": 164
           },
           {
             "t": "2026-10-15T00:00:00",
             "p": 2368.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 131
+            "i": 130
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 2305.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 174
+            "i": 173
           }
         ],
-        "pattern_end_i": 174,
+        "pattern_end_i": 173,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.863013698630137,
+        "containment": 0.8513513513513513,
         "alternations": 3,
         "trend_label": "NEUTRAL"
       },
@@ -160655,8 +160792,8 @@
             "t2": "2026-12-16T00:00:00",
             "y2": 19147.809899631124,
             "label": "Upper",
-            "i1": 124,
-            "i2": 184
+            "i1": 123,
+            "i2": 183
           },
           {
             "t1": "2026-09-16T00:00:00",
@@ -160664,8 +160801,8 @@
             "t2": "2026-12-16T00:00:00",
             "y2": 16867.17423133236,
             "label": "Lower",
-            "i1": 124,
-            "i2": 184
+            "i1": 123,
+            "i2": 183
           }
         ],
         "touch_points": [
@@ -166627,8 +166764,8 @@
             "t2": "2026-12-14T00:00:00",
             "y2": 134.85320225633865,
             "label": "Upper",
-            "i1": 107,
-            "i2": 182
+            "i1": 106,
+            "i2": 181
           },
           {
             "t1": "2026-08-31T00:00:00",
@@ -166636,8 +166773,8 @@
             "t2": "2026-12-14T00:00:00",
             "y2": 117.89003810739875,
             "label": "Lower",
-            "i1": 107,
-            "i2": 182
+            "i1": 106,
+            "i2": 181
           }
         ],
         "touch_points": [
@@ -171512,8 +171649,8 @@
             "t2": "2026-12-17T00:00:00",
             "y2": 725.0838960285986,
             "label": "Upper",
-            "i1": 117,
-            "i2": 185
+            "i1": 116,
+            "i2": 184
           },
           {
             "t1": "2026-09-07T00:00:00",
@@ -171521,8 +171658,8 @@
             "t2": "2026-12-17T00:00:00",
             "y2": 654.098555779249,
             "label": "Lower",
-            "i1": 117,
-            "i2": 185
+            "i1": 116,
+            "i2": 184
           }
         ],
         "touch_points": [
@@ -173180,8 +173317,8 @@
             "t2": "2026-11-26T00:00:00",
             "y2": 18.419645654561602,
             "label": "Upper",
-            "i1": 72,
-            "i2": 170
+            "i1": 71,
+            "i2": 169
           },
           {
             "t1": "2026-07-13T00:00:00",
@@ -173189,8 +173326,8 @@
             "t2": "2026-11-26T00:00:00",
             "y2": 16.85751620664581,
             "label": "Lower",
-            "i1": 72,
-            "i2": 170
+            "i1": 71,
+            "i2": 169
           }
         ],
         "touch_points": [
@@ -180511,65 +180648,93 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT_TOP",
-        "start_i": 114,
+        "start_i": 112,
         "end_i": 179,
         "lines": [
           {
-            "t1": "2026-09-04T00:00:00",
-            "y1": 8689.186557926163,
-            "t2": "2026-12-14T00:00:00",
-            "y2": 9276.95543581155,
+            "t1": "2026-09-15T00:00:00",
+            "y1": 8503.720085470093,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 9501.060897435902,
             "label": "Upper",
-            "i1": 115,
-            "i2": 180
+            "i1": 112,
+            "i2": 179
           },
           {
-            "t1": "2026-09-04T00:00:00",
-            "y1": 7667.107438668451,
-            "t2": "2026-12-14T00:00:00",
-            "y2": 8495.581841129602,
+            "t1": "2026-09-15T00:00:00",
+            "y1": 7765.554638739022,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 8448.801544483227,
             "label": "Lower",
-            "i1": 115,
-            "i2": 180
+            "i1": 112,
+            "i2": 179
           }
         ],
         "touch_points": [
+          {
+            "t": "2026-09-17T00:00:00",
+            "p": 8503.0,
+            "label": "H touch",
+            "kind": "touch_high",
+            "i": 114
+          },
           {
             "t": "2026-10-23T00:00:00",
             "p": 8890.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 145
+            "i": 136
+          },
+          {
+            "t": "2026-11-05T00:00:00",
+            "p": 8890.0,
+            "label": "H touch",
+            "kind": "touch_high",
+            "i": 144
           },
           {
             "t": "2026-11-30T00:00:00",
             "p": 9165.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 169
+            "i": 160
+          },
+          {
+            "t": "2026-12-10T00:00:00",
+            "p": 9246.0,
+            "label": "H touch",
+            "kind": "touch_high",
+            "i": 168
           },
           {
             "t": "2026-10-29T00:00:00",
             "p": 8112.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 149
+            "i": 140
           },
           {
             "t": "2026-11-06T00:00:00",
             "p": 8095.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 154
+            "i": 145
+          },
+          {
+            "t": "2026-12-08T00:00:00",
+            "p": 8322.0,
+            "label": "L touch",
+            "kind": "touch_low",
+            "i": 166
           }
         ],
-        "pattern_end_i": 169,
-        "pattern_end_t": "2026-11-30T00:00:00",
-        "containment": 0.9242424242424242,
-        "alternations": 2,
+        "pattern_end_i": 168,
+        "pattern_end_t": "2026-12-10T00:00:00",
+        "containment": 0.9558823529411765,
+        "alternations": 6,
         "trend_label": "TOP"
       },
-      "last_touch": "2026-11-30T00:00:00"
+      "last_touch": "2026-12-10T00:00:00"
     },
     "CIBEST.CL": {
       "pattern": "RECT_TOP",
@@ -182157,25 +182322,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "ASC_TRIANGLE",
-        "start_i": 104,
+        "start_i": 103,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-02T00:00:00",
-            "y1": 2399.231905268761,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2376.280867482704,
+            "y1": 2399.231905268759,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2375.9748536455554,
             "label": "Upper",
-            "i1": 104,
+            "i1": 103,
             "i2": 179
           },
           {
             "t1": "2026-09-02T00:00:00",
             "y1": 2110.9826263537907,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 2306.6561371841162,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 2309.2651173285203,
             "label": "Lower",
-            "i1": 104,
+            "i1": 103,
             "i2": 179
           }
         ],
@@ -182185,37 +182350,37 @@
             "p": 2399.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 106
+            "i": 105
           },
           {
             "t": "2026-11-26T00:00:00",
             "p": 2397.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 159
+            "i": 158
           },
           {
             "t": "2026-10-02T00:00:00",
             "p": 2144.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 123
+            "i": 122
           },
           {
             "t": "2026-12-04T00:00:00",
             "p": 2268.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 165
+            "i": 164
           }
         ],
-        "pattern_end_i": 165,
+        "pattern_end_i": 164,
         "pattern_end_t": "2026-12-04T00:00:00",
-        "containment": 0.9736842105263158,
+        "containment": 0.974025974025974,
         "alternations": 3,
         "trend_label": "TOP",
-        "apex_x": 202.88503397922068,
-        "progress_to_apex": 0.7584565326211063
+        "apex_x": 201.88503397922057,
+        "progress_to_apex": 0.7685692863893887
       },
       "last_touch": "2026-12-04T00:00:00"
     },
@@ -182651,8 +182816,8 @@
             "t2": "2026-12-20T00:00:00",
             "y2": 30.14502893017896,
             "label": "Upper",
-            "i1": 129,
-            "i2": 186
+            "i1": 128,
+            "i2": 185
           },
           {
             "t1": "2026-09-29T00:00:00",
@@ -182660,8 +182825,8 @@
             "t2": "2026-12-20T00:00:00",
             "y2": 29.536111267506925,
             "label": "Lower",
-            "i1": 129,
-            "i2": 186
+            "i1": 128,
+            "i2": 185
           }
         ],
         "touch_points": [
@@ -183013,8 +183178,8 @@
             "t2": "2026-12-21T00:00:00",
             "y2": 154.3856059845365,
             "label": "Upper",
-            "i1": 78,
-            "i2": 186
+            "i1": 77,
+            "i2": 185
           },
           {
             "t1": "2026-07-09T00:00:00",
@@ -183022,8 +183187,8 @@
             "t2": "2026-12-21T00:00:00",
             "y2": 150.4679089026915,
             "label": "Lower",
-            "i1": 78,
-            "i2": 186
+            "i1": 77,
+            "i2": 185
           }
         ],
         "touch_points": [
@@ -183157,8 +183322,8 @@
             "t2": "2026-12-02T00:00:00",
             "y2": 362.34158751513354,
             "label": "Upper",
-            "i1": 104,
-            "i2": 174
+            "i1": 103,
+            "i2": 173
           },
           {
             "t1": "2026-08-25T00:00:00",
@@ -183166,8 +183331,8 @@
             "t2": "2026-12-02T00:00:00",
             "y2": 342.05690635559944,
             "label": "Lower",
-            "i1": 104,
-            "i2": 174
+            "i1": 103,
+            "i2": 173
           }
         ],
         "touch_points": [
@@ -184213,25 +184378,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "DESC_TRIANGLE",
-        "start_i": 110,
+        "start_i": 109,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-10T00:00:00",
-            "y1": 1330.5354980450704,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 1182.2898054335103,
+            "y1": 1330.5354980450697,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 1180.1413171347915,
             "label": "Upper",
-            "i1": 110,
+            "i1": 109,
             "i2": 179
           },
           {
             "t1": "2026-09-10T00:00:00",
-            "y1": 1166.4749707187,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 1141.080312375399,
+            "y1": 1166.4749707187013,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 1140.7122738486844,
             "label": "Lower",
-            "i1": 110,
+            "i1": 109,
             "i2": 179
           }
         ],
@@ -184241,65 +184406,65 @@
             "p": 1326.9000244140625,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 112
+            "i": 111
           },
           {
             "t": "2026-11-20T00:00:00",
             "p": 1239.9000244140625,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 157
+            "i": 156
           },
           {
             "t": "2026-12-08T00:00:00",
             "p": 1204.9000244140625,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 168
+            "i": 167
           },
           {
             "t": "2026-10-12T00:00:00",
             "p": 1165.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 130
+            "i": 129
           },
           {
             "t": "2026-10-26T00:00:00",
             "p": 1147.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 139
+            "i": 138
           },
           {
             "t": "2026-10-30T00:00:00",
             "p": 1151.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 143
+            "i": 142
           },
           {
             "t": "2026-11-27T00:00:00",
             "p": 1149.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 161
+            "i": 160
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 1131.699951171875,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 175
+            "i": 174
           }
         ],
-        "pattern_end_i": 175,
+        "pattern_end_i": 174,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.9714285714285714,
+        "containment": 0.971830985915493,
         "alternations": 5,
         "trend_label": "BOTTOM",
-        "apex_x": 202.14555215547207,
-        "progress_to_apex": 0.7488153078032473
+        "apex_x": 201.14555215547213,
+        "progress_to_apex": 0.7596677035685113
       },
       "last_touch": "2026-12-17T00:00:00"
     },
@@ -184960,25 +185125,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "DESC_TRIANGLE",
-        "start_i": 85,
+        "start_i": 84,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-08-05T00:00:00",
-            "y1": 375.53155283226204,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 333.3600519497819,
+            "y1": 375.53155283226215,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 332.91141896167045,
             "label": "Upper",
-            "i1": 85,
+            "i1": 84,
             "i2": 179
           },
           {
             "t1": "2026-08-05T00:00:00",
-            "y1": 345.63767501060653,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 320.89138735680945,
+            "y1": 345.6376750106068,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 320.62812897751405,
             "label": "Lower",
-            "i1": 85,
+            "i1": 84,
             "i2": 179
           }
         ],
@@ -184988,51 +185153,51 @@
             "p": 341.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 164
+            "i": 163
           },
           {
             "t": "2026-12-15T00:00:00",
             "p": 338.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 173
+            "i": 172
           },
           {
             "t": "2026-09-16T00:00:00",
             "p": 340.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 114
+            "i": 113
           },
           {
             "t": "2026-11-04T00:00:00",
             "p": 331.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-11-26T00:00:00",
             "p": 324.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 162
+            "i": 161
           },
           {
             "t": "2026-12-11T00:00:00",
             "p": 325.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 171
+            "i": 170
           }
         ],
-        "pattern_end_i": 173,
+        "pattern_end_i": 172,
         "pattern_end_t": "2026-12-15T00:00:00",
-        "containment": 0.968421052631579,
+        "containment": 0.9583333333333334,
         "alternations": 3,
         "trend_label": "TOP",
-        "apex_x": 246.26198734889135,
-        "progress_to_apex": 0.5829024033830762
+        "apex_x": 245.26198734888914,
+        "progress_to_apex": 0.5891034927807766
       },
       "last_touch": "2026-12-15T00:00:00"
     },
@@ -185187,25 +185352,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "RECT",
-        "start_i": 126,
+        "start_i": 136,
         "end_i": 179,
         "lines": [
           {
-            "t1": "2026-10-08T00:00:00",
-            "y1": 7383.1007462686575,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 7601.62686567164,
+            "t1": "2026-10-23T00:00:00",
+            "y1": 7428.455223880598,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 7605.750000000001,
             "label": "Upper",
-            "i1": 126,
+            "i1": 136,
             "i2": 179
           },
           {
-            "t1": "2026-10-08T00:00:00",
-            "y1": 7004.133631395927,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 7234.576999503228,
+            "t1": "2026-10-23T00:00:00",
+            "y1": 7024.711617939691,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 7248.3537425378845,
             "label": "Lower",
-            "i1": 126,
+            "i1": 136,
             "i2": 179
           }
         ],
@@ -185215,51 +185380,51 @@
             "p": 7498.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 168
+            "i": 167
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 7629.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 172
-          },
-          {
-            "t": "2026-10-12T00:00:00",
-            "p": 7050.0,
-            "label": "L touch",
-            "kind": "touch_low",
-            "i": 128
+            "i": 171
           },
           {
             "t": "2026-11-25T00:00:00",
             "p": 7107.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 159
+            "i": 158
           },
           {
             "t": "2026-12-02T00:00:00",
             "p": 7179.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 164
+            "i": 163
           },
           {
             "t": "2026-12-11T00:00:00",
             "p": 7254.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 171
+            "i": 170
+          },
+          {
+            "t": "2026-12-21T00:00:00",
+            "p": 7213.0,
+            "label": "L touch",
+            "kind": "touch_low",
+            "i": 176
           }
         ],
-        "pattern_end_i": 172,
-        "pattern_end_t": "2026-12-14T00:00:00",
-        "containment": 0.8888888888888888,
-        "alternations": 3,
+        "pattern_end_i": 176,
+        "pattern_end_t": "2026-12-21T00:00:00",
+        "containment": 0.9772727272727273,
+        "alternations": 4,
         "trend_label": "NEUTRAL"
       },
-      "last_touch": "2026-12-14T00:00:00"
+      "last_touch": "2026-12-21T00:00:00"
     },
     "HPE": {
       "pattern": "DESC_TRIANGLE",
@@ -185625,25 +185790,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "DESC_TRIANGLE",
-        "start_i": 130,
+        "start_i": 129,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-10-15T00:00:00",
-            "y1": 1391.6503777148253,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 1302.3607176581684,
+            "y1": 1391.650377714825,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 1300.5384796978278,
             "label": "Upper",
-            "i1": 130,
+            "i1": 129,
             "i2": 179
           },
           {
             "t1": "2026-10-15T00:00:00",
-            "y1": 1305.8568985176744,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 1251.6887115165337,
+            "y1": 1305.856898517674,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 1250.5832383124286,
             "label": "Lower",
-            "i1": 130,
+            "i1": 129,
             "i2": 179
           }
         ],
@@ -185653,58 +185818,58 @@
             "p": 1389.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 132
+            "i": 131
           },
           {
             "t": "2026-11-27T00:00:00",
             "p": 1334.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 161
+            "i": 160
           },
           {
             "t": "2026-12-09T00:00:00",
             "p": 1320.5,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 169
+            "i": 168
           },
           {
             "t": "2026-12-15T00:00:00",
             "p": 1323.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 173
+            "i": 172
           },
           {
             "t": "2026-11-23T00:00:00",
             "p": 1282.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 157
+            "i": 156
           },
           {
             "t": "2026-12-03T00:00:00",
             "p": 1262.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 165
+            "i": 164
           },
           {
             "t": "2026-12-11T00:00:00",
             "p": 1251.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 171
+            "i": 170
           }
         ],
-        "pattern_end_i": 173,
+        "pattern_end_i": 172,
         "pattern_end_t": "2026-12-15T00:00:00",
-        "containment": 0.96,
+        "containment": 0.9411764705882353,
         "alternations": 6,
         "trend_label": "TOP",
-        "apex_x": 249.6954488217319,
-        "progress_to_apex": 0.4093722901108631
+        "apex_x": 248.69544882173065,
+        "progress_to_apex": 0.4177268266437422
       },
       "last_touch": "2026-12-15T00:00:00"
     },
@@ -185885,25 +186050,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "DESC_TRIANGLE",
-        "start_i": 121,
+        "start_i": 120,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-09-30T00:00:00",
-            "y1": 20584.670231729047,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 16846.978609625665,
+            "y1": 20584.670231729044,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 16782.53565062389,
             "label": "Upper",
-            "i1": 121,
+            "i1": 120,
             "i2": 179
           },
           {
             "t1": "2026-09-30T00:00:00",
-            "y1": 17187.08450704225,
-            "t2": "2026-12-24T00:00:00",
-            "y2": 16231.522963870175,
+            "y1": 17187.084507042255,
+            "t2": "2026-12-25T00:00:00",
+            "y2": 16215.04776484997,
             "label": "Lower",
-            "i1": 121,
+            "i1": 120,
             "i2": 179
           }
         ],
@@ -185913,72 +186078,72 @@
             "p": 19560.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 136
+            "i": 135
           },
           {
             "t": "2026-10-30T00:00:00",
             "p": 19400.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 142
+            "i": 141
           },
           {
             "t": "2026-11-17T00:00:00",
             "p": 18305.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 153
+            "i": 152
           },
           {
             "t": "2026-12-02T00:00:00",
             "p": 17900.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 163
+            "i": 162
           },
           {
             "t": "2026-12-09T00:00:00",
             "p": 17745.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 168
+            "i": 167
           },
           {
             "t": "2026-12-17T00:00:00",
             "p": 17065.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 174
+            "i": 173
           },
           {
             "t": "2026-11-06T00:00:00",
             "p": 16870.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 146
+            "i": 145
           },
           {
             "t": "2026-11-12T00:00:00",
             "p": 16510.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 150
+            "i": 149
           },
           {
             "t": "2026-11-27T00:00:00",
             "p": 16435.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 160
+            "i": 159
           }
         ],
-        "pattern_end_i": 174,
+        "pattern_end_i": 173,
         "pattern_end_t": "2026-12-17T00:00:00",
-        "containment": 0.9152542372881356,
+        "containment": 0.9166666666666666,
         "alternations": 4,
         "trend_label": "TOP",
-        "apex_x": 191.83061051822943,
-        "progress_to_apex": 0.818855005987457
+        "apex_x": 190.83061051822958,
+        "progress_to_apex": 0.8329731957458598
       },
       "last_touch": "2026-12-17T00:00:00"
     },
@@ -186449,25 +186614,25 @@
       "meta": {
         "annot_type": "band",
         "pattern": "ASC_TRIANGLE",
-        "start_i": 134,
+        "start_i": 133,
         "end_i": 179,
         "lines": [
           {
             "t1": "2026-10-21T00:00:00",
-            "y1": 5021.569985867574,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 5197.609931907406,
+            "y1": 5021.569985867577,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 5201.521930708292,
             "label": "Upper",
-            "i1": 134,
+            "i1": 133,
             "i2": 179
           },
           {
             "t1": "2026-10-21T00:00:00",
             "y1": 4699.423891036259,
-            "t2": "2026-12-23T00:00:00",
-            "y2": 4991.725105834713,
+            "t2": "2026-12-24T00:00:00",
+            "y2": 4998.220688385791,
             "label": "Lower",
-            "i1": 134,
+            "i1": 133,
             "i2": 179
           }
         ],
@@ -186477,51 +186642,51 @@
             "p": 5016.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 136
+            "i": 135
           },
           {
             "t": "2026-11-16T00:00:00",
             "p": 5068.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 152
+            "i": 151
           },
           {
             "t": "2026-12-14T00:00:00",
             "p": 5153.0,
             "label": "H touch",
             "kind": "touch_high",
-            "i": 172
+            "i": 171
           },
           {
             "t": "2026-10-28T00:00:00",
             "p": 4701.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 139
+            "i": 138
           },
           {
             "t": "2026-11-04T00:00:00",
             "p": 4784.0,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 144
+            "i": 143
           },
           {
             "t": "2026-12-18T00:00:00",
             "p": 4959.5,
             "label": "L touch",
             "kind": "touch_low",
-            "i": 176
+            "i": 175
           }
         ],
-        "pattern_end_i": 176,
+        "pattern_end_i": 175,
         "pattern_end_t": "2026-12-18T00:00:00",
-        "containment": 0.9782608695652174,
+        "containment": 0.9787234042553191,
         "alternations": 3,
         "trend_label": "NEUTRAL",
-        "apex_x": 258.68962726964963,
-        "progress_to_apex": 0.3608960984596136
+        "apex_x": 257.68962726964793,
+        "progress_to_apex": 0.3689160117587212
       },
       "last_touch": "2026-12-18T00:00:00"
     }
