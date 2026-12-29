@@ -314,13 +314,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p docs/img reports data
-          # data/price_journal.csv is our own price history: it must persist
-          # between runs or the tape loses its backstop when a vendor drops
-          # an instrument's history (see price_journal.py).
           git add docs/report.md docs/index.md docs/state.json docs/img \
                   docs/email.md docs/email.html docs/email.txt \
-                  data/price_journal.csv \
                   reports || true
+          # Staged separately on purpose: `git add` aborts the WHOLE command if
+          # any one pathspec is missing, so folding this in would mean a missing
+          # journal silently stages nothing at all — no report, no archive.
+          # data/price_journal.csv is our own price history and must persist
+          # between runs, or the tape loses its backstop when a vendor drops an
+          # instrument's history (see price_journal.py).
+          git add data/price_journal.csv || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
