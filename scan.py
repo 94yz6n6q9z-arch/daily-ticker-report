@@ -1307,11 +1307,18 @@ def fetch_market_snapshot_multi() -> pd.DataFrame:
         # Record what the vendor actually gave us (full precision), then let the
         # journal fill anything it no longer serves. Live data wins on shared dates.
         journal.upsert(name, used_sym, close)
-        merged = journal.merge(name, close)
-        if merged is not None and close is not None and len(merged) > len(close):
-            print(f"[snapshot] {name}: vendor gave {len(close)} points, "
-                  f"journal backfilled to {len(merged)}")
-        close = merged
+        # The journal is a BACKSTOP, not a blend. Only consult it when the vendor
+        # series is too thin to compute returns. Merging it into a healthy series
+        # would inject journal-dated points the vendor does not have — including
+        # non-trading days from backfilled rows — and silently change returns
+        # that are correct today.
+        if close is None or len(close) < _MIN_HISTORY_POINTS:
+            merged = journal.merge(name, close)
+            if merged is not None and len(merged) > (0 if close is None else len(close)):
+                print(f"[snapshot] {name}: vendor gave "
+                      f"{0 if close is None else len(close)} points, "
+                      f"journal backfilled to {len(merged)}")
+            close = merged
         if close is None or close.empty:
             continue
         last = float(close.iloc[-1])

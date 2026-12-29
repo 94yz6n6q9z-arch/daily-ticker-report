@@ -52,6 +52,12 @@ _FNAME = re.compile(r"report_(\d{8})-(\d{4})\.md$")
 _TAG = re.compile(r"<[^>]+>")
 BACKFILL_SYMBOL = "backfill:report"
 
+# The report runs Mon-Sat, so ~17% of harvested rows land on a non-trading day
+# carrying the previous session's stale close. Seeding those would invent
+# trading days and distort a 1D return computed off the journal. Instruments
+# that genuinely trade round the clock keep their weekend points.
+TRADES_WEEKENDS = {"Bitcoin"}
+
 
 def _parse_report(path: Path) -> Tuple[datetime.date, List[Tuple[str, float, str]]]:
     """Return (run date, [(instrument, price, rendered text), ...])."""
@@ -128,12 +134,23 @@ def main() -> None:
                   f"than {MAX_QUANTIZATION_PCT}%, would distort returns")
             skipped += 1
             continue
+        usable = sorted(points.items())
+        dropped = 0
+        if name not in TRADES_WEEKENDS:
+            before = len(usable)
+            usable = [(d, v) for d, v in usable if d.weekday() < 5]
+            dropped = before - len(usable)
+        if not usable:
+            print(f"{name:<18}{len(points):>6}{q:>14.3f}%  skipped (no trading-day points)")
+            skipped += 1
+            continue
         s = pd.Series(
-            [px for _d, (px, _r) in sorted(points.items())],
-            index=pd.to_datetime([d for d, _ in sorted(points.items())]),
+            [px for _d, (px, _r) in usable],
+            index=pd.to_datetime([d for d, _ in usable]),
         )
         n = journal.upsert(name, BACKFILL_SYMBOL, s)
-        print(f"{name:<18}{len(points):>6}{q:>14.3f}%  seeded ({n} new)")
+        note = f" (-{dropped} non-trading)" if dropped else ""
+        print(f"{name:<18}{len(usable):>6}{q:>14.3f}%  seeded ({n} new){note}")
         kept += 1
 
     print(f"\n{kept} instruments seeded, {skipped} skipped")
