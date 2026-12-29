@@ -78,6 +78,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from price_journal import PriceJournal
 from universe import (
     load_universe,
     is_ghost_ticker,
@@ -1175,6 +1176,86 @@ def _return_since(series: pd.Series, days_back: int) -> float:
     if base == 0:
         return float("nan")
     return (last / base - 1.0) * 100.0
+# ----------------------------
+# History fallbacks for instruments whose primary symbol loses its series
+# ----------------------------
+# Yahoo's continuous cocoa future CC=F stopped returning ANY daily history on
+# 2026-12-19, when the Dec-26 contract (CCZ26.NYB, now delisted) rolled off. The
+# chart API still serves a live quote but returns exactly ONE point for every
+# range (1y/2y/5y), so "Last" fills while 1D..6M all come out NaN and render as
+# blank cells. Verified 2026-12-29: CC=F -> 1 point; KC=F -> 252 points.
+#
+# The dated ICE contracts are unaffected and the front month prices identically
+# to CC=F (both 5547 on 2026-12-29), so we fall back to those. Contract months
+# are generated from the current date (ICE cocoa: Mar=H, May=K, Jul=N, Sep=U,
+# Dec=Z), so this keeps working when the front month expires — no hardcoded
+# symbol to maintain.
+_ICE_COCOA_MONTHS: List[Tuple[int, str]] = [(3, "H"), (5, "K"), (7, "N"), (9, "U"), (12, "Z")]
+_MIN_HISTORY_POINTS = 30   # enough points for a 1M return to be meaningful
+
+
+def _ice_cocoa_fallbacks(today: Optional[dt.date] = None, count: int = 4) -> List[str]:
+    """Next `count` ICE cocoa contracts (nearest first), e.g. ['CCH27.NYB', ...]."""
+    d = today or dt.date.today()
+    out: List[str] = []
+    year = d.year
+    while len(out) < count:
+        for month, code in _ICE_COCOA_MONTHS:
+            if len(out) >= count:
+                break
+            if year > d.year or month >= d.month:
+                out.append(f"CC{code}{str(year)[-2:]}.NYB")
+        year += 1
+    return out
+
+
+def _fallback_symbols(sym: str) -> List[str]:
+    """Ordered alternates to try when `sym` returns too little history."""
+    if sym == "CC=F":
+        return _ice_cocoa_fallbacks()
+    return []
+
+
+def _fetch_single_close(sym: str) -> Optional[pd.Series]:
+    """Fetch one symbol's daily closes on its own, bypassing the bulk download."""
+    try:
+        df = yf.download(sym, period="1y", interval="1d", auto_adjust=False,
+                         progress=False, threads=False)
+    except Exception:
+        return None
+    if df is None or df.empty:
+        return None
+    s = _extract_close_series(df, sym)
+    if s is None and "Close" in df.columns:
+        s = df["Close"]
+    if s is None:
+        return None
+    if isinstance(s, pd.DataFrame):      # single-ticker frames can still be 2-D
+        s = s.iloc[:, 0]
+    return s.dropna()
+
+
+def _resolve_close_series(sym: str, bulk_close: Optional[pd.Series]) -> Tuple[Optional[pd.Series], str]:
+    """Return (close series, symbol actually used), falling back when history is thin.
+
+    Order: bulk result -> the same symbol fetched alone (recovers transient
+    bulk-download glitches, and auto-recovers if Yahoo repairs the symbol) ->
+    configured alternates.
+    """
+    if bulk_close is not None and len(bulk_close) >= _MIN_HISTORY_POINTS:
+        return bulk_close, sym
+    for alt in [sym] + _fallback_symbols(sym):
+        alt_close = _fetch_single_close(alt)
+        if alt_close is not None and len(alt_close) >= _MIN_HISTORY_POINTS:
+            if alt != sym:
+                print(f"[snapshot] {sym}: only "
+                      f"{0 if bulk_close is None else len(bulk_close)} history points — "
+                      f"using fallback {alt} ({len(alt_close)} points)")
+            return alt_close, alt
+    # Nothing usable: keep whatever we had so at least Last still renders.
+    return bulk_close, sym
+
+
 def fetch_market_snapshot_multi() -> pd.DataFrame:
     """
     Instruments requested:
@@ -1214,16 +1295,29 @@ def fetch_market_snapshot_multi() -> pd.DataFrame:
         )
     except Exception:
         return pd.DataFrame(columns=["Instrument", "Symbol", "Last", "1D", "7D", "1M", "3M", "6M"])
+    # Our own price history, so a vendor dropping an instrument's past can no
+    # longer blank out its returns (see price_journal.py).
+    journal = PriceJournal().load()
+
     rows = []
     for name, sym in instruments:
         close = _extract_close_series(data, sym)
-        if close is None or close.dropna().empty:
+        close = close.dropna() if close is not None else None
+        close, used_sym = _resolve_close_series(sym, close)
+        # Record what the vendor actually gave us (full precision), then let the
+        # journal fill anything it no longer serves. Live data wins on shared dates.
+        journal.upsert(name, used_sym, close)
+        merged = journal.merge(name, close)
+        if merged is not None and close is not None and len(merged) > len(close):
+            print(f"[snapshot] {name}: vendor gave {len(close)} points, "
+                  f"journal backfilled to {len(merged)}")
+        close = merged
+        if close is None or close.empty:
             continue
-        close = close.dropna()
         last = float(close.iloc[-1])
         rows.append({
             "Instrument": name,
-            "Symbol": sym,
+            "Symbol": used_sym,
             "Last": last,
             "1D": _one_day_return(close),
             "7D": _return_since(close, 7),
@@ -1231,6 +1325,11 @@ def fetch_market_snapshot_multi() -> pd.DataFrame:
             "3M": _return_since(close, 90),
             "6M": _return_since(close, 180),
         })
+    try:
+        if journal.save():
+            print(f"[snapshot] price journal updated -> {journal.path}")
+    except Exception as exc:                      # never fail a report over the journal
+        print(f"[snapshot] WARNING — could not write price journal: {exc}")
     return pd.DataFrame(rows)
 def format_snapshot_table_multi(df: pd.DataFrame) -> str:
     if df is None or df.empty:
