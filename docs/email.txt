@@ -1,12 +1,12 @@
 # Daily Report
 
-_Generated: **2026-12-29 13:18 CET** | Version: **v101**_
+_Generated: **2026-12-29 13:41 CET** | Version: **v101**_
 
 ## 1) Market recap & positioning
 
 **Executive summary:**
 
-Headline: Rising Treasury yields and a wary AI/tech tape kept investors cautious ahead of the Fed minutes. The Nasdaq 100 fell 0.3% and the S&P 500 slipped 0.2% as the VIX rose 4.0%, a modest pause after a strong month for big tech (NDX +4.5% 1M). ASML jumped 4.3%, while QBTS slid 5.0% and IONQ fell 4.7% in the session (then rebounded 5.8% after hours).
+Headline: Rising Treasury yields and a wobble in the AI trade kept investors cautious ahead of the Fed minutes. The Nasdaq 100 fell 0.3% and the S&P 500 slipped 0.2% as the VIX rose 3.4%, a modest pause after a firmer three-to-four-week run for big tech (NDX +4.5% over 1M). In single stocks, ASML jumped 4.3% while QBTS fell 5.0% and IONQ dropped 4.7% in the session (then rose 5.8% after hours).
 
 **Key tape (multi-horizon):**
 
@@ -14,22 +14,22 @@ Headline: Rising Treasury yields and a wary AI/tech tape kept investors cautious
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Nasdaq 100       | 27924.6  | <span style="color:#b91c1c;">-0.28%</span> | <span style="color:#11823b;">+0.10%</span> | <span style="color:#11823b;">+4.48%</span>  | <span style="color:#b91c1c;">-7.96%</span>  | <span style="color:#b91c1c;">-6.32%</span>  |
 | S&P 500          |  7418.97 | <span style="color:#b91c1c;">-0.16%</span> | <span style="color:#11823b;">+0.95%</span> | <span style="color:#11823b;">+1.66%</span>  | <span style="color:#b91c1c;">-3.28%</span>  | <span style="color:#b91c1c;">-0.86%</span>  |
-| STOXX Europe 600 |   661.39 | <span style="color:#b91c1c;">-0.02%</span> | <span style="color:#11823b;">+1.67%</span> | <span style="color:#11823b;">+2.72%</span>  | <span style="color:#11823b;">+4.17%</span>  | <span style="color:#11823b;">+2.01%</span>  |
-| DAX              | 26464.8  | <span style="color:#11823b;">+0.04%</span> | <span style="color:#11823b;">+2.02%</span> | <span style="color:#11823b;">+4.02%</span>  | <span style="color:#11823b;">+5.02%</span>  | <span style="color:#11823b;">+3.46%</span>  |
-| CAC 40           |  8396.34 | <span style="color:#b91c1c;">-0.06%</span> | <span style="color:#11823b;">+1.56%</span> | <span style="color:#11823b;">+2.95%</span>  | <span style="color:#11823b;">+5.42%</span>  | <span style="color:#b91c1c;">-0.93%</span>  |
-| FTSE 100         | 10940.4  | <span style="color:#11823b;">+0.02%</span> | <span style="color:#11823b;">+1.28%</span> | <span style="color:#11823b;">+2.26%</span>  | <span style="color:#11823b;">+3.15%</span>  | <span style="color:#11823b;">+2.70%</span>  |
-| VIX              |    16.05 | <span style="color:#11823b;">+4.02%</span> | <span style="color:#b91c1c;">-7.49%</span> | <span style="color:#b91c1c;">-32.59%</span> | <span style="color:#b91c1c;">-1.77%</span>  | <span style="color:#b91c1c;">-0.62%</span>  |
-| EUR/USD          |     1.07 | <span style="color:#b91c1c;">-0.19%</span> | <span style="color:#b91c1c;">-0.27%</span> | <span style="color:#b91c1c;">-2.68%</span>  | <span style="color:#b91c1c;">-5.84%</span>  | <span style="color:#b91c1c;">-6.15%</span>  |
-| WTI Crude        |    79.99 | <span style="color:#11823b;">+0.13%</span> | <span style="color:#b91c1c;">-5.16%</span> | <span style="color:#b91c1c;">-3.72%</span>  | <span style="color:#b91c1c;">-11.54%</span> | <span style="color:#11823b;">+16.45%</span> |
-| Gold             |  3603.7  | <span style="color:#11823b;">+0.02%</span> | <span style="color:#b91c1c;">-0.10%</span> | <span style="color:#b91c1c;">-0.99%</span>  | <span style="color:#b91c1c;">-13.93%</span> | <span style="color:#b91c1c;">-12.65%</span> |
-| Silver           |    42.65 | <span style="color:#11823b;">+2.64%</span> | <span style="color:#11823b;">+4.08%</span> | <span style="color:#b91c1c;">-1.20%</span>  | <span style="color:#b91c1c;">-29.03%</span> | <span style="color:#b91c1c;">-29.67%</span> |
-| Coffee           |   284.1  | <span style="color:#b91c1c;">-1.29%</span> | <span style="color:#11823b;">+1.32%</span> | <span style="color:#11823b;">+1.16%</span>  | <span style="color:#b91c1c;">-2.27%</span>  | <span style="color:#b91c1c;">-10.00%</span> |
-| Cocoa            |  5552    | <span style="color:#b91c1c;">-1.51%</span> | <span style="color:#b91c1c;">-3.48%</span> | <span style="color:#11823b;">+0.96%</span>  | <span style="color:#11823b;">+1.42%</span>  | <span style="color:#11823b;">+6.36%</span>  |
-| Bitcoin          | 48311.6  | <span style="color:#b91c1c;">-1.33%</span> | <span style="color:#11823b;">+0.68%</span> | <span style="color:#b91c1c;">-19.43%</span> | <span style="color:#b91c1c;">-42.18%</span> | <span style="color:#b91c1c;">-21.43%</span> |
+| STOXX Europe 600 |   661.53 | <span style="color:#11823b;">+0.00%</span> | <span style="color:#11823b;">+1.69%</span> | <span style="color:#11823b;">+2.75%</span>  | <span style="color:#11823b;">+4.20%</span>  | <span style="color:#11823b;">+2.03%</span>  |
+| DAX              | 26460.1  | <span style="color:#11823b;">+0.02%</span> | <span style="color:#11823b;">+2.01%</span> | <span style="color:#11823b;">+4.00%</span>  | <span style="color:#11823b;">+5.00%</span>  | <span style="color:#11823b;">+3.44%</span>  |
+| CAC 40           |  8398.31 | <span style="color:#b91c1c;">-0.03%</span> | <span style="color:#11823b;">+1.59%</span> | <span style="color:#11823b;">+2.97%</span>  | <span style="color:#11823b;">+5.45%</span>  | <span style="color:#b91c1c;">-0.90%</span>  |
+| FTSE 100         | 10941    | <span style="color:#11823b;">+0.03%</span> | <span style="color:#11823b;">+1.28%</span> | <span style="color:#11823b;">+2.26%</span>  | <span style="color:#11823b;">+3.16%</span>  | <span style="color:#11823b;">+2.70%</span>  |
+| VIX              |    15.96 | <span style="color:#11823b;">+3.43%</span> | <span style="color:#b91c1c;">-8.01%</span> | <span style="color:#b91c1c;">-32.97%</span> | <span style="color:#b91c1c;">-2.33%</span>  | <span style="color:#b91c1c;">-1.18%</span>  |
+| EUR/USD          |     1.07 | <span style="color:#b91c1c;">-0.26%</span> | <span style="color:#b91c1c;">-0.34%</span> | <span style="color:#b91c1c;">-2.75%</span>  | <span style="color:#b91c1c;">-5.91%</span>  | <span style="color:#b91c1c;">-6.22%</span>  |
+| WTI Crude        |    79.94 | <span style="color:#11823b;">+0.06%</span> | <span style="color:#b91c1c;">-5.22%</span> | <span style="color:#b91c1c;">-3.78%</span>  | <span style="color:#b91c1c;">-11.59%</span> | <span style="color:#11823b;">+16.38%</span> |
+| Gold             |  3603.3  | <span style="color:#11823b;">+0.01%</span> | <span style="color:#b91c1c;">-0.11%</span> | <span style="color:#b91c1c;">-1.00%</span>  | <span style="color:#b91c1c;">-13.93%</span> | <span style="color:#b91c1c;">-12.66%</span> |
+| Silver           |    42.69 | <span style="color:#11823b;">+2.74%</span> | <span style="color:#11823b;">+4.18%</span> | <span style="color:#b91c1c;">-1.11%</span>  | <span style="color:#b91c1c;">-28.97%</span> | <span style="color:#b91c1c;">-29.60%</span> |
+| Coffee           |   283.9  | <span style="color:#b91c1c;">-1.36%</span> | <span style="color:#11823b;">+1.25%</span> | <span style="color:#11823b;">+1.09%</span>  | <span style="color:#b91c1c;">-2.34%</span>  | <span style="color:#b91c1c;">-10.06%</span> |
+| Cocoa            |  5522    | <span style="color:#b91c1c;">-2.04%</span> | <span style="color:#b91c1c;">-4.00%</span> | <span style="color:#11823b;">+0.42%</span>  | <span style="color:#11823b;">+0.88%</span>  | <span style="color:#11823b;">+5.79%</span>  |
+| Bitcoin          | 48268.5  | <span style="color:#b91c1c;">-1.42%</span> | <span style="color:#11823b;">+0.59%</span> | <span style="color:#b91c1c;">-19.50%</span> | <span style="color:#b91c1c;">-42.23%</span> | <span style="color:#b91c1c;">-21.50%</span> |
 
 **Macro charts (5Y):**
 
-<table><tr><td style='padding-right:12px;'><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_vix_5y.png?v=20261229121816' width='414' style='width:414px;max-width:414px;height:auto;'></td><td><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_eurusd_5y.png?v=20261229121816' width='414' style='width:414px;max-width:414px;height:auto;'></td></tr></table>
+<table><tr><td style='padding-right:12px;'><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_vix_5y.png?v=20261229124150' width='414' style='width:414px;max-width:414px;height:auto;'></td><td><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_eurusd_5y.png?v=20261229124150' width='414' style='width:414px;max-width:414px;height:auto;'></td></tr></table>
 
 
 ## 2) Biggest movers (≥ 4%)
@@ -51,7 +51,7 @@ Headline: Rising Treasury yields and a wary AI/tech tape kept investors cautious
 
 | Ticker   | pct    |
 | :--- | ---: |
-| IONQ     | +5.81% |
+| IONQ     | +5.78% |
 
 **After-hours losers:** _None ≥ 4%_
 
@@ -169,5 +169,4 @@ _yf earningsTrend: free, covers all markets with analyst consensus · FMP only: 
 | 🇦🇪 UAE | 16 | **7** (43%) | **7** (43%) | **5** (31%) | **0** (0%) | 0 | 7 | – | 0 |
 | 🇵🇱 Poland | 15 | **15** (100%) | **15** (100%) | **7** (46%) | **1** (6%) | 1 | 14 | – | 0 |
 | 🇩🇰 Denmark | 14 | **14** (100%) | **13** (92%) | **10** (71%) | **1** (7%) | 1 | 12 | – | 1 |
-| 🇸🇬 Singapore | 13 | **13** (100%) | **10** (76%) | **4** (30%) | **0** (0%) | 0 | 10 | – | 3 |
-| 🇮🇱 Israel | 13 | **13** (
+| 🇸🇬 Singapore | 13 | **13** (100%) | **10** (76%) | **4** (30%) | **0** (0%) | 0 
