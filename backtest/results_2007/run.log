@@ -7,84 +7,75 @@
 [universe] 1923 tickers (514 US, 538 with FMP symbol)
 [prices] 1925 cached, downloading 0 (chunks of 50)
 [prices] 1868 tickers with >= 300 bars
-[fmp] 0 cached, fetching 538 symbols x 4 endpoints
-[fmp] 50/538 | with income data: 49 | calls 200 | 100s
-[fmp] 100/538 | with income data: 98 | calls 400 | 192s
-[fmp] 150/538 | with income data: 147 | calls 600 | 279s
-[fmp] 200/538 | with income data: 197 | calls 800 | 372s
-[fmp] 250/538 | with income data: 246 | calls 1000 | 462s
-[fmp] 300/538 | with income data: 296 | calls 1200 | 554s
-[fmp] 350/538 | with income data: 345 | calls 1400 | 643s
-[fmp] 400/538 | with income data: 395 | calls 1600 | 734s
-[fmp] 450/538 | with income data: 443 | calls 1800 | 818s
-[fmp] 500/538 | with income data: 493 | calls 2000 | 906s
+[fmp] 538 cached, fetching 0 symbols x 4 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 1997-01-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 42s
+[tech] frames for 1868 tickers in 46s
 [prices] dropping 72 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', 'RELIANCE.NS', '1120.SR', 'KOTAKBANK.NS', 'BAJFINANCE.NS'] …
 [sim] 228 month-ends from 2007-12-31 to 2026-11-30
-[sim] 12/228 dates | scored names at 2008-11-30: 272 | 5s
-[sim] 24/228 dates | scored names at 2009-11-30: 281 | 9s
-[sim] 36/228 dates | scored names at 2010-11-30: 291 | 14s
-[sim] 48/228 dates | scored names at 2011-11-30: 295 | 19s
-[sim] 60/228 dates | scored names at 2012-11-30: 304 | 23s
-[sim] 72/228 dates | scored names at 2013-11-29: 314 | 28s
-[sim] 84/228 dates | scored names at 2014-11-30: 325 | 33s
-[sim] 96/228 dates | scored names at 2015-11-30: 335 | 38s
-[sim] 108/228 dates | scored names at 2016-11-30: 338 | 43s
-[sim] 120/228 dates | scored names at 2017-11-30: 344 | 48s
-[sim] 132/228 dates | scored names at 2018-11-30: 352 | 54s
-[sim] 144/228 dates | scored names at 2019-11-29: 358 | 59s
-[sim] 156/228 dates | scored names at 2020-11-30: 373 | 64s
-[sim] 168/228 dates | scored names at 2021-11-30: 378 | 71s
-[sim] 180/228 dates | scored names at 2022-11-30: 385 | 76s
-[sim] 192/228 dates | scored names at 2023-11-30: 387 | 81s
-[sim] 204/228 dates | scored names at 2024-11-29: 389 | 87s
-[sim] 216/228 dates | scored names at 2025-11-30: 396 | 94s
-[sim] 228/228 dates | scored names at 2026-11-30: 401 | 99s
+[sim] 12/228 dates | scored names at 2008-11-30: 307 | 5s
+[sim] 24/228 dates | scored names at 2009-11-30: 316 | 11s
+[sim] 36/228 dates | scored names at 2010-11-30: 326 | 16s
+[sim] 48/228 dates | scored names at 2011-11-30: 330 | 21s
+[sim] 60/228 dates | scored names at 2012-11-30: 339 | 26s
+[sim] 72/228 dates | scored names at 2013-11-29: 349 | 32s
+[sim] 84/228 dates | scored names at 2014-11-30: 361 | 37s
+[sim] 96/228 dates | scored names at 2015-11-30: 371 | 43s
+[sim] 108/228 dates | scored names at 2016-11-30: 374 | 49s
+[sim] 120/228 dates | scored names at 2017-11-30: 380 | 55s
+[sim] 132/228 dates | scored names at 2018-11-30: 388 | 61s
+[sim] 144/228 dates | scored names at 2019-11-29: 394 | 67s
+[sim] 156/228 dates | scored names at 2020-11-30: 410 | 74s
+[sim] 168/228 dates | scored names at 2021-11-30: 416 | 80s
+[sim] 180/228 dates | scored names at 2022-11-30: 423 | 86s
+[sim] 192/228 dates | scored names at 2023-11-30: 425 | 92s
+[sim] 204/228 dates | scored names at 2024-11-29: 427 | 99s
+[sim] 216/228 dates | scored names at 2025-11-30: 434 | 105s
+[sim] 228/228 dates | scored names at 2026-11-30: 439 | 111s
 [sim] panel rows 358841
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 20:33 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 20:42 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
 
 | Decile | n | 1M xSPX | 3M xSPX | 6M xSPX | 12M xSPX | 12M beat SPX | 12M mean | 12M vs scored-universe mean |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 7355 | +0.8% | +2.6% | +5.6% | +11.7% | 56% | +23.6% | +2.6% |
-| 2 | 7551 | +0.5% | +1.6% | +3.0% | +6.4% | 56% | +18.2% | -2.6% |
-| 3 | 7611 | +0.4% | +1.2% | +2.8% | +5.8% | 55% | +17.6% | -3.2% |
-| 4 | 7631 | +0.5% | +1.8% | +3.4% | +7.4% | 57% | +19.2% | -1.6% |
-| 5 | 7618 | +0.6% | +1.7% | +3.3% | +6.9% | 57% | +18.8% | -2.1% |
-| 6 | 7537 | +0.7% | +2.2% | +4.4% | +8.6% | 59% | +20.4% | -0.5% |
-| 7 | 7543 | +0.7% | +2.1% | +4.2% | +9.1% | 58% | +21.1% | +0.1% |
-| 8 | 7538 | +0.8% | +2.6% | +5.0% | +9.2% | 56% | +21.1% | +0.3% |
-| 9 | 7416 | +0.7% | +2.0% | +4.8% | +10.0% | 59% | +21.9% | +1.0% |
-| 10 | 7213 | +1.1% | +3.6% | +7.4% | +15.4% | 59% | +27.2% | +6.5% |
+| 1 | 7200 | +0.8% | +2.6% | +5.7% | +11.8% | 56% | +23.8% | +2.8% |
+| 2 | 7406 | +0.5% | +1.5% | +3.0% | +6.3% | 56% | +18.1% | -2.7% |
+| 3 | 7497 | +0.5% | +1.3% | +2.7% | +5.7% | 55% | +17.5% | -3.3% |
+| 4 | 7470 | +0.5% | +1.7% | +3.4% | +7.3% | 57% | +19.2% | -1.7% |
+| 5 | 7494 | +0.7% | +1.8% | +3.4% | +6.9% | 57% | +18.7% | -2.1% |
+| 6 | 7386 | +0.7% | +2.2% | +4.3% | +8.7% | 59% | +20.5% | -0.3% |
+| 7 | 7403 | +0.7% | +2.0% | +4.2% | +8.9% | 58% | +20.8% | -0.1% |
+| 8 | 7393 | +0.8% | +2.7% | +5.2% | +9.6% | 56% | +21.5% | +0.6% |
+| 9 | 7299 | +0.8% | +2.0% | +4.9% | +10.0% | 59% | +21.8% | +1.0% |
+| 10 | 7066 | +1.1% | +3.5% | +7.2% | +15.3% | 60% | +27.0% | +6.3% |
 
-Top decile minus bottom decile, 12M excess return: **+3.8 pp**; rank correlation of decile vs 12M excess: **0.54**.
+Top decile minus bottom decile, 12M excess return: **+3.5 pp**; rank correlation of decile vs 12M excess: **0.54**.
 
 
 **Probability of a large 12-month gain** (how often a name goes on to rise ≥50% / ≥100% in the next 12 months):
 
 | Selection | n | P(≥+50%) | P(≥+100%) | P(≤−30%) |
 |---|---:|---:|---:|---:|
-| All scored names (base rate) | 70716 | 15.0% | 3.5% | 5.1% |
-| Score decile 10 | 6785 | 23.6% | 6.7% | 7.7% |
-| Score decile 1 | 6948 | 17.6% | 5.3% | 6.1% |
-| Score top quintile ∩ buy state | 5511 | 20.0% | 5.1% | 6.7% |
-| Score top decile ∩ buy state | 2852 | 22.7% | 6.7% | 8.1% |
+| All scored names (base rate) | 69425 | 14.9% | 3.5% | 5.1% |
+| Score decile 10 | 6649 | 23.4% | 6.5% | 7.5% |
+| Score decile 1 | 6803 | 17.6% | 5.4% | 6.0% |
+| Score top quintile ∩ buy state | 5424 | 19.8% | 5.0% | 6.5% |
+| Score top decile ∩ buy state | 2801 | 22.4% | 6.5% | 7.9% |
+| Financials lane top decile ∩ buy state | 331 | 8.8% | 1.2% | 4.8% |
 | Current gates proxy | 8467 | 16.8% | 4.9% | 9.7% |
-| Inflection (buy state + accelerating growth) | 8687 | 17.5% | 4.6% | 5.7% |
-| Score top quintile ∩ buy state OR Inflection | 10990 | 17.4% | 4.3% | 5.5% |
+| Inflection (buy state + accelerating growth) | 9512 | 16.4% | 4.2% | 5.4% |
+| Score top quintile ∩ buy state OR Inflection | 11781 | 16.5% | 4.0% | 5.3% |
 | Buy state, any score (all tickers) | 87487 | 15.3% | 4.1% | 5.5% |
 
 **Top decile 12M excess return by period** (mean / beat rate):
 
-- ≤2019: +17.2% / 63% (n=4161)
-- 2020–22: +4.2% / 49% (n=1238)
-- 2023–26: +20.2% / 59% (n=1386)
+- ≤2019: +17.7% / 63% (n=4077)
+- 2020–22: +3.7% / 50% (n=1220)
+- 2023–26: +18.3% / 58% (n=1352)
 
 ## 2. Does the technical state add timing information?
 
@@ -104,12 +95,12 @@ Top-quintile Compounder Score only:
 
 | State | n | 1M xSPX | 3M xSPX | 12M xSPX | 12M beat |
 |---|---:|---:|---:|---:|---:|
-| Exit | 3932 | +1.3% | +3.7% | +14.9% | 61% |
-| Caution | 2240 | +0.5% | +2.3% | +11.9% | 58% |
-| Pullback-buy | 36 | +3.3% | +5.0% | +9.6% | 72% |
-| Breakout | 710 | +0.7% | +0.8% | +10.4% | 55% |
-| Confirmed trend | 5005 | +0.9% | +2.8% | +13.0% | 58% |
-| Base | 2741 | +0.8% | +2.2% | +10.3% | 59% |
+| Exit | 3841 | +1.3% | +3.8% | +15.2% | 61% |
+| Caution | 2192 | +0.5% | +2.3% | +11.6% | 58% |
+| Pullback-buy | 36 | +3.5% | +4.3% | +9.3% | 71% |
+| Breakout | 699 | +0.5% | +0.6% | +9.8% | 55% |
+| Confirmed trend | 4932 | +0.9% | +2.7% | +12.7% | 58% |
+| Base | 2699 | +0.8% | +2.2% | +10.1% | 59% |
 
 ## 3. Portfolios (monthly rebalance, equal weight, 1-month holding, no costs)
 
@@ -117,16 +108,18 @@ Common window: 2007-12-31 → 2026-10-30 (227 months)
 
 | Portfolio | CAGR | Vol | Sharpe | Max DD | Hit months | Avg names |
 |---|---:|---:|---:|---:|---:|---:|
-| Score top decile | +22.8% | +21.6% | 1.07 | -47.2% | 65% | 32 |
-| Score top quintile ∩ Buy state | +19.4% | +20.9% | 0.96 | -41.7% | 62% | 26 |
-| Score top decile ∩ Buy state | +21.5% | +22.4% | 0.99 | -50.6% | 62% | 13 |
-| Score top decile ∩ Confirmed trend | +23.7% | +23.2% | 1.04 | -50.5% | 63% | 12 |
+| Financials lane: top decile ∩ Buy state | +14.4% | +25.7% | 0.64 | -24.4% | 41% | 2 |
+| Financials lane: top quintile ∩ Buy state | +12.6% | +21.0% | 0.67 | -37.1% | 51% | 3 |
+| Score top decile | +22.3% | +21.5% | 1.05 | -48.6% | 65% | 31 |
+| Score top quintile ∩ Buy state | +18.9% | +20.5% | 0.95 | -42.5% | 62% | 25 |
+| Score top decile ∩ Buy state | +21.1% | +22.1% | 0.98 | -50.0% | 63% | 13 |
+| Score top decile ∩ Confirmed trend | +23.2% | +23.0% | 1.03 | -49.9% | 63% | 12 |
 | Buy state only (all tickers) | +16.1% | +14.1% | 1.14 | -38.6% | 72% | 409 |
-| Inflection (buy state + accelerating growth) | +18.8% | +19.3% | 1.00 | -44.5% | 65% | 40 |
-| Score top quintile ∩ Buy state OR Inflection | +18.2% | +18.8% | 0.99 | -45.3% | 63% | 51 |
+| Inflection (buy state + accelerating growth) | +17.7% | +18.7% | 0.97 | -43.1% | 63% | 44 |
+| Score top quintile ∩ Buy state OR Inflection | +17.3% | +18.3% | 0.97 | -44.0% | 61% | 55 |
 | Current gates proxy (beat≥2Q, rev≥20%) | +22.2% | +23.0% | 0.99 | -58.0% | 64% | 41 |
 | 12-1 momentum top decile (all) | +24.2% | +19.6% | 1.21 | -44.7% | 70% | 157 |
-| Scored universe (equal weight) | +18.1% | +17.9% | 1.03 | -43.8% | 66% | 329 |
+| Scored universe (equal weight) | +18.1% | +17.8% | 1.03 | -43.8% | 66% | 323 |
 | All tickers (equal weight) | +15.3% | +15.1% | 1.03 | -42.4% | 70% | 1573 |
 | S&P 500 | +8.9% | +15.6% | 0.63 | -47.5% | 63% |  |
 | MSCI ACWI (ETF) | +8.2% | +16.5% | 0.56 | -51.7% | 62% |  |
@@ -135,17 +128,17 @@ Common window: 2007-12-31 → 2026-10-30 (227 months)
 
 An episode = the stock at least doubles within 252 trading days (start = first day from which the doubling happens; peak = the high of the run). A flag 'catches' an episode if it fires at a month-end before half of the eventual gain is made. Exit timing = first month-end after the peak with state Caution or Exit.
 
-Episodes found: **3384** across 1345 tickers (687 episodes in names with fundamentals). Median gain 183%, median length 502 days.
+Episodes found: **3384** across 1345 tickers (741 episodes in names with fundamentals). Median gain 183%, median length 502 days.
 
 | Flag | Universe | Episodes | Flagged at all | Caught before half the move | Caught in first quarter of the move | Median share of run captured after flag |
 |---|---|---:|---:|---:|---:|---:|
 | Technical buy state (any) | all tickers | 3384 | 89% | **71%** | 43% | 44% |
-| Technical buy state (any) | with fundamentals | 687 | 91% | **72%** | 40% | 42% |
-| Score top quintile | with fundamentals | 687 | 53% | **42%** | 34% |  |
-| Score top quintile ∩ buy state | with fundamentals | 687 | 44% | **29%** | 17% | 33% |
-| Current gates proxy | with fundamentals | 687 | 48% | **32%** | 22% |  |
-| Inflection (buy state + accelerating growth) | with fundamentals | 687 | 77% | **55%** | 28% | 34% |
-| Score top quintile ∩ buy state OR Inflection | with fundamentals | 687 | 81% | **59%** | 31% | 36% |
+| Technical buy state (any) | with fundamentals | 741 | 90% | **70%** | 38% | 41% |
+| Score top quintile | with fundamentals | 741 | 51% | **40%** | 33% |  |
+| Score top quintile ∩ buy state | with fundamentals | 741 | 43% | **28%** | 16% | 33% |
+| Current gates proxy | with fundamentals | 741 | 46% | **30%** | 20% |  |
+| Inflection (buy state + accelerating growth) | with fundamentals | 741 | 76% | **53%** | 26% | 33% |
+| Score top quintile ∩ buy state OR Inflection | with fundamentals | 741 | 80% | **57%** | 29% | 35% |
 
 **Exit after the peak** (all episodes with a later Caution/Exit, n=3297): median drawdown from peak when the state first turned Caution/Exit **-19%**; median worst drawdown in the 12 months after the peak -38%; episodes with no Caution/Exit within the sample: 3%.
 
@@ -154,24 +147,24 @@ Episodes found: **3384** across 1345 tickers (687 episodes in names with fundame
 
 | Year | Episodes | Score ∩ buy state | Inflection | Union | Tech buy state |
 |---:|---:|---:|---:|---:|---:|
-| 2008 | 100 | 21% | 40% | 45% | 56% |
-| 2009 | 43 | 16% | 58% | 63% | 74% |
-| 2010 | 15 | 60% | 47% | 60% | 67% |
-| 2011 | 17 | 24% | 53% | 59% | 65% |
+| 2008 | 111 | 20% | 37% | 41% | 51% |
+| 2009 | 61 | 11% | 43% | 46% | 56% |
+| 2010 | 16 | 56% | 50% | 62% | 69% |
+| 2011 | 18 | 22% | 56% | 61% | 67% |
 | 2012 | 28 | 32% | 64% | 64% | 86% |
 | 2013 | 11 | 73% | 100% | 100% | 100% |
 | 2014 | 9 | 44% | 56% | 78% | 100% |
 | 2015 | 6 | 67% | 100% | 100% | 100% |
-| 2016 | 26 | 50% | 81% | 85% | 85% |
-| 2017 | 21 | 52% | 76% | 90% | 90% |
+| 2016 | 29 | 48% | 79% | 83% | 86% |
+| 2017 | 21 | 57% | 76% | 90% | 90% |
 | 2018 | 12 | 75% | 100% | 100% | 100% |
-| 2019 | 30 | 53% | 77% | 83% | 93% |
-| 2020 | 154 | 14% | 51% | 52% | 71% |
+| 2019 | 30 | 50% | 77% | 83% | 93% |
+| 2020 | 167 | 14% | 50% | 52% | 72% |
 | 2021 | 7 | 0% | 0% | 0% | 14% |
-| 2022 | 55 | 35% | 51% | 55% | 62% |
-| 2023 | 44 | 39% | 70% | 73% | 84% |
-| 2024 | 36 | 50% | 53% | 64% | 75% |
-| 2025 | 62 | 15% | 47% | 50% | 77% |
+| 2022 | 57 | 40% | 53% | 56% | 63% |
+| 2023 | 45 | 38% | 71% | 73% | 82% |
+| 2024 | 37 | 49% | 51% | 62% | 73% |
+| 2025 | 65 | 17% | 48% | 51% | 78% |
 | 2026 | 11 | 0% | 0% | 0% | 0% |
 
 **The 25 largest episodes (names with fundamentals):**
@@ -191,7 +184,7 @@ Episodes found: **3384** across 1345 tickers (687 episodes in names with fundame
 | BE | 2024-01-30 | 2026-06-22 | +2944% | 2025-10-31 | 5% | 2025-10-31 | 5% | yes | -40% |
 | ATI | 2020-03-16 | 2026-08-17 | +2794% | – |  | 2020-12-31 | 46% | yes | -29% |
 | PLTR | 2022-08-24 | 2025-11-03 | +2458% | 2023-05-31 | 53% | 2023-05-31 | 53% | yes | -29% |
-| CRS | 2022-07-05 | 2026-07-06 | +2365% | – |  | 2023-01-31 | 51% | yes | -37% |
+| CRS | 2022-07-05 | 2026-07-06 | +2365% | 2024-10-31 | 13% | 2023-01-31 | 51% | yes | -37% |
 | REGN | 2010-06-28 | 2015-08-05 | +2341% | 2012-10-31 | 14% | 2011-02-28 | 66% | yes | -21% |
 | LITE | 2024-02-28 | 2026-10-06 | +2303% | 2026-09-30 | 1% | 2024-07-31 | 91% | yes | -26% |
 | PWR | 2020-03-09 | 2026-05-06 | +2297% | – |  | 2020-10-30 | 51% | yes | -15% |
@@ -199,7 +192,7 @@ Episodes found: **3384** across 1345 tickers (687 episodes in names with fundame
 | CVNA | 2022-09-27 | 2026-01-22 | +1827% | – |  | 2024-05-31 | 21% | yes | -30% |
 | FUTU | 2019-08-14 | 2021-02-16 | +1810% | 2020-05-31 | 60% | 2020-05-31 | 60% | yes | -26% |
 | TEAM | 2016-12-30 | 2021-10-29 | +1803% | 2017-04-30 | 68% | 2017-04-30 | 68% | yes | -17% |
-| HOOD | 2023-05-19 | 2025-10-03 | +1655% | 2024-02-29 | 49% | 2023-07-31 | 64% | yes | -24% |
+| HOOD | 2023-05-19 | 2025-10-03 | +1655% | 2025-02-28 | 12% | 2023-07-31 | 64% | yes | -24% |
 | TTWO | 2012-08-01 | 2018-08-29 | +1629% | 2013-05-31 | 44% | 2013-02-28 | 51% | yes | -19% |
 | MPWR | 2011-09-28 | 2018-09-04 | +1494% | 2014-07-31 | 19% | 2012-03-30 | 50% | yes | -17% |
 | VEEV | 2016-02-05 | 2021-08-05 | +1419% | 2016-05-31 | 66% | 2016-05-31 | 66% | yes | -15% |
@@ -221,7 +214,7 @@ Episodes found: **3384** across 1345 tickers (687 episodes in names with fundame
 | TSLA | 2020 | 2014-03-31 | 2014-03-31 | +3425% |
 | SMCI | 2023 | 2008-01-31 | 2014-05-30 | +5426% |
 | PLTR | 2024 | 2023-05-31 | 2023-05-31 | +1347% |
-| CRDO | 2025 | 2022-12-30 | 2025-06-30 | +227% |
+| CRDO | 2025 | 2025-03-31 | 2025-06-30 | +227% |
 | ALAB | 2025 | 2025-01-31 | 2025-07-31 | +253% |
 | MU | 2025 | 2010-07-30 | 2014-01-31 | +5301% |
 | SNDK | 2026 | 2026-05-31 | 2026-05-31 | +38% |
@@ -242,7 +235,7 @@ Episodes found: **3384** across 1345 tickers (687 episodes in names with fundame
 | 2330.TW | 2020 | 2010-03-31 | 2010-12-31 | +5577% |
 | RHM.DE | 2023 | no fundamentals | – |  |
 | SAP | 2024 | not in universe/prices | | |
-| HOOD | 2025 | 2024-02-29 | 2024-02-29 | +835% |
+| HOOD | 2025 | 2024-08-30 | 2025-02-28 | +204% |
 | CVNA | 2024 | 2018-11-30 | 2021-08-31 | +46% |
 | RDDT | 2025 | 2025-01-31 | 2025-12-31 | +13% |
 | NET | 2020 | 2020-06-30 | 2020-09-30 | +916% |
@@ -268,4 +261,4 @@ Episodes found: **3384** across 1345 tickers (687 episodes in names with fundame
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 1159s
+[done] 197s
