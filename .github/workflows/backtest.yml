@@ -1,0 +1,100 @@
+# .github/workflows/backtest.yml
+# Point-in-time backtest of the Compounder Score + technical state machine
+# (gc_score.py, backtest/run_backtest.py). Manual trigger only — never on a schedule.
+#
+# Data is fetched inside the job (yfinance prices, FMP fundamentals) and cached
+# between runs with actions/cache; results are committed to the branch that holds
+# the code (default: compounder-v2) under backtest/results/ and uploaded as an artifact.
+
+name: GC Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or ref that holds gc_score.py + backtest/'
+        required: false
+        default: 'compounder-v2'
+        type: string
+      start_year:
+        description: 'First month-end year of the simulation'
+        required: false
+        default: '2014'
+        type: string
+      fmp_scope:
+        description: 'FMP fundamentals scope: us (US + ADR-mapped) or all'
+        required: false
+        default: 'us'
+        type: string
+      limit:
+        description: 'Limit universe size (0 = full universe)'
+        required: false
+        default: '0'
+        type: string
+      extra_args:
+        description: 'Extra CLI args for backtest/run_backtest.py'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Checkout code branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas numpy yfinance pyarrow matplotlib lxml requests openpyxl xlrd
+
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: backtest/cache
+          key: gc-backtest-cache-v1-${{ github.run_id }}
+          restore-keys: |
+            gc-backtest-cache-v1-
+
+      - name: Run backtest
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          LIMIT_FLAG=""
+          if [ "${{ inputs.limit }}" != "0" ] && [ -n "${{ inputs.limit }}" ]; then LIMIT_FLAG="--limit ${{ inputs.limit }}"; fi
+          python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee backtest/results/run.log
+
+      - name: Upload results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gc-backtest-results
+          path: backtest/results
+          if-no-files-found: warn
+
+      - name: Commit results to the code branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add backtest/results || true
+          if git diff --cached --quiet; then
+            echo "No result changes to commit."
+          else
+            git commit -m "Backtest results $(date -u +%Y-%m-%d-%H%M) [skip ci]"
+            git pull --rebase origin "${{ inputs.ref }}" || true
+            git push origin HEAD:"${{ inputs.ref }}"
+          fi
