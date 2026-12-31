@@ -1,4 +1,75 @@
-  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 625
-    ('' if np.isnan(r.get('Avg names', np.nan)) else f'{r.get('Avg names'):.0f}')
-                                                               ^^^
-SyntaxError: f-string: f-string: unmatched '('
+$BRK B: possibly delisted; no timezone found
+
+1 Failed download:
+['BRK B']: possibly delisted; no timezone found
+Traceback (most recent call last):
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 844, in <module>
+    run(args)
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 434, in run
+    md += decile_analysis(panel)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 485, in decile_analysis
+    f"Spearman rank correlation of decile vs 12M excess: **{tab['12M xSPX mean'].corr(pd.Series(tab.index, index=tab.index), method='spearman'):.2f}**.\n")
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 3101, in corr
+    result = nanops.nancorr(
+             ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 91, in _f
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 2025, in nancorr
+    f = get_corr_func(method)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 2040, in get_corr_func
+    from scipy.stats import spearmanr
+ModuleNotFoundError: No module named 'scipy'
+[universe] Loaded  1211 tickers from WORLD CSV
+[universe] Loaded   722 tickers from EM CSV
+[universe] Normalized 69 tickers via _normalize_ticker (Turkey -E, Thailand .R, UAE .AD/.DU→.AE, class-share dots→dashes, double-dots)
+[universe] Dropped 7 tickers on dead-market exchanges (PS)
+[universe] Dropped 2 known-dead tickers (sanctioned / no Yahoo Finance support)
+[universe] Total: 1923 unique tickers (after ghost=0, dead_suffix=7, known_dead=2)
+[universe] 60 tickers (30 US, 33 with FMP symbol)
+[prices] 0 cached, downloading 62 (chunks of 50)
+[prices] chunk 1/2 done
+[prices] chunk 2/2 done
+[prices] 59 tickers with >= 300 bars
+[fmp] 0 cached, fetching 33 symbols x 4 endpoints
+[fmp] coverage: symbols 33 | with >=8 quarters: 32 | median first income date: 2006-12-31
+[fund] 32 tickers with >= 4 quarters of FMP fundamentals
+[tech] frames for 59 tickers in 1s
+[sim] 144 month-ends from 2014-12-31 to 2026-11-30
+[sim] 12/144 dates | scored names at 2015-11-30: 28 | 0s
+[sim] 24/144 dates | scored names at 2016-11-30: 28 | 1s
+[sim] 36/144 dates | scored names at 2017-11-30: 28 | 1s
+[sim] 48/144 dates | scored names at 2018-11-30: 28 | 1s
+[sim] 60/144 dates | scored names at 2019-11-29: 28 | 2s
+[sim] 72/144 dates | scored names at 2020-11-30: 29 | 2s
+[sim] 84/144 dates | scored names at 2021-11-30: 29 | 3s
+[sim] 96/144 dates | scored names at 2022-11-30: 29 | 3s
+[sim] 108/144 dates | scored names at 2023-11-30: 29 | 3s
+[sim] 120/144 dates | scored names at 2024-11-29: 29 | 4s
+[sim] 132/144 dates | scored names at 2025-11-28: 29 | 4s
+[sim] 144/144 dates | scored names at 2026-11-30: 29 | 4s
+[sim] panel rows 8394
+Traceback (most recent call last):
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 844, in <module>
+    run(args)
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 434, in run
+    md += decile_analysis(panel)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 485, in decile_analysis
+    f"Spearman rank correlation of decile vs 12M excess: **{tab['12M xSPX mean'].corr(pd.Series(tab.index, index=tab.index), method='spearman'):.2f}**.\n")
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 3101, in corr
+    result = nanops.nancorr(
+             ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 91, in _f
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 2025, in nancorr
+    f = get_corr_func(method)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/nanops.py", line 2040, in get_corr_func
+    from scipy.stats import spearmanr
+ModuleNotFoundError: No module named 'scipy'
