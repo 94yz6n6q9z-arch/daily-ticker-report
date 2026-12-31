@@ -36,6 +36,21 @@ on:
         required: false
         default: ''
         type: string
+      mode:
+        description: 'full = simulate + analyse; analyze = only re-run backtest/analyze_panel.py on the cached panel'
+        required: false
+        default: 'full'
+        type: string
+      results_dir:
+        description: 'Folder for results (committed to the ref)'
+        required: false
+        default: 'backtest/results'
+        type: string
+      n_sweep:
+        description: 'Random weight vectors in the sweep'
+        required: false
+        default: '300'
+        type: string
 
 jobs:
   backtest:
@@ -70,13 +85,21 @@ jobs:
             gc-backtest-cache-v1-
 
       - name: Run backtest
+        if: ${{ inputs.mode != 'analyze' }}
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: |
           set -o pipefail
+          mkdir -p "${{ inputs.results_dir }}"
           LIMIT_FLAG=""
           if [ "${{ inputs.limit }}" != "0" ] && [ -n "${{ inputs.limit }}" ]; then LIMIT_FLAG="--limit ${{ inputs.limit }}"; fi
-          python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee backtest/results/run.log
+          python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} --results-dir "${{ inputs.results_dir }}" $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/run.log"
+
+      - name: Analyse the panel (actions, weights, exclusions, circuit breaker)
+        run: |
+          set -o pipefail
+          mkdir -p "${{ inputs.results_dir }}"
+          python backtest/analyze_panel.py --results-dir "${{ inputs.results_dir }}" --n-sweep ${{ inputs.n_sweep }} 2>&1 | tee "${{ inputs.results_dir }}/analysis.log"
 
       - name: Upload results artifact
         if: always()
@@ -84,7 +107,7 @@ jobs:
         with:
           name: gc-backtest-results
           path: |
-            backtest/results
+            ${{ inputs.results_dir }}
             backtest/cache/panel.parquet
           if-no-files-found: warn
 
@@ -93,7 +116,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add backtest/results || true
+          git add "${{ inputs.results_dir }}" || true
           if git diff --cached --quiet; then
             echo "No result changes to commit."
           else

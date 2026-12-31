@@ -40,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-GC_SCORE_VERSION = "2.2.0"
+GC_SCORE_VERSION = "2.3.0"   # 2.3.0: TCB-lite circuit breaker (tcb_levels) added for the backtest; scoring unchanged
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Weights (sum = 100).  A sub-score that cannot be computed is dropped and the
@@ -718,6 +718,87 @@ def state_series(t: pd.DataFrame) -> Tuple[pd.Series, pd.Series]:
     state[exit_.fillna(False)] = "Exit"
     state[t["sma200"].isna()] = "Base"
     return state, extended.fillna(False)
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Tape Circuit Breaker (TCB-lite) — Raul's position-level breaker from the
+# memory-cycle repo (src/analysis/tape_circuit_breaker.py v3.42/43), reduced to its
+# deterministic core so it can run on every ticker in the backtest:
+#   shock        any of the last 15 sessions with return <= max(-8%, -3 sigma_120)
+#   drawdown     close <= -20% from the trailing 250-day high (stop-out at -30%)
+#   distribution >= 4 of the last 20 sessions closing <= -1.5% on volume >= 1.3x 50d median
+#   trend_break  close < SMA50, SMA50 below its value 10 sessions ago, SMA20 < SMA50
+# Levels: L1 any component; L2 >= 3 components, or shock+drawdown, or stop-out;
+# L3 = L2 and (trend_break or stop-out).  The level ratchets up and only resets after
+# 10 consecutive closes above SMA50 with the drawdown back inside -15%.
+# Not included: BREAKING (needs the framework phase) and Distribution v2 (v1 is kept).
+# ──────────────────────────────────────────────────────────────────────────────
+TCB_SHOCK_SIGMA = 3.0
+TCB_SHOCK_ABS = -0.08
+TCB_SHOCK_LOOKBACK = 15
+TCB_DD_FIRE = -0.20
+TCB_DD_STOPOUT = -0.30
+TCB_DIST_RET = -0.015
+TCB_DIST_VOL_MULT = 1.3
+TCB_DIST_WINDOW = 20
+TCB_DIST_MIN_DAYS = 4
+TCB_PEAK_WINDOW = 250
+TCB_DEESC_ABOVE_MA50 = 10
+TCB_DEESC_DD = -0.15
+
+
+def tcb_components(df: pd.DataFrame) -> pd.DataFrame:
+    """Daily TCB-lite component flags for one ticker (df: OHLCV with Close, Volume)."""
+    c = df["Close"].astype(float)
+    v = df["Volume"].astype(float) if "Volume" in df.columns else pd.Series(np.nan, index=df.index)
+    rets = c.pct_change()
+    sigma = rets.rolling(120, min_periods=30).std().shift(1)
+    thr = np.maximum(TCB_SHOCK_ABS, -TCB_SHOCK_SIGMA * sigma.fillna(TCB_SHOCK_ABS / -TCB_SHOCK_SIGMA))
+    shock_day = rets <= thr
+    out = pd.DataFrame(index=df.index)
+    out["shock"] = shock_day.astype(int).rolling(TCB_SHOCK_LOOKBACK, min_periods=1).max().astype(bool)
+    dd = c / c.rolling(TCB_PEAK_WINDOW, min_periods=20).max() - 1.0
+    out["dd"] = dd
+    out["drawdown"] = dd <= TCB_DD_FIRE
+    out["stopout"] = dd <= TCB_DD_STOPOUT
+    if v.notna().sum() >= 60:
+        med50 = v.rolling(50, min_periods=20).median()
+        dist_day = (rets <= TCB_DIST_RET) & (v >= TCB_DIST_VOL_MULT * med50)
+        out["distribution"] = dist_day.astype(int).rolling(TCB_DIST_WINDOW, min_periods=1).sum() >= TCB_DIST_MIN_DAYS
+    else:
+        out["distribution"] = False
+    sma20 = c.rolling(20).mean()
+    sma50 = c.rolling(50).mean()
+    out["trend_break"] = (c < sma50) & (sma50 < sma50.shift(10)) & (sma20 < sma50)
+    out["above50"] = c > sma50
+    return out
+
+
+def tcb_levels(df: pd.DataFrame) -> pd.Series:
+    """Daily TCB-lite level 0..3 with the ratchet/de-escalation hysteresis."""
+    comp = tcb_components(df)
+    n = comp[["shock", "drawdown", "distribution", "trend_break"]].fillna(False).astype(int).sum(axis=1).values
+    shock = comp["shock"].fillna(False).values
+    ddn = comp["drawdown"].fillna(False).values
+    stop = comp["stopout"].fillna(False).values
+    tb = comp["trend_break"].fillna(False).values
+    raw = np.where(n >= 1, 1, 0)
+    raw = np.where((n >= 3) | (shock & ddn) | stop, 2, raw)
+    raw = np.where((raw >= 2) & (tb | stop), 3, raw)
+    above = comp["above50"].fillna(False).tolist()
+    dd = comp["dd"].fillna(0.0).tolist()
+    raw_l = raw.tolist()
+    run_above = 0
+    held = 0
+    out = [0] * len(raw_l)
+    for i in range(len(raw_l)):
+        run_above = run_above + 1 if above[i] else 0
+        if held > 0 and run_above >= TCB_DEESC_ABOVE_MA50 and dd[i] > TCB_DEESC_DD:
+            held = 0
+        if raw_l[i] > held:
+            held = raw_l[i]
+        out[i] = held
+    return pd.Series(np.asarray(out, dtype=np.int8), index=df.index, name="tcb")
 
 
 # ──────────────────────────────────────────────────────────────────────────────

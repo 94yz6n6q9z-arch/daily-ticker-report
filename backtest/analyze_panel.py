@@ -1,0 +1,655 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+backtest/analyze_panel.py — second-stage analysis on the point-in-time panel
+==========================================================================
+
+Reads backtest/cache/panel.parquet (written by run_backtest.py) and answers:
+
+  A. ACTIONS   Which entry trigger works — Breakout, Pullback-buy, Ignition, Confirmed-trend
+               entry — as an event study and as event-driven "follow the email" portfolios
+               (enter on the trigger, hold through Base/Confirmed, exit on a rule), with
+               per-trade win rates.
+  B. WEIGHTS   A sweep over the Compounder Score weights: the current vector, structured
+               alternatives and random Dirichlet vectors.  North Star = CAGR, hit rate and
+               max drawdown of "top decile ∩ buy state", with a walk-forward check (best on
+               half A, tested on half B).
+  C. EXCLUSIONS What the banks / insurers / REITs / energy / utilities / commodity names would
+               have added or cost had they been scored (score_pct_nx = same score, exclusions off).
+  D. BREAKER   Raul's Tape Circuit Breaker (TCB-lite, gc_score.tcb_levels) as a position exit
+               and as a market-regime filter, against our Caution/Exit states.
+  E. COVERAGE  Names with fundamentals / scored / in the top decile, by year.
+
+Usage: python backtest/analyze_panel.py [--panel backtest/cache/panel.parquet]
+                                        [--results-dir backtest/results] [--n-sweep 300] [--seed 7]
+"""
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+import time
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import gc_score as gs  # noqa: E402
+
+SUBS = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
+CURRENT_W = np.array([gs.WEIGHTS[k] for k in SUBS], dtype=float)
+BUY = set(gs.BUY_STATES)
+EXIT_STATES = {"Caution", "Exit"}
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# helpers
+# ──────────────────────────────────────────────────────────────────────────────
+def _pct(x, d=1) -> str:
+    return "" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x * 100:+.{d}f}%"
+
+
+def _pct0(x) -> str:
+    return "" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x * 100:.0f}%"
+
+
+def _num(x, d=2) -> str:
+    return "" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x:.{d}f}"
+
+
+def monthly_stats(r: pd.Series, spx: pd.Series) -> Dict[str, float]:
+    """r: monthly returns indexed by formation date (NaN = cash → 0)."""
+    r = r.reindex(spx.index).fillna(0.0)
+    r = r[spx.notna()]
+    s = spx.dropna()
+    if len(r) < 12:
+        return {}
+    eq = (1 + r).cumprod()
+    yrs = len(r) / 12.0
+    cagr = eq.iloc[-1] ** (1 / yrs) - 1
+    vol = r.std() * math.sqrt(12)
+    dd = (eq / eq.cummax() - 1).min()
+    return {"CAGR": cagr, "Vol": vol, "Sharpe": (r.mean() * 12) / vol if vol > 0 else np.nan, "MaxDD": dd,
+            "Calmar": cagr / abs(dd) if dd < 0 else np.nan, "Hit months": (r > 0).mean(),
+            "Beat S&P months": (r - s > 0).mean(), "Months": len(r)}
+
+
+def pick_stats(df: pd.DataFrame) -> Dict[str, float]:
+    x12 = (df["fwd_12M"] - df["spx_12M"]).dropna()
+    x3 = (df["fwd_3M"] - df["spx_3M"]).dropna()
+    r12 = df["fwd_12M"].dropna()
+    if len(r12) == 0:
+        return {"n": 0}
+    return {"n": len(r12), "12M excess mean": x12.mean(), "12M excess median": x12.median(), "12M beat S&P": (x12 > 0).mean(),
+            "P(+50%)": (r12 >= 0.5).mean(), "P(+100%)": (r12 >= 1.0).mean(), "P(-30%)": (r12 <= -0.3).mean(),
+            "3M excess mean": x3.mean()}
+
+
+def ew_returns(df: pd.DataFrame, mask: pd.Series) -> Tuple[pd.Series, pd.Series]:
+    sel = df[mask & df["fwd_1M"].notna()]
+    return sel.groupby("date")["fwd_1M"].mean(), sel.groupby("date").size()
+
+
+def md_table(rows: List[Dict], cols: List[str], fmt: Dict[str, str]) -> List[str]:
+    out = ["| " + " | ".join(cols) + " |", "|" + "|".join(["---:" if fmt.get(c, "s") != "s" else "---" for c in cols]) + "|"]
+    for r in rows:
+        cells = []
+        for c in cols:
+            v = r.get(c)
+            f = fmt.get(c, "s")
+            if f == "s":
+                cells.append(str(v) if v is not None else "")
+            elif f == "pct":
+                cells.append(_pct(v))
+            elif f == "pct0":
+                cells.append(_pct0(v))
+            elif f == "num":
+                cells.append(_num(v))
+            elif f == "int":
+                cells.append("" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"{int(v)}")
+        out.append("| " + " | ".join(cells) + " |")
+    return out
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# load
+# ──────────────────────────────────────────────────────────────────────────────
+def load_panel(path: Path) -> pd.DataFrame:
+    p = pd.read_parquet(path)
+    p["date"] = pd.to_datetime(p["date"])
+    p = p.sort_values(["ticker", "date"]).reset_index(drop=True)
+    g = p.groupby("ticker", sort=False)
+    p["prev_state"] = g["state"].shift(1)
+    p["prev_date"] = g["date"].shift(1)
+    gap = (p["date"] - p["prev_date"]).dt.days
+    p.loc[gap > 40, "prev_state"] = np.nan
+    p["buy"] = p["state"].isin(BUY)
+    p["prev_buy"] = p["prev_state"].isin(BUY)
+    p["prev_known"] = p["prev_state"].notna()
+    p["scored"] = p["status"] == "scored"
+    p["top10"] = p["scored"] & (p["score_pct"] >= 90)
+    p["top20"] = p["scored"] & (p["score_pct"] >= 80)
+    for c in ("tcb", "spx_tcb"):
+        if c not in p.columns:
+            p[c] = 0
+    if "spx_above200" not in p.columns:
+        p["spx_above200"] = True
+    if "score_pct_nx" not in p.columns:
+        p["score_pct_nx"] = p["score_pct"]
+        p["status_nx"] = p["status"]
+    p["excluded"] = p.get("excluded", pd.Series(index=p.index, dtype=object))
+    return p
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# A. actions — event study + event-driven portfolios
+# ──────────────────────────────────────────────────────────────────────────────
+def entry_masks(p: pd.DataFrame) -> Dict[str, pd.Series]:
+    fresh = p["prev_known"] & ~p["prev_buy"]
+    return {
+        "Breakout (new)": (p["state"] == "Breakout") & fresh,
+        "Pullback-buy (new)": (p["state"] == "Pullback-buy") & fresh,
+        "Ignition (new)": (p["state"] == "Ignition") & fresh,
+        "Confirmed trend (entry from non-buy)": (p["state"] == "Confirmed trend") & fresh,
+        "Any new buy state": p["buy"] & fresh,
+        "Confirmed trend (persisting)": (p["state"] == "Confirmed trend") & p["prev_known"] & p["prev_buy"],
+        "Breakout (any, incl. persisting)": p["state"] == "Breakout",
+        "Any buy state (any month)": p["buy"],
+        "Base": p["state"] == "Base",
+        "Caution": p["state"] == "Caution",
+        "Exit": p["state"] == "Exit",
+    }
+
+
+def event_study(p: pd.DataFrame) -> Tuple[List[str], pd.DataFrame]:
+    md = ["\n## A. Actions — what each entry trigger delivered\n",
+          "Event study: a 'new' state = the name was not in a buy state at the previous month-end. Forward returns are "
+          "12-month buy-and-hold from the month-end, excess over the S&P 500; no exit rule applied here (see the "
+          "event-driven portfolios below for that).\n"]
+    unis = {"Score top decile": p["top10"], "Score top quintile": p["top20"], "Any score (all scored)": p["scored"],
+            "All tickers": p["state"].notna()}
+    rows_all = []
+    for uname, um in unis.items():
+        md.append(f"\n**{uname}**\n")
+        rows = []
+        for ename, em in entry_masks(p).items():
+            st = pick_stats(p[um & em])
+            st.update({"Entry / state": ename, "Universe": uname})
+            rows.append(st)
+            rows_all.append(st)
+        md += md_table(rows, ["Entry / state", "n", "12M excess mean", "12M excess median", "12M beat S&P", "P(+50%)", "P(+100%)", "P(-30%)", "3M excess mean"],
+                       {"n": "int", "12M excess mean": "pct", "12M excess median": "pct", "12M beat S&P": "pct0", "P(+50%)": "pct0",
+                        "P(+100%)": "pct0", "P(-30%)": "pct0", "3M excess mean": "pct"})
+    return md, pd.DataFrame(rows_all)
+
+
+class Mats:
+    """ticker × date matrices for the event-driven simulation."""
+
+    def __init__(self, p: pd.DataFrame):
+        self.dates = np.array(sorted(p["date"].unique()))
+        piv = lambda col, fill=None: p.pivot_table(index="date", columns="ticker", values=col, aggfunc="first").reindex(self.dates)  # noqa: E731
+        self.fwd1 = piv("fwd_1M")
+        self.tickers = np.array(self.fwd1.columns)
+        self.state = piv("state").reindex(columns=self.tickers)
+        self.tcb = piv("tcb").reindex(columns=self.tickers).fillna(0).astype(int)
+        self.pct = piv("score_pct").reindex(columns=self.tickers)
+        self.scored = piv("scored").reindex(columns=self.tickers).fillna(False).astype(bool)
+        spx = p.groupby("date")["spx_1M"].first().reindex(self.dates)
+        self.spx = spx
+        self.spx_tcb = p.groupby("date")["spx_tcb"].first().reindex(self.dates).fillna(0).astype(int)
+        self.spx_above200 = p.groupby("date")["spx_above200"].first().reindex(self.dates).fillna(True).astype(bool)
+
+    def flag(self, p: pd.DataFrame, mask: pd.Series) -> pd.DataFrame:
+        f = p.assign(_f=mask.astype(float)).pivot_table(index="date", columns="ticker", values="_f", aggfunc="max")
+        return f.reindex(index=self.dates, columns=self.tickers).fillna(0).astype(bool)
+
+
+EXIT_RULES = {
+    "Caution or Exit (current)": lambda m, i, j: m.state.iat[i, j] in EXIT_STATES,
+    "Exit only": lambda m, i, j: m.state.iat[i, j] == "Exit",
+    "TCB L2 (de-risk)": lambda m, i, j: m.tcb.iat[i, j] >= 2,
+    "TCB L3 (sell)": lambda m, i, j: m.tcb.iat[i, j] >= 3,
+    "Caution/Exit or TCB L2": lambda m, i, j: (m.state.iat[i, j] in EXIT_STATES) or m.tcb.iat[i, j] >= 2,
+    "Caution/Exit or score leaves top quintile": lambda m, i, j: (m.state.iat[i, j] in EXIT_STATES) or not (m.scored.iat[i, j] and m.pct.iat[i, j] >= 80),
+    "Score leaves top quintile only (no tape exit)": lambda m, i, j: not (m.scored.iat[i, j] and m.pct.iat[i, j] >= 80),
+}
+
+
+def event_sim(m: Mats, entry: pd.DataFrame, exit_rule, regime_cash: Optional[pd.Series] = None,
+              max_hold_months: Optional[int] = None) -> Tuple[pd.Series, pd.DataFrame]:
+    """Enter on the entry flag, hold until the exit rule fires (checked at each month-end), equal weight across
+    open positions, monthly.  Returns the monthly return series and the trade log."""
+    n_d, n_t = m.fwd1.shape
+    fwd = m.fwd1.values
+    ent = entry.values
+    open_pos: Dict[int, int] = {}     # ticker idx -> entry date idx
+    rets = np.zeros(n_d)
+    counts = np.zeros(n_d)
+    trades = []
+    for i in range(n_d):
+        # exits first (evaluated on the state at this month-end)
+        for j in list(open_pos.keys()):
+            e = open_pos[j]
+            dead = not np.isfinite(fwd[i, j])
+            too_long = max_hold_months is not None and (i - e) >= max_hold_months
+            if dead or too_long or exit_rule(m, i, j):
+                seg = fwd[e:i, j]
+                seg = seg[np.isfinite(seg)]
+                sp = m.spx.values[e:i]
+                sp = sp[np.isfinite(sp)]
+                trades.append({"ticker": m.tickers[j], "entry": m.dates[e], "exit": m.dates[i], "months": i - e,
+                               "ret": float(np.prod(1 + seg) - 1) if len(seg) else 0.0,
+                               "spx_ret": float(np.prod(1 + sp) - 1) if len(sp) else 0.0})
+                del open_pos[j]
+        # entries
+        for j in np.flatnonzero(ent[i]):
+            if j not in open_pos and np.isfinite(fwd[i, j]):
+                open_pos[j] = i
+        # month return
+        if open_pos and not (regime_cash is not None and bool(regime_cash.iat[i])):
+            vals = np.array([fwd[i, j] for j in open_pos.keys()])
+            vals = vals[np.isfinite(vals)]
+            rets[i] = vals.mean() if len(vals) else 0.0
+            counts[i] = len(vals)
+    # close what is still open at the end
+    for j, e in open_pos.items():
+        seg = fwd[e:, j]
+        seg = seg[np.isfinite(seg)]
+        sp = m.spx.values[e:]
+        sp = sp[np.isfinite(sp)]
+        trades.append({"ticker": m.tickers[j], "entry": m.dates[e], "exit": pd.NaT, "months": n_d - e,
+                       "ret": float(np.prod(1 + seg) - 1) if len(seg) else 0.0,
+                       "spx_ret": float(np.prod(1 + sp) - 1) if len(sp) else 0.0})
+    r = pd.Series(rets, index=pd.DatetimeIndex(m.dates))
+    r.attrs["avg_names"] = float(counts[counts > 0].mean()) if (counts > 0).any() else 0.0
+    return r, pd.DataFrame(trades)
+
+
+def trade_stats(tr: pd.DataFrame) -> Dict[str, float]:
+    if tr.empty:
+        return {"Trades": 0}
+    closed = tr[tr["exit"].notna()]
+    return {"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean(), "Beat S&P": (tr["ret"] > tr["spx_ret"]).mean(),
+            "Avg trade": tr["ret"].mean(), "Median trade": tr["ret"].median(),
+            "P(trade +50%)": (tr["ret"] >= 0.5).mean(), "P(trade -30%)": (tr["ret"] <= -0.3).mean(),
+            "Avg months held": closed["months"].mean() if len(closed) else np.nan}
+
+
+def event_portfolios(p: pd.DataFrame, m: Mats) -> Tuple[List[str], pd.DataFrame, Dict[str, pd.Series]]:
+    md = ["\n### A2. Event-driven 'follow the email' portfolios\n",
+          "Enter a name at the month-end its trigger appears (among the names in the universe named), hold it through Base "
+          "and Confirmed-trend months, exit at the first month-end the exit rule fires; equal weight across open positions; "
+          "no costs; cash earns 0. 'Trades' are round trips; the win rate is the share of round trips with a positive return.\n"]
+    em = entry_masks(p)
+    entries = {
+        "Any new buy state": em["Any new buy state"],
+        "Breakout (new)": em["Breakout (new)"],
+        "Pullback-buy (new)": em["Pullback-buy (new)"],
+        "Breakout or Pullback-buy (new)": em["Breakout (new)"] | em["Pullback-buy (new)"],
+        "Confirmed trend (entry from non-buy)": em["Confirmed trend (entry from non-buy)"],
+        "Any buy state (enter whenever in one)": em["Any buy state (any month)"],
+    }
+    unis = {"Score top decile": p["top10"], "Score top quintile": p["top20"], "Inflection list": p["inflection"].fillna(False).astype(bool)}
+    rows = []
+    series: Dict[str, pd.Series] = {}
+    spx = m.spx
+    for uname, um in unis.items():
+        for ename, emask in entries.items():
+            if uname != "Score top decile" and ename not in ("Any new buy state", "Breakout or Pullback-buy (new)"):
+                continue
+            flag = m.flag(p, um & emask)
+            for xname, xrule in EXIT_RULES.items():
+                if uname != "Score top decile" and xname not in ("Caution or Exit (current)", "Caution/Exit or TCB L2"):
+                    continue
+                if ename not in ("Any new buy state", "Breakout or Pullback-buy (new)") and xname not in ("Caution or Exit (current)", "Exit only", "TCB L2 (de-risk)", "Caution/Exit or TCB L2"):
+                    continue
+                r, tr = event_sim(m, flag, xrule)
+                st = monthly_stats(r, spx)
+                st.update(trade_stats(tr))
+                st.update({"Universe": uname, "Entry": ename, "Exit": xname, "Avg names": r.attrs.get("avg_names", np.nan)})
+                rows.append(st)
+                series[f"{uname} | {ename} | {xname}"] = r
+    # reference rows
+    for name, mask in {"Monthly filter: top decile ∩ buy state (reference)": p["top10"] & p["buy"],
+                       "Monthly filter: top decile, any state (reference)": p["top10"]}.items():
+        r, n = ew_returns(p, mask)
+        st = monthly_stats(r, spx)
+        st.update({"Universe": "Score top decile", "Entry": name, "Exit": "monthly re-selection", "Avg names": n.mean()})
+        rows.append(st)
+        series[name] = r.reindex(spx.index).fillna(0.0)
+    st = monthly_stats(spx, spx)
+    st.update({"Universe": "", "Entry": "S&P 500", "Exit": "", "Avg names": np.nan})
+    rows.append(st)
+    series["S&P 500"] = spx
+    cols = ["Universe", "Entry", "Exit", "CAGR", "MaxDD", "Sharpe", "Calmar", "Hit months", "Beat S&P months", "Avg names", "Trades", "Win rate", "Beat S&P", "Avg trade", "Median trade", "P(trade +50%)", "P(trade -30%)", "Avg months held"]
+    fmt = {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Calmar": "num", "Hit months": "pct0", "Beat S&P months": "pct0", "Avg names": "num",
+           "Trades": "int", "Win rate": "pct0", "Beat S&P": "pct0", "Avg trade": "pct", "Median trade": "pct", "P(trade +50%)": "pct0", "P(trade -30%)": "pct0", "Avg months held": "num"}
+    md += md_table(rows, cols, fmt)
+    return md, pd.DataFrame(rows), series
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# B. weight sweep
+# ──────────────────────────────────────────────────────────────────────────────
+def weight_sweep(p: pd.DataFrame, n_random: int, seed: int) -> Tuple[List[str], pd.DataFrame]:
+    sc = p[p["scored"]].copy()
+    if sc.empty:
+        return ["\n## B. Weights — no scored rows\n"], pd.DataFrame()
+    S = sc[SUBS].values.astype(float)
+    A = np.isfinite(S)
+    S0 = np.where(A, S, 0.0)
+    date_codes, date_uniques = pd.factorize(sc["date"], sort=True)
+    buy = sc["buy"].values
+    conf = (sc["state"] == "Confirmed trend").values
+    fwd1 = sc["fwd_1M"].values
+    x12 = (sc["fwd_12M"] - sc["spx_12M"]).values
+    r12 = sc["fwd_12M"].values
+    spx = p.groupby("date")["spx_1M"].first().sort_index()
+    all_dates = spx.index
+    split = all_dates[len(all_dates) // 2]
+
+    def evaluate(w: np.ndarray) -> Dict[str, float]:
+        w = np.asarray(w, dtype=float)
+        den = A @ w
+        comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
+        pct = pd.Series(comp).groupby(date_codes).rank(pct=True).values * 100.0
+        top = pct >= 90
+        out = {}
+        for tag, mask in (("", top & buy), ("conf_", top & conf)):
+            sel = mask & np.isfinite(fwd1)
+            if not sel.any():
+                continue
+            r = pd.Series(fwd1[sel]).groupby(date_codes[sel]).mean()
+            r.index = date_uniques[r.index]
+            st = monthly_stats(r, spx)
+            out.update({tag + k: v for k, v in st.items() if k in ("CAGR", "MaxDD", "Sharpe", "Calmar", "Hit months", "Beat S&P months")})
+            if tag == "":
+                a = monthly_stats(r[r.index < split], spx[spx.index < split])
+                b = monthly_stats(r[r.index >= split], spx[spx.index >= split])
+                out.update({"CAGR_A": a.get("CAGR"), "MaxDD_A": a.get("MaxDD"), "CAGR_B": b.get("CAGR"), "MaxDD_B": b.get("MaxDD")})
+                sa = spx[spx.index < split]
+                sb = spx[spx.index >= split]
+                out["xCAGR_A"] = (a.get("CAGR") or np.nan) - monthly_stats(sa, sa).get("CAGR", np.nan)
+                out["xCAGR_B"] = (b.get("CAGR") or np.nan) - monthly_stats(sb, sb).get("CAGR", np.nan)
+        selp = top & np.isfinite(x12)
+        out["12M beat S&P"] = (x12[selp] > 0).mean() if selp.any() else np.nan
+        out["P(+50%)"] = (r12[selp] >= 0.5).mean() if selp.any() else np.nan
+        out["P(-30%)"] = (r12[selp] <= -0.3).mean() if selp.any() else np.nan
+        out["12M excess mean"] = x12[selp].mean() if selp.any() else np.nan
+        return out
+
+    vectors: Dict[str, np.ndarray] = {"Current (20/15/15/10/15/10)": CURRENT_W, "Equal weights": np.ones(6)}
+    for i, k in enumerate(SUBS):
+        v = np.zeros(6)
+        v[i] = 1.0
+        vectors[f"Only {k}"] = v
+    vectors["Growth only (level+durability)"] = np.array([1, 1, 0, 0, 0, 0], float)
+    vectors["Quality only (profit+ROIC+balance)"] = np.array([0, 0, 1, 1, 0, 1], float)
+    vectors["Growth + earnings quality"] = np.array([1, 1, 0, 0, 1, 0], float)
+    vectors["Current without earnings quality"] = np.array([20, 15, 15, 10, 0, 10], float)
+    vectors["Current, growth doubled"] = np.array([40, 30, 15, 10, 15, 10], float)
+    vectors["Current, quality doubled"] = np.array([20, 15, 30, 20, 15, 20], float)
+    rng = np.random.default_rng(seed)
+    rnd = rng.dirichlet(np.ones(6), size=n_random)
+    rows = []
+    t0 = time.time()
+    for name, w in vectors.items():
+        st = evaluate(w)
+        st.update({"name": name, "kind": "structured"})
+        st.update({f"w_{k}": float(w[i] / w.sum()) for i, k in enumerate(SUBS)})
+        rows.append(st)
+    for i, w in enumerate(rnd):
+        st = evaluate(w)
+        st.update({"name": f"random {i + 1}", "kind": "random"})
+        st.update({f"w_{k}": float(w[j]) for j, k in enumerate(SUBS)})
+        rows.append(st)
+    df = pd.DataFrame(rows)
+    print(f"[sweep] {len(df)} vectors in {time.time() - t0:.0f}s")
+    # North Star: mean percentile rank (among all vectors) of CAGR (up), MaxDD (up = less negative), per-pick beat rate (up)
+    for c in ("CAGR", "MaxDD", "12M beat S&P", "Calmar"):
+        df[f"rk_{c}"] = df[c].rank(pct=True)
+    df["North Star"] = df[["rk_CAGR", "rk_MaxDD", "rk_12M beat S&P"]].mean(axis=1)
+    df = df.sort_values("North Star", ascending=False).reset_index(drop=True)
+
+    md = ["\n## B. Weights — is 20/15/15/10/15/10 the right vector?\n",
+          f"Portfolio evaluated: score top decile ∩ buy state (the email rule), monthly, equal weight, {len(spx)} months. "
+          f"{n_random} random Dirichlet weight vectors plus {len(vectors)} structured ones; estimate revisions are not in the backtest, "
+          "so the six available sub-scores are re-normalised. North Star = average percentile rank of CAGR, max drawdown and the "
+          f"per-pick 12-month beat rate. Walk-forward: half A = before {pd.Timestamp(split).date()}, half B = after.\n"]
+    cur = df[df["name"].str.startswith("Current (")].iloc[0]
+    rnd_df = df[df["kind"] == "random"]
+    md.append(f"**Current weights:** CAGR {_pct(cur['CAGR'])}, max DD {_pct(cur['MaxDD'])}, Sharpe {_num(cur['Sharpe'])}, per-pick beat {_pct0(cur['12M beat S&P'])}, "
+              f"P(+50%) {_pct0(cur['P(+50%)'])}, P(−30%) {_pct0(cur['P(-30%)'])}. Among the random vectors the current one sits at the "
+              f"{(rnd_df['CAGR'] < cur['CAGR']).mean() * 100:.0f}th percentile on CAGR, {(rnd_df['MaxDD'] < cur['MaxDD']).mean() * 100:.0f}th on drawdown "
+              f"(higher = shallower), {(rnd_df['12M beat S&P'] < cur['12M beat S&P']).mean() * 100:.0f}th on beat rate; North Star rank {int(df.index[df['name'] == cur['name']][0]) + 1} of {len(df)}.\n")
+    md.append(f"Range across all vectors: CAGR {_pct(df['CAGR'].min())} … {_pct(df['CAGR'].max())}; max DD {_pct(df['MaxDD'].min())} … {_pct(df['MaxDD'].max())}; "
+              f"beat rate {_pct0(df['12M beat S&P'].min())} … {_pct0(df['12M beat S&P'].max())}.\n")
+    cols = ["name", "CAGR", "MaxDD", "Sharpe", "12M beat S&P", "P(+50%)", "P(-30%)", "CAGR_A", "CAGR_B", "MaxDD_A", "MaxDD_B", "North Star"] + [f"w_{k}" for k in SUBS]
+    fmt = {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "12M beat S&P": "pct0", "P(+50%)": "pct0", "P(-30%)": "pct0", "CAGR_A": "pct", "CAGR_B": "pct",
+           "MaxDD_A": "pct", "MaxDD_B": "pct", "North Star": "num"}
+    fmt.update({f"w_{k}": "pct0" for k in SUBS})
+    md.append("\n**Structured vectors** (weights shown as shares of 100):\n")
+    md += md_table(df[df["kind"] == "structured"].to_dict("records"), cols, fmt)
+    md.append("\n**Top 10 by North Star (all vectors):**\n")
+    md += md_table(df.head(10).to_dict("records"), cols, fmt)
+    # walk-forward
+    bestA = df.loc[df["CAGR_A"].idxmax()]
+    bestB = df.loc[df["CAGR_B"].idxmax()]
+    md.append("\n**Walk-forward check** (optimise on one half, read the other):\n")
+    md += md_table([
+        {"Vector": f"Best CAGR on half A: {bestA['name']}", "CAGR half A": bestA["CAGR_A"], "CAGR half B": bestA["CAGR_B"], "MaxDD half A": bestA["MaxDD_A"], "MaxDD half B": bestA["MaxDD_B"]},
+        {"Vector": f"Best CAGR on half B: {bestB['name']}", "CAGR half A": bestB["CAGR_A"], "CAGR half B": bestB["CAGR_B"], "MaxDD half A": bestB["MaxDD_A"], "MaxDD half B": bestB["MaxDD_B"]},
+        {"Vector": "Current weights", "CAGR half A": cur["CAGR_A"], "CAGR half B": cur["CAGR_B"], "MaxDD half A": cur["MaxDD_A"], "MaxDD half B": cur["MaxDD_B"]},
+        {"Vector": "Equal weights", "CAGR half A": df[df['name'] == 'Equal weights'].iloc[0]["CAGR_A"], "CAGR half B": df[df['name'] == 'Equal weights'].iloc[0]["CAGR_B"],
+         "MaxDD half A": df[df['name'] == 'Equal weights'].iloc[0]["MaxDD_A"], "MaxDD half B": df[df['name'] == 'Equal weights'].iloc[0]["MaxDD_B"]},
+    ], ["Vector", "CAGR half A", "CAGR half B", "MaxDD half A", "MaxDD half B"], {"CAGR half A": "pct", "CAGR half B": "pct", "MaxDD half A": "pct", "MaxDD half B": "pct"})
+    # which weights matter: rank correlation of each weight with the outcomes across random vectors
+    md.append("\n**Which sub-scores move the outcome** (Spearman correlation of a sub-score's weight with the outcome, across the random vectors; "
+              "positive = more weight helps):\n")
+    imp = []
+    for k in SUBS:
+        imp.append({"Sub-score": k, "vs CAGR": rnd_df[f"w_{k}"].corr(rnd_df["CAGR"], method="spearman"),
+                    "vs MaxDD (shallower)": rnd_df[f"w_{k}"].corr(rnd_df["MaxDD"], method="spearman"),
+                    "vs beat rate": rnd_df[f"w_{k}"].corr(rnd_df["12M beat S&P"], method="spearman"),
+                    "vs P(−30%) (fewer)": -rnd_df[f"w_{k}"].corr(rnd_df["P(-30%)"], method="spearman")})
+    md += md_table(imp, ["Sub-score", "vs CAGR", "vs MaxDD (shallower)", "vs beat rate", "vs P(−30%) (fewer)"],
+                   {"vs CAGR": "num", "vs MaxDD (shallower)": "num", "vs beat rate": "num", "vs P(−30%) (fewer)": "num"})
+    return md, df
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# C. exclusions
+# ──────────────────────────────────────────────────────────────────────────────
+def _group(reason: Optional[str], sector: Optional[str], industry: Optional[str]) -> str:
+    r = reason if isinstance(reason, str) else ""
+    if r.startswith("sector:"):
+        return r.split(":", 1)[1]
+    if r.startswith("industry:"):
+        i = r.split(":", 1)[1].lower()
+        if "bank" in i:
+            return "Banks"
+        if "insur" in i:
+            return "Insurance"
+        if "reit" in i or "real estate" in i:
+            return "REITs / real estate"
+        if "airline" in i:
+            return "Airlines"
+        if "shipping" in i or "marine" in i:
+            return "Marine shipping"
+        if any(k in i for k in ("steel", "aluminum", "copper", "gold", "silver", "coal", "uranium", "metal", "mining")):
+            return "Metals & mining"
+        if "agri" in i:
+            return "Agricultural inputs"
+        if "tobacco" in i:
+            return "Tobacco"
+        if "chemical" in i:
+            return "Chemicals"
+        return f"Other excluded industry"
+    return r or "not excluded"
+
+
+def exclusions(p: pd.DataFrame) -> Tuple[List[str], pd.DataFrame]:
+    md = ["\n## C. Exclusions — what the banks, insurers, REITs, energy, utilities and commodity names would have done\n",
+          "Every name with fundamentals was scored a second time with the sector/industry exclusions switched off "
+          "(size and history gates kept). 'In top decile (no exclusions)' = the excluded names that would have ranked in the top decile.\n"]
+    nx_scored = p["status_nx"] == "scored"
+    top_nx = nx_scored & (p["score_pct_nx"] >= 90)
+    exc = p["excluded"].fillna("").astype(str)
+    is_exc = exc.str.startswith("sector:") | exc.str.startswith("industry:")
+    grp = [_group(r, s, i) for r, s, i in zip(p["excluded"], p["sector"], p["industry"])]
+    p = p.assign(_grp=grp)
+    rows = []
+    n_dates = p["date"].nunique()
+    for g, d in p[is_exc].groupby("_grp"):
+        st = pick_stats(d[top_nx.loc[d.index]])
+        st.update({"Group": g, "Names per month (excluded)": len(d) / n_dates,
+                   "Share of months-rows in top decile": top_nx.loc[d.index].mean()})
+        rows.append(st)
+    rows = sorted(rows, key=lambda r: -r.get("Names per month (excluded)", 0))
+    st = pick_stats(p[p["top10"]])
+    st.update({"Group": "Included names in the top decile (current rule)", "Names per month (excluded)": np.nan, "Share of months-rows in top decile": np.nan})
+    rows.append(st)
+    st = pick_stats(p[is_exc & top_nx])
+    st.update({"Group": "All excluded names that would rank top decile", "Names per month (excluded)": is_exc.sum() / n_dates, "Share of months-rows in top decile": top_nx[is_exc].mean()})
+    rows.append(st)
+    md += md_table(rows, ["Group", "Names per month (excluded)", "Share of months-rows in top decile", "n", "12M excess mean", "12M excess median", "12M beat S&P", "P(+50%)", "P(-30%)"],
+                   {"Names per month (excluded)": "num", "Share of months-rows in top decile": "pct0", "n": "int", "12M excess mean": "pct", "12M excess median": "pct",
+                    "12M beat S&P": "pct0", "P(+50%)": "pct0", "P(-30%)": "pct0"})
+    # portfolios with and without exclusions
+    spx = p.groupby("date")["spx_1M"].first().sort_index()
+    prow = []
+    for name, mask in {"Top decile ∩ buy state — exclusions ON (current)": p["top10"] & p["buy"],
+                       "Top decile ∩ buy state — exclusions OFF": top_nx & p["buy"],
+                       "Top decile, any state — exclusions ON": p["top10"],
+                       "Top decile, any state — exclusions OFF": top_nx}.items():
+        r, n = ew_returns(p, mask)
+        st = monthly_stats(r, spx)
+        st.update({"Portfolio": name, "Avg names": n.mean(), "Share excluded-group names": (is_exc & mask).sum() / max(mask.sum(), 1)})
+        prow.append(st)
+    md.append("\n**Portfolios:**\n")
+    md += md_table(prow, ["Portfolio", "CAGR", "MaxDD", "Sharpe", "Hit months", "Avg names", "Share excluded-group names"],
+                   {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Hit months": "pct0", "Avg names": "num", "Share excluded-group names": "pct0"})
+    return md, pd.DataFrame(rows + prow)
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# D. circuit breaker
+# ──────────────────────────────────────────────────────────────────────────────
+def breaker(p: pd.DataFrame, m: Mats, ev_series: Dict[str, pd.Series]) -> Tuple[List[str], pd.DataFrame]:
+    md = ["\n## D. Circuit breaker — Raul's Tape Circuit Breaker (TCB-lite) as exit and as regime filter\n",
+          "TCB-lite per stock: shock (≤ −8% / −3σ day in 15 sessions), drawdown ≤ −20% from the 250-day high, distribution "
+          "(≥4 heavy-volume down days in 20), trend break (close < SMA50, SMA50 falling, SMA20 < SMA50); L2 = three components or "
+          "shock+drawdown or ≤ −30%; L3 = L2 with trend break or stop-out; ratchets up, resets after 10 closes above SMA50 inside −15%. "
+          "BREAKING and Distribution v2 are not replicated.\n"]
+    spx = m.spx
+    rows = []
+    base = p["top10"] & p["buy"]
+    for name, mask in {"Top decile ∩ buy state (current)": base,
+                       "… and TCB < L2": base & (p["tcb"] < 2),
+                       "… and TCB < L3": base & (p["tcb"] < 3),
+                       "Top decile, not Caution/Exit (hold through Base)": p["top10"] & ~p["state"].isin(EXIT_STATES),
+                       "Top decile, TCB < L2 instead of the states": p["top10"] & (p["tcb"] < 2),
+                       "Top decile, TCB < L3 instead of the states": p["top10"] & (p["tcb"] < 3),
+                       "Top decile, not Caution/Exit and TCB < L2": p["top10"] & ~p["state"].isin(EXIT_STATES) & (p["tcb"] < 2)}.items():
+        r, n = ew_returns(p, mask)
+        st = monthly_stats(r, spx)
+        st.update({"Portfolio": name, "Avg names": n.mean()})
+        rows.append(st)
+    md.append("**Monthly re-selection with the breaker as an extra filter:**\n")
+    md += md_table(rows, ["Portfolio", "CAGR", "MaxDD", "Sharpe", "Calmar", "Hit months", "Avg names"],
+                   {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Calmar": "num", "Hit months": "pct0", "Avg names": "num"})
+    md.append("\n(The position-level comparison — exit on Caution/Exit vs TCB L2 vs TCB L3 vs both — is in table A2 above.)\n")
+    # market regime
+    reg_rows = []
+    regimes = {"none": pd.Series(False, index=spx.index),
+               "S&P TCB ≥ L2 → cash": (m.spx_tcb >= 2).reindex(spx.index).fillna(False),
+               "S&P TCB ≥ L3 → cash": (m.spx_tcb >= 3).reindex(spx.index).fillna(False),
+               "S&P below 200-DMA → cash": (~m.spx_above200).reindex(spx.index).fillna(False)}
+    bases = {"Top decile ∩ buy state": ew_returns(p, base)[0].reindex(spx.index).fillna(0.0), "S&P 500": spx}
+    key = next((k for k in ev_series if k.startswith("Score top decile | Any new buy state | Caution or Exit")), None)
+    if key:
+        bases["Event-driven: new buy state → Caution/Exit"] = ev_series[key]
+    for bname, r in bases.items():
+        for rname, cash in regimes.items():
+            rr = r.where(~cash, 0.0)
+            st = monthly_stats(rr, spx)
+            st.update({"Portfolio": bname, "Regime rule": rname, "Months in cash": int(cash.sum())})
+            reg_rows.append(st)
+    md.append("\n**Market-level breaker (whole portfolio to cash while the index breaker is on):**\n")
+    md += md_table(reg_rows, ["Portfolio", "Regime rule", "CAGR", "MaxDD", "Sharpe", "Hit months", "Months in cash"],
+                   {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Hit months": "pct0", "Months in cash": "int"})
+    # how do our states and TCB levels overlap?
+    ct = pd.crosstab(p["state"], p["tcb"], normalize="index")
+    md.append("\n**Where the two systems agree** (share of month-rows in each of our states by TCB level):\n")
+    ct_rows = [{"State": s, **{f"L{int(c)}": ct.loc[s, c] for c in ct.columns}} for s in gs.STATE_ORDER if s in ct.index]
+    md += md_table(ct_rows, ["State"] + [f"L{int(c)}" for c in ct.columns], {f"L{int(c)}": "pct0" for c in ct.columns})
+    return md, pd.DataFrame(rows + reg_rows)
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# E. coverage by year
+# ──────────────────────────────────────────────────────────────────────────────
+def coverage(p: pd.DataFrame) -> Tuple[List[str], pd.DataFrame]:
+    y = p.groupby(p["date"].dt.year)
+    df = pd.DataFrame({"Tickers with prices": y["ticker"].nunique(),
+                       "With fundamentals (any status)": y.apply(lambda d: d.loc[d["status"] != "no fundamentals", "ticker"].nunique()),
+                       "Scored": y.apply(lambda d: d.loc[d["scored"], "ticker"].nunique()),
+                       "Avg scored per month-end": y.apply(lambda d: d[d["scored"]].groupby("date").size().mean()),
+                       "Avg top decile ∩ buy per month-end": y.apply(lambda d: d[d["top10"] & d["buy"]].groupby("date").size().mean())})
+    md = ["\n## E. Coverage by year\n"]
+    rows = [{"Year": int(i), **r} for i, r in df.iterrows()]
+    md += md_table(rows, ["Year", "Tickers with prices", "With fundamentals (any status)", "Scored", "Avg scored per month-end", "Avg top decile ∩ buy per month-end"],
+                   {"Tickers with prices": "int", "With fundamentals (any status)": "int", "Scored": "int", "Avg scored per month-end": "num", "Avg top decile ∩ buy per month-end": "num"})
+    return md, df
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--panel", default=str(ROOT / "backtest" / "cache" / "panel.parquet"))
+    ap.add_argument("--results-dir", default=str(ROOT / "backtest" / "results"))
+    ap.add_argument("--n-sweep", type=int, default=300)
+    ap.add_argument("--seed", type=int, default=7)
+    args = ap.parse_args()
+    out = Path(args.results_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    p = load_panel(Path(args.panel))
+    dates = sorted(p["date"].unique())
+    print(f"[panel] {len(p)} rows, {p['ticker'].nunique()} tickers, {len(dates)} month-ends {pd.Timestamp(dates[0]).date()} → {pd.Timestamp(dates[-1]).date()}")
+    md = [f"# Panel analysis — actions, weights, exclusions, circuit breaker\n",
+          f"Panel: {p['ticker'].nunique()} tickers × {len(dates)} month-ends ({pd.Timestamp(dates[0]).date()} → {pd.Timestamp(dates[-1]).date()}); "
+          f"{int(p['scored'].sum())} scored month-rows. Same caveats as summary.md: today's universe (survivorship), no costs, US fundamentals only, monthly granularity.\n"]
+    m = Mats(p)
+    a_md, a_df = event_study(p)
+    md += a_md
+    a_df.to_csv(out / "actions_events.csv", index=False)
+    a2_md, a2_df, ev_series = event_portfolios(p, m)
+    md += a2_md
+    a2_df.to_csv(out / "actions_portfolios.csv", index=False)
+    print(f"[actions] done {time.time() - t0:.0f}s")
+    b_md, b_df = weight_sweep(p, args.n_sweep, args.seed)
+    md += b_md
+    if len(b_df):
+        b_df.to_csv(out / "weight_sweep.csv", index=False)
+    print(f"[weights] done {time.time() - t0:.0f}s")
+    c_md, c_df = exclusions(p)
+    md += c_md
+    c_df.to_csv(out / "exclusions.csv", index=False)
+    d_md, d_df = breaker(p, m, ev_series)
+    md += d_md
+    d_df.to_csv(out / "circuit_breaker.csv", index=False)
+    e_md, e_df = coverage(p)
+    md += e_md
+    e_df.to_csv(out / "coverage_by_year.csv")
+    pd.DataFrame(ev_series).to_csv(out / "event_monthly_returns.csv")
+    (out / "analysis.md").write_text("\n".join(md), encoding="utf-8")
+    print(f"[done] analysis.md written in {time.time() - t0:.0f}s")
+
+
+if __name__ == "__main__":
+    main()

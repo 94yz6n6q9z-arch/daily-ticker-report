@@ -62,7 +62,7 @@ for p in (PRICE_DIR, FMP_DIR, RESULTS):
 BENCH = {"^GSPC": "S&P 500", "ACWI": "MSCI ACWI (ETF)"}
 HORIZONS = {"1M": 21, "3M": 63, "6M": 126, "12M": 252}
 FMP_BASE = "https://financialmodelingprep.com/stable"
-FMP_LIMIT = 80          # quarters per statement endpoint (20 years)
+FMP_LIMIT = 80          # quarters per statement endpoint (20 years); --fmp-limit overrides
 
 # Known compounders for the named-list check (ticker as in the universe, "obvious from" year)
 KNOWN_COMPOUNDERS = [
@@ -216,8 +216,9 @@ class FMP:
 def fetch_fundamentals(symbols: List[str], api_key: str, skip_download: bool = False) -> Dict[str, Dict[str, Any]]:
     out: Dict[str, Dict[str, Any]] = {}
     todo = []
+    suffix = "" if FMP_LIMIT == 80 else f"_L{FMP_LIMIT}"
     for s in symbols:
-        p = FMP_DIR / f"{s}.json"
+        p = FMP_DIR / f"{s}{suffix}.json"
         if p.exists():
             try:
                 out[s] = json.loads(p.read_text())
@@ -237,7 +238,7 @@ def fetch_fundamentals(symbols: List[str], api_key: str, skip_download: bool = F
         rec["balance"] = fmp.get("/balance-sheet-statement", {"symbol": s, "period": "quarter", "limit": FMP_LIMIT})
         rec["cashflow"] = fmp.get("/cash-flow-statement", {"symbol": s, "period": "quarter", "limit": FMP_LIMIT})
         rec["earnings"] = fmp.get("/earnings", {"symbol": s, "limit": FMP_LIMIT})
-        (FMP_DIR / f"{s}.json").write_text(json.dumps(rec))
+        (FMP_DIR / f"{s}{suffix}.json").write_text(json.dumps(rec))
         out[s] = rec
         if (i + 1) % 50 == 0:
             n_ok = sum(1 for r in out.values() if isinstance(r.get("income"), list) and r["income"])
@@ -357,6 +358,11 @@ def run(args) -> None:
             slim = tf[SLIM].copy()
             slim["state"] = st
             slim["extended"] = ext
+            try:
+                slim["tcb"] = gs.tcb_levels(d).reindex(slim.index).ffill().fillna(0).astype("int8")
+            except Exception as ex:
+                print(f"[tcb] {t}: {ex}")
+                slim["tcb"] = 0
             tech[t] = slim
         except Exception as ex:
             print(f"[tech] {t}: {ex}")
@@ -378,6 +384,15 @@ def run(args) -> None:
     calendar = closes.index
     closes_ff = closes.ffill()
     spx_al = spx.reindex(calendar).ffill()
+    # market regime: TCB-lite on the index itself and the plain 200-DMA test
+    spx_tcb = pd.Series(0, index=calendar, dtype="int8")
+    spx_above200 = pd.Series(True, index=calendar)
+    try:
+        spx_df = pd.read_parquet(_price_path("^GSPC"))
+        spx_tcb = gs.tcb_levels(spx_df).reindex(calendar).ffill().fillna(0).astype("int8")
+        spx_above200 = (spx_df["Close"] > spx_df["Close"].rolling(200).mean()).reindex(calendar).ffill().fillna(True)
+    except Exception as ex:
+        print(f"[regime] S&P regime series failed: {ex}")
     # winsorise forward returns (a +300% year is kept as +300%; beyond that it is a data problem)
     fwd = {h: (closes_ff.shift(-n) / closes_ff - 1.0).clip(-0.95, 3.0) for h, n in HORIZONS.items()}
     fwd_spx = {h: spx_al.shift(-n) / spx_al - 1.0 for h, n in HORIZONS.items()}
@@ -405,7 +420,16 @@ def run(args) -> None:
             f["excluded"] = gs.exclusion_reason(f["sector"], f["industry"], f)
             f["current_gates"] = current_gates(qs, asof)
             feats.append(f)
-        scored = gs.score_universe(pd.DataFrame(feats).set_index("ticker")) if feats else pd.DataFrame()
+        feat_df = pd.DataFrame(feats).set_index("ticker") if feats else pd.DataFrame()
+        scored = gs.score_universe(feat_df) if len(feat_df) else pd.DataFrame()
+        # the same names scored with the sector/industry exclusions switched off (size/history gates kept)
+        if len(feat_df):
+            fx = feat_df.copy()
+            fx["excluded"] = [None if (isinstance(e, str) and (e.startswith("sector:") or e.startswith("industry:"))) else e
+                              for e in fx["excluded"]]
+            scored_nx = gs.score_universe(fx)
+        else:
+            scored_nx = pd.DataFrame()
         # technical states at d
         for t in prices:
             tf = tech.get(t)
@@ -419,7 +443,9 @@ def run(args) -> None:
                 continue
             rec = {"date": d, "ticker": t, "state": row["state"], "extended": bool(row["extended"]),
                    "mom12_1": row["mom12_1"], "rs63": row["rs63"], "dd252": row["dd252"],
-                   "close": row["close"]}
+                   "close": row["close"], "tcb": int(row.get("tcb", 0)),
+                   "spx_tcb": int(spx_tcb.get(d, 0)), "spx_above200": bool(spx_above200.get(d, True)),
+                   "sector": ysector_map.get(t) or sector_map.get(t), "industry": industry_map.get(t)}
             for h in HORIZONS:
                 rec[f"fwd_{h}"] = fwd[h].at[d, t] if t in fwd[h].columns else np.nan
                 rec[f"spx_{h}"] = fwd_spx[h].get(d, np.nan)
@@ -427,11 +453,20 @@ def run(args) -> None:
                 s = scored.loc[t]
                 rec.update({"score": s["compounder_score"], "score_pct": s["score_pct"], "status": s["status"],
                             "coverage": s["coverage"], "current_gates": bool(s.get("current_gates", False)),
+                            "excluded": s.get("excluded") if isinstance(s.get("excluded"), str) else None,
                             "growth_level": s["growth_level"], "earnings_quality": s["earnings_quality"],
                             "profitability": s["profitability"], "growth_durability": s["growth_durability"],
+                            "returns_on_capital": s.get("returns_on_capital", np.nan),
+                            "balance_sheet": s.get("balance_sheet", np.nan),
                             "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "accel": s.get("accel", np.nan),
                             "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan),
-                            "n_rev_quarters": s.get("n_rev_quarters", np.nan)})
+                            "n_rev_quarters": s.get("n_rev_quarters", np.nan),
+                            "gm_ttm": s.get("gm_ttm", np.nan), "roic": s.get("roic", np.nan),
+                            "ttm_revenue": s.get("ttm_revenue", np.nan)})
+                if len(scored_nx) and t in scored_nx.index:
+                    sx = scored_nx.loc[t]
+                    rec.update({"score_nx": sx["compounder_score"], "score_pct_nx": sx["score_pct"], "status_nx": sx["status"],
+                                "coverage_nx": sx["coverage"]})
             else:
                 rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "coverage": np.nan,
                             "current_gates": False})
@@ -894,7 +929,12 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, default=0, help="limit universe size for smoke tests")
     ap.add_argument("--us-only", action="store_true")
     ap.add_argument("--skip-download", action="store_true", help="use caches only")
+    ap.add_argument("--results-dir", default=str(RESULTS), help="where summary.md / CSVs / PNGs go")
+    ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     args = ap.parse_args()
+    RESULTS = Path(args.results_dir)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    FMP_LIMIT = int(args.fmp_limit)
     try:
         run(args)
     except Exception:
