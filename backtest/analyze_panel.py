@@ -393,6 +393,11 @@ def weight_sweep(p: pd.DataFrame, n_random: int, seed: int) -> Tuple[List[str], 
     vectors["Current without earnings quality"] = np.array([20, 15, 15, 10, 0, 10], float)
     vectors["Current, growth doubled"] = np.array([40, 30, 15, 10, 15, 10], float)
     vectors["Current, quality doubled"] = np.array([20, 15, 30, 20, 15, 20], float)
+    # candidates proposed on 31 Dec 2026 (level / durability / profitability / ROIC / earnings quality / balance sheet)
+    vectors["Proposed 30/30/10/0/20/10"] = np.array([30, 30, 10, 0, 20, 10], float)
+    vectors["Proposed-lite 25/25/15/5/20/10"] = np.array([25, 25, 15, 5, 20, 10], float)
+    vectors["Durability-heavy 20/40/10/0/20/10"] = np.array([20, 40, 10, 0, 20, 10], float)
+    vectors["Proposed, ROIC kept 30/25/10/5/20/10"] = np.array([30, 25, 10, 5, 20, 10], float)
     rng = np.random.default_rng(seed)
     rnd = rng.dirichlet(np.ones(6), size=n_random)
     rows = []
