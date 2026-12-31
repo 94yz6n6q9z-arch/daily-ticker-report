@@ -51,6 +51,11 @@ on:
         required: false
         default: '300'
         type: string
+      analyze_args:
+        description: 'Extra CLI args for backtest/analyze_panel.py (e.g. --focus 50/50/0/0/0/0,22/35/24/6/7/6)'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   backtest:
@@ -99,7 +104,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "${{ inputs.results_dir }}"
-          python backtest/analyze_panel.py --results-dir "${{ inputs.results_dir }}" --n-sweep ${{ inputs.n_sweep }} 2>&1 | tee "${{ inputs.results_dir }}/analysis.log"
+          python backtest/analyze_panel.py --results-dir "${{ inputs.results_dir }}" --n-sweep ${{ inputs.n_sweep }} ${{ inputs.analyze_args }} 2>&1 | tee "${{ inputs.results_dir }}/analysis.log"
 
       - name: Upload results artifact
         if: always()

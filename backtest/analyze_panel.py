@@ -230,7 +230,7 @@ EXIT_RULES = {
 
 
 def event_sim(m: Mats, entry: pd.DataFrame, exit_rule, regime_cash: Optional[pd.Series] = None,
-              max_hold_months: Optional[int] = None, ret: str = "raw") -> Tuple[pd.Series, pd.DataFrame]:
+              max_hold_months: Optional[int] = None, ret: str = "raw", positions_out: Optional[list] = None) -> Tuple[pd.Series, pd.DataFrame]:
     """Enter on the entry flag, hold until the exit rule fires (checked at each month-end), equal weight across
     open positions, monthly.  ret='ndxsw' uses the returns with the NDX storm-warning exposure applied day by day
     inside each month (the market-level circuit breaker).  Returns the monthly return series and the trade log."""
@@ -260,6 +260,8 @@ def event_sim(m: Mats, entry: pd.DataFrame, exit_rule, regime_cash: Optional[pd.
         for j in np.flatnonzero(ent[i]):
             if j not in open_pos and np.isfinite(fwd[i, j]):
                 open_pos[j] = i
+        if positions_out is not None:
+            positions_out.append((m.dates[i], [m.tickers[j] for j in open_pos.keys()]))
         # month return
         if open_pos and not (regime_cash is not None and bool(regime_cash.iat[i])):
             vals = np.array([fwd[i, j] for j in open_pos.keys()])
@@ -833,6 +835,148 @@ def coverage(p: pd.DataFrame) -> Tuple[List[str], pd.DataFrame]:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
+# Breakdown of one weight vector in the recommended structure
+# ──────────────────────────────────────────────────────────────────────────────
+def _dd_episodes(r: pd.Series, floor: float = -0.10) -> List[Dict]:
+    eq = (1 + r.fillna(0.0)).cumprod()
+    peak = eq.cummax()
+    dd = eq / peak - 1
+    out, in_dd, start = [], False, None
+    for d, v in dd.items():
+        if not in_dd and v < 0:
+            in_dd, start = True, d
+        if in_dd and v >= 0:
+            seg = dd.loc[start:d]
+            if seg.min() <= floor:
+                out.append({"Peak (month before)": (start - pd.offsets.MonthEnd(1)).strftime("%Y-%m"), "Trough": seg.idxmin().strftime("%Y-%m"),
+                            "Depth": seg.min(), "Recovered": d.strftime("%Y-%m"),
+                            "Months under water": len(seg)})
+            in_dd = False
+    if in_dd:
+        seg = dd.loc[start:]
+        if seg.min() <= floor:
+            out.append({"Peak (month before)": (start - pd.offsets.MonthEnd(1)).strftime("%Y-%m"), "Trough": seg.idxmin().strftime("%Y-%m"), "Depth": seg.min(),
+                        "Recovered": "not yet", "Months under water": len(seg)})
+    return out
+
+
+def breakdown(p: pd.DataFrame, m: Mats, weights: np.ndarray, label: str, out: Path) -> List[str]:
+    """Everything about one weight vector in the recommended structure (event-driven, Caution/Exit, storm breaker)."""
+    sc = p[p["scored"]].copy()
+    S = sc[SUBS].values.astype(float)
+    A = np.isfinite(S)
+    S0 = np.where(A, S, 0.0)
+    date_codes, date_uniques = pd.factorize(sc["date"], sort=True)
+    w = np.asarray(weights, float)
+    den = A @ w
+    comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
+    sc["pct_w"] = pd.Series(comp, index=sc.index).groupby(date_codes).rank(pct=True).values * 100.0
+    top = sc["pct_w"] >= 90
+    new_buy = sc["buy"] & sc["prev_known"] & ~sc["prev_buy"]
+    spx = p.groupby("date")["spx_1M"].first().sort_index()
+    flag = m.flag(p, pd.Series(False, index=p.index).where(~p.index.isin(sc.index[top & new_buy]), True))
+    pos_log: list = []
+    r_reg, tr_reg = event_sim(m, flag, EXIT_RULES["Caution or Exit (current)"], ret="ndxsw", positions_out=pos_log)
+    r_raw, tr_raw = event_sim(m, flag, EXIT_RULES["Caution or Exit (current)"], ret="raw")
+    r_reg = r_reg.reindex(spx.index).fillna(0.0)
+    r_raw = r_raw.reindex(spx.index).fillna(0.0)
+    cur_flag = None
+    wt = "/".join(f"{v / w.sum() * 100:.0f}" for v in w)
+    md = [f"\n## Breakdown — weights {wt} ({label}), event-driven + storm-warning breaker\n"]
+    st = monthly_stats(r_reg, spx)
+    st0 = monthly_stats(r_raw, spx)
+    sts = monthly_stats(spx, spx)
+    md.append(f"CAGR {_pct(st['CAGR'])}, max drawdown {_pct(st['MaxDD'])}, Sharpe {_num(st['Sharpe'])}, Calmar {_num(st['Calmar'])}, {_pct0(st['Hit months'])} of months positive, "
+              f"{_pct0(st['Beat S&P months'])} of months ahead of the S&P; without the breaker {_pct(st0['CAGR'])} / {_pct(st0['MaxDD'])}; S&P {_pct(sts['CAGR'])} / {_pct(sts['MaxDD'])}. "
+              f"{len(spx)} months.\n")
+    # calendar years
+    lab = (spx.index.to_period("M") + 1).year
+    yr = pd.DataFrame({"Strategy": r_reg, "Without breaker": r_raw, "S&P 500": spx}).groupby(lab).apply(lambda d: (1 + d).prod() - 1)
+    yr["Months out (breaker)"] = (m.expo.reindex(spx.index) <= 0).groupby(lab).sum() if m.has_reg else 0
+    yr["Months at half"] = ((m.expo.reindex(spx.index) > 0) & (m.expo.reindex(spx.index) < 1)).groupby(lab).sum() if m.has_reg else 0
+    ntr = pd.Series([pd.Timestamp(x).year for x in tr_reg["entry"]]).value_counts() if len(tr_reg) else pd.Series(dtype=int)
+    yr["Entries"] = [int(ntr.get(y, 0)) for y in yr.index]
+    md.append("**Calendar years:**\n")
+    md += md_table([{"Year": int(y), "Strategy": r["Strategy"], "Without breaker": r["Without breaker"], "S&P 500": r["S&P 500"], "Months out (breaker)": int(r["Months out (breaker)"]),
+                     "Months at half": int(r["Months at half"]), "Entries": int(r["Entries"])} for y, r in yr.iterrows()],
+                   ["Year", "Strategy", "Without breaker", "S&P 500", "Months out (breaker)", "Months at half", "Entries"],
+                   {"Strategy": "pct", "Without breaker": "pct", "S&P 500": "pct", "Months out (breaker)": "int", "Months at half": "int", "Entries": "int"})
+    # drawdowns
+    md.append("\n**Drawdowns deeper than 10% (strategy with breaker):**\n")
+    md += md_table(_dd_episodes(r_reg), ["Peak (month before)", "Trough", "Depth", "Recovered", "Months under water"], {"Depth": "pct", "Months under water": "int"})
+    md.append("\n**Drawdowns deeper than 10% without the breaker (same picks):**\n")
+    md += md_table(_dd_episodes(r_raw), ["Peak (month before)", "Trough", "Depth", "Recovered", "Months under water"], {"Depth": "pct", "Months under water": "int"})
+    # breaker periods
+    if m.has_reg:
+        ex = m.expo.reindex(spx.index)
+        offm = (ex < 1)
+        periods, start = [], None
+        for d, v in offm.items():
+            if v and start is None:
+                start = d
+            if (not v) and start is not None:
+                seg = spx.loc[start:d].iloc[:-1]
+                raw_seg = r_raw.loc[start:d].iloc[:-1]
+                periods.append({"From (month-end)": start.strftime("%Y-%m"), "To": (d - pd.offsets.MonthEnd(1)).strftime("%Y-%m"), "Months": len(seg),
+                                "Exposure": f"{ex.loc[start:d].iloc[:-1].mean() * 100:.0f}%", "S&P over the period": (1 + seg).prod() - 1,
+                                "Picks unprotected would have done": (1 + raw_seg).prod() - 1})
+                start = None
+        if start is not None:
+            seg = spx.loc[start:]
+            periods.append({"From (month-end)": start.strftime("%Y-%m"), "To": "open", "Months": len(seg), "Exposure": f"{ex.loc[start:].mean() * 100:.0f}%",
+                            "S&P over the period": (1 + seg).prod() - 1, "Picks unprotected would have done": (1 + r_raw.loc[start:]).prod() - 1})
+        md.append("\n**Breaker periods (exposure below 100% at a month-end; the storm-warning strategy was in cash, short or at the 0.5× ladder step):**\n")
+        md += md_table(periods, ["From (month-end)", "To", "Months", "Exposure", "S&P over the period", "Picks unprotected would have done"],
+                       {"Months": "int", "S&P over the period": "pct", "Picks unprotected would have done": "pct"})
+    # trades
+    ts = trade_stats(tr_reg)
+    md.append(f"\n**Trades:** {ts['Trades']} round trips, win rate {_pct0(ts['Win rate'])}, {_pct0(ts['Beat S&P'])} beat the S&P over their holding period, "
+              f"average {_pct(ts['Avg trade'])}, median {_pct(ts['Median trade'])}, {_pct0(ts['P(trade +50%)'])} gained 50%+, {_pct0(ts['P(trade -30%)'])} lost 30%+, "
+              f"average holding {_num(ts['Avg months held'], 1)} months.\n")
+    t = tr_reg.copy()
+    t["entry"] = pd.to_datetime(t["entry"]).dt.strftime("%Y-%m")
+    t["exit"] = pd.to_datetime(t["exit"]).dt.strftime("%Y-%m").fillna("open")
+    md.append("\n**Best 15 trades:**\n")
+    md += md_table(t.sort_values("ret", ascending=False).head(15).rename(columns={"ticker": "Ticker", "entry": "Entry", "exit": "Exit", "months": "Months", "ret": "Return", "spx_ret": "S&P same period"}).to_dict("records"),
+                   ["Ticker", "Entry", "Exit", "Months", "Return", "S&P same period"], {"Months": "int", "Return": "pct", "S&P same period": "pct"})
+    md.append("\n**Worst 15 trades:**\n")
+    md += md_table(t.sort_values("ret").head(15).rename(columns={"ticker": "Ticker", "entry": "Entry", "exit": "Exit", "months": "Months", "ret": "Return", "spx_ret": "S&P same period"}).to_dict("records"),
+                   ["Ticker", "Entry", "Exit", "Months", "Return", "S&P same period"], {"Months": "int", "Return": "pct", "S&P same period": "pct"})
+    # distribution of trade returns
+    bins = [-1, -0.3, -0.1, 0, 0.1, 0.3, 0.5, 1.0, 100]
+    labels = ["< −30%", "−30…−10%", "−10…0%", "0…10%", "10…30%", "30…50%", "50…100%", "> 100%"]
+    dist = pd.cut(tr_reg["ret"], bins=bins, labels=labels).value_counts().reindex(labels)
+    contrib = tr_reg.groupby(pd.cut(tr_reg["ret"], bins=bins, labels=labels), observed=False)["ret"].sum()
+    md.append("\n**Where the return comes from (trade return buckets; contribution = sum of trade returns in the bucket, equal-weight basis):**\n")
+    md += md_table([{"Bucket": k, "Trades": int(dist[k]), "Share of trades": dist[k] / len(tr_reg), "Sum of returns": contrib.get(k, 0.0)} for k in labels],
+                   ["Bucket", "Trades", "Share of trades", "Sum of returns"], {"Trades": "int", "Share of trades": "pct0", "Sum of returns": "pct"})
+    # holdings
+    held = tr_reg.groupby("ticker").agg(trades=("ret", "size"), months=("months", "sum"), avg_ret=("ret", "mean"), total=("ret", "sum")).sort_values("months", ascending=False)
+    md.append("\n**Names held most (months in the portfolio, all trades):**\n")
+    md += md_table([{"Ticker": k, "Trades": int(r["trades"]), "Months held": int(r["months"]), "Avg trade": r["avg_ret"], "Sum of trade returns": r["total"]} for k, r in held.head(25).iterrows()],
+                   ["Ticker", "Trades", "Months held", "Avg trade", "Sum of trade returns"], {"Trades": "int", "Months held": "int", "Avg trade": "pct", "Sum of trade returns": "pct"})
+    if pos_log:
+        last_d, last_pos = pos_log[-1]
+        openp = tr_reg[tr_reg["exit"].isna()].set_index("ticker")
+        md.append(f"\n**Open positions at the last month-end ({pd.Timestamp(last_d).date()}), {len(last_pos)} names:** " +
+                  ", ".join(f"{tk} (since {pd.Timestamp(openp.loc[tk, 'entry']).strftime('%Y-%m') if tk in openp.index else '?'}, {_pct(openp.loc[tk, 'ret']) if tk in openp.index else ''})" for tk in sorted(last_pos)) + "\n")
+        # names most often in the portfolio by year (one line per year)
+        rows_y = []
+        for d, names in pos_log:
+            for n in names:
+                rows_y.append((pd.Timestamp(d).year, n))
+        py = pd.DataFrame(rows_y, columns=["year", "ticker"])
+        topy = py.groupby("year")["ticker"].agg(lambda s: ", ".join(s.value_counts().head(8).index))
+        md.append("\n**Most-held names by year:**\n")
+        md += md_table([{"Year": int(y), "Names (most months first)": v} for y, v in topy.items()], ["Year", "Names (most months first)"], {})
+    tag = label.replace(" ", "_").replace("/", "-")
+    tr_reg.to_csv(out / f"breakdown_{tag}_trades.csv", index=False)
+    pd.DataFrame({"strategy": r_reg, "without_breaker": r_raw, "spx": spx}).to_csv(out / f"breakdown_{tag}_monthly.csv")
+    (out / f"breakdown_{tag}.md").write_text("\n".join(md), encoding="utf-8")
+    return md
+
+
+# ──────────────────────────────────────────────────────────────────────────────
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--panel", default=str(ROOT / "backtest" / "cache" / "panel.parquet"))
@@ -840,6 +984,7 @@ def main() -> None:
     ap.add_argument("--n-sweep", type=int, default=300)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--dd-cap", type=float, default=-0.30, help="max drawdown allowed in the weight rule (Raul: -0.30)")
+    ap.add_argument("--focus", default="", help="comma-separated weight vectors to break down, e.g. 50/50/0/0/0/0,22/35/24/6/7/6")
     args = ap.parse_args()
     out = Path(args.results_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -877,6 +1022,15 @@ def main() -> None:
     md += e_md
     e_df.to_csv(out / "coverage_by_year.csv")
     pd.DataFrame(ev_series).to_csv(out / "event_monthly_returns.csv")
+    for spec in [x.strip() for x in args.focus.split(",") if x.strip()]:
+        try:
+            wv = np.array([float(x) for x in spec.split("/")], dtype=float)
+            if len(wv) != 6:
+                raise ValueError("six weights expected")
+            md += breakdown(p, m, wv, spec, out)
+            print(f"[breakdown] {spec} done {time.time() - t0:.0f}s")
+        except Exception as ex:
+            print(f"[breakdown] {spec} failed: {ex}")
     (out / "analysis.md").write_text("\n".join(md), encoding="utf-8")
     print(f"[done] analysis.md written in {time.time() - t0:.0f}s")
 
