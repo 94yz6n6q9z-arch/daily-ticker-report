@@ -1,0 +1,4 @@
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 625
+    ('' if np.isnan(r.get('Avg names', np.nan)) else f'{r.get('Avg names'):.0f}')
+                                                               ^^^
+SyntaxError: f-string: f-string: unmatched '('
