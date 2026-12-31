@@ -363,12 +363,23 @@ def run(args) -> None:
     print(f"[tech] frames for {len(tech)} tickers in {time.time() - t0:.0f}s")
 
     # wide close matrix on a union calendar (for forward returns and peaks)
-    closes = pd.DataFrame({t: d["Close"] for t, d in prices.items()}).sort_index()
+    closes = pd.DataFrame({t: d["Close"].astype("float64") for t, d in prices.items()}).sort_index()
     closes = closes[closes.index >= pd.Timestamp(f"{args.start_year - 2}-01-01")]
+    # data-glitch filter: a daily move beyond +150% / -70% is a bad print or a corporate-action
+    # artefact in the adjusted series, not a return — drop the ticker from all return analyses
+    dr = closes.pct_change()
+    glitch = [t for t in closes.columns if ((dr[t] > 1.5) | (dr[t] < -0.7)).any()]
+    if glitch:
+        print(f"[prices] dropping {len(glitch)} tickers with price glitches: {glitch[:15]}{' …' if len(glitch) > 15 else ''}")
+        closes = closes.drop(columns=glitch)
+        for t in glitch:
+            prices.pop(t, None)
+            tech.pop(t, None)
     calendar = closes.index
     closes_ff = closes.ffill()
     spx_al = spx.reindex(calendar).ffill()
-    fwd = {h: closes_ff.shift(-n) / closes_ff - 1.0 for h, n in HORIZONS.items()}
+    # winsorise forward returns (a +300% year is kept as +300%; beyond that it is a data problem)
+    fwd = {h: (closes_ff.shift(-n) / closes_ff - 1.0).clip(-0.95, 3.0) for h, n in HORIZONS.items()}
     fwd_spx = {h: spx_al.shift(-n) / spx_al - 1.0 for h, n in HORIZONS.items()}
     last_full = (pd.Timestamp.today().normalize() - pd.offsets.MonthEnd(1)).date()
     dates = month_ends(dt.date(args.start_year, 12, 1), last_full, calendar)
@@ -417,7 +428,10 @@ def run(args) -> None:
                 rec.update({"score": s["compounder_score"], "score_pct": s["score_pct"], "status": s["status"],
                             "coverage": s["coverage"], "current_gates": bool(s.get("current_gates", False)),
                             "growth_level": s["growth_level"], "earnings_quality": s["earnings_quality"],
-                            "profitability": s["profitability"], "growth_durability": s["growth_durability"]})
+                            "profitability": s["profitability"], "growth_durability": s["growth_durability"],
+                            "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "accel": s.get("accel", np.nan),
+                            "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan),
+                            "n_rev_quarters": s.get("n_rev_quarters", np.nan)})
             else:
                 rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "coverage": np.nan,
                             "current_gates": False})
@@ -426,6 +440,15 @@ def run(args) -> None:
             print(f"[sim] {di + 1}/{len(dates)} dates | scored names at {asof}: {int((scored['status'] == 'scored').sum()) if len(scored) else 0} | {time.time() - t0:.0f}s")
     panel = pd.DataFrame(panel_rows)
     panel["date"] = pd.to_datetime(panel["date"])
+    for c in ("g_q", "g_ttm", "accel", "sue4", "latest_surprise", "n_rev_quarters"):
+        if c not in panel.columns:
+            panel[c] = np.nan
+    # "Inflection" = growth is turning sharply up and the tape confirms: buy state AND
+    # (latest-quarter revenue growth >= 40%, or growth accelerating >= 15pp, or latest EPS surprise >= 10%),
+    # not excluded by industry, at least 4 quarters of data — regardless of coverage / score rank.
+    panel["inflection"] = panel["state"].isin(gs.BUY_STATES) & (panel["status"] != "excluded") & \
+        (panel["n_rev_quarters"].fillna(0) >= 4) & \
+        ((panel["g_q"] >= 0.40) | (panel["accel"] >= 0.15) | (panel["latest_surprise"] >= 0.10))
     # within-date demeaned forward returns (neutralises survivorship/time effects in relative comparisons)
     for h in HORIZONS:
         panel[f"dm_all_{h}"] = panel[f"fwd_{h}"] - panel.groupby("date")[f"fwd_{h}"].transform("mean")
@@ -507,6 +530,8 @@ def decile_analysis(panel: pd.DataFrame) -> List[str]:
         "Score top quintile ∩ buy state": panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80) & buy],
         "Score top decile ∩ buy state": panel[(panel["status"] == "scored") & (panel["score_pct"] >= 90) & buy],
         "Current gates proxy": panel[panel["current_gates"].fillna(False).astype(bool)],
+        "Inflection (buy state + accelerating growth)": panel[panel["inflection"]],
+        "Score top quintile ∩ buy state OR Inflection": panel[((panel["status"] == "scored") & (panel["score_pct"] >= 80) & buy) | panel["inflection"]],
         "Buy state, any score (all tickers)": panel[buy],
     }
     prec_rows = []
@@ -550,16 +575,17 @@ def state_analysis(panel: pd.DataFrame) -> List[str]:
         for h in ("1M", "3M", "12M"):
             ex = (g[f"fwd_{h}"] - g[f"spx_{h}"]).dropna()
             r[f"{h} xSPX"] = ex.mean()
+            r[f"{h} xSPX med"] = ex.median()
             r[f"{h} beat"] = (ex > 0).mean()
             r[f"{h} dm"] = g[f"dm_all_{h}"].mean()
         rows.append(r)
     tab = pd.DataFrame(rows).set_index("State").reindex([s for s in gs.STATE_ORDER if s in panel["state"].unique()])
     tab.to_csv(RESULTS / "states.csv")
     md.append("All tickers (fundamentals or not):\n")
-    md.append("| State | n | 1M xSPX | 1M beat | 3M xSPX | 3M beat | 12M xSPX | 12M beat | 1M vs universe | 12M vs universe |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    md.append("| State | n | 1M xSPX mean / median | 1M beat | 3M xSPX mean / median | 3M beat | 12M xSPX mean / median | 12M beat | 1M vs universe | 12M vs universe |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for st, r in tab.iterrows():
-        md.append(f"| {st} | {int(r['n'])} | {_fmt_pct(r['1M xSPX'])} | {r['1M beat'] * 100:.0f}% | {_fmt_pct(r['3M xSPX'])} | "
-                  f"{r['3M beat'] * 100:.0f}% | {_fmt_pct(r['12M xSPX'])} | {r['12M beat'] * 100:.0f}% | {_fmt_pct(r['1M dm'])} | {_fmt_pct(r['12M dm'])} |")
+        md.append(f"| {st} | {int(r['n'])} | {_fmt_pct(r['1M xSPX'])} / {_fmt_pct(r['1M xSPX med'])} | {r['1M beat'] * 100:.0f}% | {_fmt_pct(r['3M xSPX'])} / {_fmt_pct(r['3M xSPX med'])} | "
+                  f"{r['3M beat'] * 100:.0f}% | {_fmt_pct(r['12M xSPX'])} / {_fmt_pct(r['12M xSPX med'])} | {r['12M beat'] * 100:.0f}% | {_fmt_pct(r['1M dm'])} | {_fmt_pct(r['12M dm'])} |")
     # within top quintile of score
     tq = panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80)]
     if len(tq):
@@ -603,6 +629,8 @@ def portfolio_analysis(panel, spx_al, bench, calendar, dates) -> List[str]:
         "Score top decile ∩ Buy state": scored & (panel["score_pct"] >= 90) & buy,
         "Score top decile ∩ Confirmed trend": scored & (panel["score_pct"] >= 90) & (panel["state"] == "Confirmed trend"),
         "Buy state only (all tickers)": buy,
+        "Inflection (buy state + accelerating growth)": panel["inflection"],
+        "Score top quintile ∩ Buy state OR Inflection": (scored & (panel["score_pct"] >= 80) & buy) | panel["inflection"],
         "Current gates proxy (beat≥2Q, rev≥20%)": panel["current_gates"].fillna(False).astype(bool),
         "12-1 momentum top decile (all)": panel["mom12_1"] >= panel.groupby("date")["mom12_1"].transform(lambda s: s.quantile(0.9)),
         "Scored universe (equal weight)": scored,
@@ -729,6 +757,8 @@ def peaks_analysis(panel, closes_ff, tech, dates, name_map) -> List[str]:
             f_score = first_flag(win["score_pct"] >= 80)
             f_both = first_flag(win["state"].isin(gs.BUY_STATES) & (win["score_pct"] >= 80))
             f_cur = first_flag(win["current_gates"].fillna(False).astype(bool))
+            f_inf = first_flag(win["inflection"].fillna(False).astype(bool))
+            f_union = first_flag((win["state"].isin(gs.BUY_STATES) & (win["score_pct"] >= 80)) | win["inflection"].fillna(False).astype(bool))
             after = sub[sub.index > p]
             ex = after[after["state"].isin(["Caution", "Exit"])]
             exit_date = ex.index[0] if len(ex) else None
@@ -744,6 +774,10 @@ def peaks_analysis(panel, closes_ff, tech, dates, name_map) -> List[str]:
                 "both_flag": f_both[0].date() if f_both[0] is not None else None, "both_caught": f_both[2], "both_early": f_both[3],
                 "both_capture": (pp / f_both[1] - 1) / (pp / ps - 1) if f_both[1] else None,
                 "cur_flag": f_cur[0].date() if f_cur[0] is not None else None, "cur_caught": f_cur[2], "cur_early": f_cur[3],
+                "inf_flag": f_inf[0].date() if f_inf[0] is not None else None, "inf_caught": f_inf[2], "inf_early": f_inf[3],
+                "inf_capture": (pp / f_inf[1] - 1) / (pp / ps - 1) if f_inf[1] else None,
+                "union_flag": f_union[0].date() if f_union[0] is not None else None, "union_caught": f_union[2], "union_early": f_union[3],
+                "union_capture": (pp / f_union[1] - 1) / (pp / ps - 1) if f_union[1] else None,
                 "exit_date": exit_date.date() if exit_date is not None else None, "exit_dd_from_peak": exit_dd,
                 "max_dd_12m_after_peak": max_dd_12m,
             })
@@ -768,6 +802,8 @@ def peaks_analysis(panel, closes_ff, tech, dates, name_map) -> List[str]:
     line("Score top quintile", "score_caught", "score_flag", None, epf)
     line("Score top quintile ∩ buy state", "both_caught", "both_flag", "both_capture", epf)
     line("Current gates proxy", "cur_caught", "cur_flag", None, epf)
+    line("Inflection (buy state + accelerating growth)", "inf_caught", "inf_flag", "inf_capture", epf)
+    line("Score top quintile ∩ buy state OR Inflection", "union_caught", "union_flag", "union_capture", epf)
     ex = ep.dropna(subset=["exit_dd_from_peak"])
     md.append(f"\n**Exit after the peak** (all episodes with a later Caution/Exit, n={len(ex)}): median drawdown from peak when the "
               f"state first turned Caution/Exit **{ex.exit_dd_from_peak.median() * 100:.0f}%**; median worst drawdown in the 12 months after "
@@ -776,24 +812,27 @@ def peaks_analysis(panel, closes_ff, tech, dates, name_map) -> List[str]:
     # by year
     ep["year"] = pd.to_datetime(ep["start"]).dt.year
     md.append("\n**Catch rate by start year (score top quintile ∩ buy state, names with fundamentals):**\n")
-    md.append("| Year | Episodes | Caught |\n|---:|---:|---:|")
+    md.append("| Year | Episodes | Score ∩ buy state | Inflection | Union | Tech buy state |\n|---:|---:|---:|---:|---:|---:|")
     for y, g in epf.groupby(pd.to_datetime(epf["start"]).dt.year):
-        md.append(f"| {y} | {len(g)} | {g.both_caught.fillna(False).astype(bool).mean() * 100:.0f}% |")
+        md.append(f"| {y} | {len(g)} | {g.both_caught.fillna(False).astype(bool).mean() * 100:.0f}% | {g.inf_caught.fillna(False).astype(bool).mean() * 100:.0f}% | "
+                  f"{g.union_caught.fillna(False).astype(bool).mean() * 100:.0f}% | {g.tech_caught.fillna(False).astype(bool).mean() * 100:.0f}% |")
     # biggest episodes table
     md.append("\n**The 25 largest episodes (names with fundamentals):**\n")
-    md.append("| Ticker | Start | Peak | Gain | Score+state flag | Caught | Captured | Exit drawdown |\n|---|---|---|---:|---|---|---:|---:|")
-    for _, r in epf.sort_values("gain", ascending=False).head(25).iterrows():
-        md.append(f"| {r.ticker} | {r.start} | {r.peak} | {r.gain * 100:+.0f}% | {r.both_flag or '–'} | {'yes' if r.both_caught else 'no'} | "
-                  f"{'' if r.both_capture is None or (isinstance(r.both_capture, float) and np.isnan(r.both_capture)) else f'{r.both_capture * 100:.0f}%'} | "
-                  f"{'' if r.exit_dd_from_peak is None or (isinstance(r.exit_dd_from_peak, float) and np.isnan(r.exit_dd_from_peak)) else f'{r.exit_dd_from_peak * 100:.0f}%'} |")
+    def _p(v):
+        return '' if v is None or (isinstance(v, float) and np.isnan(v)) else f'{v * 100:.0f}%'
+    md.append("| Ticker | Start | Peak | Gain | Score+state flag | Captured | Inflection flag | Captured | Union caught | Exit drawdown |\n|---|---|---|---:|---|---:|---|---:|---|---:|")
+    for _, r in epf.sort_values("gain", ascending=False).head(30).iterrows():
+        md.append(f"| {r.ticker} | {r.start} | {r.peak} | {r.gain * 100:+.0f}% | {r.both_flag or '–'} | {_p(r.both_capture)} | "
+                  f"{r.inf_flag or '–'} | {_p(r.inf_capture)} | {'yes' if r.union_caught else 'no'} | {_p(r.exit_dd_from_peak)} |")
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        fig, ax = plt.subplots(figsize=(7, 4))
-        labels = ["Tech buy state", "Score top quintile", "Score ∩ buy state", "Current gates"]
+        fig, ax = plt.subplots(figsize=(9, 4))
+        labels = ["Tech buy state", "Score top quintile", "Score ∩ buy state", "Current gates", "Inflection", "Score∩buy OR Infl."]
         vals = [epf.tech_caught.fillna(False).astype(bool).mean(), epf.score_caught.fillna(False).astype(bool).mean(),
-                epf.both_caught.fillna(False).astype(bool).mean(), epf.cur_caught.fillna(False).astype(bool).mean()]
+                epf.both_caught.fillna(False).astype(bool).mean(), epf.cur_caught.fillna(False).astype(bool).mean(),
+                epf.inf_caught.fillna(False).astype(bool).mean(), epf.union_caught.fillna(False).astype(bool).mean()]
         ax.bar(labels, [v * 100 for v in vals], color="#2563eb")
         ax.set_ylabel("% of doubling episodes caught before half the move")
         ax.set_title(f"Catch rate on {len(epf)} doubling episodes (names with fundamentals)")
