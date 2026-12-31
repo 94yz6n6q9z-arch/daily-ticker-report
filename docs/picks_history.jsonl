@@ -1,0 +1,100 @@
+{"date": "2026-12-31", "ticker": "SNDK", "rank": 1, "score": 95.72, "state": "Exit", "close": 83.20500183105469, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "ALAB", "rank": 2, "score": 94.58, "state": "Exit", "close": 189.83999633789062, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "SMCI", "rank": 3, "score": 93.53, "state": "Exit", "close": 25.36479949951172, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "DELL", "rank": 4, "score": 92.15, "state": "Exit", "close": 355.5150146484375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "ANET", "rank": 5, "score": 91.03, "state": "Confirmed trend", "close": 227.47000122070312, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "PWR", "rank": 6, "score": 90.16, "state": "Caution", "close": 658.6400756835938, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "CLS.TO", "rank": 7, "score": 88.58, "state": "Exit", "close": 319.7550048828125, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "IOT", "rank": 8, "score": 88.46, "state": "Confirmed trend", "close": 43.970001220703125, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "FIX", "rank": 9, "score": 88.46, "state": "Exit", "close": 1153.39501953125, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "PLTR", "rank": 10, "score": 87.83, "state": "Confirmed trend", "close": 208.50999450683594, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "JBL", "rank": 11, "score": 87.47, "state": "Exit", "close": 285.614990234375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "P", "rank": 12, "score": 87.37, "state": "Confirmed trend", "close": 135.5800018310547, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "LLY", "rank": 13, "score": 87.28, "state": "Confirmed trend", "close": 1323.6800537109375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "DDOG", "rank": 14, "score": 87.05, "state": "Exit", "close": 197.49000549316406, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "RDDT", "rank": 15, "score": 86.78, "state": "Exit", "close": 103.9749984741211, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "NVDA", "rank": 16, "score": 86.58, "state": "Exit", "close": 134.2449951171875, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "MRNA", "rank": 17, "score": 85.14, "state": "Confirmed trend", "close": 249.75, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "MU", "rank": 18, "score": 84.95, "state": "Exit", "close": 679.25, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "STX", "rank": 19, "score": 84.12, "state": "Exit", "close": 595.8599853515625, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "TER", "rank": 20, "score": 84.03, "state": "Exit", "close": 213.88999938964844, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "EME", "rank": 21, "score": 84.01, "state": "Exit", "close": 672.0999755859375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "COHR", "rank": 22, "score": 84.0, "state": "Exit", "close": 238.6999969482422, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "APH", "rank": 23, "score": 83.75, "state": "Caution", "close": 75.73500061035156, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "NET", "rank": 24, "score": 83.47, "state": "Confirmed trend", "close": 407.4700012207031, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "KEYS", "rank": 25, "score": 83.37, "state": "Exit", "close": 294.9949951171875, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "LITE", "rank": 26, "score": 83.32, "state": "Exit", "close": 604.9199829101562, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "APP", "rank": 27, "score": 82.58, "state": "Base", "close": 488.9599914550781, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "MPWR", "rank": 28, "score": 82.22, "state": "Caution", "close": 1369.4375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "SNOW", "rank": 29, "score": 82.01, "state": "Caution", "close": 309.3999938964844, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "AMD", "rank": 30, "score": 81.95, "state": "Caution", "close": 461.94000244140625, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "ISRG", "rank": 31, "score": 80.75, "state": "Base", "close": 425.7799987792969, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "TEAM", "rank": 32, "score": 80.39, "state": "Exit", "close": 127.18000030517578, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "VRT", "rank": 33, "score": 80.35, "state": "Exit", "close": 175.69000244140625, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "SOFI", "rank": 34, "score": 80.23, "state": "Exit", "close": 12.454999923706055, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "CVNA", "rank": 35, "score": 79.82, "state": "Base", "close": 76.58000183105469, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "NVT", "rank": 36, "score": 79.63, "state": "Exit", "close": 115.38999938964844, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "WDC", "rank": 37, "score": 78.98, "state": "Exit", "close": 346.8999938964844, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "HWM", "rank": 38, "score": 78.63, "state": "Caution", "close": 238.77999877929688, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "LRCX", "rank": 39, "score": 78.22, "state": "Exit", "close": 171.2406005859375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "TWLO", "rank": 40, "score": 78.0, "state": "Exit", "close": 172.5500030517578, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "MDB", "rank": 41, "score": 77.03, "state": "Exit", "close": 279.1000061035156, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "CIEN", "rank": 42, "score": 76.7, "state": "Exit", "close": 252.86000061035156, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "EXPD", "rank": 43, "score": 76.53, "state": "Confirmed trend", "close": 203.47999572753906, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "CRWD", "rank": 44, "score": 76.4, "state": "Confirmed trend", "close": 267.69500732421875, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "BLK", "rank": 45, "score": 76.27, "state": "Base", "close": 1102.3349609375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "ORCL", "rank": 46, "score": 75.58, "state": "Exit", "close": 109.77999877929688, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "CRWV", "rank": 47, "score": 75.51, "state": "Exit", "close": 51.20000076293945, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "RIVN", "rank": 48, "score": 74.98, "state": "Exit", "close": 12.60990047454834, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "HPE", "rank": 49, "score": 74.1, "state": "Exit", "close": 48.36800003051758, "spx": 7241.81005859375}
+{"date": "2026-12-31", "ticker": "AVGO", "rank": 50, "score": 74.08, "state": "Caution", "close": 386.8840026855469, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "MRNA", "rank": 17, "score": 85.14, "state": "Confirmed trend", "close": 249.75, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "2395.TW", "rank": null, "score": null, "state": "Confirmed trend", "close": 805.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "6446.TW", "rank": null, "score": null, "state": "Confirmed trend", "close": 1425.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "WAT", "rank": 74, "score": 69.57, "state": "Confirmed trend", "close": 475.69500732421875, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "SOLARINDS.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 20250.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "GPN", "rank": 115, "score": 62.25, "state": "Confirmed trend", "close": 86.01000213623047, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "MRK.DE", "rank": 384, "score": 22.97, "state": "Confirmed trend", "close": 154.9499969482422, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "PLTR", "rank": 10, "score": 87.83, "state": "Confirmed trend", "close": 208.50999450683594, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "ANET", "rank": 5, "score": 91.03, "state": "Confirmed trend", "close": 227.47000122070312, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "FOXA", "rank": 53, "score": 73.22, "state": "Confirmed trend", "close": 73.52999877929688, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "BHEL.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 443.25, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "EXPD", "rank": 43, "score": 76.53, "state": "Confirmed trend", "close": 203.47999572753906, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "LPP.WA", "rank": null, "score": null, "state": "Confirmed trend", "close": 32920.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "7453.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 4680.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "SAN.PA", "rank": 114, "score": 62.3, "state": "Confirmed trend", "close": 100.77999877929688, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "ATZ.TO", "rank": null, "score": null, "state": "Confirmed trend", "close": 149.77000427246094, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "DIVISLAB.NS", "rank": null, "score": null, "state": "Breakout", "close": 13080.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "9766.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 32650.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "BSE.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 4149.89990234375, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "FOX", "rank": 56, "score": 72.71, "state": "Confirmed trend", "close": 65.66999816894531, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "J", "rank": 71, "score": 69.84, "state": "Confirmed trend", "close": 141.40499877929688, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "GROWW.NS", "rank": null, "score": null, "state": "Breakout", "close": 249.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "AER", "rank": 321, "score": 33.36, "state": "Confirmed trend", "close": 172.9149932861328, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "P", "rank": 12, "score": 87.37, "state": "Confirmed trend", "close": 135.5800018310547, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "HUM", "rank": 97, "score": 65.87, "state": "Confirmed trend", "close": 438.5799865722656, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "REGN", "rank": 69, "score": 70.34, "state": "Confirmed trend", "close": 1025.219970703125, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "068270.KS", "rank": null, "score": null, "state": "Confirmed trend", "close": 232500.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "EL", "rank": 209, "score": 45.5, "state": "Confirmed trend", "close": 100.1500015258789, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "IDR.MC", "rank": null, "score": null, "state": "Confirmed trend", "close": 72.30000305175781, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "IOT", "rank": 8, "score": 88.46, "state": "Confirmed trend", "close": 43.970001220703125, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "COFORGE.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 2290.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "LAURUSLABS.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 2687.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "4612.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 1542.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "NET", "rank": 24, "score": 83.47, "state": "Confirmed trend", "close": 407.4700012207031, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "4938.TW", "rank": null, "score": null, "state": "Confirmed trend", "close": 94.5, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "3402.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 1447.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "OMC", "rank": 116, "score": 61.61, "state": "Confirmed trend", "close": 89.78500366210938, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "P911.DE", "rank": null, "score": null, "state": "Confirmed trend", "close": 47.9900016784668, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "BIIB", "rank": 157, "score": 55.03, "state": "Confirmed trend", "close": 300.69500732421875, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "TORNTPHARM.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 5185.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "7272.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 1753.5, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "2412.TW", "rank": null, "score": null, "state": "Confirmed trend", "close": 175.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "4543.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 2747.5, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "DLTR", "rank": 326, "score": 32.64, "state": "Confirmed trend", "close": 147.0500030517578, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "ETERNAL.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 417.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "MANKIND.NS", "rank": null, "score": null, "state": "Confirmed trend", "close": 2846.5, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "6758.T", "rank": null, "score": null, "state": "Confirmed trend", "close": 4284.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "SAP.DE", "rank": 288, "score": 36.2, "state": "Confirmed trend", "close": 195.5, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "PNDORA.CO", "rank": null, "score": null, "state": "Confirmed trend", "close": 934.0, "spx": 7241.81005859375}
+{"date": "2026-12-31", "list": "inflection", "ticker": "LDO.MI", "rank": null, "score": null, "state": "Breakout", "close": 62.470001220703125, "spx": 7241.81005859375}

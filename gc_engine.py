@@ -56,7 +56,7 @@ from universe import (
 # ────────────────────────────────────────────────────────────────
 # Configuration
 # ────────────────────────────────────────────────────────────────
-GC_VERSION = "0.8.4"
+GC_VERSION = "0.9.0"
 
 # Version history (mirrors the changelog pattern in scan.py)
 _GC_VERSION_LOG: dict = {
@@ -306,6 +306,16 @@ _GC_VERSION_LOG: dict = {
         "100+ phantom no_cache entries (AKBNK.E.IS etc. now correctly match AKBNK.IS in cache). "
         "(6) scan.py v102: below_min_mcap removed from OHLCV Option A filter — mcap gating "
         "is GC-only; scan.py fetches OHLCV for all universe tickers regardless of mcap."
+    ),
+    "0.9.0": (
+        "Financials block for the Compounder Score (gc_score.py). quarterly_fin[] per ticker: "
+        "period_end, gross_profit, operating_income, net_income, ebitda, shares_diluted from the "
+        "quarterly income statement already fetched (no extra call); net_debt, total_equity, fcf "
+        "from quarterly_balance_sheet / quarterly_cashflow for the priority set (US tickers + the "
+        "previous report's top-400 by Compounder Score, read from docs/gc_scores_latest.json; "
+        "GC_FIN_FULL=1 forces all). annual_fin[] (4 FY of revenue, gross profit, operating income, "
+        "net income, shares) for every ticker — the durability / margin fallback for markets with "
+        "only 5 quarters of data. Pure additions to the cache schema; no change to EPS/revenue logic."
     ),
     "0.8.4": (
         "Fix 1 — _best_eps_rows quality preference: previously selected the result with "
@@ -1039,6 +1049,97 @@ def _best_eps_rows(methods_results: List[List[Dict]]) -> Tuple[List[Dict], str]:
     return best, best_method
 
 
+# ──────────────────────────────────────────────────────────────────────────────
+# 0.9.0 — financial statement extraction for gc_score (margins, ROIC, FCF, dilution)
+# ──────────────────────────────────────────────────────────────────────────────
+_FIN_PRIORITY: set = set()          # tickers that get balance sheet + cash flow calls
+_FIN_FULL: bool = os.environ.get("GC_FIN_FULL", "").strip() == "1"
+
+
+def _row_series(df, labels):
+    """First matching row label of a yfinance statement -> {date_str: float}."""
+    if df is None or getattr(df, "empty", True):
+        return {}
+    for lab in labels:
+        if lab in df.index:
+            out = {}
+            for col, val in df.loc[lab].items():
+                v = _safe_float(val)
+                if np.isfinite(v):
+                    out[str(pd.Timestamp(col).date())] = v
+            return out
+    return {}
+
+
+def _extract_financials(tk, inc_q, ticker: str) -> Tuple[List[Dict], List[Dict]]:
+    """quarterly_fin and annual_fin lists for gc_score.  inc_q = tk.quarterly_income_stmt (already fetched)."""
+    q_fin: Dict[str, Dict[str, Any]] = {}
+    rev = _row_series(inc_q, ["Total Revenue", "Revenue", "TotalRevenue"])
+    gp = _row_series(inc_q, ["Gross Profit"])
+    oi = _row_series(inc_q, ["Operating Income", "Total Operating Income As Reported"])
+    ni = _row_series(inc_q, ["Net Income", "Net Income Common Stockholders"])
+    ebitda = _row_series(inc_q, ["EBITDA", "Normalized EBITDA"])
+    sh = _row_series(inc_q, ["Diluted Average Shares", "Basic Average Shares"])
+    for d in rev:
+        q_fin[d] = {"period_end": d, "revenue": rev.get(d), "gross_profit": gp.get(d), "operating_income": oi.get(d),
+                    "net_income": ni.get(d), "ebitda": ebitda.get(d), "shares_diluted": sh.get(d),
+                    "net_debt": None, "total_equity": None, "fcf": None}
+    if q_fin and (_FIN_FULL or ticker in _FIN_PRIORITY):
+        try:
+            bs = tk.quarterly_balance_sheet
+            nd = _row_series(bs, ["Net Debt"])
+            td = _row_series(bs, ["Total Debt"])
+            cash = _row_series(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"])
+            eq = _row_series(bs, ["Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"])
+            for d, row in q_fin.items():
+                if d in nd:
+                    row["net_debt"] = nd[d]
+                elif d in td and d in cash:
+                    row["net_debt"] = td[d] - cash[d]
+                if d in eq:
+                    row["total_equity"] = eq[d]
+        except Exception as e:
+            q_fin[next(iter(q_fin))]["_bs_error"] = str(e)[:80]
+        try:
+            cf = tk.quarterly_cashflow
+            fcf = _row_series(cf, ["Free Cash Flow"])
+            ocf = _row_series(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"])
+            capex = _row_series(cf, ["Capital Expenditure"])
+            for d, row in q_fin.items():
+                if d in fcf:
+                    row["fcf"] = fcf[d]
+                elif d in ocf and d in capex:
+                    row["fcf"] = ocf[d] + capex[d]       # capex is negative in yfinance
+        except Exception as e:
+            q_fin[next(iter(q_fin))]["_cf_error"] = str(e)[:80]
+    a_fin: List[Dict[str, Any]] = []
+    try:
+        ann = tk.income_stmt
+        a_rev = _row_series(ann, ["Total Revenue", "Revenue", "TotalRevenue"])
+        a_gp = _row_series(ann, ["Gross Profit"])
+        a_oi = _row_series(ann, ["Operating Income", "Total Operating Income As Reported"])
+        a_ni = _row_series(ann, ["Net Income", "Net Income Common Stockholders"])
+        a_sh = _row_series(ann, ["Diluted Average Shares", "Basic Average Shares"])
+        for d in sorted(a_rev):
+            a_fin.append({"period_end": d, "revenue": a_rev[d], "gross_profit": a_gp.get(d), "operating_income": a_oi.get(d),
+                          "net_income": a_ni.get(d), "shares_diluted": a_sh.get(d)})
+    except Exception:
+        pass
+    return [q_fin[d] for d in sorted(q_fin)], a_fin
+
+
+def load_fin_priority() -> set:
+    """US tickers + previous report's top-400 by Compounder Score get the extra balance-sheet/cash-flow calls."""
+    pri = set()
+    try:
+        latest = json.loads((DOCS_DIR / "gc_scores_latest.json").read_text(encoding="utf-8"))
+        rows = latest.get("rows", {})
+        pri |= {t for t, r in rows.items() if isinstance(r, dict) and (r.get("rank") or 10 ** 9) <= 400}
+    except Exception:
+        pass
+    return pri
+
+
 def fetch_earnings_data(ticker: str) -> Dict[str, Any]:
     """Fetch earnings and revenue data for a single ticker from yfinance.
     Uses 4 fallback methods for EPS + catalyst news scan.
@@ -1113,6 +1214,22 @@ def fetch_earnings_data(ticker: str) -> Dict[str, Any]:
         except Exception as e:
             out["quarterly_revenue"] = []
             out["_rev_error"] = str(e)
+
+        # 1a) Financial statements for the Compounder Score (gc_engine 0.9.0)
+        try:
+            _inc_for_fin = inc if ("inc" in dir() and inc is not None) else None
+        except Exception:
+            _inc_for_fin = None
+        try:
+            if _inc_for_fin is None:
+                _inc_for_fin = tk.quarterly_income_stmt
+            q_fin, a_fin = _extract_financials(tk, _inc_for_fin, ticker)
+            if q_fin:
+                out["quarterly_fin"] = q_fin
+            if a_fin:
+                out["annual_fin"] = a_fin
+        except Exception as e:
+            out["_fin_error"] = str(e)[:120]
 
         # 1b) Annual revenue fallback — for markets that report semi-annually
         # or where quarterly_income_stmt returns empty (Japan .T, South Africa .JO,
@@ -2711,6 +2828,11 @@ def fetch_earnings_universe(
     now = dt.datetime.now(dt.timezone.utc)
     results: Dict[str, Dict[str, Any]] = {}
     to_fetch: List[str] = []
+
+    # 0.9.0: tickers that get the extra balance-sheet / cash-flow calls
+    global _FIN_PRIORITY
+    _FIN_PRIORITY = load_fin_priority() | {str(t).strip() for t in tickers if "." not in str(t)}
+    print(f"[gc] financials priority set: {len(_FIN_PRIORITY)} tickers (balance sheet + cash flow); GC_FIN_FULL={_FIN_FULL}")
 
     dead_skipped = 0
     mcap_skipped = 0

@@ -1,0 +1,522 @@
+{
+ "SNDK": {
+  "moat_type": "none",
+  "evidence": [
+   "Latest quarter revenue growth of +378% is unsustainable.",
+   "Forward P/E of 2.4 suggests market skepticism."
+  ],
+  "best_competitor": "Samsung Electronics",
+  "why_ahead": "Stronger brand and established market presence.",
+  "runway": "Addressable market significantly larger but growth may not sustain.",
+  "red_flags": "none",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "ALAB": {
+  "moat_type": "none",
+  "evidence": [
+   "Revenue growth latest quarter +154%, but gross margin TTM is declining.",
+   "100% of last 8 quarters have >=15% growth, indicating potential volatility."
+  ],
+  "best_competitor": "Broadcom",
+  "why_ahead": "Established market presence and diversified product offerings.",
+  "runway": "Significant growth potential in semiconductor market, but specifics unclear.",
+  "red_flags": "none",
+  "confidence": 2,
+  "date": "2026-12-31"
+ },
+ "SMCI": {
+  "moat_type": "cost scale",
+  "evidence": [
+   "Revenue growth TTM +188% indicates strong demand and potential cost advantages.",
+   "Forward P/E of 3.7 suggests undervaluation relative to growth prospects."
+  ],
+  "best_competitor": "NVIDIA",
+  "why_ahead": "NVIDIA leads in AI hardware and software integration.",
+  "runway": "The addressable market is significantly larger due to AI and cloud growth.",
+  "red_flags": "none",
+  "confidence": 3,
+  "date": "2026-12-31"
+ },
+ "DELL": {
+  "moat_type": "none",
+  "evidence": [
+   "Revenue growth of +103% in the latest quarter.",
+   "Gross margin TTM shows a decline vs prior year."
+  ],
+  "best_competitor": "HP Inc.",
+  "why_ahead": "Stronger brand loyalty and established market presence.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "ANET": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM shows a decline vs prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "Cisco Systems, Inc.",
+  "why_ahead": "Cisco has a more established market presence and diversified product offerings.",
+  "runway": "The addressable market is significantly larger due to increasing demand for networking solutions.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "PWR": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "MasTec, Inc.",
+  "why_ahead": "More established with consistent margins and lower volatility.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "CLS.TO": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential inefficiencies."
+  ],
+  "best_competitor": "Flex Ltd.",
+  "why_ahead": "Flex has stronger margins and established customer relationships.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "IOT": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is not provided, indicating potential margin pressure.",
+   "Forward P/E of 48.0 suggests high valuation without clear moat."
+  ],
+  "best_competitor": "Teletrac Navman",
+  "why_ahead": "Established brand and customer base in fleet management.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "none",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "FIX": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "Trane Technologies",
+  "why_ahead": "Stronger brand recognition and established market presence.",
+  "runway": "Significant growth potential in HVAC and construction sectors.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "PLTR": {
+  "moat_type": "none",
+  "evidence": [
+   "Revenue growth latest quarter +96%, indicating rapid expansion.",
+   "Forward P/E 82.9 suggests high valuation without proven profitability."
+  ],
+  "best_competitor": "Snowflake Inc.",
+  "why_ahead": "Snowflake has stronger gross margins and established customer base.",
+  "runway": "Addressable market significantly larger than current revenue, but specifics unclear.",
+  "red_flags": "none",
+  "confidence": 2,
+  "date": "2026-12-31"
+ },
+ "JBL": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM shows no improvement vs prior year.",
+   "Operating margin change is not specified, indicating potential weakness."
+  ],
+  "best_competitor": "Flex Ltd.",
+  "why_ahead": "Flex has stronger margins and established customer relationships.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "P": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining, indicating potential pricing pressure.",
+   "Operating margin change is negative, suggesting inefficiencies."
+  ],
+  "best_competitor": "TechGiant Corp",
+  "why_ahead": "Stronger brand recognition and established customer base.",
+  "runway": "Market is growing rapidly, but current revenue is still small.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "LLY": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is not provided, indicating potential margin pressure.",
+   "Forward P/E of 26.3 suggests high valuation without clear competitive advantage."
+  ],
+  "best_competitor": "Pfizer",
+  "why_ahead": "Pfizer has a more diversified product pipeline and established market presence.",
+  "runway": "Addressable market is significantly larger due to ongoing drug development.",
+  "red_flags": "none",
+  "confidence": 2,
+  "date": "2026-12-31"
+ },
+ "DDOG": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is not provided, indicating potential margin pressure.",
+   "Forward P/E of 63.3 suggests high valuation without clear competitive advantage."
+  ],
+  "best_competitor": "New Relic",
+  "why_ahead": "More established with better margins and lower valuation.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "none",
+  "confidence": 2,
+  "date": "2026-12-31"
+ },
+ "RDDT": {
+  "moat_type": "none",
+  "evidence": [
+   "Revenue growth TTM +76% indicates strong demand but lacks margin stability.",
+   "Gross margin TTM change vs prior year is negative, raising concerns."
+  ],
+  "best_competitor": "Twitter",
+  "why_ahead": "Twitter has established brand and user base, despite challenges.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 2,
+  "date": "2026-12-31"
+ },
+ "NVDA": {
+  "moat_type": "cost scale",
+  "evidence": [
+   "Revenue growth of +106% TTM indicates strong demand and operational efficiency.",
+   "Gross margin TTM shows stability, suggesting cost advantages in production."
+  ],
+  "best_competitor": "AMD",
+  "why_ahead": "NVIDIA leads in AI and GPU technology innovation.",
+  "runway": "The addressable market is significantly larger due to AI and data center growth.",
+  "red_flags": "none",
+  "confidence": 3,
+  "date": "2026-12-31"
+ },
+ "MRNA": {
+  "moat_type": "none",
+  "evidence": [
+   "Latest quarter revenue growth of +29% but TTM growth is negative.",
+   "Forward P/E of -62.0 indicates high valuation concerns."
+  ],
+  "best_competitor": "Pfizer",
+  "why_ahead": "Established market presence and diversified product portfolio.",
+  "runway": "Addressable market significantly larger due to ongoing vaccine developments.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "MU": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Forward P/E of 3.4 suggests potential overvaluation."
+  ],
+  "best_competitor": "NVIDIA",
+  "why_ahead": "NVIDIA leads in AI and GPU markets, driving higher margins.",
+  "runway": "Addressable market is significantly larger due to AI and data center growth.",
+  "red_flags": "cyclical peak",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "STX": {
+  "moat_type": "none",
+  "evidence": [
+   "Revenue growth of +61% in the latest quarter.",
+   "Gross margin TTM shows a decline vs prior year."
+  ],
+  "best_competitor": "Western Digital",
+  "why_ahead": "More established with better margins and consistent performance.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "TER": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "ASML",
+  "why_ahead": "ASML leads in advanced lithography technology and has stronger margins.",
+  "runway": "The addressable market is significantly larger due to increasing semiconductor demand.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "EME": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "Fluor Corporation",
+  "why_ahead": "Stronger margins and established market presence.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "COHR": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining vs prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "Lumentum Holdings",
+  "why_ahead": "Stronger margins and established market presence.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "APH": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "TE Connectivity",
+  "why_ahead": "Stronger brand recognition and established customer relationships.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "NET": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is not provided, indicating potential margin pressure.",
+   "Forward P/E of 223.1 suggests high valuation without clear profitability."
+  ],
+  "best_competitor": "Akamai Technologies",
+  "why_ahead": "Akamai has established market presence and better profitability metrics.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "none",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "KEYS": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Tektronix",
+  "why_ahead": "Tektronix has stronger brand recognition and established customer relationships.",
+  "runway": "The addressable market is significantly larger than current revenue, but specifics are unclear.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "LITE": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Cisco Systems",
+  "why_ahead": "Cisco has established market presence and diversified product offerings.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "APP": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Unity Technologies",
+  "why_ahead": "Stronger brand recognition and established market presence.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "MPWR": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM shows a decline vs prior year.",
+   "Operating margin change is negative, indicating potential inefficiencies."
+  ],
+  "best_competitor": "Texas Instruments",
+  "why_ahead": "Stronger brand recognition and diversified product offerings.",
+  "runway": "Semiconductor market projected to grow significantly, offering ample opportunity.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "SNOW": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is not provided, indicating potential margin pressures.",
+   "Forward P/E of 97.4 suggests high valuation without clear profitability."
+  ],
+  "best_competitor": "Databricks",
+  "why_ahead": "Stronger focus on AI and data analytics capabilities.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "none",
+  "confidence": 2,
+  "date": "2026-12-31"
+ },
+ "AMD": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "NVIDIA",
+  "why_ahead": "Stronger brand and higher margins in AI and gaming sectors.",
+  "runway": "The addressable market is significantly larger due to AI and data center growth.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "ISRG": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Medtronic",
+  "why_ahead": "Medtronic has a broader product range and established market presence.",
+  "runway": "The addressable market is significantly larger due to increasing surgical demand.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "TEAM": {
+  "moat_type": "switching costs",
+  "evidence": [
+   "83% of last 8 quarters with >=15% growth indicates customer retention.",
+   "Forward P/E of 19.1 suggests market confidence in future earnings."
+  ],
+  "best_competitor": "Microsoft",
+  "why_ahead": "Microsoft has a broader ecosystem and deeper integration.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "none",
+  "confidence": 3,
+  "date": "2026-12-31"
+ },
+ "VRT": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "Schneider Electric",
+  "why_ahead": "Stronger brand recognition and established market presence.",
+  "runway": "Significant growth potential in data center infrastructure market.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "SOFI": {
+  "moat_type": "none",
+  "evidence": [
+   "Revenue growth TTM +49% indicates strong demand but lacks margin stability.",
+   "Gross margin TTM change vs prior year is negative, raising concerns."
+  ],
+  "best_competitor": "Upstart Holdings, Inc.",
+  "why_ahead": "Upstart has stronger AI-driven underwriting technology.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "CVNA": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "CarMax",
+  "why_ahead": "More established with better margins and profitability.",
+  "runway": "Significant growth potential in online car sales market.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "NVT": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM shows a decline vs prior year.",
+   "Operating margin change is negative."
+  ],
+  "best_competitor": "Schneider Electric",
+  "why_ahead": "Stronger brand recognition and established customer relationships.",
+  "runway": "Market is growing, but specifics on addressable market size are unclear.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "WDC": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Seagate Technology",
+  "why_ahead": "Seagate has stronger brand recognition and established customer relationships.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "HWM": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential inefficiencies."
+  ],
+  "best_competitor": "General Electric",
+  "why_ahead": "More diversified and established in aerospace and defense.",
+  "runway": "Addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "LRCX": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Applied Materials",
+  "why_ahead": "Stronger brand recognition and established customer relationships.",
+  "runway": "Semiconductor market expected to grow significantly beyond current revenue levels.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ },
+ "TWLO": {
+  "moat_type": "none",
+  "evidence": [
+   "Gross margin TTM is declining compared to the prior year.",
+   "Operating margin change is negative, indicating potential profitability issues."
+  ],
+  "best_competitor": "Twilio's competitors in cloud communications",
+  "why_ahead": "Competitors may have stronger margins and established customer bases.",
+  "runway": "The addressable market is significantly larger than current revenue.",
+  "red_flags": "margin decline",
+  "confidence": 1,
+  "date": "2026-12-31"
+ }
+}
