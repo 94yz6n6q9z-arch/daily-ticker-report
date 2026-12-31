@@ -10,30 +10,35 @@
 [fmp] 538 cached, fetching 0 symbols x 4 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 2006-12-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 62s
+[tech] frames for 1868 tickers in 41s
 [prices] dropping 38 tickers with price glitches: ['MRNA', 'TSEM.TA', 'ENLT.TA', 'EQX.TO', '6823.HK', 'ABVX.PA', '1120.SR', 'KFH.KW', 'NBK.KW', 'SBK.JO', '7010.SR', '1211.SR', 'ETE.AT', 'QIBK.QA', 'DIB.AE'] …
 [sim] 180 month-ends from 2011-12-30 to 2026-11-30
-[regime] ndxsw: forward returns with daily exposure in 37s; share of days fully invested 90%, out 8%
-[regime] ndxsw_bin: forward returns with daily exposure in 36s; share of days fully invested 92%, out 8%
-[sim] 12/180 dates | scored names at 2012-11-30: 339 | 10s
-[sim] 24/180 dates | scored names at 2013-11-29: 349 | 20s
-[sim] 36/180 dates | scored names at 2014-11-30: 361 | 31s
-[sim] 48/180 dates | scored names at 2015-11-30: 371 | 41s
-[sim] 60/180 dates | scored names at 2016-11-30: 374 | 53s
-[sim] 72/180 dates | scored names at 2017-11-30: 380 | 63s
-[sim] 84/180 dates | scored names at 2018-11-30: 388 | 75s
-[sim] 96/180 dates | scored names at 2019-11-29: 394 | 86s
-[sim] 108/180 dates | scored names at 2020-11-30: 410 | 97s
-[sim] 120/180 dates | scored names at 2021-11-30: 416 | 110s
-[sim] 132/180 dates | scored names at 2022-11-30: 423 | 121s
-[sim] 144/180 dates | scored names at 2023-11-30: 425 | 133s
-[sim] 156/180 dates | scored names at 2024-11-29: 427 | 146s
-[sim] 168/180 dates | scored names at 2025-11-30: 434 | 158s
-[sim] 180/180 dates | scored names at 2026-11-30: 439 | 170s
+[regime] ndxsw: forward returns with daily exposure in 33s; share of days fully invested 90%, out 8%
+[regime] ndxsw_bin: forward returns with daily exposure in 31s; share of days fully invested 92%, out 8%
+[sim] 12/180 dates | scored names at 2012-11-30: 339 | 6s
+[sim] 24/180 dates | scored names at 2013-11-29: 349 | 12s
+[sim] 36/180 dates | scored names at 2014-11-30: 361 | 19s
+[sim] 48/180 dates | scored names at 2015-11-30: 371 | 25s
+[sim] 60/180 dates | scored names at 2016-11-30: 374 | 31s
+[sim] 72/180 dates | scored names at 2017-11-30: 380 | 38s
+[sim] 84/180 dates | scored names at 2018-11-30: 388 | 45s
+[sim] 96/180 dates | scored names at 2019-11-29: 394 | 51s
+[sim] 108/180 dates | scored names at 2020-11-30: 410 | 58s
+[sim] 120/180 dates | scored names at 2021-11-30: 416 | 66s
+[sim] 132/180 dates | scored names at 2022-11-30: 423 | 72s
+[sim] 144/180 dates | scored names at 2023-11-30: 425 | 79s
+[sim] 156/180 dates | scored names at 2024-11-29: 427 | 87s
+[sim] 168/180 dates | scored names at 2025-11-30: 434 | 94s
+[sim] 180/180 dates | scored names at 2026-11-30: 439 | 102s
 [sim] panel rows 299132
+[daily] 20/15/15/10/15/10 done 16s
+[daily] 50/50/0/0/0/0 done 16s
+[daily] 35/35/25/2.5/2.5/0 done 17s
+[daily] 22/35/24/6/7/6 done 18s
+[daily] all vectors done in 18s
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 21:26 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 22:24 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -206,6 +211,61 @@ Episodes found: **2511** across 1178 tickers (535 episodes in names with fundame
 | COHR | 2023-05-10 | 2026-06-02 | +1308% | – |  | 2023-07-31 | 61% | yes | -38% |
 | ECHO | 2023-11-09 | 2026-05-20 | +1305% | – |  | – |  | no | -28% |
 
+## 7. Daily cadence — buy the day the confirmation prints (vs acting at month-ends)
+
+Membership = top decile of the Compounder Score at the last month-end (core lane); entries and exits are evaluated every trading day on the daily state machine; equal weight across open positions; the NDX storm-warning exposure known at the previous close scales each day's return; no costs. 'Month-end cadence' uses the same engine but acts only on month-end days.
+
+| Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Avg days held | Avg positions |
+|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 20/15/15/10/15/10 | daily | Caution/Exit | +17.7% | -36.0% | 2026-11-20 | 0.97 | 1192 | 38% | +6.9% | -2.6% | 6% | 0% | 89 | 22.5 |
+| 20/15/15/10/15/10 | daily | Caution/Exit or TCB L3 | +17.4% | -35.2% | 2025-04-08 | 0.96 | 1090 | 40% | +7.3% | -2.3% | 6% | 0% | 94 | 21.8 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit | +18.7% | -29.3% | 2026-11-20 | 1.02 | 601 | 52% | +17.9% | +0.7% | 14% | 1% | 186 | 23.8 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit or TCB L3 | +18.6% | -29.8% | 2025-04-08 | 1.01 | 614 | 52% | +16.1% | +0.6% | 13% | 1% | 172 | 22.5 |
+| 50/50/0/0/0/0 | daily | Caution/Exit | +22.9% | -39.4% | 2026-11-25 | 1.07 | 1094 | 37% | +8.7% | -3.0% | 8% | 0% | 83 | 19.3 |
+| 50/50/0/0/0/0 | daily | Caution/Exit or TCB L3 | +23.2% | -34.6% | 2025-04-08 | 1.08 | 954 | 39% | +9.5% | -2.4% | 8% | 0% | 91 | 18.5 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit | +23.6% | -29.8% | 2025-04-08 | 1.07 | 532 | 52% | +20.3% | +0.8% | 15% | 1% | 172 | 19.5 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit or TCB L3 | +24.2% | -30.5% | 2025-04-08 | 1.08 | 537 | 53% | +18.6% | +0.9% | 14% | 1% | 159 | 18.2 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | +20.7% | -44.2% | 2026-11-23 | 0.99 | 1144 | 36% | +7.6% | -3.0% | 7% | 0% | 82 | 20.0 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit or TCB L3 | +20.5% | -37.1% | 2026-11-23 | 0.99 | 1010 | 38% | +8.3% | -2.7% | 7% | 0% | 89 | 19.2 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | +20.8% | -31.9% | 2026-11-20 | 0.99 | 560 | 51% | +19.5% | +0.7% | 14% | 2% | 176 | 21.0 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit or TCB L3 | +20.6% | -31.8% | 2025-04-08 | 0.98 | 569 | 51% | +17.6% | +0.7% | 13% | 1% | 161 | 19.5 |
+| 22/35/24/6/7/6 | daily | Caution/Exit | +19.7% | -40.3% | 2026-11-20 | 0.99 | 1169 | 37% | +7.4% | -3.0% | 7% | 0% | 84 | 21.0 |
+| 22/35/24/6/7/6 | daily | Caution/Exit or TCB L3 | +19.6% | -36.0% | 2025-04-08 | 0.98 | 1042 | 38% | +8.0% | -2.5% | 7% | 0% | 91 | 20.3 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit | +20.2% | -30.1% | 2025-04-07 | 0.99 | 581 | 50% | +18.0% | -0.4% | 14% | 1% | 175 | 21.7 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit or TCB L3 | +19.5% | -30.3% | 2025-04-08 | 0.96 | 591 | 50% | +16.2% | +0.2% | 13% | 1% | 162 | 20.4 |
+| S&P 500 | | | +9.8% | -33.9% | 2020-03-23 | 0.70 | | | | | | | | |
+
+**Calendar years (daily cadence, exit on Caution/Exit):**
+
+| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | S&P 500 |
+|---|---:|---:|---:|---:|---:|
+| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
+| 2012 | +3.5% | +13.8% | +5.2% | +1.0% | +13.4% |
+| 2013 | +53.6% | +68.7% | +57.4% | +55.8% | +29.6% |
+| 2014 | +17.8% | +16.3% | +15.5% | +20.8% | +11.4% |
+| 2015 | +12.4% | +14.5% | +12.2% | +15.4% | -0.7% |
+| 2016 | +8.6% | +1.9% | +3.9% | +5.9% | +9.5% |
+| 2017 | +52.5% | +60.4% | +60.6% | +62.7% | +19.4% |
+| 2018 | +1.2% | +29.4% | +21.5% | +14.1% | -6.2% |
+| 2019 | +43.7% | +53.0% | +41.2% | +39.4% | +28.9% |
+| 2020 | +42.2% | +100.4% | +91.5% | +79.4% | +16.3% |
+| 2021 | +33.5% | +31.9% | +33.9% | +33.4% | +26.9% |
+| 2022 | -13.6% | -16.4% | -15.7% | -15.4% | -19.4% |
+| 2023 | +25.8% | +36.0% | +34.1% | +27.9% | +24.2% |
+| 2024 | +46.1% | +43.4% | +55.9% | +41.3% | +23.3% |
+| 2025 | +20.5% | +22.1% | +24.2% | +24.4% | +16.4% |
+| 2026 | +13.4% | +6.8% | -4.2% | +4.4% | +5.6% |
+
+**12 months after each crash trough** (crash = NASDAQ-100 close 18%+ below its 2-year high; trough = the low; the portfolio's return over the next 252 trading days, daily cadence, exit on Caution/Exit, breaker on):
+
+| Weights | 2018-08-29 → 2018-12-24 (-23%) | 2020-02-19 → 2020-03-20 (-28%) | 2021-11-21 → 2022-12-28 (-36%) | 2025-02-19 → 2025-04-08 (-23%) | 2026-10-06 → 2026-11-20 (-20%) | Average |
+|---|---:|---:|---:|---:|---:|---:|
+| 20/15/15/10/15/10 | +36.3% | +61.7% | +9.4% | +72.8% |  | +45.0% |
+| 50/50/0/0/0/0 | +38.4% | +130.9% | +11.5% | +74.9% |  | +63.9% |
+| 35/35/25/2.5/2.5/0 | +28.6% | +122.5% | +13.4% | +78.1% |  | +60.6% |
+| 22/35/24/6/7/6 | +32.3% | +102.6% | +8.9% | +76.4% |  | +55.1% |
+| S&P 500 | +26.2% | +65.0% | +13.1% | +40.0% |  | +36.1% |
+
 ## 5. Named compounders: when did the system first flag them?
 
 | Ticker | Obvious from | First month-end in score top quintile | First score top quintile ∩ buy state | Price gain from that flag to the later high |
@@ -265,4 +325,4 @@ Episodes found: **2511** across 1178 tickers (535 episodes in names with fundame
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 351s
+[done] 257s
