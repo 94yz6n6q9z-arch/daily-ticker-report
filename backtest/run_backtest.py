@@ -482,7 +482,7 @@ def decile_analysis(panel: pd.DataFrame) -> List[str]:
                   f"{_fmt_pct(r['6M xSPX mean'])} | {_fmt_pct(r['12M xSPX mean'])} | {r['12M beat SPX'] * 100:.0f}% | {_fmt_pct(r['12M mean'])} |")
     top, bot = tab.loc[10], tab.loc[1]
     md.append(f"\nTop decile minus bottom decile, 12M excess return: **{(top['12M xSPX mean'] - bot['12M xSPX mean']) * 100:+.1f} pp**; "
-              f"Spearman rank correlation of decile vs 12M excess: **{tab['12M xSPX mean'].corr(pd.Series(tab.index, index=tab.index), method='spearman'):.2f}**.\n")
+              f"rank correlation of decile vs 12M excess: **{tab['12M xSPX mean'].rank().corr(pd.Series(tab.index, index=tab.index).rank()):.2f}**.\n")
     # precision: probability of a big 12-month gain
     md.append("\n**Probability of a large 12-month gain** (how often a name goes on to rise ≥50% / ≥100% in the next 12 months):\n")
     md.append("| Selection | n | P(≥+50%) | P(≥+100%) | P(≤−30%) |\n|---|---:|---:|---:|---:|")
