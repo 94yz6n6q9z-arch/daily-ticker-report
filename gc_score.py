@@ -615,7 +615,7 @@ def inflection_mask(df: pd.DataFrame) -> pd.Series:
     sur = pd.to_numeric(d.get("latest_surprise"), errors="coerce")
     nq = pd.to_numeric(d.get("n_rev_quarters"), errors="coerce").fillna(0)
     # Backtest 2014-2026 (465 doubling episodes in names with fundamentals), catch rate before half the
-    # move / P(+50% in 12M) / P(-30%): this rule 60% / 13.9% / 5.4%; requiring growth >= 0 on the accel and
+    # move / P(+50% in 12M) / P(-30%): this rule 57% / 13.6% / 5.4%; requiring growth >= 0 on the accel and
     # surprise paths 48% / 13.7% / 6.0%; requiring growth >= 15% 41% / 15.9% / 7.5%.  The unconditional
     # version catches the most runs at equal precision, so it stays; the surprise path ignores values at
     # the ±50% clip (a unit or currency mismatch in the estimate, not information).
