@@ -10,35 +10,35 @@
 [fmp] 538 cached, fetching 0 symbols x 4 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 2006-12-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 41s
+[tech] frames for 1868 tickers in 49s
 [prices] dropping 38 tickers with price glitches: ['MRNA', 'TSEM.TA', 'ENLT.TA', 'EQX.TO', '6823.HK', 'ABVX.PA', '1120.SR', 'KFH.KW', 'NBK.KW', 'SBK.JO', '7010.SR', '1211.SR', 'ETE.AT', 'QIBK.QA', 'DIB.AE'] …
 [sim] 180 month-ends from 2011-12-30 to 2026-11-30
-[regime] ndxsw: forward returns with daily exposure in 33s; share of days fully invested 90%, out 8%
-[regime] ndxsw_bin: forward returns with daily exposure in 31s; share of days fully invested 92%, out 8%
-[sim] 12/180 dates | scored names at 2012-11-30: 339 | 6s
-[sim] 24/180 dates | scored names at 2013-11-29: 349 | 12s
-[sim] 36/180 dates | scored names at 2014-11-30: 361 | 19s
-[sim] 48/180 dates | scored names at 2015-11-30: 371 | 25s
-[sim] 60/180 dates | scored names at 2016-11-30: 374 | 31s
-[sim] 72/180 dates | scored names at 2017-11-30: 380 | 38s
-[sim] 84/180 dates | scored names at 2018-11-30: 388 | 45s
-[sim] 96/180 dates | scored names at 2019-11-29: 394 | 51s
-[sim] 108/180 dates | scored names at 2020-11-30: 410 | 58s
-[sim] 120/180 dates | scored names at 2021-11-30: 416 | 66s
-[sim] 132/180 dates | scored names at 2022-11-30: 423 | 72s
-[sim] 144/180 dates | scored names at 2023-11-30: 425 | 79s
-[sim] 156/180 dates | scored names at 2024-11-29: 427 | 87s
-[sim] 168/180 dates | scored names at 2025-11-30: 434 | 94s
-[sim] 180/180 dates | scored names at 2026-11-30: 439 | 102s
+[regime] ndxsw: forward returns with daily exposure in 25s; share of days fully invested 90%, out 8%
+[regime] ndxsw_bin: forward returns with daily exposure in 25s; share of days fully invested 92%, out 8%
+[sim] 12/180 dates | scored names at 2012-11-30: 339 | 7s
+[sim] 24/180 dates | scored names at 2013-11-29: 349 | 14s
+[sim] 36/180 dates | scored names at 2014-11-30: 361 | 21s
+[sim] 48/180 dates | scored names at 2015-11-30: 371 | 28s
+[sim] 60/180 dates | scored names at 2016-11-30: 374 | 36s
+[sim] 72/180 dates | scored names at 2017-11-30: 380 | 43s
+[sim] 84/180 dates | scored names at 2018-11-30: 388 | 51s
+[sim] 96/180 dates | scored names at 2019-11-29: 394 | 59s
+[sim] 108/180 dates | scored names at 2020-11-30: 410 | 66s
+[sim] 120/180 dates | scored names at 2021-11-30: 416 | 75s
+[sim] 132/180 dates | scored names at 2022-11-30: 423 | 83s
+[sim] 144/180 dates | scored names at 2023-11-30: 425 | 91s
+[sim] 156/180 dates | scored names at 2024-11-29: 427 | 100s
+[sim] 168/180 dates | scored names at 2025-11-30: 434 | 108s
+[sim] 180/180 dates | scored names at 2026-11-30: 439 | 117s
 [sim] panel rows 299132
-[daily] 20/15/15/10/15/10 done 16s
-[daily] 50/50/0/0/0/0 done 16s
-[daily] 35/35/25/2.5/2.5/0 done 17s
-[daily] 22/35/24/6/7/6 done 18s
-[daily] all vectors done in 18s
+[daily] 20/15/15/10/15/10 done 22s
+[daily] 50/50/0/0/0/0 done 27s
+[daily] 35/35/25/2.5/2.5/0 done 32s
+[daily] 22/35/24/6/7/6 done 37s
+[daily] all vectors done in 37s
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 22:24 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 22:34 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -213,26 +213,50 @@ Episodes found: **2511** across 1178 tickers (535 episodes in names with fundame
 
 ## 7. Daily cadence — buy the day the confirmation prints (vs acting at month-ends)
 
-Membership = top decile of the Compounder Score at the last month-end (core lane); entries and exits are evaluated every trading day on the daily state machine; equal weight across open positions; the NDX storm-warning exposure known at the previous close scales each day's return; no costs. 'Month-end cadence' uses the same engine but acts only on month-end days.
+Membership = top decile of the Compounder Score at the last month-end (core lane); entries and exits are evaluated every trading day on the daily state machine; each new position takes an equal share of the book and then drifts (buy and hold, no rebalancing); the NDX storm-warning exposure known at the previous close scales each day's return; no costs. Cadences: act the day the state flips; act once the buy state has held 3 or 5 days (exit once Caution/Exit has held as long); act only on fresh Breakout / Pullback-buy / Ignition events (not the Confirmed-trend flip); or act only on month-end days, as the monthly backtest did.
 
 | Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Avg days held | Avg positions |
 |---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 20/15/15/10/15/10 | daily | Caution/Exit | +17.7% | -36.0% | 2026-11-20 | 0.97 | 1192 | 38% | +6.9% | -2.6% | 6% | 0% | 89 | 22.5 |
-| 20/15/15/10/15/10 | daily | Caution/Exit or TCB L3 | +17.4% | -35.2% | 2025-04-08 | 0.96 | 1090 | 40% | +7.3% | -2.3% | 6% | 0% | 94 | 21.8 |
-| 20/15/15/10/15/10 | month-end | Caution/Exit | +18.7% | -29.3% | 2026-11-20 | 1.02 | 601 | 52% | +17.9% | +0.7% | 14% | 1% | 186 | 23.8 |
-| 20/15/15/10/15/10 | month-end | Caution/Exit or TCB L3 | +18.6% | -29.8% | 2025-04-08 | 1.01 | 614 | 52% | +16.1% | +0.6% | 13% | 1% | 172 | 22.5 |
-| 50/50/0/0/0/0 | daily | Caution/Exit | +22.9% | -39.4% | 2026-11-25 | 1.07 | 1094 | 37% | +8.7% | -3.0% | 8% | 0% | 83 | 19.3 |
-| 50/50/0/0/0/0 | daily | Caution/Exit or TCB L3 | +23.2% | -34.6% | 2025-04-08 | 1.08 | 954 | 39% | +9.5% | -2.4% | 8% | 0% | 91 | 18.5 |
-| 50/50/0/0/0/0 | month-end | Caution/Exit | +23.6% | -29.8% | 2025-04-08 | 1.07 | 532 | 52% | +20.3% | +0.8% | 15% | 1% | 172 | 19.5 |
-| 50/50/0/0/0/0 | month-end | Caution/Exit or TCB L3 | +24.2% | -30.5% | 2025-04-08 | 1.08 | 537 | 53% | +18.6% | +0.9% | 14% | 1% | 159 | 18.2 |
-| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | +20.7% | -44.2% | 2026-11-23 | 0.99 | 1144 | 36% | +7.6% | -3.0% | 7% | 0% | 82 | 20.0 |
-| 35/35/25/2.5/2.5/0 | daily | Caution/Exit or TCB L3 | +20.5% | -37.1% | 2026-11-23 | 0.99 | 1010 | 38% | +8.3% | -2.7% | 7% | 0% | 89 | 19.2 |
-| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | +20.8% | -31.9% | 2026-11-20 | 0.99 | 560 | 51% | +19.5% | +0.7% | 14% | 2% | 176 | 21.0 |
-| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit or TCB L3 | +20.6% | -31.8% | 2025-04-08 | 0.98 | 569 | 51% | +17.6% | +0.7% | 13% | 1% | 161 | 19.5 |
-| 22/35/24/6/7/6 | daily | Caution/Exit | +19.7% | -40.3% | 2026-11-20 | 0.99 | 1169 | 37% | +7.4% | -3.0% | 7% | 0% | 84 | 21.0 |
-| 22/35/24/6/7/6 | daily | Caution/Exit or TCB L3 | +19.6% | -36.0% | 2025-04-08 | 0.98 | 1042 | 38% | +8.0% | -2.5% | 7% | 0% | 91 | 20.3 |
-| 22/35/24/6/7/6 | month-end | Caution/Exit | +20.2% | -30.1% | 2025-04-07 | 0.99 | 581 | 50% | +18.0% | -0.4% | 14% | 1% | 175 | 21.7 |
-| 22/35/24/6/7/6 | month-end | Caution/Exit or TCB L3 | +19.5% | -30.3% | 2025-04-08 | 0.96 | 591 | 50% | +16.2% | +0.2% | 13% | 1% | 162 | 20.4 |
+| 20/15/15/10/15/10 | daily | Caution/Exit | +17.8% | -38.3% | 2026-11-20 | 0.95 | 1192 | 38% | +6.9% | -2.6% | 6% | 0% | 89 | 22.5 |
+| 20/15/15/10/15/10 | daily | Caution/Exit or TCB L3 | +17.3% | -37.4% | 2025-04-08 | 0.93 | 1090 | 40% | +7.3% | -2.3% | 6% | 0% | 94 | 21.8 |
+| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit | +19.4% | -33.9% | 2026-11-20 | 1.04 | 759 | 43% | +10.3% | -2.3% | 9% | 0% | 122 | 19.7 |
+| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit or TCB L3 | +17.6% | -35.0% | 2025-04-08 | 0.98 | 696 | 43% | +9.3% | -2.6% | 8% | 0% | 123 | 18.4 |
+| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit | +18.4% | -32.8% | 2026-12-15 | 0.99 | 651 | 45% | +11.5% | -1.9% | 10% | 1% | 142 | 19.7 |
+| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit or TCB L3 | +16.8% | -32.9% | 2025-04-04 | 0.94 | 612 | 44% | +10.3% | -2.1% | 9% | 0% | 139 | 18.3 |
+| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | +18.1% | -36.1% | 2026-12-31 | 0.92 | 527 | 48% | +11.4% | -1.1% | 10% | 1% | 143 | 16.1 |
+| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | +17.5% | -34.9% | 2025-04-21 | 0.91 | 513 | 49% | +10.9% | -0.9% | 10% | 1% | 140 | 15.5 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit | +18.9% | -33.1% | 2026-11-20 | 0.99 | 601 | 52% | +17.9% | +0.7% | 14% | 1% | 186 | 23.8 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit or TCB L3 | +18.6% | -33.4% | 2025-04-08 | 0.98 | 614 | 52% | +16.1% | +0.6% | 13% | 1% | 172 | 22.5 |
+| 50/50/0/0/0/0 | daily | Caution/Exit | +23.3% | -41.2% | 2026-11-25 | 1.05 | 1094 | 37% | +8.7% | -3.0% | 8% | 0% | 83 | 19.3 |
+| 50/50/0/0/0/0 | daily | Caution/Exit or TCB L3 | +23.4% | -35.9% | 2025-04-08 | 1.07 | 954 | 39% | +9.5% | -2.4% | 8% | 0% | 91 | 18.5 |
+| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit | +24.3% | -36.3% | 2025-04-21 | 1.09 | 716 | 44% | +12.5% | -2.5% | 11% | 0% | 115 | 17.6 |
+| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | +23.2% | -38.6% | 2025-04-21 | 1.07 | 638 | 45% | +11.5% | -2.4% | 11% | 0% | 117 | 16.0 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | +24.6% | -31.4% | 2026-11-25 | 1.09 | 588 | 47% | +14.8% | -1.6% | 13% | 1% | 137 | 17.2 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | +22.7% | -32.9% | 2025-04-08 | 1.04 | 545 | 47% | +12.9% | -1.8% | 12% | 1% | 133 | 15.4 |
+| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | +22.7% | -35.3% | 2025-04-11 | 1.01 | 526 | 48% | +13.2% | -1.1% | 11% | 1% | 132 | 14.9 |
+| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | +22.8% | -36.6% | 2025-04-11 | 1.01 | 492 | 50% | +13.1% | +0.2% | 12% | 1% | 131 | 13.9 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit | +24.0% | -31.9% | 2025-04-08 | 1.06 | 532 | 52% | +20.3% | +0.8% | 15% | 1% | 172 | 19.5 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit or TCB L3 | +24.4% | -32.9% | 2025-04-08 | 1.07 | 537 | 53% | +18.6% | +0.9% | 14% | 1% | 159 | 18.2 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | +20.8% | -46.0% | 2026-11-23 | 0.97 | 1144 | 36% | +7.6% | -3.0% | 7% | 0% | 82 | 20.0 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit or TCB L3 | +20.5% | -39.3% | 2026-11-23 | 0.96 | 1010 | 38% | +8.3% | -2.7% | 7% | 0% | 89 | 19.2 |
+| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit | +21.8% | -39.7% | 2026-11-20 | 1.01 | 735 | 42% | +11.7% | -2.9% | 11% | 0% | 113 | 17.8 |
+| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | +20.4% | -36.6% | 2025-04-21 | 0.97 | 653 | 42% | +10.1% | -3.0% | 10% | 0% | 115 | 15.9 |
+| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit | +22.1% | -33.9% | 2026-11-25 | 1.01 | 606 | 46% | +14.4% | -2.4% | 13% | 1% | 138 | 17.9 |
+| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | +19.9% | -35.1% | 2025-04-08 | 0.94 | 563 | 45% | +12.1% | -2.9% | 11% | 0% | 133 | 15.9 |
+| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | +22.7% | -39.2% | 2026-11-23 | 1.01 | 527 | 46% | +12.7% | -1.8% | 11% | 1% | 136 | 15.3 |
+| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | +22.6% | -37.9% | 2026-12-21 | 1.00 | 500 | 48% | +12.0% | -0.8% | 11% | 1% | 133 | 14.2 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | +21.0% | -35.2% | 2026-11-20 | 0.97 | 560 | 51% | +19.5% | +0.7% | 14% | 2% | 176 | 21.0 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit or TCB L3 | +20.7% | -35.1% | 2025-04-08 | 0.96 | 569 | 51% | +17.6% | +0.7% | 13% | 1% | 161 | 19.5 |
+| 22/35/24/6/7/6 | daily | Caution/Exit | +19.8% | -42.7% | 2026-11-20 | 0.97 | 1169 | 37% | +7.4% | -3.0% | 7% | 0% | 84 | 21.0 |
+| 22/35/24/6/7/6 | daily | Caution/Exit or TCB L3 | +19.6% | -38.0% | 2025-04-08 | 0.95 | 1042 | 38% | +8.0% | -2.5% | 7% | 0% | 91 | 20.3 |
+| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit | +21.1% | -38.0% | 2026-11-20 | 1.01 | 739 | 42% | +10.9% | -3.0% | 10% | 0% | 114 | 18.0 |
+| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit or TCB L3 | +19.7% | -35.9% | 2025-04-21 | 0.97 | 657 | 42% | +9.6% | -3.3% | 9% | 0% | 116 | 16.3 |
+| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit | +20.2% | -34.9% | 2026-11-20 | 0.97 | 616 | 45% | +12.6% | -2.5% | 11% | 1% | 137 | 18.0 |
+| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit or TCB L3 | +18.7% | -35.5% | 2025-04-08 | 0.92 | 565 | 45% | +11.3% | -2.9% | 10% | 1% | 134 | 16.2 |
+| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | +20.3% | -36.6% | 2018-12-24 | 0.95 | 536 | 47% | +11.9% | -1.8% | 11% | 1% | 140 | 16.0 |
+| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | +20.0% | -39.4% | 2019-01-14 | 0.93 | 517 | 47% | +11.5% | -1.3% | 10% | 1% | 137 | 15.1 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit | +20.4% | -33.4% | 2026-11-20 | 0.97 | 581 | 50% | +18.0% | -0.4% | 14% | 1% | 175 | 21.7 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit or TCB L3 | +19.5% | -33.6% | 2025-04-08 | 0.94 | 591 | 50% | +16.2% | +0.2% | 13% | 1% | 162 | 20.4 |
 | S&P 500 | | | +9.8% | -33.9% | 2020-03-23 | 0.70 | | | | | | | | |
 
 **Calendar years (daily cadence, exit on Caution/Exit):**
@@ -240,30 +264,30 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | S&P 500 |
 |---|---:|---:|---:|---:|---:|
 | 2011 | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
-| 2012 | +3.5% | +13.8% | +5.2% | +1.0% | +13.4% |
-| 2013 | +53.6% | +68.7% | +57.4% | +55.8% | +29.6% |
-| 2014 | +17.8% | +16.3% | +15.5% | +20.8% | +11.4% |
-| 2015 | +12.4% | +14.5% | +12.2% | +15.4% | -0.7% |
-| 2016 | +8.6% | +1.9% | +3.9% | +5.9% | +9.5% |
-| 2017 | +52.5% | +60.4% | +60.6% | +62.7% | +19.4% |
-| 2018 | +1.2% | +29.4% | +21.5% | +14.1% | -6.2% |
-| 2019 | +43.7% | +53.0% | +41.2% | +39.4% | +28.9% |
-| 2020 | +42.2% | +100.4% | +91.5% | +79.4% | +16.3% |
-| 2021 | +33.5% | +31.9% | +33.9% | +33.4% | +26.9% |
-| 2022 | -13.6% | -16.4% | -15.7% | -15.4% | -19.4% |
-| 2023 | +25.8% | +36.0% | +34.1% | +27.9% | +24.2% |
-| 2024 | +46.1% | +43.4% | +55.9% | +41.3% | +23.3% |
-| 2025 | +20.5% | +22.1% | +24.2% | +24.4% | +16.4% |
-| 2026 | +13.4% | +6.8% | -4.2% | +4.4% | +5.6% |
+| 2012 | +3.2% | +13.3% | +4.1% | +0.5% | +13.4% |
+| 2013 | +53.6% | +73.2% | +57.2% | +56.1% | +29.6% |
+| 2014 | +22.1% | +22.4% | +20.9% | +26.1% | +11.4% |
+| 2015 | +11.7% | +13.7% | +11.4% | +14.5% | -0.7% |
+| 2016 | +7.6% | +1.2% | +3.3% | +4.9% | +9.5% |
+| 2017 | +51.7% | +60.0% | +60.4% | +62.2% | +19.4% |
+| 2018 | +0.5% | +29.1% | +20.1% | +13.7% | -6.2% |
+| 2019 | +43.3% | +50.9% | +39.1% | +37.6% | +28.9% |
+| 2020 | +44.0% | +101.8% | +93.8% | +82.3% | +16.3% |
+| 2021 | +32.6% | +31.8% | +33.7% | +32.6% | +26.9% |
+| 2022 | -13.7% | -16.7% | -15.8% | -15.5% | -19.4% |
+| 2023 | +25.7% | +36.2% | +33.3% | +27.5% | +24.2% |
+| 2024 | +48.1% | +45.4% | +62.2% | +43.5% | +23.3% |
+| 2025 | +19.1% | +19.9% | +21.3% | +23.7% | +16.4% |
+| 2026 | +13.3% | +8.2% | -4.0% | +4.2% | +5.6% |
 
 **12 months after each crash trough** (crash = NASDAQ-100 close 18%+ below its 2-year high; trough = the low; the portfolio's return over the next 252 trading days, daily cadence, exit on Caution/Exit, breaker on):
 
 | Weights | 2018-08-29 → 2018-12-24 (-23%) | 2020-02-19 → 2020-03-20 (-28%) | 2021-11-21 → 2022-12-28 (-36%) | 2025-02-19 → 2025-04-08 (-23%) | 2026-10-06 → 2026-11-20 (-20%) | Average |
 |---|---:|---:|---:|---:|---:|---:|
-| 20/15/15/10/15/10 | +36.3% | +61.7% | +9.4% | +72.8% |  | +45.0% |
-| 50/50/0/0/0/0 | +38.4% | +130.9% | +11.5% | +74.9% |  | +63.9% |
-| 35/35/25/2.5/2.5/0 | +28.6% | +122.5% | +13.4% | +78.1% |  | +60.6% |
-| 22/35/24/6/7/6 | +32.3% | +102.6% | +8.9% | +76.4% |  | +55.1% |
+| 20/15/15/10/15/10 | +35.7% | +63.1% | +9.2% | +74.1% |  | +45.6% |
+| 50/50/0/0/0/0 | +37.5% | +132.0% | +10.9% | +76.4% |  | +64.2% |
+| 35/35/25/2.5/2.5/0 | +27.4% | +124.8% | +12.7% | +78.8% |  | +60.9% |
+| 22/35/24/6/7/6 | +31.2% | +105.4% | +8.6% | +79.6% |  | +56.2% |
 | S&P 500 | +26.2% | +65.0% | +13.1% | +40.0% |  | +36.1% |
 
 ## 5. Named compounders: when did the system first flag them?
@@ -325,4 +349,4 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 257s
+[done] 288s
