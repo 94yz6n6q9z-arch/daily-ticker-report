@@ -421,6 +421,13 @@ def run(args) -> None:
             print(f"[sim] {di + 1}/{len(dates)} dates | scored names at {asof}: {int((scored['status'] == 'scored').sum()) if len(scored) else 0} | {time.time() - t0:.0f}s")
     panel = pd.DataFrame(panel_rows)
     panel["date"] = pd.to_datetime(panel["date"])
+    # within-date demeaned forward returns (neutralises survivorship/time effects in relative comparisons)
+    for h in HORIZONS:
+        panel[f"dm_all_{h}"] = panel[f"fwd_{h}"] - panel.groupby("date")[f"fwd_{h}"].transform("mean")
+        sc_mask = panel["status"] == "scored"
+        sc_mean = panel[sc_mask].groupby("date")[f"fwd_{h}"].transform("mean")
+        panel[f"dm_sc_{h}"] = np.nan
+        panel.loc[sc_mask, f"dm_sc_{h}"] = panel.loc[sc_mask, f"fwd_{h}"] - sc_mean
     panel.to_parquet(CACHE / "panel.parquet")
     print(f"[sim] panel rows {len(panel)}")
 
@@ -473,13 +480,14 @@ def decile_analysis(panel: pd.DataFrame) -> List[str]:
             r[f"{h} xSPX mean"] = ex.mean()
             r[f"{h} xSPX median"] = ex.median()
             r[f"{h} beat SPX"] = (ex > 0).mean()
+            r[f"{h} dm"] = g[f"dm_sc_{h}"].mean()
         rows.append(r)
     tab = pd.DataFrame(rows).set_index("Decile")
     tab.to_csv(RESULTS / "deciles.csv")
-    md.append("| Decile | n | 1M xSPX | 3M xSPX | 6M xSPX | 12M xSPX | 12M beat SPX | 12M mean |\n|---:|---:|---:|---:|---:|---:|---:|---:|")
+    md.append("| Decile | n | 1M xSPX | 3M xSPX | 6M xSPX | 12M xSPX | 12M beat SPX | 12M mean | 12M vs scored-universe mean |\n|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for dec, r in tab.iterrows():
         md.append(f"| {dec} | {int(r['n'])} | {_fmt_pct(r['1M xSPX mean'])} | {_fmt_pct(r['3M xSPX mean'])} | "
-                  f"{_fmt_pct(r['6M xSPX mean'])} | {_fmt_pct(r['12M xSPX mean'])} | {r['12M beat SPX'] * 100:.0f}% | {_fmt_pct(r['12M mean'])} |")
+                  f"{_fmt_pct(r['6M xSPX mean'])} | {_fmt_pct(r['12M xSPX mean'])} | {r['12M beat SPX'] * 100:.0f}% | {_fmt_pct(r['12M mean'])} | {_fmt_pct(r['12M dm'])} |")
     top, bot = tab.loc[10], tab.loc[1]
     md.append(f"\nTop decile minus bottom decile, 12M excess return: **{(top['12M xSPX mean'] - bot['12M xSPX mean']) * 100:+.1f} pp**; "
               f"rank correlation of decile vs 12M excess: **{tab['12M xSPX mean'].rank().corr(pd.Series(tab.index, index=tab.index).rank()):.2f}**.\n")
@@ -538,14 +546,15 @@ def state_analysis(panel: pd.DataFrame) -> List[str]:
             ex = (g[f"fwd_{h}"] - g[f"spx_{h}"]).dropna()
             r[f"{h} xSPX"] = ex.mean()
             r[f"{h} beat"] = (ex > 0).mean()
+            r[f"{h} dm"] = g[f"dm_all_{h}"].mean()
         rows.append(r)
     tab = pd.DataFrame(rows).set_index("State").reindex([s for s in gs.STATE_ORDER if s in panel["state"].unique()])
     tab.to_csv(RESULTS / "states.csv")
     md.append("All tickers (fundamentals or not):\n")
-    md.append("| State | n | 1M xSPX | 1M beat | 3M xSPX | 3M beat | 12M xSPX | 12M beat |\n|---|---:|---:|---:|---:|---:|---:|---:|")
+    md.append("| State | n | 1M xSPX | 1M beat | 3M xSPX | 3M beat | 12M xSPX | 12M beat | 1M vs universe | 12M vs universe |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for st, r in tab.iterrows():
         md.append(f"| {st} | {int(r['n'])} | {_fmt_pct(r['1M xSPX'])} | {r['1M beat'] * 100:.0f}% | {_fmt_pct(r['3M xSPX'])} | "
-                  f"{r['3M beat'] * 100:.0f}% | {_fmt_pct(r['12M xSPX'])} | {r['12M beat'] * 100:.0f}% |")
+                  f"{r['3M beat'] * 100:.0f}% | {_fmt_pct(r['12M xSPX'])} | {r['12M beat'] * 100:.0f}% | {_fmt_pct(r['1M dm'])} | {_fmt_pct(r['12M dm'])} |")
     # within top quintile of score
     tq = panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80)]
     if len(tq):

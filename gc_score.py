@@ -40,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-GC_SCORE_VERSION = "2.0.0"
+GC_SCORE_VERSION = "2.0.1"
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Weights (sum = 100).  A sub-score that cannot be computed is dropped and the
@@ -593,10 +593,16 @@ def state_series(t: pd.DataFrame) -> Tuple[pd.Series, pd.Series]:
     stage2_core = (c > t["sma150"]) & (c > t["sma200"]) & (t["sma200"] > t["sma200_20ago"]) & \
                   (t["sma50"] > t["sma150"]) & (t["sma150"] > t["sma200"]) & (c >= 1.30 * t["lo252"]) & (t["rs63"] > 0)
     confirmed = stage2_core & (c >= 0.75 * t["hi252"])
-    breakout = (c >= t["hi60_prior"] - 0.25 * t["atr"]) & (t["volr"] >= 1.25) & (t["clv"] >= 0.5) & \
-               (t["ret20"] >= 0.08) & (t["ema20"] > t["ema50"])
-    pullback = (c > t["sma150"]) & (t["sma150"] > t["sma200"]) & (t["dd60"].shift(1).between(-0.20, -0.08)) & \
-               (t["vol10_60"].shift(1) < 0.8) & t["cross50"] & (t["clv"] >= 0.5) & (t["volr"] >= 1.25)
+    # event days
+    breakout_ev = (c >= t["hi60_prior"] - 0.25 * t["atr"]) & (t["volr"] >= 1.25) & (t["clv"] >= 0.5) & \
+                  (t["ret20"] >= 0.08) & (t["ema20"] > t["ema50"])
+    pullback_ev = (c > t["sma150"]) & (t["sma150"] > t["sma200"]) & (t["dd60"].shift(1).between(-0.20, -0.08)) & \
+                  (t["vol10_60"].shift(1) < 0.8) & t["cross50"] & (t["clv"] >= 0.5) & (t["volr"] >= 1.25)
+    # a state lasts up to 10 bars after its event while the setup still holds
+    bo_recent = breakout_ev.fillna(False).astype(int).rolling(10, min_periods=1).max().astype(bool)
+    pb_recent = pullback_ev.fillna(False).astype(int).rolling(10, min_periods=1).max().astype(bool)
+    breakout = bo_recent & (c >= t["hi60_prior"] * 0.97) & (t["ema20"] > t["ema50"])
+    pullback = pb_recent & (c > t["sma50"]) & (c > t["sma150"])
     ignition = t["ign_recent"].astype(bool)
     caution = (c < t["sma150"]) | (t["rs63"] < -0.10) | (t["sma50"] < t["sma150"])
     exit_ = t["below200_5"].astype(bool) | (t["dd252"] < -0.30)
