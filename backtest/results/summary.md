@@ -1,45 +1,45 @@
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 19:46 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 19:53 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
 
 | Decile | n | 1M xSPX | 3M xSPX | 6M xSPX | 12M xSPX | 12M beat SPX | 12M mean | 12M vs scored-universe mean |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 6053 | +0.6% | +1.9% | +4.2% | +9.0% | 56% | +19.7% | +2.1% |
-| 2 | 6239 | +0.3% | +1.0% | +1.8% | +4.3% | 54% | +14.9% | -2.6% |
-| 3 | 6312 | +0.3% | +0.8% | +1.7% | +3.6% | 53% | +14.3% | -3.2% |
-| 4 | 6319 | +0.3% | +1.1% | +2.2% | +4.9% | 54% | +15.6% | -1.9% |
-| 5 | 6287 | +0.5% | +1.4% | +2.6% | +5.2% | 56% | +15.9% | -1.7% |
-| 6 | 6219 | +0.6% | +1.7% | +3.4% | +7.1% | 58% | +17.8% | +0.3% |
-| 7 | 6245 | +0.5% | +1.6% | +3.3% | +7.6% | 57% | +18.3% | +0.7% |
-| 8 | 6232 | +0.6% | +1.9% | +4.2% | +7.6% | 55% | +18.2% | +0.8% |
-| 9 | 6118 | +0.5% | +1.5% | +3.3% | +7.6% | 56% | +18.2% | +0.7% |
-| 10 | 5920 | +0.9% | +2.8% | +5.7% | +12.0% | 59% | +22.7% | +5.2% |
+| 1 | 6053 | +0.7% | +2.4% | +5.3% | +11.3% | 56% | +24.7% | +2.7% |
+| 2 | 6239 | +0.4% | +1.2% | +2.2% | +5.2% | 54% | +18.5% | -3.4% |
+| 3 | 6312 | +0.3% | +0.9% | +2.1% | +4.9% | 53% | +18.3% | -3.7% |
+| 4 | 6319 | +0.5% | +1.5% | +3.0% | +6.7% | 56% | +20.0% | -2.0% |
+| 5 | 6287 | +0.7% | +1.6% | +3.2% | +6.7% | 56% | +20.1% | -1.9% |
+| 6 | 6219 | +0.7% | +2.0% | +4.2% | +8.8% | 58% | +22.1% | +0.1% |
+| 7 | 6245 | +0.7% | +2.1% | +4.2% | +9.4% | 58% | +22.7% | +0.7% |
+| 8 | 6232 | +0.8% | +2.6% | +5.0% | +9.1% | 55% | +22.4% | +0.5% |
+| 9 | 6118 | +0.7% | +1.8% | +4.4% | +9.9% | 58% | +23.3% | +1.3% |
+| 10 | 5920 | +1.1% | +3.5% | +7.2% | +14.6% | 59% | +27.9% | +6.0% |
 
-Top decile minus bottom decile, 12M excess return: **+3.0 pp**; rank correlation of decile vs 12M excess: **0.52**.
+Top decile minus bottom decile, 12M excess return: **+3.2 pp**; rank correlation of decile vs 12M excess: **0.54**.
 
 
 **Probability of a large 12-month gain** (how often a name goes on to rise ≥50% / ≥100% in the next 12 months):
 
 | Selection | n | P(≥+50%) | P(≥+100%) | P(≤−30%) |
 |---|---:|---:|---:|---:|
-| All scored names (base rate) | 58425 | 10.9% | 2.4% | 3.8% |
-| Score decile 10 | 5570 | 17.6% | 4.2% | 6.3% |
-| Score decile 1 | 5720 | 13.2% | 3.6% | 4.3% |
-| Score top quintile ∩ buy state | 4710 | 14.9% | 3.7% | 5.5% |
-| Score top decile ∩ buy state | 2418 | 17.3% | 4.8% | 6.4% |
-| Current gates proxy | 7228 | 14.5% | 4.1% | 7.7% |
-| Inflection (buy state + accelerating growth) | 7358 | 13.9% | 3.2% | 4.6% |
-| Score top quintile ∩ buy state OR Inflection | 9338 | 13.2% | 3.0% | 4.5% |
-| Buy state, any score (all tickers) | 77005 | 12.3% | 3.2% | 4.1% |
+| All scored names (base rate) | 57647 | 15.1% | 3.6% | 4.1% |
+| Score decile 10 | 5492 | 23.4% | 6.0% | 6.8% |
+| Score decile 1 | 5646 | 17.5% | 5.2% | 4.8% |
+| Score top quintile ∩ buy state | 4664 | 19.9% | 5.0% | 6.0% |
+| Score top decile ∩ buy state | 2399 | 21.8% | 6.1% | 7.3% |
+| Current gates proxy | 7109 | 18.2% | 5.5% | 8.5% |
+| Inflection (buy state + accelerating growth) | 7266 | 18.0% | 4.9% | 5.1% |
+| Score top quintile ∩ buy state OR Inflection | 9223 | 17.7% | 4.5% | 5.0% |
+| Buy state, any score (all tickers) | 75283 | 15.9% | 4.5% | 4.8% |
 
 **Top decile 12M excess return by period** (mean / beat rate):
 
-- ≤2019: +12.9% / 63% (n=2869)
-- 2020–22: +3.9% / 50% (n=1237)
-- 2023–26: +17.0% / 60% (n=1464)
+- ≤2019: +16.4% / 63% (n=2869)
+- 2020–22: +4.1% / 49% (n=1237)
+- 2023–26: +20.2% / 59% (n=1386)
 
 ## 2. Does the technical state add timing information?
 
@@ -47,23 +47,23 @@ All tickers (fundamentals or not):
 
 | State | n | 1M xSPX mean / median | 1M beat | 3M xSPX mean / median | 3M beat | 12M xSPX mean / median | 12M beat | 1M vs universe | 12M vs universe |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Exit | 94522 | +0.4% / +0.0% | 50% | +1.3% / +0.1% | 50% | +5.3% / +0.1% | 50% | +0.0% | -0.4% |
-| Caution | 49963 | +0.3% / -0.0% | 50% | +0.8% / -0.0% | 50% | +4.0% / -0.1% | 50% | -0.1% | -1.3% |
-| Ignition | 56 | +2.1% / +0.2% | 50% | +6.7% / +0.9% | 54% | +13.5% / +1.2% | 52% | +1.6% | +8.1% |
-| Pullback-buy | 800 | +0.3% / -0.8% | 45% | +2.7% / +0.2% | 50% | +12.2% / +2.8% | 54% | +0.0% | +6.7% |
-| Breakout | 10870 | +0.5% / -0.0% | 50% | +1.6% / +0.2% | 51% | +7.4% / +1.4% | 52% | +0.1% | +2.7% |
-| Confirmed trend | 69403 | +0.5% / +0.0% | 50% | +1.6% / +0.1% | 50% | +7.2% / +1.8% | 53% | +0.2% | +2.5% |
-| Base | 73518 | +0.2% / -0.0% | 50% | +0.6% / -0.1% | 50% | +3.5% / +0.5% | 51% | -0.1% | -1.3% |
+| Exit | 94522 | +0.5% / +0.0% | 50% | +1.2% / +0.0% | 50% | +7.0% / +0.3% | 50% | +0.0% | -0.0% |
+| Caution | 49963 | +0.4% / +0.0% | 50% | +1.1% / +0.0% | 50% | +5.3% / +0.2% | 50% | -0.1% | -1.3% |
+| Ignition | 56 | +3.1% / +1.1% | 59% | +8.3% / +1.5% | 55% | +21.6% / +2.7% | 53% | +2.4% | +15.0% |
+| Pullback-buy | 800 | +0.5% / -1.2% | 45% | +3.1% / +0.1% | 50% | +13.6% / +1.9% | 53% | +0.1% | +6.8% |
+| Breakout | 10870 | +0.7% / +0.0% | 50% | +2.0% / +0.3% | 51% | +9.2% / +2.1% | 53% | +0.1% | +3.2% |
+| Confirmed trend | 69403 | +0.7% / +0.1% | 51% | +2.1% / +0.4% | 51% | +8.7% / +2.1% | 53% | +0.2% | +2.4% |
+| Base | 73518 | +0.3% / -0.0% | 50% | +1.0% / +0.1% | 50% | +4.3% / +0.5% | 51% | -0.2% | -1.8% |
 
 Top-quintile Compounder Score only:
 
 | State | n | 1M xSPX | 3M xSPX | 12M xSPX | 12M beat |
 |---|---:|---:|---:|---:|---:|
-| Exit | 2980 | +0.7% | +2.6% | +10.2% | 58% |
-| Caution | 1863 | +0.6% | +2.0% | +9.1% | 57% |
-| Breakout | 613 | +0.9% | +0.1% | +9.1% | 56% |
-| Confirmed trend | 4268 | +0.7% | +2.1% | +10.6% | 58% |
-| Base | 2320 | +0.7% | +2.0% | +8.1% | 58% |
+| Exit | 2980 | +1.1% | +3.2% | +13.8% | 60% |
+| Caution | 1863 | +0.8% | +2.8% | +12.6% | 59% |
+| Breakout | 613 | +0.8% | +0.9% | +11.3% | 54% |
+| Confirmed trend | 4268 | +0.9% | +2.7% | +12.3% | 58% |
+| Base | 2320 | +0.9% | +2.2% | +9.9% | 58% |
 
 ## 3. Portfolios (monthly rebalance, equal weight, 1-month holding, no costs)
 
@@ -71,17 +71,17 @@ Common window: 2011-12-30 → 2026-10-30 (179 months)
 
 | Portfolio | CAGR | Vol | Sharpe | Max DD | Hit months | Avg names |
 |---|---:|---:|---:|---:|---:|---:|
-| Score top decile | +20.0% | +19.2% | 1.06 | -34.4% | 66% | 33 |
-| Score top quintile ∩ Buy state | +17.6% | +19.8% | 0.92 | -33.1% | 66% | 27 |
-| Score top decile ∩ Buy state | +20.0% | +20.1% | 1.02 | -33.4% | 65% | 14 |
-| Score top decile ∩ Confirmed trend | +20.9% | +20.6% | 1.03 | -32.3% | 66% | 12 |
-| Buy state only (all tickers) | +15.3% | +12.9% | 1.18 | -20.7% | 74% | 451 |
-| Inflection (buy state + accelerating growth) | +18.9% | +17.7% | 1.07 | -31.2% | 68% | 43 |
-| Score top quintile ∩ Buy state OR Inflection | +17.7% | +17.3% | 1.03 | -30.8% | 66% | 54 |
-| Current gates proxy (beat≥2Q, rev≥20%) | +21.0% | +18.8% | 1.12 | -32.0% | 66% | 44 |
-| 12-1 momentum top decile (all) | +20.8% | +18.0% | 1.15 | -28.4% | 74% | 166 |
-| Scored universe (equal weight) | +15.0% | +15.4% | 1.00 | -25.4% | 68% | 344 |
-| All tickers (equal weight) | +13.7% | +12.8% | 1.07 | -22.6% | 70% | 1661 |
+| Score top decile | +27.0% | +19.9% | 1.31 | -31.1% | 68% | 33 |
+| Score top quintile ∩ Buy state | +24.2% | +20.2% | 1.18 | -30.2% | 65% | 27 |
+| Score top decile ∩ Buy state | +26.3% | +21.1% | 1.22 | -27.4% | 65% | 14 |
+| Score top decile ∩ Confirmed trend | +28.1% | +22.0% | 1.25 | -25.4% | 66% | 12 |
+| Buy state only (all tickers) | +21.3% | +12.5% | 1.61 | -20.4% | 76% | 451 |
+| Inflection (buy state + accelerating growth) | +24.9% | +18.1% | 1.33 | -25.8% | 67% | 43 |
+| Score top quintile ∩ Buy state OR Inflection | +23.7% | +17.5% | 1.31 | -25.3% | 64% | 54 |
+| Current gates proxy (beat≥2Q, rev≥20%) | +28.8% | +19.7% | 1.40 | -22.6% | 68% | 44 |
+| 12-1 momentum top decile (all) | +30.7% | +17.9% | 1.60 | -24.0% | 74% | 166 |
+| Scored universe (equal weight) | +21.3% | +15.6% | 1.33 | -24.3% | 68% | 344 |
+| All tickers (equal weight) | +18.9% | +12.5% | 1.46 | -23.6% | 74% | 1661 |
 | S&P 500 | +12.6% | +13.9% | 0.92 | -24.8% | 66% |  |
 | MSCI ACWI (ETF) | +11.1% | +13.6% | 0.84 | -25.7% | 66% |  |
 
