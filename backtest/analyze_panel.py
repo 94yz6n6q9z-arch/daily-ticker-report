@@ -129,9 +129,15 @@ def load_panel(path: Path) -> pd.DataFrame:
     p["buy"] = p["state"].isin(BUY)
     p["prev_buy"] = p["prev_state"].isin(BUY)
     p["prev_known"] = p["prev_state"].notna()
-    p["scored"] = p["status"] == "scored"
+    if "lane" not in p.columns:
+        p["lane"] = np.where(p["status"] == "scored", "core", None)
+    p["lane"] = p["lane"].where(p["lane"].notna(), None)
+    p["scored"] = (p["status"] == "scored") & (p["lane"] == "core")          # core lane = the Compounders list
     p["top10"] = p["scored"] & (p["score_pct"] >= 90)
     p["top20"] = p["scored"] & (p["score_pct"] >= 80)
+    p["fin_scored"] = (p["status"] == "scored") & (p["lane"] == "financials")
+    p["fin_top10"] = p["fin_scored"] & (p["score_pct"] >= 90)
+    p["fin_top20"] = p["fin_scored"] & (p["score_pct"] >= 80)
     for c in ("tcb", "spx_tcb"):
         if c not in p.columns:
             p[c] = 0
@@ -596,6 +602,59 @@ def breaker(p: pd.DataFrame, m: Mats, ev_series: Dict[str, pd.Series]) -> Tuple[
 
 
 # ──────────────────────────────────────────────────────────────────────────────
+# F. financials lane (banks, insurers, brokers, mortgage finance)
+# ──────────────────────────────────────────────────────────────────────────────
+def financials_lane(p: pd.DataFrame, m: Mats) -> Tuple[List[str], pd.DataFrame]:
+    md = ["\n## F. Financials lane — banks, insurers, brokers scored on growth, beats, returns on capital and dilution\n"]
+    if not p["fin_scored"].any():
+        md.append("No financials-lane rows in this panel (lane added 31 Dec 2026; re-run the backtest).\n")
+        return md, pd.DataFrame()
+    spx = m.spx
+    n_dates = p["date"].nunique()
+    md.append(f"Names scored in the lane: {p[p['fin_scored']].groupby('date').size().mean():.0f} per month-end on average; "
+              f"{p[p['fin_top10'] & p['buy']].groupby('date').size().mean():.1f} in the top decile and a buy state.\n")
+    rows = []
+    for name, mask in {"Lane, all scored (base rate)": p["fin_scored"], "Lane top quintile": p["fin_top20"], "Lane top decile": p["fin_top10"],
+                       "Lane top decile ∩ buy state": p["fin_top10"] & p["buy"], "Lane top quintile ∩ buy state": p["fin_top20"] & p["buy"],
+                       "Core top decile ∩ buy state (reference)": p["top10"] & p["buy"]}.items():
+        st = pick_stats(p[mask])
+        st["Selection"] = name
+        rows.append(st)
+    md.append("**Per pick, 12 months, no exit rule:**\n")
+    md += md_table(rows, ["Selection", "n", "12M excess mean", "12M excess median", "12M beat S&P", "P(+50%)", "P(+100%)", "P(-30%)"],
+                   {"n": "int", "12M excess mean": "pct", "12M excess median": "pct", "12M beat S&P": "pct0", "P(+50%)": "pct0", "P(+100%)": "pct0", "P(-30%)": "pct0"})
+    prow = []
+    for name, mask in {"Lane top decile ∩ buy state": p["fin_top10"] & p["buy"], "Lane top quintile ∩ buy state": p["fin_top20"] & p["buy"],
+                       "Lane top decile, not Caution/Exit": p["fin_top10"] & ~p["state"].isin(EXIT_STATES),
+                       "Lane, all scored, equal weight": p["fin_scored"],
+                       "Core top decile ∩ buy state (reference)": p["top10"] & p["buy"],
+                       "Core + lane top deciles ∩ buy state (one portfolio)": (p["top10"] | p["fin_top10"]) & p["buy"]}.items():
+        r, n = ew_returns(p, mask)
+        st = monthly_stats(r, spx)
+        st.update({"Portfolio": name, "Avg names": n.mean()})
+        prow.append(st)
+    em = entry_masks(p)
+    for xname in ("Caution or Exit (current)", "Caution/Exit or TCB L2", "TCB L3 (sell)"):
+        flag = m.flag(p, p["fin_top10"] & em["Any new buy state"])
+        r, tr = event_sim(m, flag, EXIT_RULES[xname])
+        st = monthly_stats(r, spx)
+        st.update(trade_stats(tr))
+        st.update({"Portfolio": f"Event-driven: lane top decile, new buy state → {xname}", "Avg names": r.attrs.get("avg_names", np.nan)})
+        prow.append(st)
+    md.append("\n**Portfolios:**\n")
+    md += md_table(prow, ["Portfolio", "CAGR", "MaxDD", "Sharpe", "Hit months", "Avg names", "Trades", "Win rate", "Avg trade", "Avg months held"],
+                   {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Hit months": "pct0", "Avg names": "num", "Trades": "int", "Win rate": "pct0", "Avg trade": "pct", "Avg months held": "num"})
+    # which names
+    top = p[p["fin_top10"] & p["buy"]].groupby("ticker").agg(months=("date", "size"), first=("date", "min"), last=("date", "max"),
+                                                              x12=("fwd_12M", "mean")).sort_values("months", ascending=False).head(20)
+    md.append("\n**Most frequent lane names in the top decile and a buy state:**\n")
+    md += md_table([{"Ticker": t, "Months": int(r["months"]), "First": pd.Timestamp(r["first"]).strftime("%Y-%m"), "Last": pd.Timestamp(r["last"]).strftime("%Y-%m"),
+                     "Avg 12M return": r["x12"]} for t, r in top.iterrows()],
+                   ["Ticker", "Months", "First", "Last", "Avg 12M return"], {"Months": "int", "Avg 12M return": "pct"})
+    return md, pd.DataFrame(rows + prow)
+
+
+# ──────────────────────────────────────────────────────────────────────────────
 # E. coverage by year
 # ──────────────────────────────────────────────────────────────────────────────
 def coverage(p: pd.DataFrame) -> Tuple[List[str], pd.DataFrame]:
@@ -648,6 +707,10 @@ def main() -> None:
     d_md, d_df = breaker(p, m, ev_series)
     md += d_md
     d_df.to_csv(out / "circuit_breaker.csv", index=False)
+    f_md, f_df = financials_lane(p, m)
+    md += f_md
+    if len(f_df):
+        f_df.to_csv(out / "financials_lane.csv", index=False)
     e_md, e_df = coverage(p)
     md += e_md
     e_df.to_csv(out / "coverage_by_year.csv")

@@ -32,8 +32,9 @@ import pandas as pd
 
 import gc_score as gs
 
-GC_REPORT_VERSION = "2.2.0"
+GC_REPORT_VERSION = "2.3.0"   # 2.3.0: financials lane table (banks, insurers, brokers; own ranking)
 TOP_TABLE = 25
+FIN_TABLE = 10          # financials lane rows shown
 TOP_TRACK = 50          # names persisted to picks_history.jsonl per day
 TOP_WATCH = 150         # names whose state changes are reported
 MOAT_TOP = 40
@@ -324,7 +325,12 @@ def build_section7_v2(
     table["rs63"] = pd.Series(rs63)
     spx_today = float(spx.dropna().iloc[-1]) if spx is not None and len(spx.dropna()) else None
 
-    scored = table[table["status"] == "scored"].sort_values("compounder_score", ascending=False)
+    if "lane" not in table.columns:
+        table["lane"] = "core"
+    table["lane"] = table["lane"].fillna("core")
+    scored_all = table[table["status"] == "scored"].sort_values("compounder_score", ascending=False)
+    scored = scored_all[scored_all["lane"] == "core"]                      # the Compounders list (unchanged by the lane)
+    fin = scored_all[scored_all["lane"] == "financials"]                   # banks / insurers / brokers, own ranking
 
     # previous day's table for Δrank and state changes
     latest_path = docs_dir / "gc_scores_latest.json"
@@ -337,15 +343,15 @@ def build_section7_v2(
 
     # ── persist today's table ──
     rows_out = {}
-    for t, r in scored.iterrows():
-        rows_out[t] = {"rank": int(r["rank"]), "score": round(float(r["compounder_score"]), 2),
+    for t, r in scored_all.iterrows():
+        rows_out[t] = {"rank": int(r["rank"]), "lane": str(r.get("lane") or "core"), "score": round(float(r["compounder_score"]), 2),
                        "coverage": round(float(r["coverage"]), 2), "state": _clean(r.get("state")),
                        "close": _clean(r.get("close")), "name": _clean(r.get("name")), "sector": _clean(r.get("sector")),
                        "sub": {k: (None if pd.isna(r.get(k)) else round(float(r.get(k)), 1)) for k in gs.WEIGHTS}}
     try:
         latest_path.write_text(json.dumps({"date": today.isoformat(), "version": GC_REPORT_VERSION,
-                                           "n_scored": int(len(scored)), "n_total": int(len(table)),
-                                           "spx": spx_today, "rows": rows_out}, ensure_ascii=False), encoding="utf-8")
+                                           "n_scored": int(len(scored_all)), "n_core": int(len(scored)), "n_financials": int(len(fin)),
+                                           "n_total": int(len(table)), "spx": spx_today, "rows": rows_out}, ensure_ascii=False), encoding="utf-8")
         hist_path = docs_dir / "picks_history.jsonl"
         existing_today = False
         if hist_path.exists():
@@ -360,14 +366,18 @@ def build_section7_v2(
                     fh.write(json.dumps({"date": today.isoformat(), "ticker": t, "rank": int(r["rank"]),
                                          "score": round(float(r["compounder_score"]), 2), "state": _clean(r.get("state")),
                                          "close": _clean(r.get("close")), "spx": spx_today}) + "\n")
+                for t, r in fin.head(FIN_TABLE).iterrows():
+                    fh.write(json.dumps({"date": today.isoformat(), "ticker": t, "rank": int(r["rank"]), "list": "financials",
+                                         "score": round(float(r["compounder_score"]), 2), "state": _clean(r.get("state")),
+                                         "close": _clean(r.get("close")), "spx": spx_today}) + "\n")
     except Exception as ex:
         print(f"[gc_report] persist failed: {ex}")
 
     # ── render ──
     md: List[str] = []
     md.append("\n## 7) Compounders — ranked by Compounder Score (v2)\n")
-    md.append(f"_Scored {len(scored)} of {len(table)} tickers with fundamentals ({int((table['status'] == 'excluded').sum())} excluded: "
-              f"energy, utilities, banks, insurance, REITs, airlines, shipping, commodity producers; "
+    md.append(f"_Scored {len(scored)} of {len(table)} tickers with fundamentals in the core lane, {len(fin)} in the financials lane "
+              f"({int((table['status'] == 'excluded').sum())} excluded: energy, utilities, REITs, airlines, shipping, commodity producers; "
               f"{int((table['status'] == 'insufficient data').sum())} with insufficient data). "
               f"Score = percentile-ranked growth level, growth durability, profitability trajectory, returns on capital, "
               f"earnings quality and balance sheet, weights renormalised over what is available (coverage). "
@@ -392,6 +402,23 @@ def build_section7_v2(
     md.append("_Δ = rank change vs previous report. Rev Q / TTM = revenue growth YoY. ≥15% (8Q) = share of the last 8 quarters "
               "growing ≥15%. SUE 4Q = average EPS surprise of the last 4 quarters. Moat = rubric type (confidence 0–5), refreshed monthly. "
               "State: Ignition / Pullback-buy / Breakout / Confirmed trend are buy states; Caution / Exit are not; (ext.) = extended above trend._\n")
+
+    # financials lane: banks, insurers, brokers, mortgage finance — own ranking, held for a period, not forever
+    if len(fin):
+        md.append(f"\n**Financials lane — top {min(FIN_TABLE, len(fin))} of {len(fin)}** (banks, insurers, brokers; scored on growth, "
+                  "beats, sector-relative returns on capital and dilution only; trend holdings — exit on Caution/Exit)\n")
+        rows_f = []
+        for t, r in fin.head(FIN_TABLE).iterrows():
+            pr_ = prev_rank.get(t)
+            delta = "new" if pr_ is None else ("" if int(pr_) == int(r["rank"]) else f"{int(pr_) - int(r['rank']):+d}")
+            st = _clean(r.get("state")) or "–"
+            if _clean(r.get("extended")) is True:
+                st += " (ext.)"
+            rows_f.append([str(int(r["rank"])), delta, t, str(r.get("name"))[:28], str(r.get("industry") or "")[:22],
+                           _fmt_num(r["compounder_score"], 0), _fmt_num(r["coverage"], 2), _fmt_pct(r.get("g_q")), _fmt_pct(r.get("g_ttm")),
+                           _fmt_pct(r.get("share15_8q"), 0, False), _fmt_pct(r.get("sue4"), 1), st, _fmt_pct(r.get("dist_52w_high"), 0)])
+        md.append(_html_table(["#", "Δ", "Ticker", "Name", "Industry", "Score", "Cov", "Rev Q", "Rev TTM", "≥15% (8Q)", "SUE 4Q", "State", "52w hi"], rows_f,
+                              numeric={"#", "Δ", "Score", "Cov", "Rev Q", "Rev TTM", "≥15% (8Q)", "SUE 4Q", "52w hi"}))
 
     # state changes among the top 150
     top150 = scored.head(TOP_WATCH)

@@ -460,6 +460,7 @@ def run(args) -> None:
             if len(scored) and t in scored.index:
                 s = scored.loc[t]
                 rec.update({"score": s["compounder_score"], "score_pct": s["score_pct"], "status": s["status"],
+                            "lane": s.get("lane", "core"),
                             "coverage": s["coverage"], "current_gates": bool(s.get("current_gates", False)),
                             "excluded": s.get("excluded") if isinstance(s.get("excluded"), str) else None,
                             "growth_level": s["growth_level"], "earnings_quality": s["earnings_quality"],
@@ -476,7 +477,7 @@ def run(args) -> None:
                     rec.update({"score_nx": sx["compounder_score"], "score_pct_nx": sx["score_pct"], "status_nx": sx["status"],
                                 "coverage_nx": sx["coverage"]})
             else:
-                rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "coverage": np.nan,
+                rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "lane": None, "coverage": np.nan,
                             "current_gates": False})
             panel_rows.append(rec)
         if (di + 1) % 12 == 0:
@@ -493,7 +494,7 @@ def run(args) -> None:
     # within-date demeaned forward returns (neutralises survivorship/time effects in relative comparisons)
     for h in HORIZONS:
         panel[f"dm_all_{h}"] = panel[f"fwd_{h}"] - panel.groupby("date")[f"fwd_{h}"].transform("mean")
-        sc_mask = panel["status"] == "scored"
+        sc_mask = (panel["status"] == "scored") & (panel["lane"] == "core")
         sc_mean = panel[sc_mask].groupby("date")[f"fwd_{h}"].transform("mean")
         panel[f"dm_sc_{h}"] = np.nan
         panel.loc[sc_mask, f"dm_sc_{h}"] = panel.loc[sc_mask, f"fwd_{h}"] - sc_mean
@@ -540,7 +541,7 @@ def _fmt_num(x) -> str:
 
 def decile_analysis(panel: pd.DataFrame) -> List[str]:
     md = ["\n## 1. Does the score rank future returns? (deciles, pooled over all month-ends)\n"]
-    sc = panel[panel["status"] == "scored"].copy()
+    sc = panel[(panel["status"] == "scored") & (panel["lane"] == "core")].copy()
     if sc.empty:
         return md + ["_No scored names (no fundamentals)._\n"]
     sc["decile"] = np.ceil(sc["score_pct"].clip(0.01, 100) / 10).clip(1, 10).astype(int)
@@ -568,15 +569,17 @@ def decile_analysis(panel: pd.DataFrame) -> List[str]:
     md.append("\n**Probability of a large 12-month gain** (how often a name goes on to rise ≥50% / ≥100% in the next 12 months):\n")
     md.append("| Selection | n | P(≥+50%) | P(≥+100%) | P(≤−30%) |\n|---|---:|---:|---:|---:|")
     buy = panel["state"].isin(gs.BUY_STATES)
+    core = (panel["status"] == "scored") & (panel["lane"] == "core")
     sels = {
         "All scored names (base rate)": sc,
         "Score decile 10": sc[sc["decile"] == 10],
         "Score decile 1": sc[sc["decile"] == 1],
-        "Score top quintile ∩ buy state": panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80) & buy],
-        "Score top decile ∩ buy state": panel[(panel["status"] == "scored") & (panel["score_pct"] >= 90) & buy],
+        "Score top quintile ∩ buy state": panel[core & (panel["score_pct"] >= 80) & buy],
+        "Score top decile ∩ buy state": panel[core & (panel["score_pct"] >= 90) & buy],
+        "Financials lane top decile ∩ buy state": panel[(panel["status"] == "scored") & (panel["lane"] == "financials") & (panel["score_pct"] >= 90) & buy],
         "Current gates proxy": panel[panel["current_gates"].fillna(False).astype(bool)],
         "Inflection (buy state + accelerating growth)": panel[panel["inflection"]],
-        "Score top quintile ∩ buy state OR Inflection": panel[((panel["status"] == "scored") & (panel["score_pct"] >= 80) & buy) | panel["inflection"]],
+        "Score top quintile ∩ buy state OR Inflection": panel[(core & (panel["score_pct"] >= 80) & buy) | panel["inflection"]],
         "Buy state, any score (all tickers)": panel[buy],
     }
     prec_rows = []
@@ -632,7 +635,7 @@ def state_analysis(panel: pd.DataFrame) -> List[str]:
         md.append(f"| {st} | {int(r['n'])} | {_fmt_pct(r['1M xSPX'])} / {_fmt_pct(r['1M xSPX med'])} | {r['1M beat'] * 100:.0f}% | {_fmt_pct(r['3M xSPX'])} / {_fmt_pct(r['3M xSPX med'])} | "
                   f"{r['3M beat'] * 100:.0f}% | {_fmt_pct(r['12M xSPX'])} / {_fmt_pct(r['12M xSPX med'])} | {r['12M beat'] * 100:.0f}% | {_fmt_pct(r['1M dm'])} | {_fmt_pct(r['12M dm'])} |")
     # within top quintile of score
-    tq = panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80)]
+    tq = panel[(panel["status"] == "scored") & (panel["lane"] == "core") & (panel["score_pct"] >= 80)]
     if len(tq):
         md.append("\nTop-quintile Compounder Score only:\n")
         md.append("| State | n | 1M xSPX | 3M xSPX | 12M xSPX | 12M beat |\n|---|---:|---:|---:|---:|---:|")
@@ -666,9 +669,12 @@ def _stats(rets: pd.Series) -> Dict[str, float]:
 
 def portfolio_analysis(panel, spx_al, bench, calendar, dates) -> List[str]:
     md = ["\n## 3. Portfolios (monthly rebalance, equal weight, 1-month holding, no costs)\n"]
-    scored = panel["status"] == "scored"
+    scored = (panel["status"] == "scored") & (panel["lane"] == "core")
+    fin = (panel["status"] == "scored") & (panel["lane"] == "financials")
     buy = panel["state"].isin(gs.BUY_STATES)
     defs = {
+        "Financials lane: top decile ∩ Buy state": fin & (panel["score_pct"] >= 90) & buy,
+        "Financials lane: top quintile ∩ Buy state": fin & (panel["score_pct"] >= 80) & buy,
         "Score top decile": scored & (panel["score_pct"] >= 90),
         "Score top quintile ∩ Buy state": scored & (panel["score_pct"] >= 80) & buy,
         "Score top decile ∩ Buy state": scored & (panel["score_pct"] >= 90) & buy,

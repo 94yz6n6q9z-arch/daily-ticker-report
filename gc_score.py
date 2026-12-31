@@ -76,6 +76,23 @@ EXCLUDED_INDUSTRY_SUBSTRINGS = [
 ]
 EXCLUDED_INDUSTRY_EXACT = {"chemicals"}   # commodity chemicals; 'specialty chemicals' stays
 
+# Financials lane (added 31 Dec 2026): banks, insurers, brokers / capital markets and mortgage
+# finance are no longer excluded but scored in their own lane, on the sub-scores that mean the
+# same thing for them (growth level and durability, earnings quality, sector-relative returns on
+# capital, dilution).  Gross margin, margin change, FCF margin and net debt/EBITDA are dropped for
+# them.  Ranks and percentiles are computed within the lane, so the core list is unchanged.
+FINANCIALS_LANE = True
+FINANCIALS_LANE_SUBSTRINGS = ("bank", "insurance", "capital markets", "mortgage finance")
+FINANCIALS_DROP = ("gm_ttm", "gm_chg", "om_chg", "fcf_margin", "nd_ebitda")
+
+
+def lane_for(sector: Optional[str], industry: Optional[str]) -> str:
+    """'financials' for the lane industries (when the lane is on), else 'core'."""
+    i = (industry or "").strip().lower()
+    if FINANCIALS_LANE and any(sub in i for sub in FINANCIALS_LANE_SUBSTRINGS):
+        return "financials"
+    return "core"
+
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Small helpers
@@ -494,11 +511,14 @@ def exclusion_reason(sector: Optional[str], industry: Optional[str], feats: Dict
     i = (industry or "").strip().lower()
     if s in EXCLUDED_SECTORS:
         return f"sector:{sector}"
-    if i in EXCLUDED_INDUSTRY_EXACT:
+    if lane_for(sector, industry) == "financials":
+        pass                                   # scored in the financials lane, not excluded
+    elif i in EXCLUDED_INDUSTRY_EXACT:
         return f"industry:{industry}"
-    for sub in EXCLUDED_INDUSTRY_SUBSTRINGS:
-        if sub in i:
-            return f"industry:{industry}"
+    else:
+        for sub in EXCLUDED_INDUSTRY_SUBSTRINGS:
+            if sub in i:
+                return f"industry:{industry}"
     if feats.get("n_rev_quarters", 0) < MIN_QUARTERS and feats.get("n_sur", 0) < MIN_QUARTERS:
         return "insufficient history"
     ttm = feats.get("ttm_revenue")
@@ -544,7 +564,30 @@ def score_universe(feat: pd.DataFrame) -> pd.DataFrame:
         eligible = ~excl.fillna(False).astype(bool)
     else:
         eligible = excl.isna() | (excl.astype(str).str.strip().isin(["", "None", "nan", "False"]))
-    e = df[eligible].copy()
+    if "lane" not in df.columns:
+        df["lane"] = [lane_for(sec, ind) for sec, ind in zip(df.get("sector", pd.Series(index=df.index, dtype=object)),
+                                                             df.get("industry", pd.Series(index=df.index, dtype=object)))]
+    df["lane"] = df["lane"].fillna("core")
+    subs = []
+    for lane_name, e in df[eligible].groupby("lane"):
+        e = e.copy()
+        if lane_name == "financials":
+            for c in FINANCIALS_DROP:
+                e[c] = np.nan
+        subs.append(_subscores(e))
+    sub = pd.concat(subs) if subs else pd.DataFrame(index=df.index[:0])
+
+    out = df.join(sub, how="left")
+    # rank and percentile within the lane (core list unchanged by the financials lane)
+    out["rank"] = out.groupby("lane")["compounder_score"].rank(ascending=False, method="min")
+    out["score_pct"] = out.groupby("lane")["compounder_score"].rank(pct=True) * 100.0
+    out["status"] = np.where(~eligible, "excluded",
+                             np.where(out["compounder_score"].isna(), "insufficient data", "scored"))
+    return out
+
+
+def _subscores(e: pd.DataFrame) -> pd.DataFrame:
+    """Sub-scores (percentiles within the frame given) + coverage + composite for one lane."""
     sub = pd.DataFrame(index=e.index)
 
     # growth level: average percentile of available horizons (clipped to tame outliers)
@@ -590,12 +633,7 @@ def score_universe(feat: pd.DataFrame) -> pd.DataFrame:
     sub["coverage"] = cov
     sub["compounder_score"] = comp.where(cov >= MIN_COVERAGE)
 
-    out = df.join(sub, how="left")
-    out["rank"] = out["compounder_score"].rank(ascending=False, method="min")
-    out["score_pct"] = out["compounder_score"].rank(pct=True) * 100.0
-    out["status"] = np.where(~eligible, "excluded",
-                             np.where(out["compounder_score"].isna(), "insufficient data", "scored"))
-    return out
+    return sub
 
 
 # ──────────────────────────────────────────────────────────────────────────────
