@@ -59,7 +59,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install pandas numpy yfinance pyarrow matplotlib lxml requests openpyxl xlrd
+        run: pip install pandas numpy scipy yfinance pyarrow matplotlib lxml requests openpyxl xlrd
 
       - name: Restore data cache
         uses: actions/cache@v4
