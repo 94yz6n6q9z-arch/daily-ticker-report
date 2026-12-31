@@ -1,0 +1,847 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+backtest/run_backtest.py — point-in-time backtest of the Compounder Score + state machine
+========================================================================================
+
+Question answered: over 10+ years, would the redesigned system have (a) ranked the
+eventual big winners near the top before most of their move, (b) put them in a buy
+state early, and (c) moved them to Caution/Exit near their peaks — and how does that
+compare with the current gate logic, plain momentum and the index?
+
+Data (fetched here, cached under backtest/cache/, never committed):
+  * Prices: yfinance, period=max, auto-adjusted daily OHLCV for the live universe
+    (MSCI World + EM as loaded by universe.py) plus ^GSPC / ACWI benchmarks.
+  * Fundamentals: FMP /stable quarterly income statement, balance sheet, cash flow and
+    earnings (EPS/revenue actual vs estimate) for US-listed names and the ADR-mapped
+    APAC names.  Each quarter is visible from its filing date; EPS from its report date.
+
+Method:
+  * Month-end rebalance dates from START_YEAR-12-31 to the last complete month.
+  * Per date: gc_score.fundamental_features -> score_universe (cross-sectional), and
+    gc_score.state_series sampled at the date.  Same code as the live report.
+  * Forward returns 1/3/6/12 months from total-return (adjusted) closes.
+  * "Peaks": episodes where a stock doubles within 252 trading days; did a flag fire
+    before half the move, and did Caution/Exit fire after the peak.
+
+Outputs: backtest/results/summary.md + CSVs + PNG charts.
+
+Usage:
+  python backtest/run_backtest.py --start-year 2014 [--fmp-scope us|all] [--limit N] [--skip-download]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import gc_score as gs                                   # noqa: E402
+from universe import (load_universe, is_ghost_ticker, KNOWN_DEAD_TICKERS,   # noqa: E402
+                      DEAD_MARKET_SUFFIXES, ADR_MAP, DOCS_DIR)
+
+CACHE = ROOT / "backtest" / "cache"
+PRICE_DIR = CACHE / "prices"
+FMP_DIR = CACHE / "fmp"
+RESULTS = ROOT / "backtest" / "results"
+for p in (PRICE_DIR, FMP_DIR, RESULTS):
+    p.mkdir(parents=True, exist_ok=True)
+
+BENCH = {"^GSPC": "S&P 500", "ACWI": "MSCI ACWI (ETF)"}
+HORIZONS = {"1M": 21, "3M": 63, "6M": 126, "12M": 252}
+FMP_BASE = "https://financialmodelingprep.com/stable"
+FMP_LIMIT = 80          # quarters per statement endpoint (20 years)
+
+# Known compounders for the named-list check (ticker as in the universe, "obvious from" year)
+KNOWN_COMPOUNDERS = [
+    ("NVDA", 2016), ("AMD", 2018), ("AVGO", 2016), ("ANET", 2017), ("NFLX", 2015), ("TSLA", 2020),
+    ("SMCI", 2023), ("PLTR", 2024), ("CRDO", 2025), ("ALAB", 2025), ("MU", 2025), ("SNDK", 2026),
+    ("NOW", 2016), ("CRWD", 2020), ("DDOG", 2020), ("AXON", 2021), ("FICO", 2021), ("APP", 2024),
+    ("VRT", 2023), ("FIX", 2023), ("PWR", 2022), ("CLS.TO", 2024), ("SHOP.TO", 2017), ("MELI", 2017),
+    ("LLY", 2023), ("ASML", 2017), ("2330.TW", 2020), ("RHM.DE", 2023), ("SAP", 2024), ("HOOD", 2025),
+    ("CVNA", 2024), ("RDDT", 2025), ("NET", 2020), ("TTD", 2019), ("ENPH", 2020), ("CELH", 2023),
+    ("DECK", 2023), ("ORLY", 2015), ("MA", 2015), ("ADBE", 2016), ("ISRG", 2018), ("MSFT", 2016),
+]
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 1) Universe
+# ──────────────────────────────────────────────────────────────────────────────
+def build_universe(limit: int = 0, us_only: bool = False) -> pd.DataFrame:
+    u = load_universe()
+    u = u[~u["Ticker"].apply(is_ghost_ticker)]
+    u = u[~u["Ticker"].isin(KNOWN_DEAD_TICKERS)]
+    u = u[~u["Ticker"].apply(lambda t: ("." in t) and t.rsplit(".", 1)[1] in DEAD_MARKET_SUFFIXES)]
+    # meta from live cache (industry, mcap) when present
+    meta = {}
+    try:
+        gc = json.loads((DOCS_DIR / "gc_state.json").read_text(encoding="utf-8"))
+        for t, e in gc.get("earnings_cache", {}).items():
+            info = e.get("info") or {}
+            meta[t] = {"industry": info.get("industry"), "yf_sector": info.get("sector"),
+                       "mcap_usd": e.get("_mcap_usd") or e.get("_last_known_mcap"),
+                       "name": info.get("short_name")}
+    except Exception as ex:
+        print(f"[universe] no gc_state meta: {ex}")
+    u = u.copy()
+    u["industry"] = u["Ticker"].map(lambda t: (meta.get(t) or {}).get("industry"))
+    u["yf_sector"] = u["Ticker"].map(lambda t: (meta.get(t) or {}).get("yf_sector"))
+    u["mcap_usd"] = u["Ticker"].map(lambda t: (meta.get(t) or {}).get("mcap_usd"))
+    u["is_us"] = ~u["Ticker"].str.contains(r"\.")
+    u["fmp_symbol"] = u["Ticker"].map(lambda t: t if "." not in t else ADR_MAP.get(t))
+    if us_only:
+        u = u[u["is_us"]]
+    if limit:
+        u = pd.concat([u[u["is_us"]].head(max(limit // 2, 1)), u[~u["is_us"]].head(limit // 2)])
+    u = u.drop_duplicates("Ticker").reset_index(drop=True)
+    print(f"[universe] {len(u)} tickers ({int(u.is_us.sum())} US, {int(u.fmp_symbol.notna().sum())} with FMP symbol)")
+    return u
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 2) Prices
+# ──────────────────────────────────────────────────────────────────────────────
+def _price_path(t: str) -> Path:
+    return PRICE_DIR / (t.replace("/", "_") + ".parquet")
+
+
+def download_prices(tickers: List[str], skip_download: bool = False, chunk: int = 50) -> None:
+    import yfinance as yf
+    todo = [t for t in tickers if not _price_path(t).exists()]
+    if skip_download:
+        print(f"[prices] skip-download: {len(tickers) - len(todo)} cached, {len(todo)} missing")
+        return
+    print(f"[prices] {len(tickers) - len(todo)} cached, downloading {len(todo)} (chunks of {chunk})")
+    for i in range(0, len(todo), chunk):
+        batch = todo[i:i + chunk]
+        for attempt in range(3):
+            try:
+                data = yf.download(batch, period="max", interval="1d", auto_adjust=True,
+                                   group_by="ticker", threads=True, progress=False)
+                break
+            except Exception as ex:
+                print(f"[prices] chunk {i // chunk} attempt {attempt + 1} failed: {ex}")
+                time.sleep(10 * (attempt + 1))
+                data = None
+        if data is None or data.empty:
+            for t in batch:
+                pd.DataFrame().to_parquet(_price_path(t))
+            continue
+        for t in batch:
+            try:
+                d = data[t] if isinstance(data.columns, pd.MultiIndex) else data
+                d = d.dropna(subset=["Close"])
+                d = d[d["Close"] > 0]
+                d.index = pd.to_datetime(d.index).tz_localize(None)
+                d[["Open", "High", "Low", "Close", "Volume"]].to_parquet(_price_path(t))
+            except Exception:
+                pd.DataFrame().to_parquet(_price_path(t))
+        print(f"[prices] chunk {i // chunk + 1}/{math.ceil(len(todo) / chunk)} done")
+        time.sleep(1.0)
+
+
+def load_prices(tickers: List[str], min_rows: int = 300) -> Dict[str, pd.DataFrame]:
+    out = {}
+    for t in tickers:
+        p = _price_path(t)
+        if not p.exists():
+            continue
+        try:
+            d = pd.read_parquet(p)
+        except Exception:
+            continue
+        if len(d) >= min_rows and "Close" in d.columns:
+            out[t] = d
+    print(f"[prices] {len(out)} tickers with >= {min_rows} bars")
+    return out
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 3) Fundamentals (FMP)
+# ──────────────────────────────────────────────────────────────────────────────
+class FMP:
+    def __init__(self, key: str, per_min: int = 240):
+        self.key = key
+        self.min_gap = 60.0 / per_min
+        self._last = 0.0
+        self.calls = 0
+        self.errors = 0
+
+    def get(self, path: str, params: Dict[str, Any]) -> Any:
+        import urllib.request, urllib.parse, urllib.error
+        wait = self.min_gap - (time.time() - self._last)
+        if wait > 0:
+            time.sleep(wait)
+        qs = urllib.parse.urlencode({**params, "apikey": self.key})
+        url = f"{FMP_BASE}{path}?{qs}"
+        for attempt in range(3):
+            try:
+                self._last = time.time()
+                self.calls += 1
+                with urllib.request.urlopen(url, timeout=20) as r:
+                    raw = r.read().decode("utf-8")
+                data = json.loads(raw)
+                if isinstance(data, dict) and ("Error Message" in data or "message" in data):
+                    return {"_error": data}
+                return data
+            except urllib.error.HTTPError as e:
+                if e.code in (402, 403, 404):
+                    return {"_error": f"http {e.code}"}
+                if e.code == 429:
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                self.errors += 1
+                return {"_error": f"http {e.code}"}
+            except Exception as ex:
+                time.sleep(2)
+                last = str(ex)
+        self.errors += 1
+        return {"_error": last if 'last' in dir() else "failed"}
+
+
+def fetch_fundamentals(symbols: List[str], api_key: str, skip_download: bool = False) -> Dict[str, Dict[str, Any]]:
+    out: Dict[str, Dict[str, Any]] = {}
+    todo = []
+    for s in symbols:
+        p = FMP_DIR / f"{s}.json"
+        if p.exists():
+            try:
+                out[s] = json.loads(p.read_text())
+                continue
+            except Exception:
+                pass
+        todo.append(s)
+    if skip_download or not api_key:
+        print(f"[fmp] {len(out)} cached; {'no API key — ' if not api_key else ''}skipping {len(todo)}")
+        return out
+    fmp = FMP(api_key)
+    print(f"[fmp] {len(out)} cached, fetching {len(todo)} symbols x 4 endpoints")
+    t0 = time.time()
+    for i, s in enumerate(todo):
+        rec = {"symbol": s, "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+        rec["income"] = fmp.get("/income-statement", {"symbol": s, "period": "quarter", "limit": FMP_LIMIT})
+        rec["balance"] = fmp.get("/balance-sheet-statement", {"symbol": s, "period": "quarter", "limit": FMP_LIMIT})
+        rec["cashflow"] = fmp.get("/cash-flow-statement", {"symbol": s, "period": "quarter", "limit": FMP_LIMIT})
+        rec["earnings"] = fmp.get("/earnings", {"symbol": s, "limit": FMP_LIMIT})
+        (FMP_DIR / f"{s}.json").write_text(json.dumps(rec))
+        out[s] = rec
+        if (i + 1) % 50 == 0:
+            n_ok = sum(1 for r in out.values() if isinstance(r.get("income"), list) and r["income"])
+            print(f"[fmp] {i + 1}/{len(todo)} | with income data: {n_ok} | calls {fmp.calls} | {time.time() - t0:.0f}s")
+    return out
+
+
+def _median_str(s: pd.Series):
+    v = sorted(x for x in s.dropna().tolist() if x)
+    return v[len(v) // 2] if v else None
+
+
+def fundamentals_coverage(fund: Dict[str, Dict[str, Any]]) -> pd.DataFrame:
+    rows = []
+    for s, r in fund.items():
+        inc = r.get("income") if isinstance(r.get("income"), list) else []
+        earn = r.get("earnings") if isinstance(r.get("earnings"), list) else []
+        dates = sorted(str(x.get("date"))[:10] for x in inc if isinstance(x, dict) and x.get("date"))
+        edates = sorted(str(x.get("date"))[:10] for x in earn if isinstance(x, dict) and x.get("date"))
+        rows.append({"symbol": s, "n_income_q": len(dates), "first_income": dates[0] if dates else None,
+                     "last_income": dates[-1] if dates else None, "n_earnings": len(edates),
+                     "first_earnings": edates[0] if edates else None,
+                     "error": str(r.get("income", {}).get("_error"))[:60] if isinstance(r.get("income"), dict) else None})
+    return pd.DataFrame(rows)
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 4) Current-system proxy (binary gates, no pattern filter)
+# ──────────────────────────────────────────────────────────────────────────────
+def current_gates(quarters: List[Dict[str, Any]], asof: dt.date) -> bool:
+    """EPS beat streak >= 2 (any size) AND revenue YoY > 0 streak >= 2 AND latest Q YoY >= 20%."""
+    vis = [q for q in quarters if q.get("avail_date") and q["avail_date"] <= asof]
+    revq = [q for q in vis if q.get("revenue")]
+    if len(revq) < 6:
+        return False
+    rev = [q["revenue"] for q in revq]
+    yoy = gs._yoy_series(rev)
+    if yoy[-1] is None or yoy[-1] < 0.20:
+        return False
+    rev_streak = 0
+    for y in reversed(yoy):
+        if y is not None and y > 0:
+            rev_streak += 1
+        else:
+            break
+    eps_streak = 0
+    for q in reversed([q for q in vis if q.get("eps_actual") is not None and q.get("eps_estimate") is not None]):
+        if q["eps_actual"] > q["eps_estimate"] + 0.01:
+            eps_streak += 1
+        else:
+            break
+    return eps_streak >= 2 and rev_streak >= 2
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 5) Simulation
+# ──────────────────────────────────────────────────────────────────────────────
+def month_ends(start: dt.date, end: dt.date, calendar: pd.DatetimeIndex) -> List[pd.Timestamp]:
+    cal = calendar[(calendar >= pd.Timestamp(start)) & (calendar <= pd.Timestamp(end))]
+    s = pd.Series(cal, index=cal)
+    return [pd.Timestamp(x) for x in s.groupby([cal.year, cal.month]).last().values]
+
+
+def run(args) -> None:
+    t_all = time.time()
+    uni = build_universe(limit=args.limit, us_only=args.us_only)
+    tickers = uni["Ticker"].tolist()
+    download_prices(tickers + list(BENCH), skip_download=args.skip_download)
+    prices = load_prices(tickers)
+    bench = {}
+    for b in BENCH:
+        p = _price_path(b)
+        if p.exists():
+            d = pd.read_parquet(p)
+            if len(d):
+                bench[b] = d["Close"]
+    if "^GSPC" not in bench:
+        raise SystemExit("benchmark ^GSPC missing")
+    spx = bench["^GSPC"]
+
+    # fundamentals
+    fmp_syms = sorted(set(uni.loc[uni["fmp_symbol"].notna(), "fmp_symbol"]))
+    if args.fmp_scope == "all":
+        from gc_engine import _yahoo_to_fmp
+        fmp_syms = sorted(set(fmp_syms) | {_yahoo_to_fmp(t) for t in tickers})
+    fund_raw = fetch_fundamentals(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download)
+    cov = fundamentals_coverage(fund_raw)
+    cov.to_csv(RESULTS / "fundamentals_coverage.csv", index=False)
+    print("[fmp] coverage: symbols", len(cov), "| with >=8 quarters:", int((cov.n_income_q >= 8).sum()),
+          "| median first income date:", _median_str(cov.first_income))
+
+    # quarters per ticker (ticker -> fmp symbol)
+    quarters: Dict[str, List[Dict[str, Any]]] = {}
+    for _, r in uni.iterrows():
+        s = r["fmp_symbol"]
+        if not s or s not in fund_raw:
+            continue
+        rec = fund_raw[s]
+        q = gs.quarters_from_fmp(rec.get("income") if isinstance(rec.get("income"), list) else None,
+                                 rec.get("balance") if isinstance(rec.get("balance"), list) else None,
+                                 rec.get("cashflow") if isinstance(rec.get("cashflow"), list) else None,
+                                 rec.get("earnings") if isinstance(rec.get("earnings"), list) else None)
+        if len(q) >= 4:
+            quarters[r["Ticker"]] = q
+    print(f"[fund] {len(quarters)} tickers with >= 4 quarters of FMP fundamentals")
+
+    # technical frames
+    t0 = time.time()
+    tech: Dict[str, pd.DataFrame] = {}
+    states: Dict[str, pd.Series] = {}
+    for t, d in prices.items():
+        try:
+            tf = gs.technical_frame(d, spx)
+            st, ext = gs.state_series(tf)
+            tf["state"] = st
+            tf["extended"] = ext
+            tech[t] = tf
+        except Exception as ex:
+            print(f"[tech] {t}: {ex}")
+    print(f"[tech] frames for {len(tech)} tickers in {time.time() - t0:.0f}s")
+
+    # wide close matrix on a union calendar (for forward returns and peaks)
+    closes = pd.DataFrame({t: d["Close"] for t, d in prices.items()}).sort_index()
+    closes = closes[closes.index >= pd.Timestamp(f"{args.start_year - 2}-01-01")]
+    calendar = closes.index
+    closes_ff = closes.ffill()
+    spx_al = spx.reindex(calendar).ffill()
+    fwd = {h: closes_ff.shift(-n) / closes_ff - 1.0 for h, n in HORIZONS.items()}
+    fwd_spx = {h: spx_al.shift(-n) / spx_al - 1.0 for h, n in HORIZONS.items()}
+    last_full = (pd.Timestamp.today().normalize() - pd.offsets.MonthEnd(1)).date()
+    dates = month_ends(dt.date(args.start_year, 12, 1), last_full, calendar)
+    print(f"[sim] {len(dates)} month-ends from {dates[0].date()} to {dates[-1].date()}")
+
+    sector_map = dict(zip(uni["Ticker"], uni["Sector"]))
+    ysector_map = dict(zip(uni["Ticker"], uni["yf_sector"]))
+    industry_map = dict(zip(uni["Ticker"], uni["industry"]))
+    name_map = dict(zip(uni["Ticker"], uni["Company"]))
+
+    panel_rows = []
+    t0 = time.time()
+    for di, d in enumerate(dates):
+        asof = d.date()
+        feats = []
+        for t, qs in quarters.items():
+            f = gs.fundamental_features(qs, asof)
+            if f.get("n_rev_quarters", 0) < 4 and f.get("n_sur", 0) < 4:
+                continue
+            f["ticker"] = t
+            f["sector"] = ysector_map.get(t) or sector_map.get(t)
+            f["industry"] = industry_map.get(t)
+            f["excluded"] = gs.exclusion_reason(f["sector"], f["industry"], f)
+            f["current_gates"] = current_gates(qs, asof)
+            feats.append(f)
+        scored = gs.score_universe(pd.DataFrame(feats).set_index("ticker")) if feats else pd.DataFrame()
+        # technical states at d
+        for t in prices:
+            tf = tech.get(t)
+            if tf is None:
+                continue
+            pos = tf.index.searchsorted(d, side="right") - 1
+            if pos < 0 or (d - tf.index[pos]).days > 7:
+                continue
+            row = tf.iloc[pos]
+            if not np.isfinite(row.get("sma200", np.nan)):
+                continue
+            rec = {"date": d, "ticker": t, "state": row["state"], "extended": bool(row["extended"]),
+                   "mom12_1": row["mom12_1"], "rs63": row["rs63"], "dd252": row["dd252"],
+                   "close": row["close"]}
+            for h in HORIZONS:
+                rec[f"fwd_{h}"] = fwd[h].at[d, t] if t in fwd[h].columns else np.nan
+                rec[f"spx_{h}"] = fwd_spx[h].get(d, np.nan)
+            if len(scored) and t in scored.index:
+                s = scored.loc[t]
+                rec.update({"score": s["compounder_score"], "score_pct": s["score_pct"], "status": s["status"],
+                            "coverage": s["coverage"], "current_gates": bool(s.get("current_gates", False)),
+                            "growth_level": s["growth_level"], "earnings_quality": s["earnings_quality"],
+                            "profitability": s["profitability"], "growth_durability": s["growth_durability"]})
+            else:
+                rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "coverage": np.nan,
+                            "current_gates": False})
+            panel_rows.append(rec)
+        if (di + 1) % 12 == 0:
+            print(f"[sim] {di + 1}/{len(dates)} dates | scored names at {asof}: {int((scored['status'] == 'scored').sum()) if len(scored) else 0} | {time.time() - t0:.0f}s")
+    panel = pd.DataFrame(panel_rows)
+    panel["date"] = pd.to_datetime(panel["date"])
+    panel.to_parquet(CACHE / "panel.parquet")
+    print(f"[sim] panel rows {len(panel)}")
+
+    # ── analyses ──
+    md: List[str] = []
+    md.append(f"# Backtest — Compounder Score v{gs.GC_SCORE_VERSION} + state machine\n")
+    md.append(f"_Run {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC · {len(dates)} month-ends {dates[0].date()} → {dates[-1].date()} · "
+              f"{len(prices)} tickers with prices · {len(quarters)} with FMP fundamentals · "
+              f"universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_\n")
+
+    md += decile_analysis(panel)
+    md += state_analysis(panel)
+    md += portfolio_analysis(panel, spx_al, bench, calendar, dates)
+    md += peaks_analysis(panel, closes_ff, tech, dates, name_map)
+    md += known_list_check(panel, closes_ff, name_map)
+    md += fmp_coverage_section(cov, quarters)
+    md.append("\n## Caveats\n")
+    md.append("- Universe = today's MSCI World + EM members: delisted and demoted names are missing, which flatters "
+              "absolute returns of every strategy and the index alike; relative comparisons (deciles, flags vs. "
+              "non-flags, score vs. current gates) are less affected.\n"
+              "- Fundamentals cover US-listed names and ADR-mapped APAC names only; non-US names enter the technical "
+              "and peak analyses but are 'no fundamentals' in the score tables.\n"
+              "- Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised "
+              "over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.\n"
+              "- Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.\n")
+    (RESULTS / "summary.md").write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+    print(f"[done] {time.time() - t_all:.0f}s")
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Analyses
+# ──────────────────────────────────────────────────────────────────────────────
+def _fmt_pct(x) -> str:
+    return "–" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x * 100:+.1f}%"
+
+
+def decile_analysis(panel: pd.DataFrame) -> List[str]:
+    md = ["\n## 1. Does the score rank future returns? (deciles, pooled over all month-ends)\n"]
+    sc = panel[panel["status"] == "scored"].copy()
+    if sc.empty:
+        return md + ["_No scored names (no fundamentals)._\n"]
+    sc["decile"] = np.ceil(sc["score_pct"].clip(0.01, 100) / 10).clip(1, 10).astype(int)
+    rows = []
+    for dec, g in sc.groupby("decile"):
+        r = {"Decile": int(dec), "n": len(g)}
+        for h in HORIZONS:
+            ex = (g[f"fwd_{h}"] - g[f"spx_{h}"]).dropna()
+            r[f"{h} mean"] = g[f"fwd_{h}"].mean()
+            r[f"{h} xSPX mean"] = ex.mean()
+            r[f"{h} xSPX median"] = ex.median()
+            r[f"{h} beat SPX"] = (ex > 0).mean()
+        rows.append(r)
+    tab = pd.DataFrame(rows).set_index("Decile")
+    tab.to_csv(RESULTS / "deciles.csv")
+    md.append("| Decile | n | 1M xSPX | 3M xSPX | 6M xSPX | 12M xSPX | 12M beat SPX | 12M mean |\n|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for dec, r in tab.iterrows():
+        md.append(f"| {dec} | {int(r['n'])} | {_fmt_pct(r['1M xSPX mean'])} | {_fmt_pct(r['3M xSPX mean'])} | "
+                  f"{_fmt_pct(r['6M xSPX mean'])} | {_fmt_pct(r['12M xSPX mean'])} | {r['12M beat SPX'] * 100:.0f}% | {_fmt_pct(r['12M mean'])} |")
+    top, bot = tab.loc[10], tab.loc[1]
+    md.append(f"\nTop decile minus bottom decile, 12M excess return: **{(top['12M xSPX mean'] - bot['12M xSPX mean']) * 100:+.1f} pp**; "
+              f"Spearman rank correlation of decile vs 12M excess: **{tab['12M xSPX mean'].corr(pd.Series(tab.index, index=tab.index), method='spearman'):.2f}**.\n")
+    # precision: probability of a big 12-month gain
+    md.append("\n**Probability of a large 12-month gain** (how often a name goes on to rise ≥50% / ≥100% in the next 12 months):\n")
+    md.append("| Selection | n | P(≥+50%) | P(≥+100%) | P(≤−30%) |\n|---|---:|---:|---:|---:|")
+    buy = panel["state"].isin(gs.BUY_STATES)
+    sels = {
+        "All scored names (base rate)": sc,
+        "Score decile 10": sc[sc["decile"] == 10],
+        "Score decile 1": sc[sc["decile"] == 1],
+        "Score top quintile ∩ buy state": panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80) & buy],
+        "Score top decile ∩ buy state": panel[(panel["status"] == "scored") & (panel["score_pct"] >= 90) & buy],
+        "Current gates proxy": panel[panel["current_gates"].fillna(False).astype(bool)],
+        "Buy state, any score (all tickers)": panel[buy],
+    }
+    prec_rows = []
+    for k, g in sels.items():
+        r12 = g["fwd_12M"].dropna()
+        if len(r12) == 0:
+            continue
+        prec_rows.append({"Selection": k, "n": len(r12), "p50": (r12 >= 0.5).mean(), "p100": (r12 >= 1.0).mean(), "pm30": (r12 <= -0.3).mean()})
+        md.append(f"| {k} | {len(r12)} | {(r12 >= 0.5).mean() * 100:.1f}% | {(r12 >= 1.0).mean() * 100:.1f}% | {(r12 <= -0.3).mean() * 100:.1f}% |")
+    pd.DataFrame(prec_rows).to_csv(RESULTS / "precision.csv", index=False)
+    # by period
+    sc["period"] = pd.cut(sc["date"].dt.year, [0, 2019, 2022, 2100], labels=["≤2019", "2020–22", "2023–26"])
+    md.append("\n**Top decile 12M excess return by period** (mean / beat rate):\n")
+    for per, g in sc[sc["decile"] == 10].groupby("period", observed=True):
+        ex = (g["fwd_12M"] - g["spx_12M"]).dropna()
+        md.append(f"- {per}: {_fmt_pct(ex.mean())} / {(ex > 0).mean() * 100:.0f}% (n={len(ex)})")
+    # chart
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(figsize=(8, 4))
+        ax.bar(tab.index, tab["12M xSPX mean"] * 100, color=["#b91c1c" if v < 0 else "#11823b" for v in tab["12M xSPX mean"]])
+        ax.axhline(0, color="k", lw=0.8)
+        ax.set_xlabel("Compounder Score decile (10 = best)")
+        ax.set_ylabel("12M excess return vs S&P 500 (pp)")
+        ax.set_title("Forward 12-month excess return by score decile")
+        fig.tight_layout()
+        fig.savefig(RESULTS / "deciles_12m.png", dpi=130)
+        plt.close(fig)
+    except Exception as ex:
+        print(f"[chart] deciles: {ex}")
+    return md
+
+
+def state_analysis(panel: pd.DataFrame) -> List[str]:
+    md = ["\n## 2. Does the technical state add timing information?\n"]
+    rows = []
+    for st, g in panel.groupby("state"):
+        r = {"State": st, "n": len(g)}
+        for h in ("1M", "3M", "12M"):
+            ex = (g[f"fwd_{h}"] - g[f"spx_{h}"]).dropna()
+            r[f"{h} xSPX"] = ex.mean()
+            r[f"{h} beat"] = (ex > 0).mean()
+        rows.append(r)
+    tab = pd.DataFrame(rows).set_index("State").reindex([s for s in gs.STATE_ORDER if s in panel["state"].unique()])
+    tab.to_csv(RESULTS / "states.csv")
+    md.append("All tickers (fundamentals or not):\n")
+    md.append("| State | n | 1M xSPX | 1M beat | 3M xSPX | 3M beat | 12M xSPX | 12M beat |\n|---|---:|---:|---:|---:|---:|---:|---:|")
+    for st, r in tab.iterrows():
+        md.append(f"| {st} | {int(r['n'])} | {_fmt_pct(r['1M xSPX'])} | {r['1M beat'] * 100:.0f}% | {_fmt_pct(r['3M xSPX'])} | "
+                  f"{r['3M beat'] * 100:.0f}% | {_fmt_pct(r['12M xSPX'])} | {r['12M beat'] * 100:.0f}% |")
+    # within top quintile of score
+    tq = panel[(panel["status"] == "scored") & (panel["score_pct"] >= 80)]
+    if len(tq):
+        md.append("\nTop-quintile Compounder Score only:\n")
+        md.append("| State | n | 1M xSPX | 3M xSPX | 12M xSPX | 12M beat |\n|---|---:|---:|---:|---:|---:|")
+        for st in gs.STATE_ORDER:
+            g = tq[tq["state"] == st]
+            if len(g) < 30:
+                continue
+            e1 = (g["fwd_1M"] - g["spx_1M"]).dropna(); e3 = (g["fwd_3M"] - g["spx_3M"]).dropna(); e12 = (g["fwd_12M"] - g["spx_12M"]).dropna()
+            md.append(f"| {st} | {len(g)} | {_fmt_pct(e1.mean())} | {_fmt_pct(e3.mean())} | {_fmt_pct(e12.mean())} | {(e12 > 0).mean() * 100:.0f}% |")
+    return md
+
+
+def _portfolio_returns(panel: pd.DataFrame, mask: pd.Series) -> pd.Series:
+    """Monthly equal-weight 1-month-forward return of the selected names per date."""
+    sel = panel[mask & panel["fwd_1M"].notna()]
+    return sel.groupby("date")["fwd_1M"].mean(), sel.groupby("date").size()
+
+
+def _stats(rets: pd.Series) -> Dict[str, float]:
+    rets = rets.dropna()
+    if rets.empty:
+        return {}
+    eq = (1 + rets).cumprod()
+    yrs = len(rets) / 12.0
+    cagr = eq.iloc[-1] ** (1 / yrs) - 1 if yrs > 0 else np.nan
+    vol = rets.std() * math.sqrt(12)
+    dd = (eq / eq.cummax() - 1).min()
+    return {"CAGR": cagr, "Vol": vol, "Sharpe": (rets.mean() * 12) / vol if vol > 0 else np.nan, "MaxDD": dd,
+            "Months": len(rets), "Hit": (rets > 0).mean()}
+
+
+def portfolio_analysis(panel, spx_al, bench, calendar, dates) -> List[str]:
+    md = ["\n## 3. Portfolios (monthly rebalance, equal weight, 1-month holding, no costs)\n"]
+    scored = panel["status"] == "scored"
+    buy = panel["state"].isin(gs.BUY_STATES)
+    defs = {
+        "Score top decile": scored & (panel["score_pct"] >= 90),
+        "Score top quintile ∩ Buy state": scored & (panel["score_pct"] >= 80) & buy,
+        "Score top decile ∩ Buy state": scored & (panel["score_pct"] >= 90) & buy,
+        "Score top decile ∩ Confirmed trend": scored & (panel["score_pct"] >= 90) & (panel["state"] == "Confirmed trend"),
+        "Buy state only (all tickers)": buy,
+        "Current gates proxy (beat≥2Q, rev≥20%)": panel["current_gates"].fillna(False).astype(bool),
+        "12-1 momentum top decile (all)": panel["mom12_1"] >= panel.groupby("date")["mom12_1"].transform(lambda s: s.quantile(0.9)),
+        "Scored universe (equal weight)": scored,
+        "All tickers (equal weight)": panel["state"].notna(),
+    }
+    series = {}
+    counts = {}
+    for name, m in defs.items():
+        r, n = _portfolio_returns(panel, m)
+        series[name] = r
+        counts[name] = n
+    # index monthly returns aligned to the same dates
+    idx = pd.Series(dates)
+    spx_m = pd.Series([spx_al.get(d, np.nan) for d in dates], index=pd.to_datetime(dates))
+    series["S&P 500"] = spx_m.shift(-1) / spx_m - 1.0
+    if "ACWI" in bench:
+        ac = bench["ACWI"].reindex(calendar).ffill()
+        ac_m = pd.Series([ac.get(d, np.nan) for d in dates], index=pd.to_datetime(dates))
+        series["MSCI ACWI (ETF)"] = ac_m.shift(-1) / ac_m - 1.0
+    common = pd.DatetimeIndex(sorted(set(pd.to_datetime(dates)))).intersection(series["S&P 500"].dropna().index)
+    rows = []
+    for name, s in series.items():
+        if name in counts:
+            s = s.reindex(common).fillna(0.0)      # no holdings that month = cash
+        st = _stats(s.reindex(common))
+        st["Avg names"] = float(counts[name].reindex(common).mean()) if name in counts else np.nan
+        rows.append({"Portfolio": name, **st})
+    tab = pd.DataFrame(rows).set_index("Portfolio")
+    tab.to_csv(RESULTS / "portfolios.csv")
+    md.append(f"Common window: {common.min().date()} → {common.max().date()} ({len(common)} months)\n")
+    md.append("| Portfolio | CAGR | Vol | Sharpe | Max DD | Hit months | Avg names |\n|---|---:|---:|---:|---:|---:|---:|")
+    for name, r in tab.iterrows():
+        md.append(f"| {name} | {_fmt_pct(r.get('CAGR'))} | {_fmt_pct(r.get('Vol'))} | {r.get('Sharpe', np.nan):.2f} | {_fmt_pct(r.get('MaxDD'))} | "
+                  f"{r.get('Hit', np.nan) * 100:.0f}% | {'' if np.isnan(r.get('Avg names', np.nan)) else f'{r.get('Avg names'):.0f}'} |")
+    # equity curves
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(figsize=(9, 5))
+        for name in ["Score top decile", "Score top decile ∩ Buy state", "Current gates proxy (beat≥2Q, rev≥20%)",
+                     "12-1 momentum top decile (all)", "All tickers (equal weight)", "S&P 500"]:
+            s = series[name].reindex(common).fillna(0.0)
+            ax.plot(common, (1 + s).cumprod(), label=name, lw=1.4)
+        ax.set_yscale("log")
+        ax.set_title("Growth of 1 (log scale), monthly rebalance")
+        ax.legend(fontsize=8)
+        ax.grid(alpha=0.3)
+        fig.tight_layout()
+        fig.savefig(RESULTS / "equity_curves.png", dpi=130)
+        plt.close(fig)
+        pd.DataFrame({k: (v.reindex(common).fillna(0.0) if k in counts else v.reindex(common)) for k, v in series.items()}).to_csv(RESULTS / "monthly_returns.csv")
+    except Exception as ex:
+        print(f"[chart] equity: {ex}")
+    return md
+
+
+def find_episodes(close: pd.Series, horizon: int = 252, mult: float = 2.0) -> List[Tuple[pd.Timestamp, pd.Timestamp, float, float]]:
+    """Episodes where price at least doubles within `horizon` bars.  Returns (start, peak, p_start, p_peak)."""
+    c = close.dropna()
+    if len(c) < horizon + 30:
+        return []
+    vals = c.values
+    idx = c.index
+    # forward max over next `horizon` bars
+    rev_max = pd.Series(vals[::-1]).rolling(horizon, min_periods=1).max().values[::-1]
+    fwd_max = np.concatenate([rev_max[1:], [vals[-1]]])
+    ratio = fwd_max / vals
+    episodes = []
+    i = 0
+    n = len(vals)
+    while i < n - 1:
+        if ratio[i] >= mult:
+            j_end = min(n, i + horizon + 1)
+            j = i + 1 + int(np.argmax(vals[i + 1:j_end]))
+            # extend peak while the run continues making higher highs within horizon of previous high
+            k = j
+            while True:
+                k_end = min(n, k + horizon + 1)
+                if k + 1 >= n:
+                    break
+                k2 = k + 1 + int(np.argmax(vals[k + 1:k_end]))
+                if vals[k2] > vals[k] * 1.05 and (k2 - k) <= horizon:
+                    k = k2
+                else:
+                    break
+            episodes.append((idx[i], idx[k], float(vals[i]), float(vals[k])))
+            i = k + 1
+        else:
+            i += 1
+    return episodes
+
+
+def peaks_analysis(panel, closes_ff, tech, dates, name_map) -> List[str]:
+    md = ["\n## 4. Peak detection: did we catch the big runs early, and exit near the top?\n"]
+    md.append("An episode = the stock at least doubles within 252 trading days (start = first day from which the "
+              "doubling happens; peak = the high of the run). A flag 'catches' an episode if it fires at a "
+              "month-end before half of the eventual gain is made. Exit timing = first month-end after the peak with "
+              "state Caution or Exit.\n")
+    pan = panel.set_index(["ticker", "date"]).sort_index()
+    pan_tickers = set(pan.index.get_level_values(0))
+    rows = []
+    first_date = pd.Timestamp(dates[0])
+    for t in closes_ff.columns:
+        c = closes_ff[t].dropna()
+        c = c[c.index >= first_date - pd.Timedelta(days=400)]
+        for (s, p, ps, pp) in find_episodes(c):
+            if p < first_date or s < first_date:
+                continue
+            if t not in pan_tickers:
+                continue
+            sub = pan.loc[t]
+            win = sub[(sub.index >= s) & (sub.index <= p)]
+            half = ps * (1 + 0.5 * (pp / ps - 1))
+            quarter = ps * (1 + 0.25 * (pp / ps - 1))
+            def first_flag(mask):
+                w = win[mask]
+                if w.empty:
+                    return None, None, None, None
+                d0 = w.index[0]
+                px = w.iloc[0]["close"]
+                return d0, px, (px <= half), (px <= quarter)
+            f_tech = first_flag(win["state"].isin(gs.BUY_STATES))
+            f_score = first_flag(win["score_pct"] >= 80)
+            f_both = first_flag(win["state"].isin(gs.BUY_STATES) & (win["score_pct"] >= 80))
+            f_cur = first_flag(win["current_gates"].fillna(False).astype(bool))
+            after = sub[sub.index > p]
+            ex = after[after["state"].isin(["Caution", "Exit"])]
+            exit_date = ex.index[0] if len(ex) else None
+            exit_dd = (ex.iloc[0]["close"] / pp - 1) if len(ex) else None
+            post = closes_ff[t][(closes_ff.index > p) & (closes_ff.index <= p + pd.Timedelta(days=365))]
+            max_dd_12m = (post.min() / pp - 1) if len(post) else None
+            rows.append({
+                "ticker": t, "name": name_map.get(t, t), "start": s.date(), "peak": p.date(), "gain": pp / ps - 1,
+                "has_fund": bool(win["status"].eq("scored").any()),
+                "tech_flag": f_tech[0].date() if f_tech[0] is not None else None, "tech_caught": f_tech[2], "tech_early": f_tech[3],
+                "tech_capture": (pp / f_tech[1] - 1) / (pp / ps - 1) if f_tech[1] else None,
+                "score_flag": f_score[0].date() if f_score[0] is not None else None, "score_caught": f_score[2], "score_early": f_score[3],
+                "both_flag": f_both[0].date() if f_both[0] is not None else None, "both_caught": f_both[2], "both_early": f_both[3],
+                "both_capture": (pp / f_both[1] - 1) / (pp / ps - 1) if f_both[1] else None,
+                "cur_flag": f_cur[0].date() if f_cur[0] is not None else None, "cur_caught": f_cur[2], "cur_early": f_cur[3],
+                "exit_date": exit_date.date() if exit_date is not None else None, "exit_dd_from_peak": exit_dd,
+                "max_dd_12m_after_peak": max_dd_12m,
+            })
+    ep = pd.DataFrame(rows)
+    if ep.empty:
+        return md + ["_No episodes found._\n"]
+    ep.to_csv(RESULTS / "episodes.csv", index=False)
+    n = len(ep)
+    nf = int(ep["has_fund"].sum())
+    md.append(f"Episodes found: **{n}** across {ep.ticker.nunique()} tickers ({nf} episodes in names with fundamentals). "
+              f"Median gain {ep.gain.median() * 100:.0f}%, median length {((pd.to_datetime(ep.peak) - pd.to_datetime(ep.start)).dt.days).median():.0f} days.\n")
+    md.append("| Flag | Universe | Episodes | Flagged at all | Caught before half the move | Caught in first quarter of the move | Median share of run captured after flag |\n|---|---|---:|---:|---:|---:|---:|")
+    def line(label, col_caught, col_flag, col_cap, sub):
+        flagged = sub[col_flag].notna().mean()
+        caught = sub[col_caught].fillna(False).astype(bool).mean()
+        early = sub[col_caught.replace("_caught", "_early")].fillna(False).astype(bool).mean()
+        cap = sub[col_cap].dropna().median() if col_cap and col_cap in sub else np.nan
+        md.append(f"| {label} | {'with fundamentals' if sub is epf else 'all tickers'} | {len(sub)} | {flagged * 100:.0f}% | **{caught * 100:.0f}%** | {early * 100:.0f}% | {'' if np.isnan(cap) else f'{cap * 100:.0f}%'} |")
+    epf = ep[ep["has_fund"]]
+    line("Technical buy state (any)", "tech_caught", "tech_flag", "tech_capture", ep)
+    line("Technical buy state (any)", "tech_caught", "tech_flag", "tech_capture", epf)
+    line("Score top quintile", "score_caught", "score_flag", None, epf)
+    line("Score top quintile ∩ buy state", "both_caught", "both_flag", "both_capture", epf)
+    line("Current gates proxy", "cur_caught", "cur_flag", None, epf)
+    ex = ep.dropna(subset=["exit_dd_from_peak"])
+    md.append(f"\n**Exit after the peak** (all episodes with a later Caution/Exit, n={len(ex)}): median drawdown from peak when the "
+              f"state first turned Caution/Exit **{ex.exit_dd_from_peak.median() * 100:.0f}%**; median worst drawdown in the 12 months after "
+              f"the peak {ep.max_dd_12m_after_peak.dropna().median() * 100:.0f}%; episodes with no Caution/Exit within the sample: "
+              f"{(ep.exit_date.isna()).mean() * 100:.0f}%.\n")
+    # by year
+    ep["year"] = pd.to_datetime(ep["start"]).dt.year
+    md.append("\n**Catch rate by start year (score top quintile ∩ buy state, names with fundamentals):**\n")
+    md.append("| Year | Episodes | Caught |\n|---:|---:|---:|")
+    for y, g in epf.groupby(pd.to_datetime(epf["start"]).dt.year):
+        md.append(f"| {y} | {len(g)} | {g.both_caught.fillna(False).astype(bool).mean() * 100:.0f}% |")
+    # biggest episodes table
+    md.append("\n**The 25 largest episodes (names with fundamentals):**\n")
+    md.append("| Ticker | Start | Peak | Gain | Score+state flag | Caught | Captured | Exit drawdown |\n|---|---|---|---:|---|---|---:|---:|")
+    for _, r in epf.sort_values("gain", ascending=False).head(25).iterrows():
+        md.append(f"| {r.ticker} | {r.start} | {r.peak} | {r.gain * 100:+.0f}% | {r.both_flag or '–'} | {'yes' if r.both_caught else 'no'} | "
+                  f"{'' if r.both_capture is None or (isinstance(r.both_capture, float) and np.isnan(r.both_capture)) else f'{r.both_capture * 100:.0f}%'} | "
+                  f"{'' if r.exit_dd_from_peak is None or (isinstance(r.exit_dd_from_peak, float) and np.isnan(r.exit_dd_from_peak)) else f'{r.exit_dd_from_peak * 100:.0f}%'} |")
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(figsize=(7, 4))
+        labels = ["Tech buy state", "Score top quintile", "Score ∩ buy state", "Current gates"]
+        vals = [epf.tech_caught.fillna(False).astype(bool).mean(), epf.score_caught.fillna(False).astype(bool).mean(),
+                epf.both_caught.fillna(False).astype(bool).mean(), epf.cur_caught.fillna(False).astype(bool).mean()]
+        ax.bar(labels, [v * 100 for v in vals], color="#2563eb")
+        ax.set_ylabel("% of doubling episodes caught before half the move")
+        ax.set_title(f"Catch rate on {len(epf)} doubling episodes (names with fundamentals)")
+        fig.tight_layout()
+        fig.savefig(RESULTS / "catch_rate.png", dpi=130)
+        plt.close(fig)
+    except Exception as ex2:
+        print(f"[chart] catch: {ex2}")
+    return md
+
+
+def known_list_check(panel, closes_ff, name_map) -> List[str]:
+    md = ["\n## 5. Named compounders: when did the system first flag them?\n"]
+    md.append("| Ticker | Obvious from | First month-end in score top quintile | First score top quintile ∩ buy state | Price gain from that flag to the later high |\n|---|---:|---|---|---:|")
+    pan = panel.set_index(["ticker", "date"]).sort_index()
+    for t, yr in KNOWN_COMPOUNDERS:
+        if t not in pan.index.get_level_values(0):
+            md.append(f"| {t} | {yr} | not in universe/prices | | |")
+            continue
+        sub = pan.loc[t]
+        s1 = sub[sub["score_pct"] >= 80]
+        s2 = sub[(sub["score_pct"] >= 80) & sub["state"].isin(gs.BUY_STATES)]
+        d1 = s1.index[0].date() if len(s1) else None
+        d2 = s2.index[0].date() if len(s2) else None
+        gain = ""
+        if d2 is not None:
+            c = closes_ff[t]
+            later = c[c.index >= pd.Timestamp(d2)]
+            if len(later):
+                gain = f"{(later.max() / later.iloc[0] - 1) * 100:+.0f}%"
+        md.append(f"| {t} | {yr} | {d1 or ('no fundamentals' if sub['status'].eq('no fundamentals').all() else 'never')} | {d2 or '–'} | {gain} |")
+    return md
+
+
+def fmp_coverage_section(cov: pd.DataFrame, quarters) -> List[str]:
+    md = ["\n## 6. Data coverage\n"]
+    if cov.empty:
+        return md + ["_No FMP data fetched._\n"]
+    ok = cov[cov.n_income_q > 0]
+    md.append(f"- FMP symbols requested: {len(cov)}; with income statements: {len(ok)}; with ≥ 40 quarters (10y): "
+              f"{int((cov.n_income_q >= 40).sum())}; median first quarter: {_median_str(ok.first_income) or '–'}; "
+              f"median earnings rows: {cov.n_earnings.median():.0f}")
+    errs = cov["error"].dropna().value_counts().head(5).to_dict()
+    if errs:
+        md.append(f"- FMP errors (top): {errs}")
+    qlen = pd.Series({t: len(q) for t, q in quarters.items()})
+    if len(qlen):
+        md.append(f"- Tickers with usable quarters: {len(qlen)}; median quarters per ticker: {qlen.median():.0f}; "
+                  f"earliest usable quarter overall: {min(q[0]['period_end'] for q in quarters.values())}")
+    return md
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start-year", type=int, default=2014)
+    ap.add_argument("--fmp-scope", choices=["us", "all"], default="us")
+    ap.add_argument("--limit", type=int, default=0, help="limit universe size for smoke tests")
+    ap.add_argument("--us-only", action="store_true")
+    ap.add_argument("--skip-download", action="store_true", help="use caches only")
+    args = ap.parse_args()
+    try:
+        run(args)
+    except Exception:
+        traceback.print_exc()
+        raise
