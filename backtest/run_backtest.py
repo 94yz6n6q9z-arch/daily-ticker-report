@@ -60,7 +60,7 @@ for p in (PRICE_DIR, FMP_DIR, RESULTS):
     p.mkdir(parents=True, exist_ok=True)
 
 BENCH = {"^GSPC": "S&P 500", "ACWI": "MSCI ACWI (ETF)"}
-HORIZONS = {"1M": 21, "3M": 63, "6M": 126, "12M": 252}
+HORIZONS = {"1M": 1, "3M": 3, "6M": 6, "12M": 12}   # calendar months, month-end to month-end (keys used as labels)
 FMP_BASE = "https://financialmodelingprep.com/stable"
 FMP_LIMIT = 80          # quarters per statement endpoint (20 years); --fmp-limit overrides
 
@@ -393,12 +393,20 @@ def run(args) -> None:
         spx_above200 = (spx_df["Close"] > spx_df["Close"].rolling(200).mean()).reindex(calendar).ffill().fillna(True)
     except Exception as ex:
         print(f"[regime] S&P regime series failed: {ex}")
-    # winsorise forward returns (a +300% year is kept as +300%; beyond that it is a data problem)
-    fwd = {h: (closes_ff.shift(-n) / closes_ff - 1.0).clip(-0.95, 3.0) for h, n in HORIZONS.items()}
-    fwd_spx = {h: spx_al.shift(-n) / spx_al - 1.0 for h, n in HORIZONS.items()}
     last_full = (pd.Timestamp.today().normalize() - pd.offsets.MonthEnd(1)).date()
     dates = month_ends(dt.date(args.start_year, 12, 1), last_full, calendar)
     print(f"[sim] {len(dates)} month-ends from {dates[0].date()} to {dates[-1].date()}")
+    # Forward returns are measured month-end to month-end (1 / 3 / 6 / 12 calendar months), the same way the
+    # index series is built.  (Until 31 Dec 2026 they were 21/63/126/252 rows of the *union* calendar of all
+    # markets — about 0.8 of a month — which understated every strategy by ~0.3 pp a month against the index.)
+    # The last available close serves as a pseudo month-end so the final formation dates keep a forward window.
+    look = list(dates) + ([calendar[-1]] if calendar[-1] > dates[-1] else [])
+    lvl = closes_ff.reindex(look)
+    spx_lvl = spx_al.reindex(look)
+    HORIZON_MONTHS = {"1M": 1, "3M": 3, "6M": 6, "12M": 12}
+    # winsorise forward returns (a +300% year is kept as +300%; beyond that it is a data problem)
+    fwd = {h: (lvl.shift(-k) / lvl - 1.0).clip(-0.95, 3.0) for h, k in HORIZON_MONTHS.items()}
+    fwd_spx = {h: (spx_lvl.shift(-k) / spx_lvl - 1.0) for h, k in HORIZON_MONTHS.items()}
 
     sector_map = dict(zip(uni["Ticker"], uni["Sector"]))
     ysector_map = dict(zip(uni["Ticker"], uni["yf_sector"]))
