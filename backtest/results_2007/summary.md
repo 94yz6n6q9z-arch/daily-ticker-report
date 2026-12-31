@@ -1,6 +1,6 @@
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 20:42 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 20:57 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -86,7 +86,18 @@ Common window: 2007-12-31 → 2026-10-30 (227 months)
 | 12-1 momentum top decile (all) | +24.2% | +19.6% | 1.21 | -44.7% | 70% | 157 |
 | Scored universe (equal weight) | +18.1% | +17.8% | 1.03 | -43.8% | 66% | 323 |
 | All tickers (equal weight) | +15.3% | +15.1% | 1.03 | -42.4% | 70% | 1573 |
+| Score top decile ∩ Buy state + NDX storm-warning regime | +23.9% | +19.8% | 1.19 | -24.8% | 58% | 13 |
+| Score top decile ∩ Confirmed trend + NDX storm-warning regime | +26.1% | +20.8% | 1.22 | -27.7% | 59% | 12 |
+| Score top decile + NDX storm-warning regime | +23.7% | +18.4% | 1.26 | -19.8% | 58% | 31 |
+| Inflection (buy state + accelerating growth) + NDX storm-warning regime | +19.5% | +16.8% | 1.15 | -21.3% | 58% | 44 |
+| Scored universe (equal weight) + NDX storm-warning regime | +18.6% | +14.5% | 1.26 | -18.5% | 59% | 323 |
+| Score top decile ∩ Buy state + NDX storm-warning, all-or-nothing | +24.4% | +19.8% | 1.21 | -23.3% | 59% | 13 |
+| Score top decile ∩ Confirmed trend + NDX storm-warning, all-or-nothing | +26.5% | +20.8% | 1.24 | -24.3% | 59% | 12 |
+| Score top decile + NDX storm-warning, all-or-nothing | +24.2% | +18.4% | 1.28 | -19.4% | 58% | 31 |
+| Inflection (buy state + accelerating growth) + NDX storm-warning, all-or-nothing | +19.5% | +16.9% | 1.15 | -21.6% | 58% | 44 |
+| Scored universe (equal weight) + NDX storm-warning, all-or-nothing | +18.7% | +14.7% | 1.25 | -23.0% | 59% | 323 |
 | S&P 500 | +8.9% | +15.6% | 0.63 | -47.5% | 63% |  |
+| S&P 500 + NDX storm-warning regime | +11.1% | +12.8% | 0.89 | -19.1% | 57% |  |
 | MSCI ACWI (ETF) | +8.2% | +16.5% | 0.56 | -51.7% | 62% |  |
 
 ## 4. Peak detection: did we catch the big runs early, and exit near the top?

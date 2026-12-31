@@ -10,32 +10,34 @@
 [fmp] 538 cached, fetching 0 symbols x 4 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 1997-01-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 46s
+[tech] frames for 1868 tickers in 61s
 [prices] dropping 72 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', 'RELIANCE.NS', '1120.SR', 'KOTAKBANK.NS', 'BAJFINANCE.NS'] …
 [sim] 228 month-ends from 2007-12-31 to 2026-11-30
-[sim] 12/228 dates | scored names at 2008-11-30: 307 | 5s
-[sim] 24/228 dates | scored names at 2009-11-30: 316 | 11s
-[sim] 36/228 dates | scored names at 2010-11-30: 326 | 16s
-[sim] 48/228 dates | scored names at 2011-11-30: 330 | 21s
-[sim] 60/228 dates | scored names at 2012-11-30: 339 | 26s
-[sim] 72/228 dates | scored names at 2013-11-29: 349 | 32s
-[sim] 84/228 dates | scored names at 2014-11-30: 361 | 37s
-[sim] 96/228 dates | scored names at 2015-11-30: 371 | 43s
-[sim] 108/228 dates | scored names at 2016-11-30: 374 | 49s
-[sim] 120/228 dates | scored names at 2017-11-30: 380 | 55s
-[sim] 132/228 dates | scored names at 2018-11-30: 388 | 61s
-[sim] 144/228 dates | scored names at 2019-11-29: 394 | 67s
-[sim] 156/228 dates | scored names at 2020-11-30: 410 | 74s
-[sim] 168/228 dates | scored names at 2021-11-30: 416 | 80s
-[sim] 180/228 dates | scored names at 2022-11-30: 423 | 86s
-[sim] 192/228 dates | scored names at 2023-11-30: 425 | 92s
-[sim] 204/228 dates | scored names at 2024-11-29: 427 | 99s
-[sim] 216/228 dates | scored names at 2025-11-30: 434 | 105s
-[sim] 228/228 dates | scored names at 2026-11-30: 439 | 111s
+[regime] ndxsw: forward returns with daily exposure in 45s; share of days fully invested 88%, out 11%
+[regime] ndxsw_bin: forward returns with daily exposure in 44s; share of days fully invested 89%, out 11%
+[sim] 12/228 dates | scored names at 2008-11-30: 307 | 9s
+[sim] 24/228 dates | scored names at 2009-11-30: 316 | 18s
+[sim] 36/228 dates | scored names at 2010-11-30: 326 | 28s
+[sim] 48/228 dates | scored names at 2011-11-30: 330 | 38s
+[sim] 60/228 dates | scored names at 2012-11-30: 339 | 48s
+[sim] 72/228 dates | scored names at 2013-11-29: 349 | 58s
+[sim] 84/228 dates | scored names at 2014-11-30: 361 | 68s
+[sim] 96/228 dates | scored names at 2015-11-30: 371 | 79s
+[sim] 108/228 dates | scored names at 2016-11-30: 374 | 89s
+[sim] 120/228 dates | scored names at 2017-11-30: 380 | 99s
+[sim] 132/228 dates | scored names at 2018-11-30: 388 | 111s
+[sim] 144/228 dates | scored names at 2019-11-29: 394 | 122s
+[sim] 156/228 dates | scored names at 2020-11-30: 410 | 133s
+[sim] 168/228 dates | scored names at 2021-11-30: 416 | 144s
+[sim] 180/228 dates | scored names at 2022-11-30: 423 | 157s
+[sim] 192/228 dates | scored names at 2023-11-30: 425 | 169s
+[sim] 204/228 dates | scored names at 2024-11-29: 427 | 180s
+[sim] 216/228 dates | scored names at 2025-11-30: 434 | 194s
+[sim] 228/228 dates | scored names at 2026-11-30: 439 | 206s
 [sim] panel rows 358841
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 20:42 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 20:57 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -121,7 +123,18 @@ Common window: 2007-12-31 → 2026-10-30 (227 months)
 | 12-1 momentum top decile (all) | +24.2% | +19.6% | 1.21 | -44.7% | 70% | 157 |
 | Scored universe (equal weight) | +18.1% | +17.8% | 1.03 | -43.8% | 66% | 323 |
 | All tickers (equal weight) | +15.3% | +15.1% | 1.03 | -42.4% | 70% | 1573 |
+| Score top decile ∩ Buy state + NDX storm-warning regime | +23.9% | +19.8% | 1.19 | -24.8% | 58% | 13 |
+| Score top decile ∩ Confirmed trend + NDX storm-warning regime | +26.1% | +20.8% | 1.22 | -27.7% | 59% | 12 |
+| Score top decile + NDX storm-warning regime | +23.7% | +18.4% | 1.26 | -19.8% | 58% | 31 |
+| Inflection (buy state + accelerating growth) + NDX storm-warning regime | +19.5% | +16.8% | 1.15 | -21.3% | 58% | 44 |
+| Scored universe (equal weight) + NDX storm-warning regime | +18.6% | +14.5% | 1.26 | -18.5% | 59% | 323 |
+| Score top decile ∩ Buy state + NDX storm-warning, all-or-nothing | +24.4% | +19.8% | 1.21 | -23.3% | 59% | 13 |
+| Score top decile ∩ Confirmed trend + NDX storm-warning, all-or-nothing | +26.5% | +20.8% | 1.24 | -24.3% | 59% | 12 |
+| Score top decile + NDX storm-warning, all-or-nothing | +24.2% | +18.4% | 1.28 | -19.4% | 58% | 31 |
+| Inflection (buy state + accelerating growth) + NDX storm-warning, all-or-nothing | +19.5% | +16.9% | 1.15 | -21.6% | 58% | 44 |
+| Scored universe (equal weight) + NDX storm-warning, all-or-nothing | +18.7% | +14.7% | 1.25 | -23.0% | 59% | 323 |
 | S&P 500 | +8.9% | +15.6% | 0.63 | -47.5% | 63% |  |
+| S&P 500 + NDX storm-warning regime | +11.1% | +12.8% | 0.89 | -19.1% | 57% |  |
 | MSCI ACWI (ETF) | +8.2% | +16.5% | 0.56 | -51.7% | 62% |  |
 
 ## 4. Peak detection: did we catch the big runs early, and exit near the top?
@@ -261,4 +274,4 @@ Episodes found: **3384** across 1345 tickers (741 episodes in names with fundame
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 197s
+[done] 410s
