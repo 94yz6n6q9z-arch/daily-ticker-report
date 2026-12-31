@@ -40,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-GC_SCORE_VERSION = "2.0.1"
+GC_SCORE_VERSION = "2.1.0"
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Weights (sum = 100).  A sub-score that cannot be computed is dropped and the
@@ -125,6 +125,8 @@ def quarters_from_gc_state(entry: Dict[str, Any]) -> List[Dict[str, Any]]:
     today = dt.date.today()
     rev_rows = []
     for r in entry.get("quarterly_revenue", []) or []:
+        if r.get("revenue_source") == "annual_estimated":
+            continue                      # FY/4 proxies are handled by annual_from_gc_state()
         pe = _date(r.get("date"))
         rev = _f(r.get("revenue"))
         if pe and rev is not None and rev > 0:
@@ -209,9 +211,45 @@ def quarters_from_gc_state(entry: Dict[str, Any]) -> List[Dict[str, Any]]:
     for q in extra:
         if q["revenue"] is not None and seen.get(round(q["revenue"]), 0) > 1:
             q["revenue"] = None
+    # unit / currency guard: FMP revenueActual for ADR-mapped names is in USD while the
+    # income statement is in local currency (Toyota, TSMC).  A value more than 3x away
+    # from the nearest statement quarter is a different unit, not growth.
+    if rev_rows:
+        srt = sorted(rev_rows, key=lambda x: x["period_end"])
+        for q in extra:
+            if q["revenue"] is None:
+                continue
+            nearest = min(srt, key=lambda rr: abs((rr["period_end"] - q["period_end"]).days))
+            ratio = q["revenue"] / nearest["revenue"] if nearest["revenue"] else None
+            if ratio is None or ratio > 3.0 or ratio < 1 / 3.0:
+                q["revenue"] = None
     quarters.extend(extra)
     quarters.sort(key=lambda x: x["period_end"])
     return quarters
+
+
+def annual_from_gc_state(entry: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Annual rows (FY) from a live cache entry: `annual_fin` (gc_engine 0.9+) or the
+    annual_estimated (FY/4) revenue proxies written for semi-annual reporters."""
+    out = []
+    for r in entry.get("annual_fin", []) or []:
+        pe = _date(r.get("period_end") or r.get("date"))
+        rev = _f(r.get("revenue"))
+        if pe and rev is not None and rev > 0:
+            out.append({"period_end": pe, "revenue": rev, "gross_profit": _f(r.get("gross_profit")),
+                        "operating_income": _f(r.get("operating_income")), "net_income": _f(r.get("net_income")),
+                        "shares_diluted": _f(r.get("shares_diluted"))})
+    if not out:
+        for r in entry.get("quarterly_revenue", []) or []:
+            if r.get("revenue_source") != "annual_estimated":
+                continue
+            pe = _date(r.get("date"))
+            rev = _f(r.get("revenue"))
+            if pe and rev is not None and rev > 0:
+                out.append({"period_end": pe, "revenue": rev * 4.0, "gross_profit": None, "operating_income": None,
+                            "net_income": None, "shares_diluted": None})
+    out.sort(key=lambda x: x["period_end"])
+    return out
 
 
 def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow: Optional[list],
@@ -316,8 +354,11 @@ def _yoy_series(vals: List[Optional[float]]) -> List[Optional[float]]:
     return out
 
 
-def fundamental_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str, Any]:
-    """Raw (un-ranked) features for one ticker as of `asof`.  None = not computable."""
+def fundamental_features(quarters: List[Dict[str, Any]], asof: dt.date,
+                         annual: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Raw (un-ranked) features for one ticker as of `asof`.  None = not computable.
+    `annual` (FY rows) fills growth-durability and margin features when the quarterly
+    history is too short (non-US names with 5 quarters), flagged with `annual_fallback`."""
     f: Dict[str, Any] = {"n_quarters": 0, "n_rev_quarters": 0}
     vis = _visible(quarters, asof)
     revq = [q for q in vis if q.get("revenue") not in (None, 0) and q["revenue"] > 0]
@@ -382,6 +423,40 @@ def fundamental_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[
             f["nd_ebitda"] = nd / sum(ebitda[-4:])
         elif nd is not None and len(oi) >= 4 and all(x is not None for x in oi[-4:]) and sum(oi[-4:]) > 0:
             f["nd_ebitda"] = nd / sum(oi[-4:])
+
+    # ---- annual fallbacks (FY rows visible ~90 days after period end) ----
+    ann = [a for a in (annual or []) if a.get("period_end") and (a["period_end"] + dt.timedelta(days=90)) <= asof
+           and a.get("revenue")]
+    if ann:
+        arev = [a["revenue"] for a in ann]
+        a_yoy = [arev[i] / arev[i - 1] - 1.0 for i in range(1, len(arev)) if arev[i - 1] > 0]
+        used = False
+        if f.get("g_3y") is None and len(arev) >= 4 and arev[-4] > 0:
+            f["g_3y"] = (arev[-1] / arev[-4]) ** (1 / 3) - 1.0; used = True
+        if f.get("g_ttm") is None and a_yoy:
+            f["g_ttm"] = a_yoy[-1]; used = True
+        if f.get("share15_8q") is None and len(a_yoy) >= 2:
+            f["share15_8q"] = sum(1 for y in a_yoy[-3:] if y >= 0.15) / len(a_yoy[-3:]); used = True
+        if f.get("consistency_8q") is None and len(a_yoy) >= 2:
+            f["consistency_8q"] = sum(1 for y in a_yoy[-3:] if y > 0) / len(a_yoy[-3:]); used = True
+        if f.get("ttm_revenue") is None:
+            f["ttm_revenue"] = arev[-1]; used = True
+        agp = [a.get("gross_profit") for a in ann]
+        aoi = [a.get("operating_income") for a in ann]
+        if f.get("gm_ttm") is None and agp[-1] is not None:
+            f["gm_ttm"] = agp[-1] / arev[-1]; used = True
+            if len(ann) >= 2 and agp[-2] is not None and arev[-2] > 0:
+                f["gm_chg"] = f["gm_ttm"] - agp[-2] / arev[-2]
+        if f.get("om_ttm") is None and aoi[-1] is not None:
+            f["om_ttm"] = aoi[-1] / arev[-1]; used = True
+            if len(ann) >= 2 and aoi[-2] is not None and arev[-2] > 0:
+                f["om_chg"] = f["om_ttm"] - aoi[-2] / arev[-2]
+        ash = [a.get("shares_diluted") for a in ann]
+        if f.get("share_chg_1y") is None and len(ash) >= 2 and ash[-1] and ash[-2]:
+            f["share_chg_1y"] = ash[-1] / ash[-2] - 1.0; used = True
+        if used:
+            f["annual_fallback"] = True
+        f["n_annual"] = len(ann)
 
     # ---- earnings quality (uses report dates, visible possibly before statements) ----
     eq_rows = _eps_visible(quarters, asof)[-4:]
@@ -637,7 +712,7 @@ def score_gc_state(earnings_cache: Dict[str, Dict[str, Any]], asof: Optional[dt.
         sector = m.get("sector") or info.get("sector")
         industry = m.get("industry") or info.get("industry")
         quarters = quarters_from_gc_state(entry)
-        f = fundamental_features(quarters, asof)
+        f = fundamental_features(quarters, asof, annual=annual_from_gc_state(entry))
         f["ticker"] = t
         f["name"] = info.get("short_name") or m.get("name") or t
         f["sector"] = sector
