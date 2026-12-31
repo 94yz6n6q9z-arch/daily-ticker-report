@@ -121,10 +121,15 @@ def _openai_json(prompt: str, max_tokens: int = 260) -> Optional[dict]:
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not api_key:
         return None
-    body = json.dumps({"model": os.environ.get("GC_MOAT_MODEL", "gpt-4o-mini"),
-                       "messages": [{"role": "user", "content": prompt}],
-                       "temperature": 0.1, "max_tokens": max_tokens,
-                       "response_format": {"type": "json_object"}}).encode("utf-8")
+    model = os.environ.get("GC_MOAT_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+    payload = {"model": model, "messages": [{"role": "user", "content": prompt}],
+               "response_format": {"type": "json_object"}}
+    if model.startswith(("gpt-5", "o1", "o3", "o4")):      # reasoning models: no temperature, different token kwarg
+        payload["max_completion_tokens"] = max_tokens * 4
+    else:
+        payload["temperature"] = 0.1
+        payload["max_tokens"] = max_tokens
+    body = json.dumps(payload).encode("utf-8")
     try:
         req = _req.Request("https://api.openai.com/v1/chat/completions", data=body,
                            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
