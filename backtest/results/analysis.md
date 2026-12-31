@@ -147,17 +147,17 @@ Enter a name at the month-end its trigger appears (among the names in the univer
 
 ## B. Weights — is 20/15/15/10/15/10 the right vector?
 
-**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than -30% — overall and in each half of the sample; lower drawdown preferred.** 300 random weight vectors, 18 structured ones and 180 refinements around the best feasible ones; the event-driven structure is scored for the structured vectors and a shortlist of 56. 'NDX storm-warning regime' = Raul's locked NDX strategy exposure (clip 0–1) applied day by day. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, shares of 100. Estimate revisions are not in the backtest. Half A = before 2019-06-30, half B = after. 180 months.
+**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than -30% — overall and in each half of the sample; lower drawdown preferred.** 300 random weight vectors, 27 structured ones and 180 refinements around the best feasible ones; the event-driven structure is scored for the structured vectors and a shortlist of 56. 'NDX storm-warning regime' = Raul's locked NDX strategy exposure (clip 0–1) applied day by day. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, shares of 100. Estimate revisions are not in the backtest. Half A = before 2019-06-30, half B = after. 180 months.
 
 
 **Winner under the rule, by structure:**
 
 | Structure | Feasible vectors | Winner | Weights | CAGR | MaxDD | CAGR A / B | MaxDD A / B | Neighbours feasible | Neighbours CAGR mean | Current weights: CAGR | Current weights: MaxDD |
 |---|---|---|---|---:|---:|---|---|---:|---:|---:|---:|
-| Monthly re-selection (weights only) | 281 of 498 | refined from Growth only (level+durability) #12 | 44/48/0/0/6/2 | +36.3% | -26.3% | +32.1% / +40.7% | -17.7% / -26.3% | 81% | +34.3% | +24.8% | -27.4% |
-| Monthly re-selection + NDX storm-warning regime | 381 of 498 | refined from Growth only (level+durability) #12 | 44/48/0/0/6/2 | +32.7% | -29.6% | +31.6% / +33.8% | -17.7% / -29.6% | 22% | +31.5% | +23.8% | -26.3% |
-| Event-driven email rule (new buy state → Caution/Exit) | 60 of 74 | refined from Growth only (level+durability) #28 | 50/46/0/0/4/0 | +33.5% | -24.4% | +31.7% / +35.4% | -17.9% / -24.4% | 100% | +31.6% | +22.9% | -24.1% |
-| Event-driven email rule + NDX storm-warning regime | 72 of 74 | refined from Growth only (level+durability) #13 | 50/50/0/0/0/0 | +30.0% | -24.7% | +31.1% / +28.9% | -19.4% / -24.7% | 100% | +28.7% | +21.4% | -24.1% |
+| Monthly re-selection (weights only) | 278 of 507 | refined from Growth only (level+durability) #12 | 44/48/0/0/6/2 | +36.3% | -26.3% | +32.1% / +40.7% | -17.7% / -26.3% | 81% | +34.3% | +24.8% | -27.4% |
+| Monthly re-selection + NDX storm-warning regime | 387 of 507 | refined from Growth only (level+durability) #12 | 44/48/0/0/6/2 | +32.7% | -29.6% | +31.6% / +33.8% | -17.7% / -29.6% | 22% | +31.5% | +23.8% | -26.3% |
+| Event-driven email rule (new buy state → Caution/Exit) | 76 of 83 | refined from Growth only (level+durability) #28 | 50/46/0/0/4/0 | +33.5% | -24.4% | +31.7% / +35.4% | -17.9% / -24.4% | 100% | +31.6% | +22.9% | -24.1% |
+| Event-driven email rule + NDX storm-warning regime | 81 of 83 | refined from Growth only (level+durability) #13 | 50/50/0/0/0/0 | +30.0% | -24.7% | +31.1% / +28.9% | -19.4% / -24.7% | 100% | +28.7% | +21.4% | -24.1% |
 
 _Neighbours = vectors within 20 points of the winner (flat-hill check: a robust optimum has feasible neighbours with similar CAGR)._
 
@@ -222,14 +222,23 @@ Range across all vectors (monthly, weights only): CAGR +16.4% … +36.3%; max DD
 | name | weights | Monthly | Monthly + regime | Event-driven | Event-driven + regime | Meets cap (ev + regime) | Win rate (ev + regime) | Trades (ev) |
 |---|---|---|---|---|---|---|---:|---:|
 | Growth only (level+durability) | 50/50/0/0/0/0 | +34.3% / -28.1% | +31.6% / -31.2% | +32.7% / -24.4% | +29.7% / -24.7% | yes | 51% | 437 |
+| Best under cap (2007 run): 16/65/6/0/12/1 | 16/65/6/0/12/1 | +30.5% / -38.0% | +28.9% / -26.8% | +30.5% / -23.8% | +27.2% / -26.1% | yes | 52% | 444 |
 | Growth + earnings quality | 33/33/0/0/33/0 | +29.1% / -49.5% | +29.2% / -32.1% | +30.2% / -27.8% | +27.0% / -31.6% | no | 49% | 471 |
 | Only growth_level | 100/0/0/0/0/0 | +31.8% / -31.7% | +31.2% / -34.4% | +27.0% / -39.6% | +27.0% / -29.3% | yes | 52% | 424 |
 | Only growth_durability | 0/100/0/0/0/0 | +29.9% / -24.4% | +26.1% / -28.1% | +28.6% / -22.9% | +26.4% / -22.7% | yes | 50% | 439 |
 | Proposed 30/30/10/0/20/10 | 30/30/10/0/20/10 | +32.2% / -34.8% | +29.1% / -28.5% | +29.1% / -24.8% | +25.8% / -26.7% | yes | 49% | 461 |
 | Durability-heavy 20/40/10/0/20/10 | 20/40/10/0/20/10 | +29.0% / -34.0% | +26.2% / -28.7% | +28.0% / -24.9% | +24.7% / -27.6% | yes | 49% | 460 |
+| Durability-led, all six: 15/50/10/5/15/5 | 15/50/10/5/15/5 | +28.5% / -32.6% | +26.4% / -30.2% | +27.8% / -25.6% | +24.6% / -26.2% | yes | 50% | 455 |
+| All-six floor 5: 22/35/24/6/7/6 | 22/35/24/6/7/6 | +27.1% / -31.0% | +25.8% / -27.6% | +25.2% / -28.6% | +24.0% / -21.4% | yes | 48% | 450 |
+| All-six, durability 45: 20/45/10/5/10/10 | 20/45/10/5/10/10 | +26.1% / -32.5% | +24.6% / -32.4% | +25.8% / -27.6% | +23.4% / -27.6% | yes | 49% | 458 |
+| All-six, durability tilt: 20/40/10/5/15/10 | 20/40/10/5/15/10 | +26.5% / -32.5% | +24.7% / -30.4% | +25.6% / -27.3% | +23.4% / -24.4% | yes | 49% | 456 |
+| All-six, growth tilt: 30/30/10/5/15/10 | 30/30/10/5/15/10 | +27.8% / -34.8% | +25.8% / -29.3% | +25.3% / -27.4% | +22.7% / -24.4% | yes | 47% | 453 |
+| All-six, EQ-heavy: 34/11/7/11/23/13 | 34/11/7/11/23/13 | +25.4% / -30.1% | +24.5% / -26.3% | +24.5% / -20.9% | +22.6% / -22.4% | yes | 50% | 467 |
 | Current without earnings quality | 29/21/21/14/0/14 | +23.5% / -30.3% | +22.2% / -26.5% | +22.9% / -30.3% | +22.3% / -21.2% | yes | 48% | 446 |
 | Current (20/15/15/10/15/10) | 24/18/18/12/18/12 | +24.8% / -27.4% | +23.8% / -26.3% | +22.9% / -24.1% | +21.4% / -24.1% | yes | 48% | 471 |
+| All-six floor 8: 20/23/21/11/13/11 | 20/23/21/11/13/11 | +24.5% / -29.5% | +23.6% / -25.4% | +23.0% / -22.2% | +21.3% / -22.2% | yes | 47% | 468 |
 | Only earnings_quality | 0/0/0/0/100/0 | +24.0% / -30.2% | +22.0% / -28.5% | +22.9% / -27.6% | +21.0% / -28.7% | yes | 51% | 482 |
+| All-six, floor 10: 25/25/10/10/20/10 | 25/25/10/10/20/10 | +23.5% / -33.0% | +22.3% / -28.9% | +22.4% / -26.9% | +20.9% / -24.6% | yes | 47% | 462 |
 | Current, growth doubled | 33/25/12/8/12/8 | +24.7% / -36.9% | +24.3% / -27.8% | +21.2% / -31.9% | +20.7% / -26.0% | yes | 46% | 450 |
 | Equal weights | 17/17/17/17/17/17 | +21.2% / -24.1% | +19.6% / -23.9% | +22.1% / -22.2% | +20.6% / -24.2% | yes | 49% | 465 |
 | Proposed-lite 25/25/15/5/20/10 | 25/25/15/5/20/10 | +22.9% / -32.1% | +22.0% / -29.9% | +21.2% / -31.5% | +20.5% / -27.6% | yes | 47% | 460 |
