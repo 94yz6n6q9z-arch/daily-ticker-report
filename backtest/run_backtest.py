@@ -341,8 +341,11 @@ def month_ends(start: dt.date, end: dt.date, calendar: pd.DatetimeIndex) -> List
 # Daily event-driven simulation — buy the day the state flips (Raul, 31 Dec 2026: "if it happens today, we buy it today")
 # ──────────────────────────────────────────────────────────────────────────────
 STATE_CODE = {"Base": 0, "Confirmed trend": 1, "Breakout": 2, "Pullback-buy": 3, "Ignition": 4, "Caution": 5, "Exit": 6}
+import selection  # noqa: E402  (backtest/selection.py: flat blends and gated screens)
+
 SUBS6 = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
-DEFAULT_DAILY_VECTORS = "20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6"
+DEFAULT_DAILY_VECTORS = ("20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,"
+                         "G20>Q50,G15>Q50,G10>Q50,G20>Q33,G20&Q50,Q30>G33,G20")   # gated screens (Raul, 31 Dec 2026): selection.py
 
 
 def _dstats(r: pd.Series) -> Dict[str, float]:
@@ -424,8 +427,6 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     spx_ret = spx_al.reindex(cal).ffill().pct_change().fillna(0.0)
     core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
     S = core[SUBS6].values.astype(float)
-    A = np.isfinite(S)
-    S0 = np.where(A, S, 0.0)
     dcodes, duniq = pd.factorize(core["date"], sort=True)
     sim_start = pd.Timestamp(dates[0])
     results = {}
@@ -434,11 +435,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     crashes = _crash_episodes_from_series(bench_ndx.reindex(cal).ffill(), -0.18) if bench_ndx is not None else _crash_episodes_from_series(spx_al.reindex(cal).ffill(), -0.15)
     crashes = [c for c in crashes if c["trough"] >= sim_start]
     for spec in [x.strip() for x in vectors_spec.split(",") if x.strip()]:
-        w = np.array([float(x) for x in spec.split("/")], dtype=float)
-        den = A @ w
-        comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
-        pct = pd.Series(comp).groupby(dcodes).rank(pct=True).values * 100.0
-        mem = core.assign(_m=(pct >= 90).astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
+        mm = selection.member_mask(S, dcodes, spec)                       # flat blend (top decile) or gated screen
+        mem = core.assign(_m=mm.astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
         mem = mem.reindex(index=cal, columns=tickers).ffill().fillna(0).astype(bool)      # membership from the month-end onwards
         # confirmation filters for the daily cadence
         def _runlen(B: pd.DataFrame) -> pd.DataFrame:
@@ -446,6 +444,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             cs = B.astype(np.int32).cumsum()
             reset = cs.where(~B).ffill().fillna(0)
             return (cs - reset).where(B, 0).astype(np.int32)
+        n_members = float(mem.loc[mem.index.isin(me_days)].sum(axis=1).mean())   # average list size at month-ends
         buy_run = _runlen(buy)                                          # consecutive days in a buy state
         ex_run = _runlen(exitm)                                         # consecutive days in Caution/Exit
         event_only = code.isin([2, 3, 4]) & ~code.shift(1).isin([2, 3, 4]).fillna(False)   # a fresh Breakout / Pullback-buy / Ignition
@@ -515,7 +514,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                            "Median trade": tr["ret"].median() if len(tr) else np.nan, "P(trade +50%)": (tr["ret"] >= 0.5).mean() if len(tr) else np.nan,
                            "P(trade -30%)": (tr["ret"] <= -0.3).mean() if len(tr) else np.nan,
                            "Avg days held": tr["days"].mean() if len(tr) else np.nan, "Median days held": tr["days"].median() if len(tr) else np.nan,
-                           "Avg positions": npos[start_i:][npos[start_i:] > 0].mean() if (npos[start_i:] > 0).any() else 0.0})
+                           "Avg positions": npos[start_i:][npos[start_i:] > 0].mean() if (npos[start_i:] > 0).any() else 0.0,
+                           "List size": n_members})
                 results[key] = st
                 curves[key] = r
                 trade_logs[key] = tr
@@ -523,14 +523,14 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     spx_d = spx_ret.iloc[int(np.searchsorted(cal.values, np.datetime64(sim_start))):]
     sts = _dstats(spx_d)
     # table
-    md.append("| Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | Weights held | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Days held (median / mean, calendar) | Avg positions |\n|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    md.append("| Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | Weights held | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Days held (median / mean, calendar) | Avg positions | List size |\n|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for (spec, cad, exn, rebal), st in results.items():
         if not st:
             continue
         md.append(f"| {spec} | {cad} | {exn} | {rebal} | {st['CAGR'] * 100:+.1f}% | {st['MaxDD'] * 100:.1f}% | {pd.Timestamp(st['MaxDD date']).date()} | {st['Sharpe']:.2f} | {st['Trades']} | "
                   f"{st['Win rate'] * 100:.0f}% | {st['Avg trade'] * 100:+.1f}% | {st['Median trade'] * 100:+.1f}% | {st['P(trade +50%)'] * 100:.0f}% | {st['P(trade -30%)'] * 100:.0f}% | "
-                  f"{st['Median days held']:.0f} / {st['Avg days held']:.0f} | {st['Avg positions']:.1f} |")
-    md.append(f"| S&P 500 | | | | {sts['CAGR'] * 100:+.1f}% | {sts['MaxDD'] * 100:.1f}% | {pd.Timestamp(sts['MaxDD date']).date()} | {sts['Sharpe']:.2f} | | | | | | | | |")
+                  f"{st['Median days held']:.0f} / {st['Avg days held']:.0f} | {st['Avg positions']:.1f} | {st['List size']:.0f} |")
+    md.append(f"| S&P 500 | | | | {sts['CAGR'] * 100:+.1f}% | {sts['MaxDD'] * 100:.1f}% | {pd.Timestamp(sts['MaxDD date']).date()} | {sts['Sharpe']:.2f} | | | | | | | | | |")
     # calendar years for the headline configurations, Caution/Exit
     for cad_h, reb_h in (("daily, 5-day confirmation", "monthly EW"), ("month-end", "monthly EW"), ("daily, 5-day confirmation", "drift")):
         md.append(f"\n**Calendar years ({cad_h}; weights {reb_h}; exit on Caution/Exit):**\n")
@@ -563,7 +563,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         if exn == "Caution/Exit" and reb == "drift" and len(tr):      # trades do not depend on how weights are held
             slug = {"daily": "daily", "daily, 3-day confirmation": "conf3", "daily, 5-day confirmation": "conf5",
                     "daily, Breakout/Pullback/Ignition events only": "events", "month-end": "monthend"}[cad]
-            tr.to_csv(RESULTS / f"daily_trades_{spec.replace('/', '-')}_{slug}.csv", index=False)
+            tr.to_csv(RESULTS / f"daily_trades_{selection.slug(spec)}_{slug}.csv", index=False)
     pd.DataFrame([{"weights": k[0], "cadence": k[1], "exit": k[2], "weights_held": k[3], **v} for k, v in results.items()]).to_csv(RESULTS / "daily_sims.csv", index=False)
     print(f"[daily] all vectors done in {time.time() - t0:.0f}s")
     return md

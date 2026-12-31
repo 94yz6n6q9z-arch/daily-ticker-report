@@ -38,6 +38,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import gc_score as gs  # noqa: E402
+import selection  # noqa: E402  (backtest/selection.py)
 
 SUBS = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
 CURRENT_W = np.array([gs.WEIGHTS[k] for k in SUBS], dtype=float)
@@ -1041,11 +1042,7 @@ def crash_recovery(p: pd.DataFrame, m: Mats, vectors: Dict[str, np.ndarray], out
         spx_fall = (1 + spx.iloc[i0:i1]).prod() - 1 if i1 > i0 else np.nan
         spx_12 = spx12.get(tr_me, np.nan)
         for vname, w in vectors.items():
-            w = np.asarray(w, float)
-            den = A @ w
-            comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
-            pct = pd.Series(comp, index=sc.index).groupby(date_codes).rank(pct=True).values * 100.0
-            topmask = pd.Series(pct >= 90, index=sc.index)
+            topmask = pd.Series(selection.member_mask(S, date_codes, vname), index=sc.index)   # blend (top decile) or gated screen
             held = sc.index[topmask & (sc["date"] == pre_me)]
             tick = sc.loc[held, "ticker"].unique().tolist()
             tick = [t for t in tick if t in fwd1.columns]
@@ -1105,7 +1102,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--dd-cap", type=float, default=-0.30, help="max drawdown allowed in the weight rule (Raul: -0.30)")
     ap.add_argument("--focus", default="", help="comma-separated weight vectors to break down, e.g. 50/50/0/0/0/0,22/35/24/6/7/6")
-    ap.add_argument("--crash-vectors", default="20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,0/0/33/33/0/33",
+    ap.add_argument("--crash-vectors", default="20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,0/0/33/33/0/33,G20>Q50,G15>Q50,G10>Q50,G20>Q33,G20&Q50,Q30>G33,G20",
                     help="weight vectors for the all-weather crash test")
     args = ap.parse_args()
     out = Path(args.results_dir)
@@ -1145,7 +1142,7 @@ def main() -> None:
     e_df.to_csv(out / "coverage_by_year.csv")
     pd.DataFrame(ev_series).to_csv(out / "event_monthly_returns.csv")
     try:
-        cv = {spec: np.array([float(x) for x in spec.split("/")], dtype=float) for spec in [x.strip() for x in args.crash_vectors.split(",") if x.strip()]}
+        cv = {spec: spec for spec in [x.strip() for x in args.crash_vectors.split(",") if x.strip()]}   # labels; selection.member_mask parses them
         md += crash_recovery(p, m, cv, out)
         print(f"[crash] done {time.time() - t0:.0f}s")
     except Exception as ex:
