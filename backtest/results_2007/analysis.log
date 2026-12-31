@@ -1,0 +1,9 @@
+[panel] 358841 rows, 1796 tickers, 228 month-ends 2007-12-31 → 2026-11-30
+[actions] done 3s
+[sweep] stage 1: 327 vectors in 7s
+[sweep] stage 2: event-driven for 72 shortlisted vectors in 6s
+[weights] done 20s
+[crash] done 31s
+[breakdown] 50/50/0/0/0/0 done 31s
+[breakdown] 30/30/25/5/5/0 done 31s
+[done] analysis.md written in 31s
