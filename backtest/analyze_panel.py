@@ -977,6 +977,126 @@ def breakdown(p: pd.DataFrame, m: Mats, weights: np.ndarray, label: str, out: Pa
 
 
 # ──────────────────────────────────────────────────────────────────────────────
+# All-weather test: who falls less in a crash, and who comes back (Raul, 31 Dec 2026)
+# ──────────────────────────────────────────────────────────────────────────────
+def _crash_episodes(level: pd.Series, depth: float = -0.18) -> List[Dict]:
+    hi = level.rolling(504, min_periods=100).max()
+    dd = level / hi - 1
+    out, i, n = [], 0, len(level)
+    vals = dd.values
+    while i < n:
+        if vals[i] <= depth:
+            j = i
+            while j < n and vals[j] < 0:
+                j += 1
+            seg = dd.iloc[i:j]
+            trough = seg.idxmin()
+            peak_lvl = hi.loc[trough]
+            peak = level.loc[:trough][level.loc[:trough] >= peak_lvl - 1e-9].index[-1]
+            out.append({"peak": peak, "trough": trough, "depth": float(seg.min()), "recovered": level.index[j] if j < n else None})
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def crash_recovery(p: pd.DataFrame, m: Mats, vectors: Dict[str, np.ndarray], out: Path) -> List[str]:
+    md = ["\n## G. All-weather test — what each weight mix held going into a crash, how far it fell, and who came back\n",
+          "Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regime file); peak = the last high before the trough. "
+          "'Holdings at the peak' = the names in the top decile of that weight mix at the last month-end before the peak (any state). "
+          "Their fall = buy-and-hold from that month-end to the first month-end after the trough (no breaker, no exits: the stocks themselves). "
+          "'Back within 12M' = the share of those names whose price, at some month-end within 12 months of the trough, was back above the pre-crash level. "
+          "'12M from trough' = their buy-and-hold return over the 12 months after the trough month-end. "
+          "Portfolio rows = the event-driven rule with the breaker over the same 12 months.\n"]
+    rf = ROOT / "backtest" / "regimes" / "ndx_stormwarning_regime.csv"
+    if not rf.exists():
+        return md + ["Regime file missing — no crash episodes.\n"]
+    reg = pd.read_csv(rf, parse_dates=["date"]).set_index("date").sort_index()
+    eps = _crash_episodes(pd.to_numeric(reg["ndx"], errors="coerce").dropna(), -0.18)
+    dates = pd.DatetimeIndex(m.dates)
+    eps = [e for e in eps if e["trough"] >= dates[0] - pd.Timedelta(days=45) and e["trough"] <= dates[-1]]
+    if not eps:
+        return md + ["No crash episode inside the simulated window.\n"]
+    fwd1 = m.fwd1
+    fwd12 = p.pivot_table(index="date", columns="ticker", values="fwd_12M", aggfunc="first").reindex(index=m.dates, columns=m.tickers)
+    spx = p.groupby("date")["spx_1M"].first().sort_index()
+    spx12 = p.groupby("date")["spx_12M"].first().sort_index()
+    sc = p[p["scored"]].copy()
+    S = sc[SUBS].values.astype(float)
+    A = np.isfinite(S)
+    S0 = np.where(A, S, 0.0)
+    date_codes, date_uniques = pd.factorize(sc["date"], sort=True)
+    new_buy = sc["buy"] & sc["prev_known"] & ~sc["prev_buy"]
+    rows_stock, rows_port = [], []
+    ep_labels = []
+    for e in eps:
+        pre = dates[dates <= e["peak"]]
+        pre_me = pre[-1] if len(pre) else dates[0]
+        post = dates[dates >= e["trough"]]
+        tr_me = post[0] if len(post) else dates[-1]
+        label = f"{e['peak'].strftime('%b %Y')} → {e['trough'].strftime('%b %Y')} ({e['depth'] * 100:.0f}%)"
+        ep_labels.append(label)
+        # S&P reference
+        i0, i1 = dates.get_loc(pre_me), dates.get_loc(tr_me)
+        spx_fall = (1 + spx.iloc[i0:i1]).prod() - 1 if i1 > i0 else np.nan
+        spx_12 = spx12.get(tr_me, np.nan)
+        for vname, w in vectors.items():
+            w = np.asarray(w, float)
+            den = A @ w
+            comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
+            pct = pd.Series(comp, index=sc.index).groupby(date_codes).rank(pct=True).values * 100.0
+            topmask = pd.Series(pct >= 90, index=sc.index)
+            held = sc.index[topmask & (sc["date"] == pre_me)]
+            tick = sc.loc[held, "ticker"].unique().tolist()
+            tick = [t for t in tick if t in fwd1.columns]
+            if not tick:
+                continue
+            path = (1 + fwd1.loc[pre_me:, tick].fillna(0.0)).cumprod()
+            fall = path.loc[tr_me] - 1 if tr_me in path.index else pd.Series(np.nan, index=tick)
+            # back above the pre-crash level at any month-end within 12 months of the trough
+            end12 = dates[min(i1 + 12, len(dates) - 1)]
+            back = (path.loc[tr_me:end12] >= 1.0).any()
+            r12 = fwd12.loc[tr_me, tick] if tr_me in fwd12.index else pd.Series(np.nan, index=tick)
+            rows_stock.append({"Episode": label, "Weights": vname, "Names held": len(tick), "Median fall": fall.median(), "Worst quartile fall": fall.quantile(0.25),
+                               "Back within 12M": back.mean(), "Median 12M from trough": r12.median(), "Mean 12M from trough": r12.mean(),
+                               "Positive 12M": (r12 > 0).mean(), "Beat S&P 12M": (r12 > spx_12).mean() if np.isfinite(spx_12) else np.nan,
+                               "S&P fall": spx_fall, "S&P 12M": spx_12})
+            # portfolio (event-driven + breaker) over the 12 months after the trough month-end
+            flag = m.flag(p, pd.Series(False, index=p.index).where(~p.index.isin(sc.index[topmask & new_buy]), True))
+            r_reg, _ = event_sim(m, flag, EXIT_RULES["Caution or Exit (current)"], ret="ndxsw")
+            r_raw, _ = event_sim(m, flag, EXIT_RULES["Caution or Exit (current)"], ret="raw")
+            seg_reg = r_reg.reindex(dates).fillna(0.0).iloc[i1:i1 + 12]
+            seg_raw = r_raw.reindex(dates).fillna(0.0).iloc[i1:i1 + 12]
+            crash_reg = r_reg.reindex(dates).fillna(0.0).iloc[i0:i1]
+            rows_port.append({"Episode": label, "Weights": vname, "Portfolio in the crash (breaker on)": (1 + crash_reg).prod() - 1 if len(crash_reg) else np.nan,
+                              "12M after trough, breaker on": (1 + seg_reg).prod() - 1 if len(seg_reg) >= 6 else np.nan,
+                              "12M after trough, no breaker": (1 + seg_raw).prod() - 1 if len(seg_raw) >= 6 else np.nan, "S&P 12M": spx_12})
+    ds = pd.DataFrame(rows_stock)
+    dp = pd.DataFrame(rows_port)
+    if ds.empty:
+        return md + ["No scored names at the pre-crash month-ends.\n"]
+    md.append("**The stocks each mix held at the peak:**\n")
+    md += md_table(ds.to_dict("records"), ["Episode", "Weights", "Names held", "Median fall", "Worst quartile fall", "Back within 12M", "Median 12M from trough", "Mean 12M from trough", "Positive 12M", "Beat S&P 12M", "S&P fall", "S&P 12M"],
+                   {"Names held": "int", "Median fall": "pct", "Worst quartile fall": "pct", "Back within 12M": "pct0", "Median 12M from trough": "pct", "Mean 12M from trough": "pct",
+                    "Positive 12M": "pct0", "Beat S&P 12M": "pct0", "S&P fall": "pct", "S&P 12M": "pct"})
+    md.append("\n**Average across the crashes (equal weight per crash):**\n")
+    avg = ds.groupby("Weights")[["Median fall", "Back within 12M", "Median 12M from trough", "Mean 12M from trough", "Positive 12M", "Beat S&P 12M"]].mean().reset_index()
+    avg["Crashes"] = ds.groupby("Weights").size().values
+    md += md_table(avg.to_dict("records"), ["Weights", "Crashes", "Median fall", "Back within 12M", "Median 12M from trough", "Mean 12M from trough", "Positive 12M", "Beat S&P 12M"],
+                   {"Crashes": "int", "Median fall": "pct", "Back within 12M": "pct0", "Median 12M from trough": "pct", "Mean 12M from trough": "pct", "Positive 12M": "pct0", "Beat S&P 12M": "pct0"})
+    md.append("\n**The portfolio (event-driven rule) through and after each crash:**\n")
+    md += md_table(dp.to_dict("records"), ["Episode", "Weights", "Portfolio in the crash (breaker on)", "12M after trough, breaker on", "12M after trough, no breaker", "S&P 12M"],
+                   {"Portfolio in the crash (breaker on)": "pct", "12M after trough, breaker on": "pct", "12M after trough, no breaker": "pct", "S&P 12M": "pct"})
+    avgp = dp.groupby("Weights")[["Portfolio in the crash (breaker on)", "12M after trough, breaker on", "12M after trough, no breaker"]].mean().reset_index()
+    md.append("\n**Average across the crashes:**\n")
+    md += md_table(avgp.to_dict("records"), ["Weights", "Portfolio in the crash (breaker on)", "12M after trough, breaker on", "12M after trough, no breaker"],
+                   {"Portfolio in the crash (breaker on)": "pct", "12M after trough, breaker on": "pct", "12M after trough, no breaker": "pct"})
+    ds.to_csv(out / "crash_recovery_stocks.csv", index=False)
+    dp.to_csv(out / "crash_recovery_portfolio.csv", index=False)
+    return md
+
+
+# ──────────────────────────────────────────────────────────────────────────────
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--panel", default=str(ROOT / "backtest" / "cache" / "panel.parquet"))
@@ -985,6 +1105,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--dd-cap", type=float, default=-0.30, help="max drawdown allowed in the weight rule (Raul: -0.30)")
     ap.add_argument("--focus", default="", help="comma-separated weight vectors to break down, e.g. 50/50/0/0/0/0,22/35/24/6/7/6")
+    ap.add_argument("--crash-vectors", default="20/15/15/10/15/10,50/50/0/0/0/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,0/0/33/33/0/33",
+                    help="weight vectors for the all-weather crash test")
     args = ap.parse_args()
     out = Path(args.results_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1022,6 +1144,14 @@ def main() -> None:
     md += e_md
     e_df.to_csv(out / "coverage_by_year.csv")
     pd.DataFrame(ev_series).to_csv(out / "event_monthly_returns.csv")
+    try:
+        cv = {spec: np.array([float(x) for x in spec.split("/")], dtype=float) for spec in [x.strip() for x in args.crash_vectors.split(",") if x.strip()]}
+        md += crash_recovery(p, m, cv, out)
+        print(f"[crash] done {time.time() - t0:.0f}s")
+    except Exception as ex:
+        import traceback
+        traceback.print_exc()
+        md.append(f"\n## G. All-weather test — failed: {ex}\n")
     for spec in [x.strip() for x in args.focus.split(",") if x.strip()]:
         try:
             wv = np.array([float(x) for x in spec.split("/")], dtype=float)

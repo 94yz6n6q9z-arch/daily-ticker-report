@@ -337,6 +337,196 @@ def month_ends(start: dt.date, end: dt.date, calendar: pd.DatetimeIndex) -> List
     return [pd.Timestamp(x) for x in s.groupby([cal.year, cal.month]).last().values]
 
 
+# ──────────────────────────────────────────────────────────────────────────────
+# Daily event-driven simulation — buy the day the state flips (Raul, 31 Dec 2026: "if it happens today, we buy it today")
+# ──────────────────────────────────────────────────────────────────────────────
+STATE_CODE = {"Base": 0, "Confirmed trend": 1, "Breakout": 2, "Pullback-buy": 3, "Ignition": 4, "Caution": 5, "Exit": 6}
+SUBS6 = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
+DEFAULT_DAILY_VECTORS = "20/15/15/10/15/10,50/50/0/0/0/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6"
+
+
+def _dstats(r: pd.Series) -> Dict[str, float]:
+    r = r.dropna()
+    if len(r) < 60:
+        return {}
+    eq = (1 + r).cumprod()
+    yrs = len(r) / 252.0
+    cagr = eq.iloc[-1] ** (1 / yrs) - 1
+    vol = r.std() * math.sqrt(252)
+    dd = eq / eq.cummax() - 1
+    return {"CAGR": cagr, "Vol": vol, "Sharpe": (r.mean() * 252) / vol if vol > 0 else np.nan, "MaxDD": dd.min(),
+            "MaxDD date": dd.idxmin(), "Calmar": cagr / abs(dd.min()) if dd.min() < 0 else np.nan, "Days": len(r)}
+
+
+def _crash_episodes_from_series(level: pd.Series, depth: float = -0.18) -> List[Dict[str, Any]]:
+    """Peak-to-trough episodes of `depth` or worse from a running 2-year high; peak = last high before the trough."""
+    hi = level.rolling(504, min_periods=100).max()
+    dd = level / hi - 1
+    out, i, n = [], 0, len(level)
+    vals, idx = dd.values, level.index
+    while i < n:
+        if vals[i] <= depth:
+            j = i
+            while j < n and vals[j] < 0:
+                j += 1
+            seg = dd.iloc[i:j]
+            trough = seg.idxmin()
+            peak_lvl = hi.loc[trough]
+            peak = level.loc[:trough][level.loc[:trough] >= peak_lvl - 1e-9].index[-1]
+            rec = idx[j] if j < n else None
+            out.append({"peak": peak, "trough": trough, "depth": float(seg.min()), "recovered": rec})
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
+                     dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
+                     bench_ndx: Optional[pd.Series] = None) -> List[str]:
+    """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
+    entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
+    equal weight across open positions, daily; the storm-warning exposure known at the previous close scales each day.
+    Two cadences: daily (act the day it happens) and month-end (act only at month-ends, as the monthly backtest did)."""
+    t0 = time.time()
+    md = ["\n## 7. Daily cadence — buy the day the confirmation prints (vs acting at month-ends)\n",
+          "Membership = top decile of the Compounder Score at the last month-end (core lane); entries and exits are evaluated every "
+          "trading day on the daily state machine; equal weight across open positions; the NDX storm-warning exposure known at the previous "
+          "close scales each day's return; no costs. 'Month-end cadence' uses the same engine but acts only on month-end days.\n"]
+    tickers = [t for t in closes_ff.columns if t in tech]
+    cal = calendar
+    # daily state code matrix
+    codes = {}
+    tcbm = {}
+    for t in tickers:
+        st = tech[t]["state"].map(STATE_CODE).reindex(cal).ffill()
+        codes[t] = st
+        tcbm[t] = tech[t]["tcb"].reindex(cal).ffill() if "tcb" in tech[t].columns else pd.Series(0, index=cal)
+    code = pd.DataFrame(codes).astype("float32")
+    tcb = pd.DataFrame(tcbm).fillna(0).astype("int8")
+    buy = code.isin([1, 2, 3, 4])
+    exitm = code.isin([5, 6])
+    new_buy = buy & ~buy.shift(1).fillna(False)
+    rets = closes_ff[tickers].pct_change().astype("float32")
+    rets = rets.where(np.isfinite(rets), 0.0)
+    expo = regimes.get("ndxsw")
+    expo_d = (expo.reindex(cal).ffill().fillna(1.0) if expo is not None else pd.Series(1.0, index=cal))
+    expo_prev = expo_d.shift(1).fillna(1.0).values
+    is_me = pd.Series(cal.isin(pd.DatetimeIndex(dates)), index=cal)
+    spx_ret = spx_al.reindex(cal).ffill().pct_change().fillna(0.0)
+    core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
+    S = core[SUBS6].values.astype(float)
+    A = np.isfinite(S)
+    S0 = np.where(A, S, 0.0)
+    dcodes, duniq = pd.factorize(core["date"], sort=True)
+    sim_start = pd.Timestamp(dates[0])
+    results = {}
+    curves = {}
+    trade_logs = {}
+    crashes = _crash_episodes_from_series(bench_ndx.reindex(cal).ffill(), -0.18) if bench_ndx is not None else _crash_episodes_from_series(spx_al.reindex(cal).ffill(), -0.15)
+    crashes = [c for c in crashes if c["trough"] >= sim_start]
+    for spec in [x.strip() for x in vectors_spec.split(",") if x.strip()]:
+        w = np.array([float(x) for x in spec.split("/")], dtype=float)
+        den = A @ w
+        comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
+        pct = pd.Series(comp).groupby(dcodes).rank(pct=True).values * 100.0
+        mem = core.assign(_m=(pct >= 90).astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
+        mem = mem.reindex(index=cal, columns=tickers).ffill().fillna(0).astype(bool)      # membership from the month-end onwards
+        for cadence in ("daily", "month-end"):
+            for exit_name in ("Caution/Exit", "Caution/Exit or TCB L3"):
+                n_d, n_t = rets.shape
+                R = rets.values
+                ent = (new_buy & mem).values if cadence == "daily" else (buy & mem & is_me.values[:, None]).values
+                ex = exitm.values if exit_name == "Caution/Exit" else (exitm.values | (tcb.values >= 3))
+                if cadence == "month-end":
+                    ex = ex & is_me.values[:, None]
+                pos = np.zeros(n_t, dtype=bool)
+                entry_day = np.full(n_t, -1)
+                port = np.zeros(n_d)
+                npos = np.zeros(n_d)
+                trades = []
+                start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
+                for i in range(start_i, n_d):
+                    if pos.any():
+                        port[i] = R[i, pos].mean() * expo_prev[i]
+                        npos[i] = pos.sum()
+                    # exits at today's close
+                    xo = pos & ex[i]
+                    if xo.any():
+                        for j in np.flatnonzero(xo):
+                            e = entry_day[j]
+                            seg = R[e + 1:i + 1, j]
+                            trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": i - e,
+                                           "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1)})
+                        pos &= ~xo
+                    # entries at today's close
+                    eo = ent[i] & ~pos & ~ex[i]
+                    if eo.any():
+                        pos |= eo
+                        entry_day[eo] = i
+                for j in np.flatnonzero(pos):
+                    e = entry_day[j]
+                    seg = R[e + 1:, j]
+                    trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": n_d - 1 - e, "ret": float(np.prod(1 + seg) - 1),
+                                   "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1)})
+                r = pd.Series(port, index=cal).iloc[start_i:]
+                key = (spec, cadence, exit_name)
+                st = _dstats(r)
+                tr = pd.DataFrame(trades)
+                st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
+                           "Median trade": tr["ret"].median() if len(tr) else np.nan, "P(trade +50%)": (tr["ret"] >= 0.5).mean() if len(tr) else np.nan,
+                           "P(trade -30%)": (tr["ret"] <= -0.3).mean() if len(tr) else np.nan,
+                           "Avg days held": tr["days"].mean() if len(tr) else np.nan, "Avg positions": npos[start_i:][npos[start_i:] > 0].mean() if (npos[start_i:] > 0).any() else 0.0})
+                results[key] = st
+                curves[key] = r
+                trade_logs[key] = tr
+        print(f"[daily] {spec} done {time.time() - t0:.0f}s")
+    spx_d = spx_ret.iloc[int(np.searchsorted(cal.values, np.datetime64(sim_start))):]
+    sts = _dstats(spx_d)
+    # table
+    md.append("| Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Avg days held | Avg positions |\n|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for (spec, cad, exn), st in results.items():
+        if not st:
+            continue
+        md.append(f"| {spec} | {cad} | {exn} | {st['CAGR'] * 100:+.1f}% | {st['MaxDD'] * 100:.1f}% | {pd.Timestamp(st['MaxDD date']).date()} | {st['Sharpe']:.2f} | {st['Trades']} | "
+                  f"{st['Win rate'] * 100:.0f}% | {st['Avg trade'] * 100:+.1f}% | {st['Median trade'] * 100:+.1f}% | {st['P(trade +50%)'] * 100:.0f}% | {st['P(trade -30%)'] * 100:.0f}% | "
+                  f"{st['Avg days held']:.0f} | {st['Avg positions']:.1f} |")
+    md.append(f"| S&P 500 | | | {sts['CAGR'] * 100:+.1f}% | {sts['MaxDD'] * 100:.1f}% | {pd.Timestamp(sts['MaxDD date']).date()} | {sts['Sharpe']:.2f} | | | | | | | | |")
+    # calendar years for daily cadence, Caution/Exit
+    md.append("\n**Calendar years (daily cadence, exit on Caution/Exit):**\n")
+    yr = pd.DataFrame({spec: (1 + curves[(spec, 'daily', 'Caution/Exit')]).groupby(curves[(spec, 'daily', 'Caution/Exit')].index.year).prod() - 1
+                       for (spec, cad, exn) in results if cad == "daily" and exn == "Caution/Exit"})
+    yr["S&P 500"] = (1 + spx_d).groupby(spx_d.index.year).prod() - 1
+    md.append("| Year | " + " | ".join(yr.columns) + " |\n|---|" + "---:|" * len(yr.columns))
+    for y, row in yr.iterrows():
+        md.append(f"| {y} | " + " | ".join(f"{v * 100:+.1f}%" for v in row.values) + " |")
+    # crashes: 12 months after each trough
+    md.append("\n**12 months after each crash trough** (crash = NASDAQ-100 close 18%+ below its 2-year high; trough = the low; the portfolio's return over the next 252 trading days, daily cadence, exit on Caution/Exit, breaker on):\n")
+    hdr = [f"{c['peak'].date()} → {c['trough'].date()} ({c['depth'] * 100:.0f}%)" for c in crashes]
+    md.append("| Weights | " + " | ".join(hdr) + " | Average |\n|---|" + "---:|" * (len(hdr) + 1))
+    for (spec, cad, exn), r in curves.items():
+        if cad != "daily" or exn != "Caution/Exit":
+            continue
+        vals = []
+        for c in crashes:
+            seg = r.loc[c["trough"]:].iloc[1:253]
+            vals.append((1 + seg).prod() - 1 if len(seg) >= 120 else np.nan)
+        md.append(f"| {spec} | " + " | ".join("" if np.isnan(v) else f"{v * 100:+.1f}%" for v in vals) + f" | {np.nanmean(vals) * 100:+.1f}% |")
+    vals = []
+    for c in crashes:
+        seg = spx_d.loc[c["trough"]:].iloc[1:253]
+        vals.append((1 + seg).prod() - 1 if len(seg) >= 120 else np.nan)
+    md.append("| S&P 500 | " + " | ".join("" if np.isnan(v) else f"{v * 100:+.1f}%" for v in vals) + f" | {np.nanmean(vals) * 100:+.1f}% |")
+    # persist
+    pd.DataFrame({f"{spec} | {cad} | {exn}": r for (spec, cad, exn), r in curves.items()}).to_csv(RESULTS / "daily_curves.csv")
+    for (spec, cad, exn), tr in trade_logs.items():
+        if cad == "daily" and exn == "Caution/Exit" and len(tr):
+            tr.to_csv(RESULTS / f"daily_trades_{spec.replace('/', '-')}.csv", index=False)
+    pd.DataFrame([{"weights": k[0], "cadence": k[1], "exit": k[2], **v} for k, v in results.items()]).to_csv(RESULTS / "daily_sims.csv", index=False)
+    print(f"[daily] all vectors done in {time.time() - t0:.0f}s")
+    return md
+
+
 def run(args) -> None:
     t_all = time.time()
     uni = build_universe(limit=args.limit, us_only=args.us_only)
@@ -563,6 +753,16 @@ def run(args) -> None:
     md += state_analysis(panel)
     md += portfolio_analysis(panel, spx_al, bench, calendar, dates)
     md += peaks_analysis(panel, closes_ff, tech, dates, name_map)
+    try:
+        ndx_series = None
+        rf = REGIME_DIR / "ndx_stormwarning_regime.csv"
+        if rf.exists():
+            rr = pd.read_csv(rf, parse_dates=["date"]).set_index("date").sort_index()
+            ndx_series = pd.to_numeric(rr["ndx"], errors="coerce")
+        md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series)
+    except Exception as ex:
+        traceback.print_exc()
+        md.append(f"\n## 7. Daily cadence — failed: {ex}\n")
     md += known_list_check(panel, closes_ff, name_map)
     md += fmp_coverage_section(cov, quarters)
     md.append("\n## Caveats\n")
@@ -1011,6 +1211,7 @@ if __name__ == "__main__":
     ap.add_argument("--skip-download", action="store_true", help="use caches only")
     ap.add_argument("--results-dir", default=str(RESULTS), help="where summary.md / CSVs / PNGs go")
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
+    ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
