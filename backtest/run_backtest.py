@@ -446,9 +446,7 @@ def run(args) -> None:
     # "Inflection" = growth is turning sharply up and the tape confirms: buy state AND
     # (latest-quarter revenue growth >= 40%, or growth accelerating >= 15pp, or latest EPS surprise >= 10%),
     # not excluded by industry, at least 4 quarters of data — regardless of coverage / score rank.
-    panel["inflection"] = panel["state"].isin(gs.BUY_STATES) & (panel["status"] != "excluded") & \
-        (panel["n_rev_quarters"].fillna(0) >= 4) & \
-        ((panel["g_q"] >= 0.40) | (panel["accel"] >= 0.15) | (panel["latest_surprise"] >= 0.10))
+    panel["inflection"] = gs.inflection_mask(panel)
     # within-date demeaned forward returns (neutralises survivorship/time effects in relative comparisons)
     for h in HORIZONS:
         panel[f"dm_all_{h}"] = panel[f"fwd_{h}"] - panel.groupby("date")[f"fwd_{h}"].transform("mean")

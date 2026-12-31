@@ -32,7 +32,7 @@ import pandas as pd
 
 import gc_score as gs
 
-GC_REPORT_VERSION = "2.1.0"
+GC_REPORT_VERSION = "2.2.0"
 TOP_TABLE = 25
 TOP_TRACK = 50          # names persisted to picks_history.jsonl per day
 TOP_WATCH = 150         # names whose state changes are reported
@@ -116,31 +116,53 @@ def _spx_series(ohlcv: Dict[str, pd.DataFrame]) -> Optional[pd.Series]:
 # ──────────────────────────────────────────────────────────────────────────────
 # Moat rubric (evidence-based, cached)
 # ──────────────────────────────────────────────────────────────────────────────
+def _parse_json_text(raw: str) -> Optional[dict]:
+    raw = (raw or "").strip().strip("`").strip()
+    if raw.lower().startswith("json"):
+        raw = raw[4:].strip()
+    i, j = raw.find("{"), raw.rfind("}")
+    if i >= 0 and j > i:
+        raw = raw[i:j + 1]
+    try:
+        return json.loads(raw)
+    except Exception:
+        return None
+
+
 def _openai_json(prompt: str, max_tokens: int = 260) -> Optional[dict]:
+    """Moat rubric call. Model = GC_MOAT_MODEL, else OPENAI_MODEL (gpt-5.2 in the daily job), else gpt-4o-mini.
+    Reasoning models go through the Responses API (same path scan.py uses for the executive summary);
+    others through chat completions. Any failure returns None and the table shows '–'."""
     import urllib.request as _req
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not api_key:
         return None
-    model = os.environ.get("GC_MOAT_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
-    payload = {"model": model, "messages": [{"role": "user", "content": prompt}],
-               "response_format": {"type": "json_object"}}
-    if model.startswith(("gpt-5", "o1", "o3", "o4")):      # reasoning models: no temperature, different token kwarg
-        payload["max_completion_tokens"] = max_tokens * 4
-    else:
-        payload["temperature"] = 0.1
-        payload["max_tokens"] = max_tokens
-    body = json.dumps(payload).encode("utf-8")
+    model = (os.environ.get("GC_MOAT_MODEL") or os.environ.get("OPENAI_MODEL") or "gpt-4o-mini").strip()
+    model = model.lower().replace(" ", "-")
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     try:
-        req = _req.Request("https://api.openai.com/v1/chat/completions", data=body,
-                           headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
-        with _req.urlopen(req, timeout=25) as resp:
+        if model.startswith(("gpt-5", "o1", "o3", "o4")):
+            body = {"model": model, "instructions": "Answer with a single JSON object and nothing else.",
+                    "input": prompt, "max_output_tokens": max_tokens * 6, "reasoning": {"effort": "low"},
+                    "text": {"verbosity": "low"}}
+            req = _req.Request("https://api.openai.com/v1/responses", data=json.dumps(body).encode("utf-8"), headers=headers)
+            with _req.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read())
+            text = data.get("output_text") or ""
+            if not text:
+                for item in data.get("output", []) or []:
+                    for c in item.get("content", []) or []:
+                        if c.get("type") in ("output_text", "text") and c.get("text"):
+                            text += c["text"]
+            return _parse_json_text(text)
+        payload = {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1,
+                   "max_tokens": max_tokens, "response_format": {"type": "json_object"}}
+        req = _req.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(payload).encode("utf-8"), headers=headers)
+        with _req.urlopen(req, timeout=40) as resp:
             data = json.loads(resp.read())
-        raw = data["choices"][0]["message"]["content"].strip().strip("`")
-        if raw.lower().startswith("json"):
-            raw = raw[4:].strip()
-        return json.loads(raw)
+        return _parse_json_text(data["choices"][0]["message"]["content"])
     except Exception as ex:
-        print(f"  [gc_report/moat] {ex}")
+        print(f"  [gc_report/moat] {model}: {ex}")
         return None
 
 
@@ -155,7 +177,7 @@ def moat_rubric(row: pd.Series) -> Optional[dict]:
         f"operating margin change {_fmt_pct(row.get('om_chg'), 1)}; FCF margin {_fmt_pct(row.get('fcf_margin'), 1, False)}; ROIC {_fmt_pct(row.get('roic'), 0, False)}\n"
         f"EPS surprise avg last 4Q {_fmt_pct(row.get('sue4'), 1)}; quarters beating both lines {_fmt_pct(row.get('dual4'), 0, False)}; "
         f"diluted share count change 1y {_fmt_pct(row.get('share_chg_1y'), 1)}\n"
-        f"Market cap USD {_fmt_num((row.get('mcap_usd') or 0) / 1e9, 1)} bn; forward P/E {_fmt_num(row.get('forward_pe'), 1)}\n"
+        f"Market cap USD {_fmt_num((row.get('mcap_usd') or 0) / 1e9, 1)} bn\n"
     )
     prompt = (
         facts + "\n"
@@ -362,7 +384,7 @@ def build_section7_v2(
         st = _clean(r.get("state")) or "–"
         if _clean(r.get("extended")) is True:
             st += " (ext.)"
-        rows.append([str(int(r["rank"])), delta, t, str(r.get("name"))[:28], str(r.get("sector") or "")[:18],
+        rows.append([str(int(r["rank"])), delta, t, str(r.get("name"))[:28], str(r.get("sector_display") or r.get("sector") or "")[:18],
                      _fmt_num(r["compounder_score"], 0), _fmt_num(r["coverage"], 2), _fmt_pct(r.get("g_q")), _fmt_pct(r.get("g_ttm")),
                      _fmt_pct(r.get("share15_8q"), 0, False), _fmt_pct(r.get("sue4"), 1), moat_s, st,
                      _fmt_pct(r.get("dist_52w_high"), 0), _fmt_num(r.get("forward_pe"), 0)])
@@ -396,18 +418,16 @@ def build_section7_v2(
             if c not in tbl.columns:
                 tbl[c] = np.nan
             tbl[c] = pd.to_numeric(tbl[c], errors="coerce")
-        infl_mask = tbl["state"].isin(gs.BUY_STATES) & (tbl["status"] != "excluded") & (tbl["n_rev_quarters"].fillna(0) >= 4) & \
-                    ((tbl["g_q"] >= 0.40) | (tbl["accel"] >= 0.15) | (tbl["latest_surprise"] >= 0.10))
-        infl = tbl[infl_mask].copy()
-        infl["_sort"] = infl["g_q"].fillna(0) + infl["accel"].fillna(0) + infl["latest_surprise"].fillna(0)
+        infl = tbl[gs.inflection_mask(tbl)].copy()
+        infl["_sort"] = infl["g_q"].fillna(0) + 0.5 * infl["accel"].fillna(0).clip(lower=0) + infl["latest_surprise"].fillna(0).clip(lower=0)
         infl = infl.sort_values("_sort", ascending=False)
         md.append(f"**Inflection candidates — buy state + accelerating growth ({len(infl)} names; shown: top 15):**\n")
-        md.append("_Latest-quarter revenue growth ≥40%, or growth accelerating ≥15 pp vs the prior quarter, or latest EPS surprise ≥10%, "
-                  "with the stock in a buy state. This is the early-catch list: it includes names with too little history for a full score._\n")
+        md.append("_Latest-quarter revenue growth ≥40%, or growth ≥15% and accelerating ≥15 pp vs the prior quarter, or growth ≥10% with a latest EPS "
+                  "surprise ≥10%, with the stock in a buy state. This is the early-catch list: it includes names with too little history for a full score._\n")
         rows_i = []
         for t, r in infl.head(15).iterrows():
             sc_ = r.get("compounder_score")
-            rows_i.append([t, str(r.get("name"))[:28], str(r.get("sector") or "")[:18], _fmt_pct(r.get("g_q")), _fmt_pct(r.get("accel")),
+            rows_i.append([t, str(r.get("name"))[:28], str(r.get("sector_display") or r.get("sector") or "")[:18], _fmt_pct(r.get("g_q")), _fmt_pct(r.get("accel")),
                            _fmt_pct(r.get("latest_surprise"), 1), (f"{sc_:.0f} (#{int(r['rank'])})" if pd.notna(sc_) else str(r.get("status"))),
                            _clean(r.get("state")) or "–", _fmt_pct(r.get("dist_52w_high"), 0), _fmt_num(r.get("forward_pe"), 0)])
         if rows_i:

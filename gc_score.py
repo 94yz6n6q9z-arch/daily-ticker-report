@@ -40,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-GC_SCORE_VERSION = "2.1.0"
+GC_SCORE_VERSION = "2.2.0"
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Weights (sum = 100).  A sub-score that cannot be computed is dropped and the
@@ -599,6 +599,27 @@ def score_universe(feat: pd.DataFrame) -> pd.DataFrame:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
+# Inflection rule (shared by report and backtest)
+# ──────────────────────────────────────────────────────────────────────────────
+INFLECTION_MIN_GQ = 0.40        # latest-quarter revenue growth
+INFLECTION_MIN_ACCEL = 0.15     # acceleration vs prior quarter, with growth itself >= 15%
+INFLECTION_MIN_SURPRISE = 0.10  # latest EPS surprise (ignored when at the ±50% clip = unit mismatch)
+
+
+def inflection_mask(df: pd.DataFrame) -> pd.Series:
+    """Growth turning sharply up AND the tape confirms.  Needs columns state, status,
+    n_rev_quarters, g_q, accel, latest_surprise.  No coverage / rank requirement."""
+    d = df
+    g_q = pd.to_numeric(d.get("g_q"), errors="coerce")
+    accel = pd.to_numeric(d.get("accel"), errors="coerce")
+    sur = pd.to_numeric(d.get("latest_surprise"), errors="coerce")
+    nq = pd.to_numeric(d.get("n_rev_quarters"), errors="coerce").fillna(0)
+    growth_turn = (g_q >= INFLECTION_MIN_GQ) | ((accel >= INFLECTION_MIN_ACCEL) & (g_q >= 0.15)) | \
+                  ((sur >= INFLECTION_MIN_SURPRISE) & (sur < 0.499) & (g_q >= 0.10))
+    return d["state"].isin(BUY_STATES) & (d["status"] != "excluded") & (nq >= 4) & growth_turn.fillna(False)
+
+
+# ──────────────────────────────────────────────────────────────────────────────
 # Technical frame + state machine (daily, vectorised)
 # ──────────────────────────────────────────────────────────────────────────────
 def _atr(df: pd.DataFrame, n: int = 14) -> pd.Series:
@@ -709,14 +730,17 @@ def score_gc_state(earnings_cache: Dict[str, Dict[str, Any]], asof: Optional[dt.
             continue
         info = entry.get("info") or {}
         m = (meta or {}).get(t, {})
-        sector = m.get("sector") or info.get("sector")
-        industry = m.get("industry") or info.get("industry")
+        # yfinance sector/industry (English) drive exclusions and sector-neutral ranks;
+        # the report's own (localised) sector label is kept for display only.
+        sector = info.get("sector") or m.get("sector")
+        industry = info.get("industry") or m.get("industry")
         quarters = quarters_from_gc_state(entry)
         f = fundamental_features(quarters, asof, annual=annual_from_gc_state(entry))
         f["ticker"] = t
         f["name"] = info.get("short_name") or m.get("name") or t
         f["sector"] = sector
         f["industry"] = industry
+        f["sector_display"] = m.get("sector") or sector
         f["mcap_usd"] = _f(entry.get("_mcap_usd")) or _f(entry.get("_last_known_mcap"))
         f["forward_pe"] = _f(info.get("forward_pe"))
         f["excluded"] = exclusion_reason(sector, industry, f)
