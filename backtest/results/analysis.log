@@ -2,7 +2,7 @@
 [actions] done 3s
 [sweep] stage 1: 327 vectors in 6s
 [sweep] stage 2: event-driven for 56 shortlisted vectors in 4s
-[weights] done 17s
+[weights] done 16s
 [crash] done 21s
 [breakdown] 50/50/0/0/0/0 done 22s
 [breakdown] 30/30/25/5/5/0 done 22s
