@@ -152,7 +152,7 @@ def download_prices(tickers: List[str], skip_download: bool = False, chunk: int 
         time.sleep(1.0)
 
 
-def load_prices(tickers: List[str], min_rows: int = 300) -> Dict[str, pd.DataFrame]:
+def load_prices(tickers: List[str], min_rows: int = 300, since: Optional[str] = None) -> Dict[str, pd.DataFrame]:
     out = {}
     for t in tickers:
         p = _price_path(t)
@@ -162,8 +162,10 @@ def load_prices(tickers: List[str], min_rows: int = 300) -> Dict[str, pd.DataFra
             d = pd.read_parquet(p)
         except Exception:
             continue
+        if since is not None and len(d):
+            d = d[d.index >= pd.Timestamp(since)]
         if len(d) >= min_rows and "Close" in d.columns:
-            out[t] = d
+            out[t] = d.astype("float32") if len(d.columns) <= 5 else d
     print(f"[prices] {len(out)} tickers with >= {min_rows} bars")
     return out
 
@@ -304,7 +306,8 @@ def run(args) -> None:
     uni = build_universe(limit=args.limit, us_only=args.us_only)
     tickers = uni["Ticker"].tolist()
     download_prices(tickers + list(BENCH), skip_download=args.skip_download)
-    prices = load_prices(tickers)
+    # keep 3 years of history before the first simulation date (lookbacks need < 2y)
+    prices = load_prices(tickers, since=f"{args.start_year - 3}-01-01")
     bench = {}
     for b in BENCH:
         p = _price_path(b)
@@ -346,13 +349,15 @@ def run(args) -> None:
     t0 = time.time()
     tech: Dict[str, pd.DataFrame] = {}
     states: Dict[str, pd.Series] = {}
+    SLIM = ["close", "sma200", "mom12_1", "rs63", "dd252"]
     for t, d in prices.items():
         try:
-            tf = gs.technical_frame(d, spx)
+            tf = gs.technical_frame(d.astype("float64"), spx)
             st, ext = gs.state_series(tf)
-            tf["state"] = st
-            tf["extended"] = ext
-            tech[t] = tf
+            slim = tf[SLIM].copy()
+            slim["state"] = st
+            slim["extended"] = ext
+            tech[t] = slim
         except Exception as ex:
             print(f"[tech] {t}: {ex}")
     print(f"[tech] frames for {len(tech)} tickers in {time.time() - t0:.0f}s")
