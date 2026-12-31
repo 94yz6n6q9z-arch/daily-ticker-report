@@ -317,6 +317,8 @@ jobs:
           git add docs/report.md docs/index.md docs/state.json docs/img \
                   docs/email.md docs/email.html docs/email.txt \
                   reports || true
+          # Section 7 v2 persistence (ranked scores, picks history for the scoreboard, moat cache)
+          git add docs/gc_scores_latest.json docs/picks_history.jsonl docs/gc_moat_cache.json 2>/dev/null || true
           # Staged separately on purpose: `git add` aborts the WHOLE command if
           # any one pathspec is missing, so folding this in would mean a missing
           # journal silently stages nothing at all — no report, no archive.

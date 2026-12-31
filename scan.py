@@ -54,7 +54,14 @@ NEW (this update):
   (4) Option A OHLCV filter: REMOVED below_min_mcap from filter — mcap gating is GC-only.
       scan.py now fetches OHLCV for ALL active universe tickers; only truly inactive tickers
       (dead markets, known dead, persistent no-data) are excluded from the download.
-  (5) Coverage table _EXCH_FLAGS: added .AE, .KQ, .TWO, .BO."""
+  (5) Coverage table _EXCH_FLAGS: added .AE, .KQ, .TWO, .BO.
+- v103: Section 7 v2 — ranked Compounder Score (gc_score.py / gc_report.py) over the whole earnings cache replaces the
+  three-star gate list. Rank-not-gate: percentile sub-scores (growth level, growth durability, profitability, returns on
+  capital, earnings quality, revisions, balance sheet) with renormalised weights + hard exclusions (energy, utilities, banks,
+  insurance, REITs, airlines, shipping, commodity producers). Technical state machine (Exit > Caution > Ignition > Pullback-buy
+  > Breakout > Confirmed trend > Base) decides timing only; a bearish signal can never add a name. Persists
+  docs/gc_scores_latest.json + docs/picks_history.jsonl and renders a 1/3/6-month scoreboard. Legacy three-star path kept as
+  fallback only, with direction enforced (BREAKOUT signals only). Companion: gc_score 2.0.0, gc_report 2.0.0, backtest/."""
 from __future__ import annotations
 import argparse
 import datetime as dt
@@ -97,7 +104,7 @@ from universe import (
     FMP_ALPHA_BATCH_SUFFIXES,
 )
 
-SCAN_VERSION: str = "v101"
+SCAN_VERSION: str = "v103"
 # ----------------------------
 # Public asset URLs (email-safe) + cache busting
 # ----------------------------
@@ -8565,36 +8572,54 @@ def main():
         country_resolver=country_for_ticker,
     ))
 
-    # GC Ignition Scoring Pass — scores Star 2/3 for all Star 1 tickers,
-    # writes ignition_signals to gc_state.json so Section 7 can render.
+    # Section 7 (v2, scan.py v103): ranked Compounder Score over the WHOLE earnings cache,
+    # technical state machine for timing, persistent picks history + scoreboard.
+    # Scoring lives in gc_score.py / gc_report.py (same code the backtest runs).
+    # The legacy three-star gate list is kept only as a fallback if v2 raises.
+    _s7_done = False
     try:
         gc_state_path = DOCS_DIR / "gc_state.json"
         if gc_state_path.exists():
-            run_gc_ignition_scoring(
-                all_signals=all_signals,
-                ohlcv=ohlcv,
-                gc_state_path=gc_state_path,
+            import gc_report as _gc_report
+            _s7 = _gc_report.build_section7_v2(
+                gc_state_path, ohlcv, DOCS_DIR,
                 name_resolver=company_name_for_ticker,
                 sector_resolver=sector_resolver,
+                country_resolver=country_for_ticker,
+                watchlist=list(base_universe),
             )
-    except Exception as _gc_err:
-        print(f"[gc-scoring] error: {_gc_err}")
+            if _s7:
+                md.append(_s7)
+                _s7_done = True
+    except Exception as _v2_err:
+        print(f"[section7-v2] error: {_v2_err}")
+        traceback.print_exc()
 
-    # Section 7: Growth Compounders — Three-Star Signals
-    try:
-        gc_state_path = DOCS_DIR / "gc_state.json"
-        if gc_state_path.exists():
-            s7 = build_gc_three_star_section_md(gc_state_path)
-            if s7:
-                md.append(s7)
-            else:
-                # Always show section header so it's visible in the report
-                md.append("\n## 7) Growth Compounders — Three-Star Signals\n")
-                md.append("_No three-star signals today. Three-star requires: (1) technical ignition, ")
-                md.append("(2) dual EPS+Revenue beat ≥2Q or massive catalyst, ")
-                md.append("(3) revenue YoY ≥20% with a durable moat (AI-confirmed)._\n")
-    except Exception as _s7_err:
-        print(f"[section7] error: {_s7_err}")
+    if not _s7_done:
+        # Legacy path. Direction is now enforced: only BREAKOUT signals count as "ignition".
+        try:
+            gc_state_path = DOCS_DIR / "gc_state.json"
+            if gc_state_path.exists():
+                run_gc_ignition_scoring(
+                    all_signals=[s for s in all_signals if str(getattr(s, "direction", "")).upper() == "BREAKOUT"],
+                    ohlcv=ohlcv,
+                    gc_state_path=gc_state_path,
+                    name_resolver=company_name_for_ticker,
+                    sector_resolver=sector_resolver,
+                )
+        except Exception as _gc_err:
+            print(f"[gc-scoring] error: {_gc_err}")
+        try:
+            gc_state_path = DOCS_DIR / "gc_state.json"
+            if gc_state_path.exists():
+                s7 = build_gc_three_star_section_md(gc_state_path)
+                if s7:
+                    md.append(s7)
+                else:
+                    md.append("\n## 7) Growth Compounders — Three-Star Signals (legacy fallback)\n")
+                    md.append("_Section 7 v2 failed this run (see scan.log); no legacy three-star signals today._\n")
+        except Exception as _s7_err:
+            print(f"[section7] error: {_s7_err}")
 
     md_text = "\n".join(md).strip() + "\n"
     md_text = _dedupe_macro_cards(md_text)
