@@ -79,163 +79,188 @@ Enter a name at the month-end its trigger appears (among the names in the univer
 | Universe | Entry | Exit | CAGR | MaxDD | Sharpe | Calmar | Hit months | Beat S&P months | Avg names | Trades | Win rate | Beat S&P | Avg trade | Median trade | P(trade +50%) | P(trade -30%) | Avg months held |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Score top decile | Any new buy state | Caution or Exit (current) | +22.7% | -23.8% | 1.16 | 0.95 | 64% | 61% | 17.13 | 446 | 49% | 43% | +16.3% | -0.5% | 13% | 2% | 6.92 |
+| Score top decile | Any new buy state | Caution or Exit (current) + NDX storm regime | +21.4% | -23.7% | 1.11 | 0.90 | 62% | 59% | 17.13 | 446 | 48% | 43% | +15.8% | +0.0% | 13% | 2% | 6.92 |
 | Score top decile | Any new buy state | Exit only | +21.0% | -26.7% | 1.10 | 0.78 | 65% | 58% | 22.48 | 365 | 54% | 44% | +23.6% | +3.9% | 18% | 3% | 10.96 |
 | Score top decile | Any new buy state | TCB L2 (de-risk) | +21.4% | -29.6% | 1.16 | 0.72 | 64% | 58% | 22.09 | 398 | 55% | 49% | +20.4% | +6.2% | 18% | 2% | 9.90 |
 | Score top decile | Any new buy state | TCB L3 (sell) | +22.4% | -27.5% | 1.19 | 0.81 | 66% | 59% | 22.94 | 391 | 55% | 49% | +23.0% | +6.1% | 19% | 3% | 10.49 |
+| Score top decile | Any new buy state | TCB L3 (sell) + NDX storm regime | +21.9% | -20.0% | 1.19 | 1.09 | 62% | 59% | 22.94 | 391 | 55% | 49% | +22.6% | +6.0% | 18% | 3% | 10.49 |
 | Score top decile | Any new buy state | Caution/Exit or TCB L2 | +22.6% | -25.4% | 1.15 | 0.89 | 63% | 59% | 15.89 | 469 | 49% | 45% | +13.7% | -0.5% | 12% | 1% | 6.10 |
+| Score top decile | Any new buy state | Caution/Exit or TCB L2 + NDX storm regime | +22.2% | -24.7% | 1.14 | 0.90 | 60% | 59% | 15.89 | 469 | 48% | 44% | +13.3% | -0.1% | 11% | 1% | 6.10 |
 | Score top decile | Any new buy state | Caution/Exit or score leaves top quintile | +22.6% | -28.7% | 1.12 | 0.79 | 65% | 59% | 14.51 | 449 | 49% | 44% | +13.7% | -0.5% | 10% | 2% | 5.81 |
 | Score top decile | Any new buy state | Score leaves top quintile only (no tape exit) | +23.1% | -33.9% | 1.16 | 0.68 | 65% | 61% | 28.10 | 258 | 67% | 52% | +66.9% | +16.0% | 26% | 6% | 18.07 |
 | Score top decile | Breakout (new) | Caution or Exit (current) | +24.0% | -27.1% | 1.09 | 0.88 | 64% | 60% | 5.37 | 131 | 49% | 47% | +19.2% | -0.5% | 14% | 2% | 7.43 |
+| Score top decile | Breakout (new) | Caution or Exit (current) + NDX storm regime | +23.1% | -30.6% | 1.06 | 0.76 | 61% | 58% | 5.37 | 131 | 47% | 46% | +18.8% | -0.5% | 14% | 2% | 7.43 |
 | Score top decile | Breakout (new) | Exit only | +17.7% | -30.9% | 0.90 | 0.57 | 60% | 59% | 7.64 | 124 | 53% | 43% | +22.8% | +3.0% | 21% | 2% | 11.06 |
 | Score top decile | Breakout (new) | TCB L2 (de-risk) | +17.5% | -28.4% | 0.95 | 0.62 | 59% | 56% | 7.25 | 128 | 49% | 45% | +22.9% | -0.9% | 17% | 2% | 10.04 |
 | Score top decile | Breakout (new) | Caution/Exit or TCB L2 | +19.7% | -40.0% | 0.92 | 0.49 | 60% | 57% | 4.82 | 132 | 45% | 45% | +16.2% | -1.2% | 12% | 1% | 6.43 |
+| Score top decile | Breakout (new) | Caution/Exit or TCB L2 + NDX storm regime | +18.7% | -40.0% | 0.89 | 0.47 | 57% | 55% | 4.82 | 132 | 44% | 44% | +15.9% | -1.1% | 11% | 1% | 6.43 |
 | Score top decile | Pullback-buy (new) | Caution or Exit (current) | +1.7% | -15.6% | 0.23 | 0.11 | 3% | 35% | 1.00 | 2 | 50% | 50% | +17.5% | +17.5% | 0% | 0% | 5.00 |
+| Score top decile | Pullback-buy (new) | Caution or Exit (current) + NDX storm regime | +1.3% | -15.6% | 0.19 | 0.08 | 3% | 35% | 1.00 | 2 | 50% | 50% | +12.8% | +12.8% | 0% | 0% | 5.00 |
 | Score top decile | Pullback-buy (new) | Exit only | -0.2% | -32.1% | 0.04 | -0.01 | 3% | 35% | 1.00 | 2 | 50% | 0% | -0.9% | -0.9% | 0% | 0% | 6.50 |
 | Score top decile | Pullback-buy (new) | TCB L2 (de-risk) | -0.9% | -24.0% | -0.13 | -0.04 | 1% | 33% | 1.00 | 2 | 50% | 50% | -4.9% | -4.9% | 0% | 0% | 3.00 |
 | Score top decile | Pullback-buy (new) | Caution/Exit or TCB L2 | -0.2% | -15.6% | -0.01 | -0.01 | 1% | 33% | 1.00 | 2 | 50% | 50% | -0.6% | -0.6% | 0% | 0% | 2.50 |
+| Score top decile | Pullback-buy (new) | Caution/Exit or TCB L2 + NDX storm regime | -0.6% | -15.6% | -0.15 | -0.04 | 1% | 33% | 1.00 | 2 | 50% | 50% | -4.2% | -4.2% | 0% | 0% | 2.50 |
 | Score top decile | Breakout or Pullback-buy (new) | Caution or Exit (current) | +24.7% | -27.1% | 1.11 | 0.91 | 64% | 59% | 5.42 | 133 | 49% | 47% | +19.2% | -0.5% | 14% | 2% | 7.39 |
+| Score top decile | Breakout or Pullback-buy (new) | Caution or Exit (current) + NDX storm regime | +23.8% | -30.6% | 1.09 | 0.78 | 61% | 58% | 5.42 | 133 | 47% | 46% | +18.7% | -0.5% | 14% | 2% | 7.39 |
 | Score top decile | Breakout or Pullback-buy (new) | Exit only | +17.8% | -30.9% | 0.90 | 0.58 | 60% | 59% | 7.72 | 126 | 53% | 42% | +22.4% | +3.0% | 21% | 2% | 10.98 |
 | Score top decile | Breakout or Pullback-buy (new) | TCB L2 (de-risk) | +17.5% | -28.4% | 0.95 | 0.62 | 59% | 56% | 7.29 | 130 | 49% | 45% | +22.5% | -0.9% | 17% | 2% | 9.93 |
 | Score top decile | Breakout or Pullback-buy (new) | TCB L3 (sell) | +18.0% | -28.4% | 0.98 | 0.63 | 58% | 58% | 7.82 | 129 | 50% | 46% | +24.7% | +0.3% | 19% | 4% | 10.77 |
+| Score top decile | Breakout or Pullback-buy (new) | TCB L3 (sell) + NDX storm regime | +17.7% | -23.9% | 0.99 | 0.74 | 56% | 58% | 7.82 | 129 | 50% | 47% | +24.4% | +0.0% | 18% | 3% | 10.77 |
 | Score top decile | Breakout or Pullback-buy (new) | Caution/Exit or TCB L2 | +19.9% | -40.0% | 0.92 | 0.50 | 60% | 57% | 4.85 | 134 | 45% | 45% | +16.0% | -1.2% | 12% | 1% | 6.37 |
+| Score top decile | Breakout or Pullback-buy (new) | Caution/Exit or TCB L2 + NDX storm regime | +18.7% | -40.0% | 0.89 | 0.47 | 57% | 55% | 4.85 | 134 | 44% | 44% | +15.6% | -1.1% | 11% | 1% | 6.37 |
 | Score top decile | Breakout or Pullback-buy (new) | Caution/Exit or score leaves top quintile | +27.1% | -27.1% | 1.14 | 1.00 | 64% | 61% | 4.54 | 133 | 49% | 45% | +18.5% | -0.5% | 11% | 2% | 6.16 |
 | Score top decile | Breakout or Pullback-buy (new) | Score leaves top quintile only (no tape exit) | +23.6% | -37.7% | 1.14 | 0.63 | 64% | 59% | 12.07 | 104 | 64% | 50% | +93.5% | +9.5% | 27% | 8% | 18.77 |
 | Score top decile | Confirmed trend (entry from non-buy) | Caution or Exit (current) | +25.0% | -20.9% | 1.23 | 1.20 | 66% | 58% | 13.26 | 352 | 51% | 43% | +16.4% | +0.4% | 13% | 2% | 6.79 |
+| Score top decile | Confirmed trend (entry from non-buy) | Caution or Exit (current) + NDX storm regime | +23.1% | -21.6% | 1.16 | 1.07 | 62% | 57% | 13.26 | 352 | 49% | 43% | +15.9% | +0.0% | 12% | 2% | 6.79 |
 | Score top decile | Confirmed trend (entry from non-buy) | Exit only | +22.2% | -25.1% | 1.14 | 0.88 | 63% | 59% | 18.28 | 296 | 53% | 45% | +24.1% | +3.5% | 19% | 3% | 11.02 |
 | Score top decile | Confirmed trend (entry from non-buy) | TCB L2 (de-risk) | +22.3% | -28.4% | 1.18 | 0.79 | 68% | 58% | 17.89 | 318 | 57% | 51% | +20.1% | +6.7% | 20% | 1% | 10.04 |
 | Score top decile | Confirmed trend (entry from non-buy) | Caution/Exit or TCB L2 | +24.3% | -21.7% | 1.21 | 1.12 | 62% | 58% | 12.25 | 365 | 50% | 45% | +13.5% | +0.3% | 12% | 1% | 6.00 |
+| Score top decile | Confirmed trend (entry from non-buy) | Caution/Exit or TCB L2 + NDX storm regime | +23.1% | -22.8% | 1.16 | 1.01 | 59% | 59% | 12.25 | 365 | 48% | 44% | +13.1% | +0.0% | 12% | 1% | 6.00 |
 | Score top decile | Any buy state (enter whenever in one) | Caution or Exit (current) | +25.1% | -23.4% | 1.25 | 1.07 | 66% | 62% | 22.44 | 571 | 52% | 46% | +18.0% | +0.7% | 14% | 2% | 7.13 |
+| Score top decile | Any buy state (enter whenever in one) | Caution or Exit (current) + NDX storm regime | +23.8% | -24.9% | 1.20 | 0.95 | 62% | 61% | 22.44 | 571 | 51% | 45% | +17.4% | +0.4% | 13% | 1% | 7.13 |
 | Score top decile | Any buy state (enter whenever in one) | Exit only | +22.5% | -28.8% | 1.17 | 0.78 | 67% | 63% | 29.33 | 460 | 57% | 46% | +25.9% | +5.6% | 19% | 2% | 11.48 |
 | Score top decile | Any buy state (enter whenever in one) | TCB L2 (de-risk) | +22.2% | -28.2% | 1.21 | 0.79 | 69% | 59% | 29.23 | 548 | 55% | 49% | +21.0% | +5.7% | 18% | 1% | 9.60 |
 | Score top decile | Any buy state (enter whenever in one) | Caution/Exit or TCB L2 | +23.4% | -27.7% | 1.20 | 0.85 | 66% | 62% | 21.59 | 648 | 50% | 45% | +14.6% | +0.2% | 12% | 1% | 6.03 |
+| Score top decile | Any buy state (enter whenever in one) | Caution/Exit or TCB L2 + NDX storm regime | +23.0% | -21.8% | 1.19 | 1.05 | 62% | 61% | 21.59 | 648 | 50% | 45% | +14.1% | +0.0% | 11% | 1% | 6.03 |
 | Score top quintile | Any new buy state | Caution or Exit (current) | +21.2% | -27.4% | 1.15 | 0.78 | 67% | 62% | 32.64 | 870 | 49% | 41% | +14.5% | -0.5% | 11% | 1% | 6.76 |
+| Score top quintile | Any new buy state | Caution or Exit (current) + NDX storm regime | +20.5% | -20.5% | 1.14 | 1.00 | 63% | 62% | 32.64 | 870 | 48% | 41% | +13.9% | -0.2% | 11% | 1% | 6.76 |
 | Score top quintile | Any new buy state | Caution/Exit or TCB L2 | +18.9% | -30.3% | 1.08 | 0.62 | 64% | 58% | 30.21 | 914 | 49% | 42% | +10.9% | -0.5% | 9% | 1% | 5.95 |
+| Score top quintile | Any new buy state | Caution/Exit or TCB L2 + NDX storm regime | +19.2% | -21.3% | 1.11 | 0.90 | 61% | 58% | 30.21 | 914 | 48% | 41% | +10.7% | -0.3% | 9% | 0% | 5.95 |
 | Score top quintile | Breakout or Pullback-buy (new) | Caution or Exit (current) | +22.0% | -26.5% | 1.14 | 0.83 | 62% | 61% | 10.95 | 264 | 55% | 45% | +17.0% | +2.2% | 12% | 1% | 7.51 |
+| Score top quintile | Breakout or Pullback-buy (new) | Caution or Exit (current) + NDX storm regime | +20.6% | -21.4% | 1.11 | 0.96 | 59% | 61% | 10.95 | 264 | 53% | 45% | +16.1% | +0.9% | 12% | 1% | 7.51 |
 | Score top quintile | Breakout or Pullback-buy (new) | Caution/Exit or TCB L2 | +20.0% | -27.7% | 1.04 | 0.72 | 61% | 58% | 9.65 | 265 | 52% | 44% | +13.6% | +0.7% | 10% | 0% | 6.57 |
+| Score top quintile | Breakout or Pullback-buy (new) | Caution/Exit or TCB L2 + NDX storm regime | +18.4% | -25.8% | 0.99 | 0.71 | 57% | 57% | 9.65 | 265 | 51% | 44% | +13.0% | +0.5% | 9% | 0% | 6.57 |
 | Inflection list | Any new buy state | Caution or Exit (current) | +22.9% | -21.8% | 1.33 | 1.05 | 66% | 68% | 71.30 | 1805 | 53% | 43% | +15.2% | +1.5% | 11% | 1% | 7.16 |
+| Inflection list | Any new buy state | Caution or Exit (current) + NDX storm regime | +22.2% | -19.7% | 1.33 | 1.13 | 62% | 66% | 71.30 | 1805 | 53% | 44% | +14.9% | +1.3% | 10% | 1% | 7.16 |
 | Inflection list | Any new buy state | Caution/Exit or TCB L2 | +20.6% | -21.9% | 1.26 | 0.94 | 64% | 65% | 66.64 | 1863 | 52% | 43% | +13.0% | +1.2% | 9% | 1% | 6.46 |
+| Inflection list | Any new buy state | Caution/Exit or TCB L2 + NDX storm regime | +20.2% | -19.3% | 1.29 | 1.05 | 61% | 64% | 66.64 | 1863 | 52% | 44% | +12.9% | +0.9% | 9% | 1% | 6.46 |
 | Inflection list | Breakout or Pullback-buy (new) | Caution or Exit (current) | +22.5% | -24.0% | 1.26 | 0.94 | 66% | 66% | 21.64 | 503 | 57% | 47% | +17.0% | +3.6% | 12% | 1% | 7.77 |
+| Inflection list | Breakout or Pullback-buy (new) | Caution or Exit (current) + NDX storm regime | +22.2% | -18.1% | 1.28 | 1.23 | 61% | 64% | 21.64 | 503 | 57% | 47% | +16.6% | +3.0% | 12% | 1% | 7.77 |
 | Inflection list | Breakout or Pullback-buy (new) | Caution/Exit or TCB L2 | +21.4% | -24.0% | 1.23 | 0.89 | 63% | 62% | 19.68 | 505 | 55% | 46% | +14.2% | +2.9% | 11% | 1% | 7.01 |
+| Inflection list | Breakout or Pullback-buy (new) | Caution/Exit or TCB L2 + NDX storm regime | +21.0% | -18.7% | 1.25 | 1.12 | 58% | 60% | 19.68 | 505 | 55% | 47% | +13.9% | +2.9% | 10% | 1% | 7.01 |
 | Score top decile | Monthly filter: top decile ∩ buy state (reference) | monthly re-selection | +24.9% | -27.4% | 1.19 | 0.91 | 66% | 59% | 13.73 |  |  |  |  |  |  |  |  |
+| Score top decile | Monthly filter: top decile ∩ buy state (reference) | monthly re-selection + NDX storm regime | +23.9% | -24.8% | 1.16 | 0.96 | 62% | 58% | 13.73 |  |  |  |  |  |  |  |  |
 | Score top decile | Monthly filter: top decile, any state (reference) | monthly re-selection | +26.4% | -31.6% | 1.30 | 0.83 | 68% | 62% | 32.43 |  |  |  |  |  |  |  |  |
+| Score top decile | Monthly filter: top decile, any state (reference) | monthly re-selection + NDX storm regime | +25.3% | -19.8% | 1.32 | 1.28 | 63% | 61% | 32.43 |  |  |  |  |  |  |  |  |
 |  | S&P 500 |  | +12.4% | -24.8% | 0.91 | 0.50 | 66% | 0% |  |  |  |  |  |  |  |  |  |
+|  | S&P 500 + NDX storm regime |  | +12.3% | -19.1% | 0.99 | 0.64 | 63% | 41% |  |  |  |  |  |  |  |  |  |
 
 ## B. Weights — is 20/15/15/10/15/10 the right vector?
 
-**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than -30% — overall and in each half of the sample; lower drawdown preferred.** 300 random weight vectors, 18 structured ones and 120 refinements around the best feasible ones; the event-driven structure is scored for the structured vectors and a shortlist of 44. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, shares of 100. Estimate revisions are not in the backtest. Half A = before 2019-06-30, half B = after. 180 months.
+**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than -30% — overall and in each half of the sample; lower drawdown preferred.** 300 random weight vectors, 18 structured ones and 180 refinements around the best feasible ones; the event-driven structure is scored for the structured vectors and a shortlist of 56. 'NDX storm-warning regime' = Raul's locked NDX strategy exposure (clip 0–1) applied day by day. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, shares of 100. Estimate revisions are not in the backtest. Half A = before 2019-06-30, half B = after. 180 months.
 
 
 **Winner under the rule, by structure:**
 
 | Structure | Feasible vectors | Winner | Weights | CAGR | MaxDD | CAGR A / B | MaxDD A / B | Neighbours feasible | Neighbours CAGR mean | Current weights: CAGR | Current weights: MaxDD |
 |---|---|---|---|---:|---:|---|---|---:|---:|---:|---:|
-| Monthly re-selection (weights only) | 292 of 438 | refined from Growth only (level+durability) #22 | 48/45/3/0/4/0 | +36.5% | -26.0% | +31.6% / +41.5% | -17.6% / -26.0% | 68% | +33.7% | +24.8% | -27.4% |
-| Monthly re-selection + market TCB switch | 292 of 438 | refined from Growth only (level+durability) #22 | 48/45/3/0/4/0 | +31.3% | -26.0% | +28.7% / +33.9% | -17.6% / -26.0% | 68% | +28.8% | +21.4% | -27.4% |
-| Event-driven email rule (new buy state → Caution/Exit) | 56 of 62 | refined from Growth only (level+durability) #11 | 45/42/5/0/8/0 | +34.8% | -24.5% | +31.3% / +38.4% | -17.2% / -24.5% | 100% | +32.9% | +22.9% | -24.1% |
-| Event-driven email rule + market TCB switch | 56 of 62 | refined from Growth only (level+durability) #11 | 45/42/5/0/8/0 | +30.3% | -24.5% | +29.4% / +31.2% | -17.2% / -24.5% | 100% | +28.3% | +19.6% | -24.1% |
+| Monthly re-selection (weights only) | 281 of 498 | refined from Growth only (level+durability) #12 | 44/48/0/0/6/2 | +36.3% | -26.3% | +32.1% / +40.7% | -17.7% / -26.3% | 81% | +34.3% | +24.8% | -27.4% |
+| Monthly re-selection + NDX storm-warning regime | 381 of 498 | refined from Growth only (level+durability) #12 | 44/48/0/0/6/2 | +32.7% | -29.6% | +31.6% / +33.8% | -17.7% / -29.6% | 22% | +31.5% | +23.8% | -26.3% |
+| Event-driven email rule (new buy state → Caution/Exit) | 60 of 74 | refined from Growth only (level+durability) #28 | 50/46/0/0/4/0 | +33.5% | -24.4% | +31.7% / +35.4% | -17.9% / -24.4% | 100% | +31.6% | +22.9% | -24.1% |
+| Event-driven email rule + NDX storm-warning regime | 72 of 74 | refined from Growth only (level+durability) #13 | 50/50/0/0/0/0 | +30.0% | -24.7% | +31.1% / +28.9% | -19.4% / -24.7% | 100% | +28.7% | +21.4% | -24.1% |
 
 _Neighbours = vectors within 20 points of the winner (flat-hill check: a robust optimum has feasible neighbours with similar CAGR)._
 
 
-Range across all vectors (monthly, weights only): CAGR +16.4% … +36.5%; max DD -49.5% … -19.0%. Current weights sit at the 79th percentile on CAGR and the 56th on drawdown among the random vectors.
+Range across all vectors (monthly, weights only): CAGR +16.4% … +36.3%; max DD -49.5% … -19.0%. Current weights sit at the 79th percentile on CAGR and the 56th on drawdown among the random vectors.
 
 
 **Monthly re-selection (weights only) — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR | MaxDD | CAGR_A | CAGR_B | MaxDD_A | MaxDD_B | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from Growth only (level+durability) #22 | +36.5% | -26.0% | +31.6% | +41.5% | -17.6% | -26.0% | 59% | 10% | 48% | 45% | 3% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #17 | +35.7% | -26.4% | +31.4% | +40.1% | -18.3% | -26.4% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #19 | +35.6% | -25.6% | +30.8% | +40.6% | -17.5% | -25.6% | 60% | 10% | 52% | 44% | 0% | 0% | 3% | 0% |
-| refined from Growth only (level+durability) #8 | +35.0% | -29.3% | +31.3% | +38.8% | -18.5% | -29.3% | 59% | 10% | 45% | 46% | 0% | 0% | 5% | 5% |
-| refined from Growth only (level+durability) #30 | +34.9% | -27.6% | +32.2% | +37.7% | -17.7% | -27.6% | 59% | 10% | 39% | 57% | 1% | 0% | 2% | 0% |
-| refined from Growth only (level+durability) #4 | +34.9% | -27.5% | +32.2% | +37.6% | -18.0% | -27.5% | 59% | 10% | 46% | 49% | 2% | 1% | 0% | 2% |
-| refined from Growth only (level+durability) #25 | +34.4% | -27.7% | +31.1% | +37.8% | -18.0% | -27.7% | 59% | 10% | 46% | 52% | 0% | 0% | 0% | 2% |
-| refined from Growth only (level+durability) #15 | +34.4% | -25.6% | +30.7% | +38.1% | -17.5% | -25.6% | 60% | 10% | 52% | 46% | 0% | 0% | 2% | 0% |
+| refined from Growth only (level+durability) #12 | +36.3% | -26.3% | +32.1% | +40.7% | -17.7% | -26.3% | 59% | 10% | 44% | 48% | 0% | 0% | 6% | 2% |
+| refined from Growth only (level+durability) #10 | +36.2% | -25.2% | +30.9% | +41.7% | -17.6% | -25.2% | 59% | 10% | 53% | 43% | 1% | 0% | 3% | 0% |
+| refined from Growth only (level+durability) #22 | +36.1% | -27.4% | +32.4% | +40.0% | -17.7% | -27.4% | 59% | 10% | 41% | 54% | 0% | 0% | 5% | 0% |
+| refined from Growth only (level+durability) #28 | +35.9% | -26.4% | +31.9% | +40.0% | -17.5% | -26.4% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
+| refined from Growth only (level+durability) #3 | +35.8% | -24.8% | +30.7% | +41.2% | -17.6% | -24.8% | 59% | 10% | 52% | 45% | 1% | 0% | 2% | 0% |
+| refined from Growth only (level+durability) #6 | +35.0% | -28.4% | +32.4% | +37.7% | -18.0% | -28.4% | 59% | 10% | 46% | 51% | 0% | 3% | 0% | 0% |
+| refined from Growth only (level+durability) #24 | +34.9% | -27.5% | +31.9% | +38.0% | -17.7% | -27.5% | 59% | 10% | 46% | 48% | 0% | 2% | 3% | 2% |
+| refined from Growth only (level+durability) #25 | +34.9% | -27.5% | +32.2% | +37.6% | -18.0% | -27.5% | 59% | 10% | 50% | 45% | 0% | 0% | 0% | 5% |
 
-**Monthly re-selection + market TCB switch — top 8 by CAGR among vectors that respect the cap:**
+**Monthly re-selection + NDX storm-warning regime — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR_brk | MaxDD_brk | CAGR_A_brk | CAGR_B_brk | MaxDD_A_brk | MaxDD_B_brk | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from Growth only (level+durability) #22 | +31.3% | -26.0% | +28.7% | +33.9% | -17.6% | -26.0% | 59% | 10% | 48% | 45% | 3% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #17 | +30.5% | -26.4% | +28.5% | +32.6% | -18.3% | -26.4% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #19 | +30.5% | -25.6% | +27.9% | +33.1% | -17.5% | -25.6% | 60% | 10% | 52% | 44% | 0% | 0% | 3% | 0% |
-| refined from Growth only (level+durability) #8 | +30.1% | -29.3% | +28.8% | +31.4% | -18.5% | -29.3% | 59% | 10% | 45% | 46% | 0% | 0% | 5% | 5% |
-| refined from Growth only (level+durability) #30 | +29.9% | -27.6% | +29.3% | +30.6% | -17.7% | -27.6% | 59% | 10% | 39% | 57% | 1% | 0% | 2% | 0% |
-| refined from Growth only (level+durability) #4 | +29.9% | -27.5% | +29.3% | +30.5% | -18.0% | -27.5% | 59% | 10% | 46% | 49% | 2% | 1% | 0% | 2% |
-| refined from Growth only (level+durability) #25 | +29.4% | -27.7% | +28.2% | +30.7% | -18.0% | -27.7% | 59% | 10% | 46% | 52% | 0% | 0% | 0% | 2% |
-| refined from Growth only (level+durability) #15 | +29.4% | -25.6% | +27.8% | +31.0% | -17.5% | -25.6% | 60% | 10% | 52% | 46% | 0% | 0% | 2% | 0% |
+| refined from Growth only (level+durability) #12 | +32.7% | -29.6% | +31.6% | +33.8% | -17.7% | -29.6% | 59% | 10% | 44% | 48% | 0% | 0% | 6% | 2% |
+| refined from Growth only (level+durability) #7 | +32.7% | -29.6% | +31.4% | +33.9% | -17.7% | -29.6% | 59% | 10% | 43% | 48% | 2% | 1% | 5% | 1% |
+| refined from Growth only (level+durability) #28 | +32.1% | -29.7% | +31.4% | +32.8% | -17.5% | -29.7% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
+| refined from Growth only (level+durability) #10 | +32.0% | -28.5% | +30.5% | +33.5% | -17.6% | -28.5% | 59% | 10% | 53% | 43% | 1% | 0% | 3% | 0% |
+| refined from Growth only (level+durability) #1 | +31.8% | -29.7% | +31.2% | +32.4% | -17.7% | -29.7% | 59% | 10% | 50% | 45% | 0% | 2% | 3% | 0% |
+| refined from Growth only (level+durability) #3 | +31.7% | -27.8% | +30.3% | +33.1% | -17.6% | -27.8% | 59% | 10% | 52% | 45% | 1% | 0% | 2% | 0% |
+| refined from Growth only (level+durability) #11 | +31.4% | -29.0% | +30.7% | +32.0% | -18.0% | -29.0% | 59% | 10% | 48% | 50% | 2% | 0% | 0% | 0% |
+| refined from random 294 #26 | +31.0% | -27.8% | +28.9% | +33.1% | -18.3% | -27.8% | 59% | 9% | 30% | 49% | 11% | 0% | 10% | 0% |
 
 **Event-driven email rule (new buy state → Caution/Exit) — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR_ev | MaxDD_ev | CAGR_A_ev | CAGR_B_ev | MaxDD_A_ev | MaxDD_B_ev | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from Growth only (level+durability) #11 | +34.8% | -24.5% | +31.3% | +38.4% | -17.2% | -24.5% | 59% | 10% | 45% | 42% | 5% | 0% | 8% | 0% |
-| refined from Growth only (level+durability) #22 | +33.8% | -24.4% | +31.7% | +35.9% | -17.9% | -24.4% | 59% | 10% | 48% | 45% | 3% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #17 | +33.4% | -24.4% | +31.3% | +35.4% | -18.6% | -24.4% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #19 | +33.2% | -24.4% | +31.3% | +35.2% | -17.9% | -24.4% | 60% | 10% | 52% | 44% | 0% | 0% | 3% | 0% |
-| refined from Growth only (level+durability) #20 | +33.1% | -25.3% | +31.0% | +35.2% | -18.7% | -25.3% | 60% | 9% | 49% | 39% | 0% | 4% | 8% | 0% |
-| refined from Growth only (level+durability) #12 | +32.7% | -24.5% | +31.7% | +33.7% | -17.1% | -24.5% | 59% | 10% | 45% | 45% | 3% | 1% | 6% | 0% |
+| refined from Growth only (level+durability) #28 | +33.5% | -24.4% | +31.7% | +35.4% | -17.9% | -24.4% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
+| refined from Growth only (level+durability) #10 | +33.3% | -24.4% | +31.2% | +35.4% | -17.9% | -24.4% | 59% | 10% | 53% | 43% | 1% | 0% | 3% | 0% |
+| refined from Growth only (level+durability) #3 | +33.1% | -24.4% | +31.3% | +34.9% | -17.9% | -24.4% | 59% | 10% | 52% | 45% | 1% | 0% | 2% | 0% |
+| refined from Growth only (level+durability) #13 | +32.9% | -24.4% | +31.4% | +34.5% | -17.6% | -24.4% | 59% | 10% | 50% | 50% | 0% | 0% | 0% | 0% |
+| refined from Growth only (level+durability) #4 | +32.8% | -24.3% | +31.6% | +34.0% | -17.1% | -24.3% | 59% | 10% | 47% | 45% | 0% | 0% | 7% | 0% |
 | Growth only (level+durability) | +32.7% | -24.4% | +31.1% | +34.3% | -17.6% | -24.4% | 59% | 10% | 50% | 50% | 0% | 0% | 0% | 0% |
-| refined from Growth only (level+durability) #9 | +32.3% | -24.4% | +31.4% | +33.2% | -17.6% | -24.4% | 59% | 10% | 48% | 52% | 0% | 0% | 0% | 0% |
+| refined from Growth only (level+durability) #9 | +32.6% | -25.3% | +31.1% | +34.1% | -17.2% | -25.3% | 59% | 9% | 48% | 41% | 1% | 1% | 8% | 1% |
+| refined from random 294 #24 | +32.5% | -23.8% | +30.9% | +34.0% | -18.4% | -23.8% | 59% | 9% | 31% | 48% | 9% | 0% | 11% | 1% |
 
-**Event-driven email rule + market TCB switch — top 8 by CAGR among vectors that respect the cap:**
+**Event-driven email rule + NDX storm-warning regime — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR_evb | MaxDD_evb | CAGR_A_evb | CAGR_B_evb | MaxDD_A_evb | MaxDD_B_evb | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from Growth only (level+durability) #11 | +30.3% | -24.5% | +29.4% | +31.2% | -17.2% | -24.5% | 59% | 10% | 45% | 42% | 5% | 0% | 8% | 0% |
-| refined from Growth only (level+durability) #22 | +29.2% | -24.4% | +29.9% | +28.5% | -17.9% | -24.4% | 59% | 10% | 48% | 45% | 3% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #17 | +28.8% | -24.4% | +29.5% | +28.0% | -18.6% | -24.4% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
-| refined from Growth only (level+durability) #19 | +28.6% | -24.4% | +29.4% | +27.8% | -17.9% | -24.4% | 60% | 10% | 52% | 44% | 0% | 0% | 3% | 0% |
-| refined from Growth only (level+durability) #20 | +28.6% | -25.3% | +29.2% | +28.1% | -18.7% | -25.3% | 60% | 9% | 49% | 39% | 0% | 4% | 8% | 0% |
-| refined from Growth only (level+durability) #12 | +28.2% | -24.5% | +29.9% | +26.6% | -16.5% | -24.5% | 59% | 10% | 45% | 45% | 3% | 1% | 6% | 0% |
-| Growth only (level+durability) | +28.1% | -24.4% | +29.3% | +27.0% | -17.6% | -24.4% | 59% | 10% | 50% | 50% | 0% | 0% | 0% | 0% |
-| refined from random 294 #3 | +27.9% | -22.7% | +30.0% | +25.8% | -16.6% | -22.7% | 59% | 10% | 35% | 47% | 6% | 0% | 5% | 6% |
+| refined from Growth only (level+durability) #13 | +30.0% | -24.7% | +31.1% | +28.9% | -19.4% | -24.7% | 59% | 10% | 50% | 50% | 0% | 0% | 0% | 0% |
+| refined from Growth only (level+durability) #28 | +29.8% | -24.9% | +31.3% | +28.4% | -19.2% | -24.9% | 59% | 10% | 50% | 46% | 0% | 0% | 4% | 0% |
+| Growth only (level+durability) | +29.7% | -24.7% | +30.8% | +28.7% | -19.4% | -24.7% | 59% | 10% | 50% | 50% | 0% | 0% | 0% | 0% |
+| refined from Growth only (level+durability) #18 | +29.6% | -24.7% | +30.9% | +28.4% | -19.2% | -24.7% | 59% | 10% | 48% | 50% | 0% | 1% | 1% | 0% |
+| refined from Growth only (level+durability) #10 | +29.6% | -24.3% | +30.8% | +28.4% | -19.2% | -24.3% | 59% | 10% | 53% | 43% | 1% | 0% | 3% | 0% |
+| refined from Growth only (level+durability) #3 | +29.4% | -24.3% | +30.9% | +27.9% | -19.2% | -24.3% | 59% | 10% | 52% | 45% | 1% | 0% | 2% | 0% |
+| refined from Growth only (level+durability) #4 | +29.1% | -24.8% | +31.3% | +27.0% | -19.2% | -24.8% | 59% | 10% | 47% | 45% | 0% | 0% | 7% | 0% |
+| refined from Growth only (level+durability) #29 | +29.0% | -25.6% | +30.7% | +27.3% | -19.2% | -25.6% | 59% | 10% | 47% | 45% | 1% | 1% | 6% | 0% |
 
 **Structured vectors and the proposed candidates, all four structures** (CAGR / max DD):
 
-| name | weights | Monthly | Monthly + TCB | Event-driven | Event-driven + TCB | Meets cap (ev + TCB) | Win rate (ev) | Trades (ev) |
+| name | weights | Monthly | Monthly + regime | Event-driven | Event-driven + regime | Meets cap (ev + regime) | Win rate (ev + regime) | Trades (ev) |
 |---|---|---|---|---|---|---|---:|---:|
-| Growth only (level+durability) | 50/50/0/0/0/0 | +34.3% / -28.1% | +29.4% / -28.1% | +32.7% / -24.4% | +28.1% / -24.4% | yes | 53% | 437 |
-| Growth + earnings quality | 33/33/0/0/33/0 | +29.1% / -49.5% | +25.1% / -49.5% | +30.2% / -27.8% | +26.0% / -27.8% | yes | 50% | 471 |
-| Proposed 30/30/10/0/20/10 | 30/30/10/0/20/10 | +32.2% / -34.8% | +28.1% / -34.8% | +29.1% / -24.8% | +25.4% / -24.8% | yes | 51% | 461 |
-| Only growth_durability | 0/100/0/0/0/0 | +29.9% / -24.4% | +25.6% / -24.4% | +28.6% / -22.9% | +24.5% / -22.9% | yes | 51% | 439 |
-| Durability-heavy 20/40/10/0/20/10 | 20/40/10/0/20/10 | +29.0% / -34.0% | +24.9% / -34.0% | +28.0% / -24.9% | +24.4% / -24.9% | yes | 51% | 460 |
-| Only growth_level | 100/0/0/0/0/0 | +31.8% / -31.7% | +26.3% / -31.7% | +27.0% / -39.6% | +22.1% / -39.6% | no | 54% | 424 |
-| Only earnings_quality | 0/0/0/0/100/0 | +24.0% / -30.2% | +22.2% / -30.2% | +22.9% / -27.6% | +20.4% / -27.6% | yes | 52% | 482 |
-| Current without earnings quality | 29/21/21/14/0/14 | +23.5% / -30.3% | +21.6% / -30.3% | +22.9% / -30.3% | +20.2% / -30.3% | no | 49% | 446 |
-| Current (20/15/15/10/15/10) | 24/18/18/12/18/12 | +24.8% / -27.4% | +21.4% / -27.4% | +22.9% / -24.1% | +19.6% / -24.1% | yes | 50% | 471 |
-| Only balance_sheet | 0/0/0/0/0/100 | +19.8% / -22.5% | +19.8% / -25.2% | +19.8% / -20.8% | +19.5% / -20.1% | yes | 54% | 428 |
-| Equal weights | 17/17/17/17/17/17 | +21.2% / -24.1% | +20.1% / -24.1% | +22.1% / -22.2% | +19.4% / -22.2% | yes | 50% | 465 |
-| Proposed, ROIC kept 30/25/10/5/20/10 | 30/25/10/5/20/10 | +24.6% / -37.5% | +20.7% / -37.5% | +22.4% / -27.7% | +19.3% / -27.7% | yes | 49% | 470 |
-| Current, quality doubled | 17/12/25/17/12/17 | +22.4% / -24.8% | +21.4% / -24.8% | +21.0% / -21.5% | +18.8% / -21.5% | yes | 49% | 467 |
-| Current, growth doubled | 33/25/12/8/12/8 | +24.7% / -36.9% | +20.8% / -36.9% | +21.2% / -31.9% | +18.1% / -31.9% | no | 48% | 450 |
-| Proposed-lite 25/25/15/5/20/10 | 25/25/15/5/20/10 | +22.9% / -32.1% | +19.1% / -32.1% | +21.2% / -31.5% | +17.7% / -31.5% | no | 48% | 460 |
-| Quality only (profit+ROIC+balance) | 0/0/33/33/0/33 | +16.8% / -22.5% | +15.7% / -22.5% | +17.1% / -25.6% | +16.6% / -25.6% | yes | 51% | 406 |
-| Only returns_on_capital | 0/0/0/100/0/0 | +19.3% / -24.5% | +19.0% / -17.5% | +15.8% / -24.5% | +16.0% / -22.6% | yes | 53% | 386 |
-| Only profitability | 0/0/100/0/0/0 | +19.1% / -24.0% | +16.9% / -24.0% | +16.8% / -33.7% | +14.7% / -33.7% | no | 49% | 452 |
+| Growth only (level+durability) | 50/50/0/0/0/0 | +34.3% / -28.1% | +31.6% / -31.2% | +32.7% / -24.4% | +29.7% / -24.7% | yes | 51% | 437 |
+| Growth + earnings quality | 33/33/0/0/33/0 | +29.1% / -49.5% | +29.2% / -32.1% | +30.2% / -27.8% | +27.0% / -31.6% | no | 49% | 471 |
+| Only growth_level | 100/0/0/0/0/0 | +31.8% / -31.7% | +31.2% / -34.4% | +27.0% / -39.6% | +27.0% / -29.3% | yes | 52% | 424 |
+| Only growth_durability | 0/100/0/0/0/0 | +29.9% / -24.4% | +26.1% / -28.1% | +28.6% / -22.9% | +26.4% / -22.7% | yes | 50% | 439 |
+| Proposed 30/30/10/0/20/10 | 30/30/10/0/20/10 | +32.2% / -34.8% | +29.1% / -28.5% | +29.1% / -24.8% | +25.8% / -26.7% | yes | 49% | 461 |
+| Durability-heavy 20/40/10/0/20/10 | 20/40/10/0/20/10 | +29.0% / -34.0% | +26.2% / -28.7% | +28.0% / -24.9% | +24.7% / -27.6% | yes | 49% | 460 |
+| Current without earnings quality | 29/21/21/14/0/14 | +23.5% / -30.3% | +22.2% / -26.5% | +22.9% / -30.3% | +22.3% / -21.2% | yes | 48% | 446 |
+| Current (20/15/15/10/15/10) | 24/18/18/12/18/12 | +24.8% / -27.4% | +23.8% / -26.3% | +22.9% / -24.1% | +21.4% / -24.1% | yes | 48% | 471 |
+| Only earnings_quality | 0/0/0/0/100/0 | +24.0% / -30.2% | +22.0% / -28.5% | +22.9% / -27.6% | +21.0% / -28.7% | yes | 51% | 482 |
+| Current, growth doubled | 33/25/12/8/12/8 | +24.7% / -36.9% | +24.3% / -27.8% | +21.2% / -31.9% | +20.7% / -26.0% | yes | 46% | 450 |
+| Equal weights | 17/17/17/17/17/17 | +21.2% / -24.1% | +19.6% / -23.9% | +22.1% / -22.2% | +20.6% / -24.2% | yes | 49% | 465 |
+| Proposed-lite 25/25/15/5/20/10 | 25/25/15/5/20/10 | +22.9% / -32.1% | +22.0% / -29.9% | +21.2% / -31.5% | +20.5% / -27.6% | yes | 47% | 460 |
+| Proposed, ROIC kept 30/25/10/5/20/10 | 30/25/10/5/20/10 | +24.6% / -37.5% | +23.2% / -29.9% | +22.4% / -27.7% | +20.5% / -26.5% | yes | 48% | 470 |
+| Current, quality doubled | 17/12/25/17/12/17 | +22.4% / -24.8% | +20.3% / -26.7% | +21.0% / -21.5% | +19.3% / -24.5% | yes | 49% | 467 |
+| Only balance_sheet | 0/0/0/0/0/100 | +19.8% / -22.5% | +18.4% / -23.0% | +19.8% / -20.8% | +18.4% / -21.7% | yes | 53% | 428 |
+| Only profitability | 0/0/100/0/0/0 | +19.1% / -24.0% | +17.5% / -19.1% | +16.8% / -33.7% | +17.5% / -19.8% | yes | 49% | 452 |
+| Quality only (profit+ROIC+balance) | 0/0/33/33/0/33 | +16.8% / -22.5% | +15.4% / -20.7% | +17.1% / -25.6% | +16.9% / -20.7% | yes | 50% | 406 |
+| Only returns_on_capital | 0/0/0/100/0/0 | +19.3% / -24.5% | +17.5% / -29.8% | +15.8% / -24.5% | +14.3% / -26.3% | yes | 52% | 386 |
 
-**Calendar years — recommended structure (event-driven + market TCB): winner vs current weights, and today's monthly rule, vs S&P:**
+**Calendar years — recommended structure (event-driven + NDX storm-warning regime): winner vs current weights, and today's monthly rule, vs S&P:**
 
-| Year | Winner (ev + TCB) | Current weights (ev + TCB) | Current weights, monthly, no switch | S&P 500 | Months |
+| Year | Winner (ev + regime) | Current weights (ev + regime) | Current weights, monthly, no regime | S&P 500 | Months |
 |---|---:|---:|---:|---:|---:|
-| 2012 | +10.5% | +8.8% | -2.0% | +13.4% | 12 |
-| 2013 | +54.9% | +50.0% | +54.5% | +29.6% | 12 |
-| 2014 | +29.4% | +24.2% | +28.6% | +11.4% | 12 |
-| 2015 | +14.8% | -2.0% | +4.0% | -0.7% | 12 |
-| 2016 | +2.6% | +3.3% | +4.8% | +9.5% | 12 |
-| 2017 | +58.2% | +50.4% | +50.3% | +19.4% | 12 |
-| 2018 | +33.7% | +14.8% | +12.1% | -6.2% | 12 |
-| 2019 | +37.1% | +19.5% | +41.2% | +28.9% | 12 |
-| 2020 | +43.7% | +19.4% | +54.6% | +16.3% | 12 |
-| 2021 | +21.9% | +35.4% | +35.5% | +26.9% | 12 |
-| 2022 | -0.7% | -19.1% | -23.2% | -19.4% | 12 |
-| 2023 | +67.3% | +39.4% | +39.7% | +24.2% | 12 |
-| 2024 | +43.7% | +38.1% | +45.5% | +23.3% | 12 |
-| 2025 | +16.1% | +16.0% | +36.3% | +16.4% | 12 |
-| 2026 | +44.6% | +18.1% | +23.6% | +5.6% | 12 |
+| 2012 | +9.5% | +8.8% | -2.0% | +13.4% | 12 |
+| 2013 | +56.4% | +50.0% | +54.5% | +29.6% | 12 |
+| 2014 | +28.0% | +24.2% | +28.6% | +11.4% | 12 |
+| 2015 | +15.1% | -2.0% | +4.0% | -0.7% | 12 |
+| 2016 | +3.3% | +3.3% | +4.8% | +9.5% | 12 |
+| 2017 | +61.5% | +50.4% | +50.3% | +19.4% | 12 |
+| 2018 | +25.4% | +5.9% | +12.1% | -6.2% | 12 |
+| 2019 | +58.2% | +36.9% | +41.2% | +28.9% | 12 |
+| 2020 | +90.7% | +51.8% | +54.6% | +16.3% | 12 |
+| 2021 | +27.0% | +35.4% | +35.5% | +26.9% | 12 |
+| 2022 | -17.6% | -14.3% | -23.2% | -19.4% | 12 |
+| 2023 | +37.1% | +28.1% | +39.7% | +24.2% | 12 |
+| 2024 | +46.9% | +38.1% | +45.5% | +23.3% | 12 |
+| 2025 | +25.0% | +17.4% | +36.3% | +16.4% | 12 |
+| 2026 | +21.6% | +11.5% | +23.6% | +5.6% | 12 |
 
-Years ahead of the S&P (full years): Winner (ev + TCB) 11 of 15, Current weights (ev + TCB) 10 of 15, Current weights, monthly, no switch 12 of 15.
+Years ahead of the S&P (full years): Winner (ev + regime) 13 of 15, Current weights (ev + regime) 12 of 15, Current weights, monthly, no regime 12 of 15.
 
 
 **Which sub-scores move the outcome** (Spearman correlation of a sub-score's weight with the outcome across the random vectors, monthly structure; positive = more weight helps):
@@ -295,7 +320,7 @@ TCB-lite per stock: shock (≤ −8% / −3σ day in 15 sessions), drawdown ≤ 
 (The position-level comparison — exit on Caution/Exit vs TCB L2 vs TCB L3 vs both — is in table A2 above.)
 
 
-**Market-level breaker (whole portfolio to cash while the index breaker is on):**
+**Market-level breaker (whole portfolio to cash while the index breaker is on; the NDX storm-warning rows apply Raul's strategy exposure day by day):**
 
 | Portfolio | Regime rule | CAGR | MaxDD | Sharpe | Hit months | Months in cash |
 |---|---|---:|---:|---:|---:|---:|
@@ -311,6 +336,10 @@ TCB-lite per stock: shock (≤ −8% / −3σ day in 15 sessions), drawdown ≤ 
 | Event-driven: new buy state → Caution/Exit | S&P TCB ≥ L2 → cash | +19.3% | -23.8% | 1.06 | 62% | 6 |
 | Event-driven: new buy state → Caution/Exit | S&P TCB ≥ L3 → cash | +19.3% | -23.8% | 1.06 | 62% | 6 |
 | Event-driven: new buy state → Caution/Exit | S&P below 200-DMA → cash | +15.1% | -26.4% | 0.96 | 54% | 28 |
+| Top decile ∩ buy state | NDX storm-warning strategy exposure, applied daily | +23.9% | -24.8% | 1.16 | 62% | 14 |
+| S&P 500 | NDX storm-warning strategy exposure, applied daily | +12.3% | -19.1% | 0.99 | 63% | 14 |
+| Event-driven: new buy state → Caution/Exit | NDX storm-warning strategy exposure, applied daily | +21.4% | -23.7% | 1.11 | 62% | 14 |
+| Top decile ∩ buy state | NDX storm-warning, all-or-nothing, applied daily | +24.4% | -23.3% | 1.18 | 62% | 14 |
 
 **Where the two systems agree** (share of month-rows in each of our states by TCB level):
 
