@@ -341,7 +341,11 @@ def event_portfolios(p: pd.DataFrame, m: Mats) -> Tuple[List[str], pd.DataFrame,
 # ──────────────────────────────────────────────────────────────────────────────
 # B. weight sweep
 # ──────────────────────────────────────────────────────────────────────────────
-def weight_sweep(p: pd.DataFrame, n_random: int, seed: int, dd_cap: float = -0.30) -> Tuple[List[str], pd.DataFrame]:
+def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: float = -0.30) -> Tuple[List[str], pd.DataFrame]:
+    """Weight search under Raul's rule: maximise CAGR subject to max drawdown no worse than dd_cap (overall and
+    in each half).  Four structures are scored for every vector: monthly re-selection (top decile ∩ buy state),
+    the same with the market-level TCB switch (S&P TCB ≥ L2 → cash), and — for a shortlist — the event-driven
+    email rule (enter on a new buy state, hold, exit on Caution/Exit) with and without the market switch."""
     sc = p[p["scored"]].copy()
     if sc.empty:
         return ["\n## B. Weights — no scored rows\n"], pd.DataFrame()
@@ -350,46 +354,68 @@ def weight_sweep(p: pd.DataFrame, n_random: int, seed: int, dd_cap: float = -0.3
     S0 = np.where(A, S, 0.0)
     date_codes, date_uniques = pd.factorize(sc["date"], sort=True)
     buy = sc["buy"].values
-    conf = (sc["state"] == "Confirmed trend").values
+    new_buy = (sc["buy"] & sc["prev_known"] & ~sc["prev_buy"]).values
     fwd1 = sc["fwd_1M"].values
     x12 = (sc["fwd_12M"] - sc["spx_12M"]).values
     r12 = sc["fwd_12M"].values
     spx = p.groupby("date")["spx_1M"].first().sort_index()
     all_dates = spx.index
     split = all_dates[len(all_dates) // 2]
-
+    cash = (m.spx_tcb >= 2).reindex(spx.index).fillna(False).astype(bool)
+    sc_dt = sc[["date", "ticker"]].reset_index(drop=True)
     series_cache: Dict[str, pd.Series] = {}
 
-    def evaluate(w: np.ndarray, keep_series: Optional[str] = None) -> Dict[str, float]:
+    def halves(r: pd.Series, tag: str, out: Dict[str, float]) -> None:
+        a = monthly_stats(r[r.index < split], spx[spx.index < split])
+        b = monthly_stats(r[r.index >= split], spx[spx.index >= split])
+        out[f"CAGR_A{tag}"] = a.get("CAGR", np.nan)
+        out[f"MaxDD_A{tag}"] = a.get("MaxDD", np.nan)
+        out[f"CAGR_B{tag}"] = b.get("CAGR", np.nan)
+        out[f"MaxDD_B{tag}"] = b.get("MaxDD", np.nan)
+
+    def evaluate(w: np.ndarray, event: bool = False, keep: Optional[str] = None) -> Dict[str, float]:
         w = np.asarray(w, dtype=float)
         den = A @ w
         comp = np.where(den > 0, (S0 @ w) / np.where(den > 0, den, 1.0), np.nan)
         pct = pd.Series(comp).groupby(date_codes).rank(pct=True).values * 100.0
         top = pct >= 90
-        out = {}
-        for tag, mask in (("", top & buy), ("conf_", top & conf)):
-            sel = mask & np.isfinite(fwd1)
-            if not sel.any():
-                continue
+        out: Dict[str, float] = {}
+        sel = top & buy & np.isfinite(fwd1)
+        if sel.any():
             r = pd.Series(fwd1[sel]).groupby(date_codes[sel]).mean()
             r.index = date_uniques[r.index]
-            if tag == "" and keep_series:
-                series_cache[keep_series] = r.reindex(spx.index).fillna(0.0)
+            r = r.reindex(spx.index).fillna(0.0)
             st = monthly_stats(r, spx)
-            out.update({tag + k: v for k, v in st.items() if k in ("CAGR", "MaxDD", "Sharpe", "Calmar", "Hit months", "Beat S&P months")})
-            if tag == "":
-                a = monthly_stats(r[r.index < split], spx[spx.index < split])
-                b = monthly_stats(r[r.index >= split], spx[spx.index >= split])
-                out.update({"CAGR_A": a.get("CAGR"), "MaxDD_A": a.get("MaxDD"), "CAGR_B": b.get("CAGR"), "MaxDD_B": b.get("MaxDD")})
-                sa = spx[spx.index < split]
-                sb = spx[spx.index >= split]
-                out["xCAGR_A"] = (a.get("CAGR") or np.nan) - monthly_stats(sa, sa).get("CAGR", np.nan)
-                out["xCAGR_B"] = (b.get("CAGR") or np.nan) - monthly_stats(sb, sb).get("CAGR", np.nan)
+            out.update({k: v for k, v in st.items() if k in ("CAGR", "MaxDD", "Sharpe", "Hit months")})
+            halves(r, "", out)
+            rb = r.where(~cash, 0.0)
+            stb = monthly_stats(rb, spx)
+            out.update({"CAGR_brk": stb.get("CAGR"), "MaxDD_brk": stb.get("MaxDD"), "Sharpe_brk": stb.get("Sharpe")})
+            halves(rb, "_brk", out)
+            if keep:
+                series_cache[keep] = r
+                series_cache[keep + "_brk"] = rb
         selp = top & np.isfinite(x12)
         out["12M beat S&P"] = (x12[selp] > 0).mean() if selp.any() else np.nan
         out["P(+50%)"] = (r12[selp] >= 0.5).mean() if selp.any() else np.nan
         out["P(-30%)"] = (r12[selp] <= -0.3).mean() if selp.any() else np.nan
-        out["12M excess mean"] = x12[selp].mean() if selp.any() else np.nan
+        if event:
+            ev = sc_dt.assign(_f=(top & new_buy).astype(float))
+            flag = ev.pivot_table(index="date", columns="ticker", values="_f", aggfunc="max").reindex(index=m.dates, columns=m.tickers).fillna(0).astype(bool)
+            re_, tr = event_sim(m, flag, EXIT_RULES["Caution or Exit (current)"])
+            re_ = re_.reindex(spx.index).fillna(0.0)
+            ste = monthly_stats(re_, spx)
+            out.update({"CAGR_ev": ste.get("CAGR"), "MaxDD_ev": ste.get("MaxDD"), "Sharpe_ev": ste.get("Sharpe"), "Avg names_ev": re_.attrs.get("avg_names", np.nan)})
+            halves(re_, "_ev", out)
+            ts = trade_stats(tr)
+            out.update({"Trades_ev": ts.get("Trades"), "Win rate_ev": ts.get("Win rate"), "Avg trade_ev": ts.get("Avg trade")})
+            reb = re_.where(~cash, 0.0)
+            steb = monthly_stats(reb, spx)
+            out.update({"CAGR_evb": steb.get("CAGR"), "MaxDD_evb": steb.get("MaxDD"), "Sharpe_evb": steb.get("Sharpe")})
+            halves(reb, "_evb", out)
+            if keep:
+                series_cache[keep + "_ev"] = re_
+                series_cache[keep + "_evb"] = reb
         return out
 
     vectors: Dict[str, np.ndarray] = {"Current (20/15/15/10/15/10)": CURRENT_W, "Equal weights": np.ones(6)}
@@ -413,7 +439,7 @@ def weight_sweep(p: pd.DataFrame, n_random: int, seed: int, dd_cap: float = -0.3
     rows = []
     t0 = time.time()
     for name, w in vectors.items():
-        st = evaluate(w)
+        st = evaluate(w, event=True)
         st.update({"name": name, "kind": "structured"})
         st.update({f"w_{k}": float(w[i] / w.sum()) for i, k in enumerate(SUBS)})
         rows.append(st)
@@ -423,22 +449,19 @@ def weight_sweep(p: pd.DataFrame, n_random: int, seed: int, dd_cap: float = -0.3
         st.update({f"w_{k}": float(w[j]) for j, k in enumerate(SUBS)})
         rows.append(st)
     df = pd.DataFrame(rows)
-    print(f"[sweep] {len(df)} vectors in {time.time() - t0:.0f}s")
+    print(f"[sweep] stage 1: {len(df)} vectors in {time.time() - t0:.0f}s")
 
-    def _feas(d: pd.DataFrame) -> Tuple[pd.Series, pd.Series]:
-        f = d["MaxDD"] >= dd_cap
-        fb = f & (d["MaxDD_A"].fillna(-1) >= dd_cap) & (d["MaxDD_B"].fillna(-1) >= dd_cap)
-        return f, fb
+    def feas(d: pd.DataFrame, tag: str) -> pd.Series:
+        return (d[f"MaxDD{tag}"].fillna(-1) >= dd_cap) & (d[f"MaxDD_A{tag}"].fillna(-1) >= dd_cap) & (d[f"MaxDD_B{tag}"].fillna(-1) >= dd_cap)
 
-    # refinement: perturb the five best feasible vectors (Raul's rule: max CAGR with drawdown no worse than the cap,
-    # overall and in each half) and keep searching around them
-    f, fb = _feas(df)
-    seeds = df[fb].sort_values("CAGR", ascending=False).head(5)
+    # refinement around the best feasible vectors of the monthly+breaker structure (and the raw one)
+    seeds = pd.concat([df[feas(df, "_brk")].sort_values("CAGR_brk", ascending=False).head(4),
+                       df[feas(df, "")].sort_values("CAGR", ascending=False).head(2)]).drop_duplicates("name")
     rng2 = np.random.default_rng(seed + 1)
     ref_rows = []
     for _, srow in seeds.iterrows():
         w0 = np.array([srow[f"w_{k}"] for k in SUBS], dtype=float)
-        for j in range(40):
+        for j in range(30):
             w = np.clip(w0 + rng2.normal(0, 0.05, 6), 0, None)
             if w.sum() <= 0:
                 continue
@@ -449,70 +472,98 @@ def weight_sweep(p: pd.DataFrame, n_random: int, seed: int, dd_cap: float = -0.3
             ref_rows.append(st)
     if ref_rows:
         df = pd.concat([df, pd.DataFrame(ref_rows)], ignore_index=True)
-    f, fb = _feas(df)
-    df["Feasible"] = np.where(fb, "yes", np.where(f, "overall only", "no"))
-    df = df.sort_values("CAGR", ascending=False).reset_index(drop=True)
-    print(f"[sweep] {len(df)} vectors incl. refinement; feasible under cap {dd_cap:.0%}: {int(f.sum())} overall, {int(fb.sum())} in both halves")
-    Wm = df[[f"w_{k}" for k in SUBS]].values
-    winner = df[df["Feasible"] == "yes"].iloc[0] if (df["Feasible"] == "yes").any() else df.iloc[0]
-    wv_ = np.array([winner[f"w_{k}"] for k in SUBS], dtype=float)
-    dist = np.abs(Wm - wv_).sum(axis=1)
-    neigh = df[(dist < 0.20) & (dist > 0)]
-    # calendar-year series for winner vs current
-    evaluate(wv_, keep_series="winner")
-    evaluate(CURRENT_W, keep_series="current")
+    # stage 2: event-driven structure for a shortlist (structured already done)
+    short = pd.concat([df[(df["kind"] != "structured") & feas(df, "_brk")].sort_values("CAGR_brk", ascending=False).head(40),
+                       df[(df["kind"] != "structured")].sort_values("CAGR", ascending=False).head(20),
+                       df[(df["kind"] != "structured") & feas(df, "")].sort_values("CAGR", ascending=False).head(20)]).drop_duplicates("name")
+    t1 = time.time()
+    for idx, srow in short.iterrows():
+        w = np.array([srow[f"w_{k}"] for k in SUBS], dtype=float)
+        st = evaluate(w, event=True)
+        for k, v in st.items():
+            if k.endswith("_ev") or k.endswith("_evb"):
+                df.loc[idx, k] = v
+    print(f"[sweep] stage 2: event-driven for {len(short)} shortlisted vectors in {time.time() - t1:.0f}s")
+    for tag in ("", "_brk", "_ev", "_evb"):
+        df[f"feasible{tag}"] = feas(df, tag)
 
-    md = ["\n## B. Weights — is 20/15/15/10/15/10 the right vector?\n",
-          f"Portfolio evaluated: score top decile ∩ buy state (the email rule), monthly, equal weight, {len(spx)} months. "
-          f"{n_random} random Dirichlet weight vectors, {len(vectors)} structured ones and up to 200 refinements around the best feasible ones; "
-          "estimate revisions are not in the backtest, so the six available sub-scores are re-normalised. "
-          f"**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than {dd_cap:.0%}, overall and in each half; lower drawdown preferred.** "
-          f"Half A = before {pd.Timestamp(split).date()}, half B = after.\n"]
+    def winner(tag: str) -> Optional[pd.Series]:
+        d = df[df[f"feasible{tag}"] & df[f"CAGR{tag}"].notna()]
+        if d.empty:
+            return None
+        return d.sort_values([f"CAGR{tag}", f"MaxDD{tag}"], ascending=[False, False]).iloc[0]
+
     cur = df[df["name"].str.startswith("Current (")].iloc[0]
     rnd_df = df[df["kind"] == "random"]
-    md.append(f"**Current weights:** CAGR {_pct(cur['CAGR'])}, max DD {_pct(cur['MaxDD'])} (halves {_pct(cur['MaxDD_A'])} / {_pct(cur['MaxDD_B'])}), Sharpe {_num(cur['Sharpe'])}, "
-              f"per-pick beat {_pct0(cur['12M beat S&P'])}, P(+50%) {_pct0(cur['P(+50%)'])}, P(−30%) {_pct0(cur['P(-30%)'])}; feasible under the cap: {cur['Feasible']}. "
-              f"Among the random vectors it sits at the {(rnd_df['CAGR'] < cur['CAGR']).mean() * 100:.0f}th percentile on CAGR and the "
-              f"{(rnd_df['MaxDD'] < cur['MaxDD']).mean() * 100:.0f}th on drawdown (higher = shallower).\n")
-    md.append(f"**Winner under the rule:** {winner['name']} — weights " + " / ".join(f"{k.replace('_', ' ')} {winner[f'w_{k}'] * 100:.0f}" for k in SUBS) +
-              f" — CAGR {_pct(winner['CAGR'])}, max DD {_pct(winner['MaxDD'])} (halves {_pct(winner['MaxDD_A'])} / {_pct(winner['MaxDD_B'])}), "
-              f"CAGR by half {_pct(winner['CAGR_A'])} / {_pct(winner['CAGR_B'])}, per-pick beat {_pct0(winner['12M beat S&P'])}, P(−30%) {_pct0(winner['P(-30%)'])}. "
-              f"Flat-hill check: {len(neigh)} vectors within 20 points of it — {(neigh['Feasible'] == 'yes').mean() * 100 if len(neigh) else float('nan'):.0f}% feasible, "
-              f"CAGR mean {_pct(neigh['CAGR'].mean()) if len(neigh) else 'n/a'}, min {_pct(neigh['CAGR'].min()) if len(neigh) else 'n/a'}.\n")
-    md.append(f"Range across all vectors: CAGR {_pct(df['CAGR'].min())} … {_pct(df['CAGR'].max())}; max DD {_pct(df['MaxDD'].min())} … {_pct(df['MaxDD'].max())}; "
-              f"beat rate {_pct0(df['12M beat S&P'].min())} … {_pct0(df['12M beat S&P'].max())}.\n")
-    cols = ["name", "Feasible", "CAGR", "MaxDD", "Sharpe", "12M beat S&P", "P(+50%)", "P(-30%)", "CAGR_A", "CAGR_B", "MaxDD_A", "MaxDD_B"] + [f"w_{k}" for k in SUBS]
-    fmt = {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "12M beat S&P": "pct0", "P(+50%)": "pct0", "P(-30%)": "pct0", "CAGR_A": "pct", "CAGR_B": "pct",
-           "MaxDD_A": "pct", "MaxDD_B": "pct"}
-    fmt.update({f"w_{k}": "pct0" for k in SUBS})
-    md.append("\n**Top 10 by CAGR among the vectors that respect the cap in both halves:**\n")
-    md += md_table(df[df["Feasible"] == "yes"].head(10).to_dict("records"), cols, fmt)
-    md.append("\n**Structured vectors and the proposed candidates** (weights as shares of 100):\n")
-    md += md_table(df[df["kind"] == "structured"].to_dict("records"), cols, fmt)
-    # calendar years: winner vs current vs S&P
-    if "winner" in series_cache and "current" in series_cache:
+    Wm = df[[f"w_{k}" for k in SUBS]].values
+    structures = [("", "Monthly re-selection (weights only)"), ("_brk", "Monthly re-selection + market TCB switch"),
+                  ("_ev", "Event-driven email rule (new buy state → Caution/Exit)"), ("_evb", "Event-driven email rule + market TCB switch")]
+
+    def wstr(row: pd.Series) -> str:
+        return "/".join(f"{row[f'w_{k}'] * 100:.0f}" for k in SUBS)
+
+    md = ["\n## B. Weights — is 20/15/15/10/15/10 the right vector?\n",
+          f"**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than {dd_cap:.0%} — overall and in each half of the sample; lower drawdown preferred.** "
+          f"{n_random} random weight vectors, {len(vectors)} structured ones and {len(ref_rows)} refinements around the best feasible ones; the event-driven structure is "
+          f"scored for the structured vectors and a shortlist of {len(short)}. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, "
+          f"shares of 100. Estimate revisions are not in the backtest. Half A = before {pd.Timestamp(split).date()}, half B = after. {len(spx)} months.\n",
+          "\n**Winner under the rule, by structure:**\n"]
+    wrows = []
+    for tag, label in structures:
+        wrow = winner(tag)
+        n_feas = int(df[f"feasible{tag}"].sum())
+        n_eval = int(df[f"CAGR{tag}"].notna().sum())
+        if wrow is None:
+            wrows.append({"Structure": label, "Feasible vectors": f"0 of {n_eval}", "Winner": "none meets the cap", "Weights": "", "CAGR": np.nan, "MaxDD": np.nan,
+                          "CAGR A / B": "", "MaxDD A / B": "", "Current weights: CAGR": cur.get(f"CAGR{tag}"), "Current weights: MaxDD": cur.get(f"MaxDD{tag}")})
+            continue
+        wv_ = np.array([wrow[f"w_{k}"] for k in SUBS], dtype=float)
+        dist = np.abs(Wm - wv_).sum(axis=1)
+        neigh = df[(dist < 0.20) & (dist > 0) & df[f"CAGR{tag}"].notna()]
+        wrows.append({"Structure": label, "Feasible vectors": f"{n_feas} of {n_eval}", "Winner": wrow["name"], "Weights": wstr(wrow),
+                      "CAGR": wrow[f"CAGR{tag}"], "MaxDD": wrow[f"MaxDD{tag}"],
+                      "CAGR A / B": f"{_pct(wrow[f'CAGR_A{tag}'])} / {_pct(wrow[f'CAGR_B{tag}'])}", "MaxDD A / B": f"{_pct(wrow[f'MaxDD_A{tag}'])} / {_pct(wrow[f'MaxDD_B{tag}'])}",
+                      "Neighbours feasible": (neigh[f"feasible{tag}"].mean() if len(neigh) else np.nan), "Neighbours CAGR mean": (neigh[f"CAGR{tag}"].mean() if len(neigh) else np.nan),
+                      "Current weights: CAGR": cur.get(f"CAGR{tag}"), "Current weights: MaxDD": cur.get(f"MaxDD{tag}")})
+    md += md_table(wrows, ["Structure", "Feasible vectors", "Winner", "Weights", "CAGR", "MaxDD", "CAGR A / B", "MaxDD A / B", "Neighbours feasible", "Neighbours CAGR mean", "Current weights: CAGR", "Current weights: MaxDD"],
+                   {"CAGR": "pct", "MaxDD": "pct", "Neighbours feasible": "pct0", "Neighbours CAGR mean": "pct", "Current weights: CAGR": "pct", "Current weights: MaxDD": "pct"})
+    md.append("\n_Neighbours = vectors within 20 points of the winner (flat-hill check: a robust optimum has feasible neighbours with similar CAGR)._\n")
+    md.append(f"\nRange across all vectors (monthly, weights only): CAGR {_pct(df['CAGR'].min())} … {_pct(df['CAGR'].max())}; max DD {_pct(df['MaxDD'].min())} … {_pct(df['MaxDD'].max())}. "
+              f"Current weights sit at the {(rnd_df['CAGR'] < cur['CAGR']).mean() * 100:.0f}th percentile on CAGR and the {(rnd_df['MaxDD'] < cur['MaxDD']).mean() * 100:.0f}th on drawdown among the random vectors.\n")
+    wcols = [f"w_{k}" for k in SUBS]
+    fmt_w = {k: "pct0" for k in wcols}
+    for tag, label in structures:
+        d = df[df[f"feasible{tag}"] & df[f"CAGR{tag}"].notna()].sort_values(f"CAGR{tag}", ascending=False).head(8)
+        if d.empty:
+            continue
+        md.append(f"\n**{label} — top 8 by CAGR among vectors that respect the cap:**\n")
+        cols = ["name", f"CAGR{tag}", f"MaxDD{tag}", f"CAGR_A{tag}", f"CAGR_B{tag}", f"MaxDD_A{tag}", f"MaxDD_B{tag}", "12M beat S&P", "P(-30%)"] + wcols
+        fmt = {f"CAGR{tag}": "pct", f"MaxDD{tag}": "pct", f"CAGR_A{tag}": "pct", f"CAGR_B{tag}": "pct", f"MaxDD_A{tag}": "pct", f"MaxDD_B{tag}": "pct", "12M beat S&P": "pct0", "P(-30%)": "pct0", **fmt_w}
+        md += md_table(d.to_dict("records"), cols, fmt)
+    md.append("\n**Structured vectors and the proposed candidates, all four structures** (CAGR / max DD):\n")
+    srows = []
+    for _, r in df[df["kind"] == "structured"].sort_values("CAGR_evb", ascending=False).iterrows():
+        srows.append({"name": r["name"], "weights": wstr(r), "Monthly": f"{_pct(r['CAGR'])} / {_pct(r['MaxDD'])}", "Monthly + TCB": f"{_pct(r['CAGR_brk'])} / {_pct(r['MaxDD_brk'])}",
+                      "Event-driven": f"{_pct(r.get('CAGR_ev'))} / {_pct(r.get('MaxDD_ev'))}", "Event-driven + TCB": f"{_pct(r.get('CAGR_evb'))} / {_pct(r.get('MaxDD_evb'))}",
+                      "Meets cap (ev + TCB)": "yes" if r.get("feasible_evb") else "no", "Win rate (ev)": r.get("Win rate_ev"), "Trades (ev)": r.get("Trades_ev")})
+    md += md_table(srows, ["name", "weights", "Monthly", "Monthly + TCB", "Event-driven", "Event-driven + TCB", "Meets cap (ev + TCB)", "Win rate (ev)", "Trades (ev)"],
+                   {"Win rate (ev)": "pct0", "Trades (ev)": "int"})
+    # calendar years for the recommended structure: winner vs current vs S&P
+    wrow = winner("_evb")
+    if wrow is not None:
+        evaluate(np.array([wrow[f"w_{k}"] for k in SUBS], dtype=float), event=True, keep="winner")
+        evaluate(CURRENT_W, event=True, keep="current")
         lab = (spx.index.to_period("M") + 1).year
-        yr = pd.DataFrame({"Winner": series_cache["winner"], "Current": series_cache["current"], "S&P 500": spx}).groupby(lab).apply(lambda d: (1 + d).prod() - 1)
+        yr = pd.DataFrame({"Winner (ev + TCB)": series_cache["winner_evb"], "Current weights (ev + TCB)": series_cache["current_evb"],
+                           "Current weights, monthly, no switch": series_cache["current"], "S&P 500": spx}).groupby(lab).apply(lambda d: (1 + d).prod() - 1)
         nmon = spx.groupby(lab).size()
-        md.append("\n**Calendar years — winner vs current weights vs S&P:**\n")
-        md += md_table([{"Year": int(y), "Winner": r["Winner"], "Current": r["Current"], "S&P 500": r["S&P 500"], "Months": int(nmon.loc[y])} for y, r in yr.iterrows()],
-                       ["Year", "Winner", "Current", "S&P 500", "Months"], {"Winner": "pct", "Current": "pct", "S&P 500": "pct", "Months": "int"})
+        md.append("\n**Calendar years — recommended structure (event-driven + market TCB): winner vs current weights, and today's monthly rule, vs S&P:**\n")
+        md += md_table([{"Year": int(y), **{c: r[c] for c in yr.columns}, "Months": int(nmon.loc[y])} for y, r in yr.iterrows()],
+                       ["Year"] + list(yr.columns) + ["Months"], {**{c: "pct" for c in yr.columns}, "Months": "int"})
         full = nmon[nmon == 12].index
-        md.append(f"\nYears ahead of the S&P (full years): winner {int((yr.loc[full, 'Winner'] > yr.loc[full, 'S&P 500']).sum())} of {len(full)}, "
-                  f"current {int((yr.loc[full, 'Current'] > yr.loc[full, 'S&P 500']).sum())} of {len(full)}.\n")
-    # walk-forward
-    bestA = df.loc[df["CAGR_A"].idxmax()]
-    bestB = df.loc[df["CAGR_B"].idxmax()]
-    md.append("\n**Walk-forward check** (optimise on one half, read the other):\n")
-    md += md_table([
-        {"Vector": f"Best CAGR on half A: {bestA['name']}", "CAGR half A": bestA["CAGR_A"], "CAGR half B": bestA["CAGR_B"], "MaxDD half A": bestA["MaxDD_A"], "MaxDD half B": bestA["MaxDD_B"]},
-        {"Vector": f"Best CAGR on half B: {bestB['name']}", "CAGR half A": bestB["CAGR_A"], "CAGR half B": bestB["CAGR_B"], "MaxDD half A": bestB["MaxDD_A"], "MaxDD half B": bestB["MaxDD_B"]},
-        {"Vector": f"Winner under the rule: {winner['name']}", "CAGR half A": winner["CAGR_A"], "CAGR half B": winner["CAGR_B"], "MaxDD half A": winner["MaxDD_A"], "MaxDD half B": winner["MaxDD_B"]},
-        {"Vector": "Current weights", "CAGR half A": cur["CAGR_A"], "CAGR half B": cur["CAGR_B"], "MaxDD half A": cur["MaxDD_A"], "MaxDD half B": cur["MaxDD_B"]},
-    ], ["Vector", "CAGR half A", "CAGR half B", "MaxDD half A", "MaxDD half B"], {"CAGR half A": "pct", "CAGR half B": "pct", "MaxDD half A": "pct", "MaxDD half B": "pct"})
-    # which weights matter: rank correlation of each weight with the outcomes across random vectors
-    md.append("\n**Which sub-scores move the outcome** (Spearman correlation of a sub-score's weight with the outcome, across the random vectors; "
-              "positive = more weight helps):\n")
+        md.append("\nYears ahead of the S&P (full years): " + ", ".join(f"{c} {int((yr.loc[full, c] > yr.loc[full, 'S&P 500']).sum())} of {len(full)}" for c in yr.columns if c != "S&P 500") + ".\n")
+    # which weights matter (monthly, weights only)
+    md.append("\n**Which sub-scores move the outcome** (Spearman correlation of a sub-score's weight with the outcome across the random vectors, monthly structure; positive = more weight helps):\n")
     imp = []
     for k in SUBS:
         imp.append({"Sub-score": k, "vs CAGR": rnd_df[f"w_{k}"].corr(rnd_df["CAGR"], method="spearman"),
@@ -749,7 +800,7 @@ def main() -> None:
     md += a2_md
     a2_df.to_csv(out / "actions_portfolios.csv", index=False)
     print(f"[actions] done {time.time() - t0:.0f}s")
-    b_md, b_df = weight_sweep(p, args.n_sweep, args.seed, args.dd_cap)
+    b_md, b_df = weight_sweep(p, m, args.n_sweep, args.seed, args.dd_cap)
     md += b_md
     if len(b_df):
         b_df.to_csv(out / "weight_sweep.csv", index=False)
