@@ -614,8 +614,9 @@ def inflection_mask(df: pd.DataFrame) -> pd.Series:
     accel = pd.to_numeric(d.get("accel"), errors="coerce")
     sur = pd.to_numeric(d.get("latest_surprise"), errors="coerce")
     nq = pd.to_numeric(d.get("n_rev_quarters"), errors="coerce").fillna(0)
-    growth_turn = (g_q >= INFLECTION_MIN_GQ) | ((accel >= INFLECTION_MIN_ACCEL) & (g_q >= 0.15)) | \
-                  ((sur >= INFLECTION_MIN_SURPRISE) & (sur < 0.499) & (g_q >= 0.10))
+    # growth must have turned positive: an acceleration from -30% to -10% is a rebound, not an inflection
+    growth_turn = (g_q >= INFLECTION_MIN_GQ) | ((accel >= INFLECTION_MIN_ACCEL) & (g_q >= 0.0)) | \
+                  ((sur >= INFLECTION_MIN_SURPRISE) & (sur < 0.499) & (g_q >= 0.0))
     return d["state"].isin(BUY_STATES) & (d["status"] != "excluded") & (nq >= 4) & growth_turn.fillna(False)
 
 
