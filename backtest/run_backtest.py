@@ -391,8 +391,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     t0 = time.time()
     md = ["\n## 7. Daily cadence — buy the day the confirmation prints (vs acting at month-ends)\n",
           "Membership = top decile of the Compounder Score at the last month-end (core lane); entries and exits are evaluated every "
-          "trading day on the daily state machine; equal weight across open positions; the NDX storm-warning exposure known at the previous "
-          "close scales each day's return; no costs. 'Month-end cadence' uses the same engine but acts only on month-end days.\n"]
+          "trading day on the daily state machine; each new position takes an equal share of the book and then drifts (buy and hold, no "
+          "rebalancing); the NDX storm-warning exposure known at the previous close scales each day's return; no costs. Cadences: act the day the "
+          "state flips; act once the buy state has held 3 or 5 days (exit once Caution/Exit has held as long); act only on fresh Breakout / "
+          "Pullback-buy / Ignition events (not the Confirmed-trend flip); or act only on month-end days, as the monthly backtest did.\n"]
     tickers = [t for t in closes_ff.columns if t in tech]
     cal = calendar
     # daily state code matrix
@@ -432,24 +434,43 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         pct = pd.Series(comp).groupby(dcodes).rank(pct=True).values * 100.0
         mem = core.assign(_m=(pct >= 90).astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
         mem = mem.reindex(index=cal, columns=tickers).ffill().fillna(0).astype(bool)      # membership from the month-end onwards
-        for cadence in ("daily", "month-end"):
+        # confirmation filters for the daily cadence
+        def _runlen(B: pd.DataFrame) -> pd.DataFrame:
+            """Consecutive-True run length per column (0 where False)."""
+            cs = B.astype(np.int32).cumsum()
+            reset = cs.where(~B).ffill().fillna(0)
+            return (cs - reset).where(B, 0).astype(np.int32)
+        buy_run = _runlen(buy)                                          # consecutive days in a buy state
+        ex_run = _runlen(exitm)                                         # consecutive days in Caution/Exit
+        event_only = code.isin([2, 3, 4]) & ~code.shift(1).isin([2, 3, 4]).fillna(False)   # a fresh Breakout / Pullback-buy / Ignition
+        cadences = {
+            "daily": ((new_buy & mem).values, exitm.values),
+            "daily, 3-day confirmation": (((buy_run == 3) & mem).values, (ex_run >= 3).values),
+            "daily, 5-day confirmation": (((buy_run == 5) & mem).values, (ex_run >= 5).values),
+            "daily, Breakout/Pullback/Ignition events only": ((event_only & mem).values, (ex_run >= 3).values),
+            "month-end": ((buy & mem & is_me.values[:, None]).values, (exitm & is_me.values[:, None]).values),
+        }
+        for cadence, (ent, ex_base) in cadences.items():
             for exit_name in ("Caution/Exit", "Caution/Exit or TCB L3"):
                 n_d, n_t = rets.shape
                 R = rets.values
-                ent = (new_buy & mem).values if cadence == "daily" else (buy & mem & is_me.values[:, None]).values
-                ex = exitm.values if exit_name == "Caution/Exit" else (exitm.values | (tcb.values >= 3))
-                if cadence == "month-end":
-                    ex = ex & is_me.values[:, None]
-                pos = np.zeros(n_t, dtype=bool)
+                ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
+                wts = np.zeros(n_t)                       # weights of the invested book (sum 1 when any position); drift = buy and hold
                 entry_day = np.full(n_t, -1)
                 port = np.zeros(n_d)
                 npos = np.zeros(n_d)
                 trades = []
                 start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
                 for i in range(start_i, n_d):
+                    pos = wts > 0
                     if pos.any():
-                        port[i] = R[i, pos].mean() * expo_prev[i]
+                        r_day = R[i, pos]
+                        port[i] = float((wts[pos] * r_day).sum()) * expo_prev[i]
                         npos[i] = pos.sum()
+                        wts[pos] = wts[pos] * (1.0 + r_day)        # drift
+                        tot = wts.sum()
+                        if tot > 0:
+                            wts /= tot
                     # exits at today's close
                     xo = pos & ex[i]
                     if xo.any():
@@ -458,13 +479,20 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             seg = R[e + 1:i + 1, j]
                             trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": i - e,
                                            "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1)})
-                        pos &= ~xo
-                    # entries at today's close
-                    eo = ent[i] & ~pos & ~ex[i]
+                        wts[xo] = 0.0
+                        tot = wts.sum()
+                        if tot > 0:
+                            wts /= tot                             # proceeds re-spread over the remaining names
+                    # entries at today's close: each new name gets an equal share of the book, funded pro rata
+                    eo = ent[i] & (wts <= 0) & ~ex[i]
                     if eo.any():
-                        pos |= eo
+                        n_old = int((wts > 0).sum())
+                        n_new = int(eo.sum())
+                        if n_old > 0:
+                            wts[wts > 0] *= n_old / (n_old + n_new)
+                        wts[eo] = 1.0 / (n_old + n_new)
                         entry_day[eo] = i
-                for j in np.flatnonzero(pos):
+                for j in np.flatnonzero(wts > 0):
                     e = entry_day[j]
                     seg = R[e + 1:, j]
                     trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": n_d - 1 - e, "ret": float(np.prod(1 + seg) - 1),
