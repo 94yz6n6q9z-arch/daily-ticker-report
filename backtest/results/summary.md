@@ -1,6 +1,6 @@
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 22:58 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 23:04 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -177,162 +177,267 @@ Episodes found: **2511** across 1178 tickers (535 episodes in names with fundame
 
 Membership = top decile of the Compounder Score at the last month-end (core lane); entries and exits are evaluated every trading day on the daily state machine; each new position takes an equal share of the book; weights then either drift (buy and hold) or are reset to equal weight at every month-end (as the monthly backtest did); the NDX storm-warning exposure known at the previous close scales each day's return; no costs. Cadences: act the day the state flips; act once the buy state has held 3 or 5 days (exit once Caution/Exit has held as long); act only on fresh Breakout / Pullback-buy / Ignition events (not the Confirmed-trend flip); or act only on month-end days, as the monthly backtest did.
 
-| Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | Weights held | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Days held (median / mean, calendar) | Avg positions |
-|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 20/15/15/10/15/10 | daily | Caution/Exit | drift | +22.5% | -36.1% | 2026-11-20 | 1.06 | 1185 | 38% | +6.8% | -2.6% | 6% | 0% | 65 / 103 | 22.4 |
-| 20/15/15/10/15/10 | daily | Caution/Exit | monthly EW | +21.9% | -35.0% | 2026-11-20 | 1.06 | 1185 | 38% | +6.8% | -2.6% | 6% | 0% | 65 / 103 | 22.4 |
-| 20/15/15/10/15/10 | daily | Caution/Exit or TCB L3 | monthly EW | +21.4% | -35.5% | 2025-04-08 | 1.05 | 1083 | 40% | +7.2% | -2.2% | 6% | 0% | 75 / 109 | 21.7 |
-| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit | drift | +24.8% | -32.7% | 2025-04-21 | 1.16 | 715 | 44% | +10.5% | -2.4% | 9% | 0% | 102 / 151 | 19.7 |
-| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit | monthly EW | +24.1% | -30.8% | 2025-04-21 | 1.17 | 715 | 44% | +10.5% | -2.4% | 9% | 0% | 102 / 151 | 19.7 |
-| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.2% | -33.4% | 2025-04-21 | 1.11 | 661 | 44% | +9.4% | -2.7% | 8% | 0% | 104 / 150 | 18.3 |
-| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit | drift | +24.1% | -31.5% | 2025-04-08 | 1.13 | 596 | 47% | +13.5% | -1.5% | 11% | 1% | 126 / 180 | 19.6 |
-| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit | monthly EW | +23.1% | -28.9% | 2025-04-08 | 1.13 | 596 | 47% | +13.5% | -1.5% | 11% | 1% | 126 / 180 | 19.6 |
-| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +21.5% | -31.0% | 2025-04-04 | 1.09 | 568 | 46% | +11.3% | -1.8% | 11% | 0% | 122 / 174 | 18.2 |
-| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +23.0% | -34.7% | 2026-11-20 | 1.03 | 515 | 48% | +11.6% | -1.1% | 10% | 1% | 128 / 174 | 16.4 |
-| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +22.6% | -31.6% | 2026-11-20 | 1.05 | 515 | 48% | +11.6% | -1.1% | 10% | 1% | 128 / 174 | 16.4 |
-| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +22.0% | -32.2% | 2025-04-21 | 1.04 | 503 | 48% | +11.1% | -1.0% | 10% | 1% | 123 / 169 | 15.6 |
-| 20/15/15/10/15/10 | month-end | Caution/Exit | drift | +23.7% | -33.4% | 2026-11-20 | 1.10 | 593 | 52% | +17.8% | +0.9% | 14% | 2% | 153 / 217 | 23.5 |
-| 20/15/15/10/15/10 | month-end | Caution/Exit | monthly EW | +23.1% | -30.5% | 2026-11-20 | 1.12 | 593 | 52% | +17.8% | +0.9% | 14% | 2% | 153 / 217 | 23.5 |
-| 20/15/15/10/15/10 | month-end | Caution/Exit or TCB L3 | monthly EW | +22.8% | -30.3% | 2025-04-08 | 1.10 | 607 | 51% | +16.0% | +0.5% | 13% | 1% | 152 / 200 | 22.2 |
-| 50/50/0/0/0/0 | daily | Caution/Exit | drift | +29.1% | -41.7% | 2026-11-25 | 1.15 | 1093 | 37% | +8.5% | -3.0% | 8% | 0% | 51 / 96 | 19.2 |
-| 50/50/0/0/0/0 | daily | Caution/Exit | monthly EW | +28.2% | -40.7% | 2026-11-25 | 1.15 | 1093 | 37% | +8.5% | -3.0% | 8% | 0% | 51 / 96 | 19.2 |
-| 50/50/0/0/0/0 | daily | Caution/Exit or TCB L3 | monthly EW | +28.4% | -34.8% | 2025-04-08 | 1.16 | 954 | 39% | +9.3% | -2.4% | 8% | 0% | 70 / 105 | 18.4 |
-| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit | drift | +30.6% | -36.1% | 2025-04-21 | 1.20 | 657 | 44% | +13.3% | -2.2% | 11% | 1% | 103 / 146 | 17.5 |
-| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +29.7% | -35.0% | 2025-04-21 | 1.20 | 657 | 44% | +13.3% | -2.2% | 11% | 1% | 103 / 146 | 17.5 |
-| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +28.5% | -36.9% | 2025-04-21 | 1.18 | 594 | 45% | +12.1% | -2.2% | 11% | 0% | 104 / 146 | 15.8 |
-| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | drift | +31.7% | -31.5% | 2025-04-08 | 1.22 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 |
-| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +30.9% | -30.5% | 2025-04-08 | 1.23 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 |
-| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +28.7% | -31.9% | 2025-04-08 | 1.18 | 507 | 48% | +13.9% | -1.0% | 13% | 1% | 122 / 166 | 15.4 |
-| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +28.1% | -34.8% | 2025-04-11 | 1.10 | 512 | 48% | +13.7% | -0.9% | 12% | 1% | 126 / 163 | 15.3 |
-| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +27.2% | -33.5% | 2025-04-11 | 1.10 | 512 | 48% | +13.7% | -0.9% | 12% | 1% | 126 / 163 | 15.3 |
-| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +27.8% | -34.8% | 2025-04-11 | 1.12 | 482 | 51% | +13.7% | +0.4% | 12% | 0% | 126 / 162 | 14.3 |
-| 50/50/0/0/0/0 | month-end | Caution/Exit | drift | +29.9% | -31.9% | 2026-11-20 | 1.16 | 531 | 53% | +19.9% | +0.9% | 14% | 1% | 153 / 202 | 19.5 |
-| 50/50/0/0/0/0 | month-end | Caution/Exit | monthly EW | +29.2% | -30.0% | 2025-04-08 | 1.16 | 531 | 53% | +19.9% | +0.9% | 14% | 1% | 153 / 202 | 19.5 |
-| 50/50/0/0/0/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +29.7% | -30.6% | 2025-04-08 | 1.17 | 536 | 53% | +18.2% | +1.0% | 13% | 1% | 151 / 186 | 18.3 |
-| 30/30/25/5/5/0 | daily | Caution/Exit | drift | +24.8% | -44.5% | 2026-12-14 | 1.05 | 1145 | 36% | +7.4% | -3.1% | 7% | 0% | 57 / 97 | 20.4 |
-| 30/30/25/5/5/0 | daily | Caution/Exit | monthly EW | +24.0% | -43.5% | 2026-12-14 | 1.04 | 1145 | 36% | +7.4% | -3.1% | 7% | 0% | 57 / 97 | 20.4 |
-| 30/30/25/5/5/0 | daily | Caution/Exit or TCB L3 | monthly EW | +24.1% | -36.9% | 2025-04-08 | 1.04 | 1015 | 37% | +8.1% | -2.7% | 8% | 0% | 71 / 106 | 19.6 |
-| 30/30/25/5/5/0 | daily, 3-day confirmation | Caution/Exit | drift | +26.7% | -35.7% | 2026-11-20 | 1.11 | 685 | 43% | +12.0% | -2.8% | 11% | 1% | 99 / 145 | 18.1 |
-| 30/30/25/5/5/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +25.6% | -33.4% | 2025-04-21 | 1.10 | 685 | 43% | +12.0% | -2.8% | 11% | 1% | 99 / 145 | 18.1 |
-| 30/30/25/5/5/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +24.3% | -34.8% | 2025-04-21 | 1.06 | 614 | 43% | +10.6% | -2.9% | 10% | 0% | 101 / 146 | 16.3 |
-| 30/30/25/5/5/0 | daily, 5-day confirmation | Caution/Exit | drift | +25.7% | -34.5% | 2025-04-08 | 1.06 | 564 | 46% | +14.5% | -2.3% | 12% | 2% | 122 / 173 | 17.8 |
-| 30/30/25/5/5/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.6% | -32.5% | 2025-04-08 | 1.06 | 564 | 46% | +14.5% | -2.3% | 12% | 2% | 122 / 173 | 17.8 |
-| 30/30/25/5/5/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.8% | -33.6% | 2025-04-04 | 1.00 | 532 | 45% | +12.5% | -2.2% | 11% | 1% | 119 / 165 | 16.0 |
-| 30/30/25/5/5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +26.2% | -35.0% | 2026-11-20 | 1.06 | 517 | 46% | +12.5% | -1.8% | 11% | 1% | 127 / 168 | 15.8 |
-| 30/30/25/5/5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.8% | -33.0% | 2025-04-21 | 1.07 | 517 | 46% | +12.5% | -1.8% | 11% | 1% | 127 / 168 | 15.8 |
-| 30/30/25/5/5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +27.1% | -34.0% | 2025-04-21 | 1.09 | 493 | 48% | +12.3% | -0.7% | 12% | 1% | 125 / 164 | 14.8 |
-| 30/30/25/5/5/0 | month-end | Caution/Exit | drift | +26.3% | -35.5% | 2026-11-20 | 1.09 | 569 | 51% | +18.5% | +0.6% | 15% | 2% | 153 / 205 | 21.3 |
-| 30/30/25/5/5/0 | month-end | Caution/Exit | monthly EW | +25.7% | -34.6% | 2026-11-20 | 1.09 | 569 | 51% | +18.5% | +0.6% | 15% | 2% | 153 / 205 | 21.3 |
-| 30/30/25/5/5/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +24.9% | -31.5% | 2025-04-08 | 1.07 | 580 | 51% | +16.5% | +0.5% | 14% | 2% | 149 / 189 | 20.0 |
-| 30/30/20/10/10/0 | daily | Caution/Exit | drift | +25.1% | -42.2% | 2026-11-20 | 1.07 | 1162 | 38% | +7.8% | -2.8% | 7% | 0% | 59 / 99 | 21.0 |
-| 30/30/20/10/10/0 | daily | Caution/Exit | monthly EW | +24.3% | -41.6% | 2026-11-20 | 1.07 | 1162 | 38% | +7.8% | -2.8% | 7% | 0% | 59 / 99 | 21.0 |
-| 30/30/20/10/10/0 | daily | Caution/Exit or TCB L3 | monthly EW | +24.2% | -37.0% | 2025-04-08 | 1.07 | 1034 | 40% | +8.5% | -2.4% | 7% | 0% | 71 / 107 | 20.1 |
-| 30/30/20/10/10/0 | daily, 3-day confirmation | Caution/Exit | drift | +27.2% | -34.9% | 2025-04-21 | 1.14 | 688 | 44% | +12.4% | -2.2% | 11% | 0% | 102 / 148 | 18.6 |
-| 30/30/20/10/10/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +26.1% | -32.8% | 2025-04-21 | 1.14 | 688 | 44% | +12.4% | -2.2% | 11% | 0% | 102 / 148 | 18.6 |
-| 30/30/20/10/10/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +23.6% | -35.5% | 2018-12-24 | 1.05 | 619 | 44% | +11.0% | -2.7% | 11% | 0% | 104 / 149 | 16.8 |
-| 30/30/20/10/10/0 | daily, 5-day confirmation | Caution/Exit | drift | +25.0% | -34.1% | 2025-04-08 | 1.06 | 580 | 47% | +14.6% | -1.7% | 12% | 2% | 125 / 175 | 18.6 |
-| 30/30/20/10/10/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.1% | -32.2% | 2025-04-08 | 1.07 | 580 | 47% | +14.6% | -1.7% | 12% | 2% | 125 / 175 | 18.6 |
-| 30/30/20/10/10/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +21.3% | -36.2% | 2018-12-24 | 0.97 | 545 | 46% | +12.8% | -1.9% | 11% | 1% | 120 / 169 | 16.8 |
-| 30/30/20/10/10/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +25.6% | -35.1% | 2026-11-20 | 1.05 | 530 | 47% | +12.5% | -1.2% | 11% | 1% | 133 / 170 | 16.5 |
-| 30/30/20/10/10/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.1% | -33.4% | 2025-04-21 | 1.06 | 530 | 47% | +12.5% | -1.2% | 11% | 1% | 133 / 170 | 16.5 |
-| 30/30/20/10/10/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.9% | -35.2% | 2019-01-14 | 1.07 | 507 | 49% | +12.5% | -0.5% | 11% | 1% | 126 / 166 | 15.4 |
-| 30/30/20/10/10/0 | month-end | Caution/Exit | drift | +25.3% | -36.9% | 2026-11-20 | 1.07 | 575 | 52% | +18.5% | +0.7% | 14% | 2% | 153 / 206 | 21.6 |
-| 30/30/20/10/10/0 | month-end | Caution/Exit | monthly EW | +24.7% | -35.3% | 2026-11-20 | 1.08 | 575 | 52% | +18.5% | +0.7% | 14% | 2% | 153 / 206 | 21.6 |
-| 30/30/20/10/10/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.9% | -32.9% | 2026-11-20 | 1.05 | 589 | 52% | +16.9% | +0.9% | 13% | 2% | 152 / 190 | 20.4 |
-| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | drift | +27.1% | -45.1% | 2026-11-23 | 1.11 | 1128 | 36% | +7.8% | -3.0% | 7% | 0% | 57 / 97 | 20.0 |
-| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | monthly EW | +26.3% | -43.9% | 2026-11-23 | 1.10 | 1128 | 36% | +7.8% | -3.0% | 7% | 0% | 57 / 97 | 20.0 |
-| 35/35/25/2.5/2.5/0 | daily | Caution/Exit or TCB L3 | monthly EW | +26.0% | -36.6% | 2026-11-23 | 1.10 | 996 | 38% | +8.5% | -2.6% | 7% | 0% | 71 / 105 | 19.1 |
-| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit | drift | +27.9% | -37.4% | 2026-11-20 | 1.12 | 677 | 43% | +12.9% | -2.7% | 11% | 1% | 100 / 147 | 18.2 |
-| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +26.7% | -35.0% | 2026-11-20 | 1.12 | 677 | 43% | +12.9% | -2.7% | 11% | 1% | 100 / 147 | 18.2 |
-| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +25.3% | -34.8% | 2025-04-21 | 1.08 | 609 | 43% | +11.0% | -2.9% | 11% | 0% | 100 / 146 | 16.3 |
-| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit | drift | +28.8% | -33.6% | 2025-04-08 | 1.14 | 554 | 48% | +16.2% | -1.4% | 13% | 2% | 126 / 177 | 17.9 |
-| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +27.7% | -31.6% | 2025-04-07 | 1.14 | 554 | 48% | +16.2% | -1.4% | 13% | 2% | 126 / 177 | 17.9 |
-| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +25.3% | -32.6% | 2025-04-04 | 1.07 | 526 | 46% | +13.3% | -2.1% | 12% | 0% | 119 / 166 | 16.0 |
-| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +27.8% | -38.0% | 2026-11-23 | 1.09 | 511 | 47% | +13.6% | -1.0% | 12% | 1% | 126 / 170 | 15.8 |
-| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +27.3% | -35.0% | 2026-11-23 | 1.10 | 511 | 47% | +13.6% | -1.0% | 12% | 1% | 126 / 170 | 15.8 |
-| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +27.9% | -34.0% | 2026-12-21 | 1.11 | 486 | 50% | +12.8% | -0.1% | 12% | 1% | 124 / 165 | 14.6 |
-| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | drift | +26.9% | -34.7% | 2026-11-20 | 1.09 | 554 | 52% | +19.8% | +0.8% | 14% | 2% | 153 / 207 | 20.9 |
-| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | monthly EW | +26.1% | -32.9% | 2026-11-20 | 1.10 | 554 | 52% | +19.8% | +0.8% | 14% | 2% | 153 / 207 | 20.9 |
-| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +25.9% | -32.2% | 2025-04-08 | 1.09 | 562 | 52% | +17.9% | +0.8% | 13% | 1% | 151 / 189 | 19.4 |
-| 22/35/24/6/7/6 | daily | Caution/Exit | drift | +25.1% | -40.9% | 2026-11-20 | 1.07 | 1151 | 37% | +7.4% | -2.9% | 7% | 0% | 59 / 99 | 20.9 |
-| 22/35/24/6/7/6 | daily | Caution/Exit | monthly EW | +24.2% | -40.1% | 2026-11-20 | 1.06 | 1151 | 37% | +7.4% | -2.9% | 7% | 0% | 59 / 99 | 20.9 |
-| 22/35/24/6/7/6 | daily | Caution/Exit or TCB L3 | monthly EW | +24.0% | -36.3% | 2025-04-08 | 1.05 | 1029 | 38% | +8.0% | -2.5% | 7% | 0% | 70 / 107 | 20.1 |
-| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit | drift | +26.8% | -35.2% | 2025-04-21 | 1.14 | 685 | 43% | +11.6% | -2.8% | 11% | 0% | 97 / 146 | 18.3 |
-| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit | monthly EW | +25.4% | -33.0% | 2025-04-21 | 1.13 | 685 | 43% | +11.6% | -2.8% | 11% | 0% | 97 / 146 | 18.3 |
-| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +24.4% | -34.1% | 2025-04-21 | 1.10 | 616 | 43% | +10.2% | -3.0% | 10% | 0% | 99 / 147 | 16.6 |
-| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit | drift | +25.2% | -33.8% | 2025-04-08 | 1.08 | 568 | 46% | +13.8% | -2.1% | 12% | 2% | 121 / 173 | 18.0 |
-| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.0% | -31.7% | 2025-04-08 | 1.07 | 568 | 46% | +13.8% | -2.1% | 12% | 2% | 121 / 173 | 18.0 |
-| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.5% | -33.5% | 2025-04-04 | 1.02 | 533 | 45% | +12.0% | -2.2% | 11% | 1% | 119 / 167 | 16.3 |
-| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +24.9% | -34.1% | 2025-04-21 | 1.04 | 525 | 46% | +12.2% | -1.8% | 11% | 1% | 126 / 172 | 16.5 |
-| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +24.5% | -32.7% | 2025-04-21 | 1.05 | 525 | 46% | +12.2% | -1.8% | 11% | 1% | 126 / 172 | 16.5 |
-| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +24.4% | -35.1% | 2019-01-14 | 1.03 | 509 | 48% | +11.6% | -1.1% | 11% | 1% | 125 / 166 | 15.5 |
-| 22/35/24/6/7/6 | month-end | Caution/Exit | drift | +25.5% | -35.0% | 2026-11-20 | 1.07 | 579 | 50% | +17.7% | -0.3% | 14% | 2% | 153 / 204 | 21.6 |
-| 22/35/24/6/7/6 | month-end | Caution/Exit | monthly EW | +24.6% | -33.5% | 2026-11-20 | 1.07 | 579 | 50% | +17.7% | -0.3% | 14% | 2% | 153 / 204 | 21.6 |
-| 22/35/24/6/7/6 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.7% | -30.8% | 2025-04-08 | 1.03 | 590 | 50% | +15.9% | +0.5% | 13% | 1% | 149 / 189 | 20.4 |
-| S&P 500 | | | | +12.3% | -33.9% | 2020-03-23 | 0.78 | | | | | | | | |
+| Weights (level/durability/profit/ROIC/EQ/balance) | Cadence | Exit | Weights held | CAGR | Max DD (daily) | DD date | Sharpe | Trades | Win rate | Avg trade | Median | +50% | −30% | Days held (median / mean, calendar) | Avg positions | List size |
+|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 20/15/15/10/15/10 | daily | Caution/Exit | drift | +22.5% | -36.1% | 2026-11-20 | 1.06 | 1185 | 38% | +6.8% | -2.6% | 6% | 0% | 65 / 103 | 22.4 | 34 |
+| 20/15/15/10/15/10 | daily | Caution/Exit | monthly EW | +21.9% | -35.0% | 2026-11-20 | 1.06 | 1185 | 38% | +6.8% | -2.6% | 6% | 0% | 65 / 103 | 22.4 | 34 |
+| 20/15/15/10/15/10 | daily | Caution/Exit or TCB L3 | monthly EW | +21.4% | -35.5% | 2025-04-08 | 1.05 | 1083 | 40% | +7.2% | -2.2% | 6% | 0% | 75 / 109 | 21.7 | 34 |
+| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit | drift | +24.8% | -32.7% | 2025-04-21 | 1.16 | 715 | 44% | +10.5% | -2.4% | 9% | 0% | 102 / 151 | 19.7 | 34 |
+| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit | monthly EW | +24.1% | -30.8% | 2025-04-21 | 1.17 | 715 | 44% | +10.5% | -2.4% | 9% | 0% | 102 / 151 | 19.7 | 34 |
+| 20/15/15/10/15/10 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.2% | -33.4% | 2025-04-21 | 1.11 | 661 | 44% | +9.4% | -2.7% | 8% | 0% | 104 / 150 | 18.3 | 34 |
+| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit | drift | +24.1% | -31.5% | 2025-04-08 | 1.13 | 596 | 47% | +13.5% | -1.5% | 11% | 1% | 126 / 180 | 19.6 | 34 |
+| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit | monthly EW | +23.1% | -28.9% | 2025-04-08 | 1.13 | 596 | 47% | +13.5% | -1.5% | 11% | 1% | 126 / 180 | 19.6 | 34 |
+| 20/15/15/10/15/10 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +21.5% | -31.0% | 2025-04-04 | 1.09 | 568 | 46% | +11.3% | -1.8% | 11% | 0% | 122 / 174 | 18.2 | 34 |
+| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +23.0% | -34.7% | 2026-11-20 | 1.03 | 515 | 48% | +11.6% | -1.1% | 10% | 1% | 128 / 174 | 16.4 | 34 |
+| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +22.6% | -31.6% | 2026-11-20 | 1.05 | 515 | 48% | +11.6% | -1.1% | 10% | 1% | 128 / 174 | 16.4 | 34 |
+| 20/15/15/10/15/10 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +22.0% | -32.2% | 2025-04-21 | 1.04 | 503 | 48% | +11.1% | -1.0% | 10% | 1% | 123 / 169 | 15.6 | 34 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit | drift | +23.7% | -33.4% | 2026-11-20 | 1.10 | 593 | 52% | +17.8% | +0.9% | 14% | 2% | 153 / 217 | 23.5 | 34 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit | monthly EW | +23.1% | -30.5% | 2026-11-20 | 1.12 | 593 | 52% | +17.8% | +0.9% | 14% | 2% | 153 / 217 | 23.5 | 34 |
+| 20/15/15/10/15/10 | month-end | Caution/Exit or TCB L3 | monthly EW | +22.8% | -30.3% | 2025-04-08 | 1.10 | 607 | 51% | +16.0% | +0.5% | 13% | 1% | 152 / 200 | 22.2 | 34 |
+| 50/50/0/0/0/0 | daily | Caution/Exit | drift | +29.1% | -41.7% | 2026-11-25 | 1.15 | 1093 | 37% | +8.5% | -3.0% | 8% | 0% | 51 / 96 | 19.2 | 34 |
+| 50/50/0/0/0/0 | daily | Caution/Exit | monthly EW | +28.2% | -40.7% | 2026-11-25 | 1.15 | 1093 | 37% | +8.5% | -3.0% | 8% | 0% | 51 / 96 | 19.2 | 34 |
+| 50/50/0/0/0/0 | daily | Caution/Exit or TCB L3 | monthly EW | +28.4% | -34.8% | 2025-04-08 | 1.16 | 954 | 39% | +9.3% | -2.4% | 8% | 0% | 70 / 105 | 18.4 | 34 |
+| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit | drift | +30.6% | -36.1% | 2025-04-21 | 1.20 | 657 | 44% | +13.3% | -2.2% | 11% | 1% | 103 / 146 | 17.5 | 34 |
+| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +29.7% | -35.0% | 2025-04-21 | 1.20 | 657 | 44% | +13.3% | -2.2% | 11% | 1% | 103 / 146 | 17.5 | 34 |
+| 50/50/0/0/0/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +28.5% | -36.9% | 2025-04-21 | 1.18 | 594 | 45% | +12.1% | -2.2% | 11% | 0% | 104 / 146 | 15.8 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | drift | +31.7% | -31.5% | 2025-04-08 | 1.22 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +30.9% | -30.5% | 2025-04-08 | 1.23 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +28.7% | -31.9% | 2025-04-08 | 1.18 | 507 | 48% | +13.9% | -1.0% | 13% | 1% | 122 / 166 | 15.4 | 34 |
+| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +28.1% | -34.8% | 2025-04-11 | 1.10 | 512 | 48% | +13.7% | -0.9% | 12% | 1% | 126 / 163 | 15.3 | 34 |
+| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +27.2% | -33.5% | 2025-04-11 | 1.10 | 512 | 48% | +13.7% | -0.9% | 12% | 1% | 126 / 163 | 15.3 | 34 |
+| 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +27.8% | -34.8% | 2025-04-11 | 1.12 | 482 | 51% | +13.7% | +0.4% | 12% | 0% | 126 / 162 | 14.3 | 34 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit | drift | +29.9% | -31.9% | 2026-11-20 | 1.16 | 531 | 53% | +19.9% | +0.9% | 14% | 1% | 153 / 202 | 19.5 | 34 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit | monthly EW | +29.2% | -30.0% | 2025-04-08 | 1.16 | 531 | 53% | +19.9% | +0.9% | 14% | 1% | 153 / 202 | 19.5 | 34 |
+| 50/50/0/0/0/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +29.7% | -30.6% | 2025-04-08 | 1.17 | 536 | 53% | +18.2% | +1.0% | 13% | 1% | 151 / 186 | 18.3 | 34 |
+| 30/30/25/5/5/0 | daily | Caution/Exit | drift | +24.8% | -44.5% | 2026-12-14 | 1.05 | 1145 | 36% | +7.4% | -3.1% | 7% | 0% | 57 / 97 | 20.4 | 34 |
+| 30/30/25/5/5/0 | daily | Caution/Exit | monthly EW | +24.0% | -43.5% | 2026-12-14 | 1.04 | 1145 | 36% | +7.4% | -3.1% | 7% | 0% | 57 / 97 | 20.4 | 34 |
+| 30/30/25/5/5/0 | daily | Caution/Exit or TCB L3 | monthly EW | +24.1% | -36.9% | 2025-04-08 | 1.04 | 1015 | 37% | +8.1% | -2.7% | 8% | 0% | 71 / 106 | 19.6 | 34 |
+| 30/30/25/5/5/0 | daily, 3-day confirmation | Caution/Exit | drift | +26.7% | -35.7% | 2026-11-20 | 1.11 | 685 | 43% | +12.0% | -2.8% | 11% | 1% | 99 / 145 | 18.1 | 34 |
+| 30/30/25/5/5/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +25.6% | -33.4% | 2025-04-21 | 1.10 | 685 | 43% | +12.0% | -2.8% | 11% | 1% | 99 / 145 | 18.1 | 34 |
+| 30/30/25/5/5/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +24.3% | -34.8% | 2025-04-21 | 1.06 | 614 | 43% | +10.6% | -2.9% | 10% | 0% | 101 / 146 | 16.3 | 34 |
+| 30/30/25/5/5/0 | daily, 5-day confirmation | Caution/Exit | drift | +25.7% | -34.5% | 2025-04-08 | 1.06 | 564 | 46% | +14.5% | -2.3% | 12% | 2% | 122 / 173 | 17.8 | 34 |
+| 30/30/25/5/5/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.6% | -32.5% | 2025-04-08 | 1.06 | 564 | 46% | +14.5% | -2.3% | 12% | 2% | 122 / 173 | 17.8 | 34 |
+| 30/30/25/5/5/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.8% | -33.6% | 2025-04-04 | 1.00 | 532 | 45% | +12.5% | -2.2% | 11% | 1% | 119 / 165 | 16.0 | 34 |
+| 30/30/25/5/5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +26.2% | -35.0% | 2026-11-20 | 1.06 | 517 | 46% | +12.5% | -1.8% | 11% | 1% | 127 / 168 | 15.8 | 34 |
+| 30/30/25/5/5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.8% | -33.0% | 2025-04-21 | 1.07 | 517 | 46% | +12.5% | -1.8% | 11% | 1% | 127 / 168 | 15.8 | 34 |
+| 30/30/25/5/5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +27.1% | -34.0% | 2025-04-21 | 1.09 | 493 | 48% | +12.3% | -0.7% | 12% | 1% | 125 / 164 | 14.8 | 34 |
+| 30/30/25/5/5/0 | month-end | Caution/Exit | drift | +26.3% | -35.5% | 2026-11-20 | 1.09 | 569 | 51% | +18.5% | +0.6% | 15% | 2% | 153 / 205 | 21.3 | 34 |
+| 30/30/25/5/5/0 | month-end | Caution/Exit | monthly EW | +25.7% | -34.6% | 2026-11-20 | 1.09 | 569 | 51% | +18.5% | +0.6% | 15% | 2% | 153 / 205 | 21.3 | 34 |
+| 30/30/25/5/5/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +24.9% | -31.5% | 2025-04-08 | 1.07 | 580 | 51% | +16.5% | +0.5% | 14% | 2% | 149 / 189 | 20.0 | 34 |
+| 30/30/20/10/10/0 | daily | Caution/Exit | drift | +25.1% | -42.2% | 2026-11-20 | 1.07 | 1162 | 38% | +7.8% | -2.8% | 7% | 0% | 59 / 99 | 21.0 | 34 |
+| 30/30/20/10/10/0 | daily | Caution/Exit | monthly EW | +24.3% | -41.6% | 2026-11-20 | 1.07 | 1162 | 38% | +7.8% | -2.8% | 7% | 0% | 59 / 99 | 21.0 | 34 |
+| 30/30/20/10/10/0 | daily | Caution/Exit or TCB L3 | monthly EW | +24.2% | -37.0% | 2025-04-08 | 1.07 | 1034 | 40% | +8.5% | -2.4% | 7% | 0% | 71 / 107 | 20.1 | 34 |
+| 30/30/20/10/10/0 | daily, 3-day confirmation | Caution/Exit | drift | +27.2% | -34.9% | 2025-04-21 | 1.14 | 688 | 44% | +12.4% | -2.2% | 11% | 0% | 102 / 148 | 18.6 | 34 |
+| 30/30/20/10/10/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +26.1% | -32.8% | 2025-04-21 | 1.14 | 688 | 44% | +12.4% | -2.2% | 11% | 0% | 102 / 148 | 18.6 | 34 |
+| 30/30/20/10/10/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +23.6% | -35.5% | 2018-12-24 | 1.05 | 619 | 44% | +11.0% | -2.7% | 11% | 0% | 104 / 149 | 16.8 | 34 |
+| 30/30/20/10/10/0 | daily, 5-day confirmation | Caution/Exit | drift | +25.0% | -34.1% | 2025-04-08 | 1.06 | 580 | 47% | +14.6% | -1.7% | 12% | 2% | 125 / 175 | 18.6 | 34 |
+| 30/30/20/10/10/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.1% | -32.2% | 2025-04-08 | 1.07 | 580 | 47% | +14.6% | -1.7% | 12% | 2% | 125 / 175 | 18.6 | 34 |
+| 30/30/20/10/10/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +21.3% | -36.2% | 2018-12-24 | 0.97 | 545 | 46% | +12.8% | -1.9% | 11% | 1% | 120 / 169 | 16.8 | 34 |
+| 30/30/20/10/10/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +25.6% | -35.1% | 2026-11-20 | 1.05 | 530 | 47% | +12.5% | -1.2% | 11% | 1% | 133 / 170 | 16.5 | 34 |
+| 30/30/20/10/10/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.1% | -33.4% | 2025-04-21 | 1.06 | 530 | 47% | +12.5% | -1.2% | 11% | 1% | 133 / 170 | 16.5 | 34 |
+| 30/30/20/10/10/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.9% | -35.2% | 2019-01-14 | 1.07 | 507 | 49% | +12.5% | -0.5% | 11% | 1% | 126 / 166 | 15.4 | 34 |
+| 30/30/20/10/10/0 | month-end | Caution/Exit | drift | +25.3% | -36.9% | 2026-11-20 | 1.07 | 575 | 52% | +18.5% | +0.7% | 14% | 2% | 153 / 206 | 21.6 | 34 |
+| 30/30/20/10/10/0 | month-end | Caution/Exit | monthly EW | +24.7% | -35.3% | 2026-11-20 | 1.08 | 575 | 52% | +18.5% | +0.7% | 14% | 2% | 153 / 206 | 21.6 | 34 |
+| 30/30/20/10/10/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.9% | -32.9% | 2026-11-20 | 1.05 | 589 | 52% | +16.9% | +0.9% | 13% | 2% | 152 / 190 | 20.4 | 34 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | drift | +27.1% | -45.1% | 2026-11-23 | 1.11 | 1128 | 36% | +7.8% | -3.0% | 7% | 0% | 57 / 97 | 20.0 | 34 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit | monthly EW | +26.3% | -43.9% | 2026-11-23 | 1.10 | 1128 | 36% | +7.8% | -3.0% | 7% | 0% | 57 / 97 | 20.0 | 34 |
+| 35/35/25/2.5/2.5/0 | daily | Caution/Exit or TCB L3 | monthly EW | +26.0% | -36.6% | 2026-11-23 | 1.10 | 996 | 38% | +8.5% | -2.6% | 7% | 0% | 71 / 105 | 19.1 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit | drift | +27.9% | -37.4% | 2026-11-20 | 1.12 | 677 | 43% | +12.9% | -2.7% | 11% | 1% | 100 / 147 | 18.2 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit | monthly EW | +26.7% | -35.0% | 2026-11-20 | 1.12 | 677 | 43% | +12.9% | -2.7% | 11% | 1% | 100 / 147 | 18.2 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +25.3% | -34.8% | 2025-04-21 | 1.08 | 609 | 43% | +11.0% | -2.9% | 11% | 0% | 100 / 146 | 16.3 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit | drift | +28.8% | -33.6% | 2025-04-08 | 1.14 | 554 | 48% | +16.2% | -1.4% | 13% | 2% | 126 / 177 | 17.9 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | +27.7% | -31.6% | 2025-04-07 | 1.14 | 554 | 48% | +16.2% | -1.4% | 13% | 2% | 126 / 177 | 17.9 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +25.3% | -32.6% | 2025-04-04 | 1.07 | 526 | 46% | +13.3% | -2.1% | 12% | 0% | 119 / 166 | 16.0 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +27.8% | -38.0% | 2026-11-23 | 1.09 | 511 | 47% | +13.6% | -1.0% | 12% | 1% | 126 / 170 | 15.8 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +27.3% | -35.0% | 2026-11-23 | 1.10 | 511 | 47% | +13.6% | -1.0% | 12% | 1% | 126 / 170 | 15.8 | 34 |
+| 35/35/25/2.5/2.5/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +27.9% | -34.0% | 2026-12-21 | 1.11 | 486 | 50% | +12.8% | -0.1% | 12% | 1% | 124 / 165 | 14.6 | 34 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | drift | +26.9% | -34.7% | 2026-11-20 | 1.09 | 554 | 52% | +19.8% | +0.8% | 14% | 2% | 153 / 207 | 20.9 | 34 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit | monthly EW | +26.1% | -32.9% | 2026-11-20 | 1.10 | 554 | 52% | +19.8% | +0.8% | 14% | 2% | 153 / 207 | 20.9 | 34 |
+| 35/35/25/2.5/2.5/0 | month-end | Caution/Exit or TCB L3 | monthly EW | +25.9% | -32.2% | 2025-04-08 | 1.09 | 562 | 52% | +17.9% | +0.8% | 13% | 1% | 151 / 189 | 19.4 | 34 |
+| 22/35/24/6/7/6 | daily | Caution/Exit | drift | +25.1% | -40.9% | 2026-11-20 | 1.07 | 1151 | 37% | +7.4% | -2.9% | 7% | 0% | 59 / 99 | 20.9 | 34 |
+| 22/35/24/6/7/6 | daily | Caution/Exit | monthly EW | +24.2% | -40.1% | 2026-11-20 | 1.06 | 1151 | 37% | +7.4% | -2.9% | 7% | 0% | 59 / 99 | 20.9 | 34 |
+| 22/35/24/6/7/6 | daily | Caution/Exit or TCB L3 | monthly EW | +24.0% | -36.3% | 2025-04-08 | 1.05 | 1029 | 38% | +8.0% | -2.5% | 7% | 0% | 70 / 107 | 20.1 | 34 |
+| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit | drift | +26.8% | -35.2% | 2025-04-21 | 1.14 | 685 | 43% | +11.6% | -2.8% | 11% | 0% | 97 / 146 | 18.3 | 34 |
+| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit | monthly EW | +25.4% | -33.0% | 2025-04-21 | 1.13 | 685 | 43% | +11.6% | -2.8% | 11% | 0% | 97 / 146 | 18.3 | 34 |
+| 22/35/24/6/7/6 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +24.4% | -34.1% | 2025-04-21 | 1.10 | 616 | 43% | +10.2% | -3.0% | 10% | 0% | 99 / 147 | 16.6 | 34 |
+| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit | drift | +25.2% | -33.8% | 2025-04-08 | 1.08 | 568 | 46% | +13.8% | -2.1% | 12% | 2% | 121 / 173 | 18.0 | 34 |
+| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.0% | -31.7% | 2025-04-08 | 1.07 | 568 | 46% | +13.8% | -2.1% | 12% | 2% | 121 / 173 | 18.0 | 34 |
+| 22/35/24/6/7/6 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.5% | -33.5% | 2025-04-04 | 1.02 | 533 | 45% | +12.0% | -2.2% | 11% | 1% | 119 / 167 | 16.3 | 34 |
+| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +24.9% | -34.1% | 2025-04-21 | 1.04 | 525 | 46% | +12.2% | -1.8% | 11% | 1% | 126 / 172 | 16.5 | 34 |
+| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +24.5% | -32.7% | 2025-04-21 | 1.05 | 525 | 46% | +12.2% | -1.8% | 11% | 1% | 126 / 172 | 16.5 | 34 |
+| 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +24.4% | -35.1% | 2019-01-14 | 1.03 | 509 | 48% | +11.6% | -1.1% | 11% | 1% | 125 / 166 | 15.5 | 34 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit | drift | +25.5% | -35.0% | 2026-11-20 | 1.07 | 579 | 50% | +17.7% | -0.3% | 14% | 2% | 153 / 204 | 21.6 | 34 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit | monthly EW | +24.6% | -33.5% | 2026-11-20 | 1.07 | 579 | 50% | +17.7% | -0.3% | 14% | 2% | 153 / 204 | 21.6 | 34 |
+| 22/35/24/6/7/6 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.7% | -30.8% | 2025-04-08 | 1.03 | 590 | 50% | +15.9% | +0.5% | 13% | 1% | 149 / 189 | 20.4 | 34 |
+| G20>Q50 | daily | Caution/Exit | drift | +24.8% | -40.1% | 2026-11-20 | 1.10 | 1188 | 37% | +6.8% | -2.8% | 7% | 0% | 59 / 99 | 21.5 | 35 |
+| G20>Q50 | daily | Caution/Exit | monthly EW | +23.8% | -38.9% | 2026-11-20 | 1.10 | 1188 | 37% | +6.8% | -2.8% | 7% | 0% | 59 / 99 | 21.5 | 35 |
+| G20>Q50 | daily | Caution/Exit or TCB L3 | monthly EW | +23.9% | -32.3% | 2025-04-08 | 1.10 | 1074 | 39% | +7.3% | -2.4% | 7% | 0% | 70 / 106 | 20.8 | 35 |
+| G20>Q50 | daily, 3-day confirmation | Caution/Exit | drift | +27.3% | -33.2% | 2026-11-20 | 1.19 | 711 | 43% | +11.4% | -2.8% | 10% | 0% | 100 / 149 | 19.3 | 35 |
+| G20>Q50 | daily, 3-day confirmation | Caution/Exit | monthly EW | +26.4% | -31.1% | 2026-11-20 | 1.20 | 711 | 43% | +11.4% | -2.8% | 10% | 0% | 100 / 149 | 19.3 | 35 |
+| G20>Q50 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +23.7% | -30.9% | 2025-04-21 | 1.12 | 650 | 43% | +9.5% | -2.9% | 9% | 0% | 102 / 148 | 17.5 | 35 |
+| G20>Q50 | daily, 5-day confirmation | Caution/Exit | drift | +25.9% | -32.1% | 2025-04-08 | 1.13 | 591 | 47% | +13.5% | -1.3% | 11% | 2% | 125 / 177 | 19.2 | 35 |
+| G20>Q50 | daily, 5-day confirmation | Caution/Exit | monthly EW | +25.2% | -29.9% | 2025-04-08 | 1.14 | 591 | 47% | +13.5% | -1.3% | 11% | 2% | 125 / 177 | 19.2 | 35 |
+| G20>Q50 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.5% | -31.2% | 2025-04-04 | 1.06 | 564 | 46% | +11.1% | -1.9% | 10% | 1% | 121 / 168 | 17.4 | 35 |
+| G20>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +26.3% | -34.6% | 2026-11-20 | 1.11 | 523 | 46% | +12.2% | -2.3% | 11% | 0% | 133 / 173 | 16.6 | 35 |
+| G20>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.7% | -31.3% | 2026-11-20 | 1.12 | 523 | 46% | +12.2% | -2.3% | 11% | 0% | 133 / 173 | 16.6 | 35 |
+| G20>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.3% | -29.3% | 2026-11-20 | 1.12 | 504 | 47% | +11.5% | -1.6% | 11% | 0% | 126 / 167 | 15.4 | 35 |
+| G20>Q50 | month-end | Caution/Exit | drift | +26.0% | -32.5% | 2026-11-20 | 1.12 | 599 | 50% | +17.8% | +0.2% | 14% | 2% | 153 / 210 | 23.0 | 35 |
+| G20>Q50 | month-end | Caution/Exit | monthly EW | +25.0% | -30.2% | 2026-11-20 | 1.13 | 599 | 50% | +17.8% | +0.2% | 14% | 2% | 153 / 210 | 23.0 | 35 |
+| G20>Q50 | month-end | Caution/Exit or TCB L3 | monthly EW | +24.4% | -28.9% | 2025-04-04 | 1.11 | 614 | 50% | +15.4% | -0.3% | 13% | 2% | 149 / 192 | 21.5 | 35 |
+| G15>Q50 | daily | Caution/Exit | drift | +25.6% | -39.6% | 2026-11-20 | 1.07 | 912 | 36% | +7.0% | -3.0% | 7% | 0% | 59 / 98 | 16.4 | 26 |
+| G15>Q50 | daily | Caution/Exit | monthly EW | +24.3% | -38.9% | 2026-11-20 | 1.06 | 912 | 36% | +7.0% | -3.0% | 7% | 0% | 59 / 98 | 16.4 | 26 |
+| G15>Q50 | daily | Caution/Exit or TCB L3 | monthly EW | +25.0% | -32.0% | 2025-04-08 | 1.08 | 814 | 38% | +7.5% | -2.6% | 7% | 0% | 70 / 105 | 15.7 | 26 |
+| G15>Q50 | daily, 3-day confirmation | Caution/Exit | drift | +28.3% | -33.8% | 2026-11-20 | 1.15 | 546 | 42% | +11.4% | -3.1% | 11% | 1% | 100 / 144 | 14.4 | 26 |
+| G15>Q50 | daily, 3-day confirmation | Caution/Exit | monthly EW | +26.8% | -32.1% | 2026-11-20 | 1.13 | 546 | 42% | +11.4% | -3.1% | 11% | 1% | 100 / 144 | 14.4 | 26 |
+| G15>Q50 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +23.4% | -33.3% | 2025-04-21 | 1.02 | 493 | 41% | +9.0% | -3.7% | 9% | 0% | 101 / 142 | 12.8 | 26 |
+| G15>Q50 | daily, 5-day confirmation | Caution/Exit | drift | +26.4% | -31.2% | 2025-04-08 | 1.08 | 452 | 46% | +13.7% | -2.1% | 12% | 2% | 123 / 175 | 14.4 | 26 |
+| G15>Q50 | daily, 5-day confirmation | Caution/Exit | monthly EW | +25.2% | -28.9% | 2026-11-20 | 1.07 | 452 | 46% | +13.7% | -2.1% | 12% | 2% | 123 / 175 | 14.4 | 26 |
+| G15>Q50 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +21.9% | -31.4% | 2025-04-04 | 0.98 | 431 | 44% | +10.7% | -2.6% | 10% | 1% | 118 / 164 | 12.9 | 26 |
+| G15>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +25.7% | -34.9% | 2026-11-20 | 1.04 | 406 | 46% | +11.7% | -2.3% | 11% | 0% | 124 / 168 | 12.6 | 26 |
+| G15>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.2% | -32.3% | 2026-11-20 | 1.04 | 406 | 46% | +11.7% | -2.3% | 11% | 0% | 124 / 168 | 12.6 | 26 |
+| G15>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.6% | -31.8% | 2016-05-13 | 1.07 | 387 | 47% | +11.3% | -1.8% | 11% | 1% | 120 / 163 | 11.6 | 26 |
+| G15>Q50 | month-end | Caution/Exit | drift | +25.0% | -34.8% | 2026-11-20 | 1.04 | 458 | 51% | +17.8% | +0.6% | 15% | 3% | 153 / 208 | 17.4 | 26 |
+| G15>Q50 | month-end | Caution/Exit | monthly EW | +24.4% | -33.5% | 2026-11-20 | 1.05 | 458 | 51% | +17.8% | +0.6% | 15% | 3% | 153 / 208 | 17.4 | 26 |
+| G15>Q50 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.9% | -29.6% | 2025-04-04 | 1.03 | 473 | 49% | +15.3% | -0.5% | 13% | 2% | 123 / 189 | 16.3 | 26 |
+| G10>Q50 | daily | Caution/Exit | drift | +26.9% | -39.5% | 2026-11-23 | 1.05 | 649 | 37% | +7.2% | -2.9% | 7% | 0% | 56 / 95 | 11.3 | 18 |
+| G10>Q50 | daily | Caution/Exit | monthly EW | +25.3% | -38.2% | 2026-11-23 | 1.03 | 649 | 37% | +7.2% | -2.9% | 7% | 0% | 56 / 95 | 11.3 | 18 |
+| G10>Q50 | daily | Caution/Exit or TCB L3 | monthly EW | +23.7% | -43.3% | 2025-05-06 | 0.97 | 571 | 39% | +7.8% | -2.5% | 7% | 0% | 69 / 104 | 10.9 | 18 |
+| G10>Q50 | daily, 3-day confirmation | Caution/Exit | drift | +30.4% | -34.1% | 2025-04-11 | 1.15 | 376 | 43% | +12.2% | -2.8% | 11% | 1% | 98 / 142 | 9.7 | 18 |
+| G10>Q50 | daily, 3-day confirmation | Caution/Exit | monthly EW | +28.6% | -33.1% | 2025-04-11 | 1.13 | 376 | 43% | +12.2% | -2.8% | 11% | 1% | 98 / 142 | 9.7 | 18 |
+| G10>Q50 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +26.3% | -38.3% | 2025-04-11 | 1.07 | 335 | 43% | +10.6% | -3.1% | 10% | 0% | 99 / 141 | 8.8 | 18 |
+| G10>Q50 | daily, 5-day confirmation | Caution/Exit | drift | +28.0% | -34.3% | 2026-11-20 | 1.07 | 307 | 47% | +14.6% | -1.4% | 12% | 3% | 125 / 173 | 9.7 | 18 |
+| G10>Q50 | daily, 5-day confirmation | Caution/Exit | monthly EW | +26.3% | -31.2% | 2026-11-20 | 1.05 | 307 | 47% | +14.6% | -1.4% | 12% | 3% | 125 / 173 | 9.7 | 18 |
+| G10>Q50 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +25.1% | -33.7% | 2025-04-08 | 1.02 | 291 | 45% | +11.8% | -2.4% | 11% | 1% | 112 / 161 | 8.6 | 18 |
+| G10>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +25.5% | -35.4% | 2026-12-21 | 0.98 | 288 | 47% | +11.7% | -2.1% | 10% | 1% | 126 / 160 | 8.6 | 18 |
+| G10>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +24.3% | -33.1% | 2025-04-11 | 0.96 | 288 | 47% | +11.7% | -2.1% | 10% | 1% | 126 / 160 | 8.6 | 18 |
+| G10>Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.5% | -34.7% | 2025-04-11 | 1.01 | 273 | 49% | +11.8% | -0.2% | 10% | 1% | 127 / 157 | 8.1 | 18 |
+| G10>Q50 | month-end | Caution/Exit | drift | +27.7% | -34.3% | 2026-11-20 | 1.05 | 330 | 49% | +17.5% | -0.5% | 13% | 2% | 152 / 196 | 11.8 | 18 |
+| G10>Q50 | month-end | Caution/Exit | monthly EW | +26.4% | -33.6% | 2026-11-20 | 1.04 | 330 | 49% | +17.5% | -0.5% | 13% | 2% | 152 / 196 | 11.8 | 18 |
+| G10>Q50 | month-end | Caution/Exit or TCB L3 | monthly EW | +25.3% | -33.9% | 2025-05-07 | 0.99 | 339 | 49% | +14.9% | -0.5% | 12% | 1% | 123 / 179 | 11.1 | 18 |
+| G20>Q33 | daily | Caution/Exit | drift | +25.1% | -37.8% | 2026-11-20 | 1.08 | 822 | 37% | +7.3% | -2.8% | 6% | 0% | 62 / 98 | 14.8 | 23 |
+| G20>Q33 | daily | Caution/Exit | monthly EW | +23.9% | -37.3% | 2026-11-23 | 1.07 | 822 | 37% | +7.3% | -2.8% | 6% | 0% | 62 / 98 | 14.8 | 23 |
+| G20>Q33 | daily | Caution/Exit or TCB L3 | monthly EW | +23.4% | -32.9% | 2025-04-08 | 1.05 | 747 | 39% | +7.6% | -2.5% | 7% | 0% | 71 / 104 | 14.2 | 23 |
+| G20>Q33 | daily, 3-day confirmation | Caution/Exit | drift | +25.6% | -33.4% | 2025-04-08 | 1.10 | 478 | 42% | +11.6% | -3.2% | 10% | 0% | 102 / 147 | 12.9 | 23 |
+| G20>Q33 | daily, 3-day confirmation | Caution/Exit | monthly EW | +24.4% | -30.8% | 2025-04-08 | 1.09 | 478 | 42% | +11.6% | -3.2% | 10% | 0% | 102 / 147 | 12.9 | 23 |
+| G20>Q33 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.6% | -33.0% | 2025-04-04 | 1.04 | 437 | 42% | +9.3% | -3.4% | 8% | 0% | 102 / 145 | 11.7 | 23 |
+| G20>Q33 | daily, 5-day confirmation | Caution/Exit | drift | +24.0% | -33.3% | 2025-04-08 | 1.04 | 401 | 45% | +12.8% | -2.7% | 10% | 1% | 121 / 173 | 12.7 | 23 |
+| G20>Q33 | daily, 5-day confirmation | Caution/Exit | monthly EW | +22.6% | -31.2% | 2025-04-04 | 1.02 | 401 | 45% | +12.8% | -2.7% | 10% | 1% | 121 / 173 | 12.7 | 23 |
+| G20>Q33 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +21.4% | -33.6% | 2025-04-04 | 1.00 | 380 | 43% | +10.6% | -2.7% | 9% | 0% | 116 / 164 | 11.5 | 23 |
+| G20>Q33 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +24.7% | -36.6% | 2026-11-20 | 1.02 | 355 | 45% | +12.4% | -2.4% | 11% | 0% | 130 / 173 | 11.2 | 23 |
+| G20>Q33 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +24.3% | -33.9% | 2026-11-20 | 1.04 | 355 | 45% | +12.4% | -2.4% | 11% | 0% | 130 / 173 | 11.2 | 23 |
+| G20>Q33 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +23.6% | -34.8% | 2026-12-22 | 1.02 | 346 | 45% | +11.5% | -2.3% | 11% | 0% | 120 / 165 | 10.5 | 23 |
+| G20>Q33 | month-end | Caution/Exit | drift | +23.7% | -34.2% | 2026-11-20 | 1.04 | 432 | 49% | +16.7% | -0.7% | 13% | 1% | 153 / 206 | 16.2 | 23 |
+| G20>Q33 | month-end | Caution/Exit | monthly EW | +22.9% | -32.3% | 2026-11-20 | 1.04 | 432 | 49% | +16.7% | -0.7% | 13% | 1% | 153 / 206 | 16.2 | 23 |
+| G20>Q33 | month-end | Caution/Exit or TCB L3 | monthly EW | +22.2% | -29.7% | 2025-04-04 | 1.01 | 440 | 48% | +14.4% | -0.7% | 12% | 1% | 136 / 186 | 15.0 | 23 |
+| G20&Q50 | daily | Caution/Exit | drift | +24.7% | -38.8% | 2026-11-20 | 1.10 | 1310 | 38% | +7.1% | -2.7% | 7% | 0% | 61 / 100 | 23.9 | 40 |
+| G20&Q50 | daily | Caution/Exit | monthly EW | +23.8% | -37.4% | 2026-11-20 | 1.10 | 1310 | 38% | +7.1% | -2.7% | 7% | 0% | 61 / 100 | 23.9 | 40 |
+| G20&Q50 | daily | Caution/Exit or TCB L3 | monthly EW | +23.9% | -33.0% | 2025-04-08 | 1.10 | 1185 | 39% | +7.7% | -2.2% | 7% | 0% | 71 / 107 | 23.1 | 40 |
+| G20&Q50 | daily, 3-day confirmation | Caution/Exit | drift | +26.9% | -33.7% | 2026-11-20 | 1.17 | 799 | 44% | +11.8% | -2.6% | 10% | 1% | 102 / 148 | 21.6 | 40 |
+| G20&Q50 | daily, 3-day confirmation | Caution/Exit | monthly EW | +25.7% | -31.0% | 2026-11-20 | 1.17 | 799 | 44% | +11.8% | -2.6% | 10% | 1% | 102 / 148 | 21.6 | 40 |
+| G20&Q50 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +24.1% | -30.6% | 2025-04-04 | 1.13 | 729 | 45% | +10.1% | -2.5% | 9% | 0% | 104 / 148 | 19.7 | 40 |
+| G20&Q50 | daily, 5-day confirmation | Caution/Exit | drift | +25.9% | -31.9% | 2025-04-08 | 1.13 | 660 | 47% | +13.8% | -1.4% | 11% | 2% | 126 / 176 | 21.2 | 40 |
+| G20&Q50 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.7% | -30.1% | 2025-04-08 | 1.13 | 660 | 47% | +13.8% | -1.4% | 11% | 2% | 126 / 176 | 21.2 | 40 |
+| G20&Q50 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.4% | -30.5% | 2025-04-04 | 1.06 | 631 | 46% | +11.3% | -1.8% | 10% | 0% | 123 / 167 | 19.3 | 40 |
+| G20&Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +26.1% | -35.3% | 2026-11-20 | 1.11 | 593 | 46% | +12.5% | -2.3% | 11% | 0% | 131 / 172 | 18.6 | 40 |
+| G20&Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.4% | -32.1% | 2026-11-20 | 1.12 | 593 | 46% | +12.5% | -2.3% | 11% | 0% | 131 / 172 | 18.6 | 40 |
+| G20&Q50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.2% | -30.6% | 2026-11-20 | 1.12 | 565 | 48% | +11.9% | -1.3% | 11% | 0% | 126 / 167 | 17.2 | 40 |
+| G20&Q50 | month-end | Caution/Exit | drift | +25.5% | -31.8% | 2026-11-20 | 1.12 | 669 | 51% | +18.0% | +0.7% | 14% | 2% | 153 / 210 | 25.6 | 40 |
+| G20&Q50 | month-end | Caution/Exit | monthly EW | +24.7% | -29.0% | 2026-11-20 | 1.13 | 669 | 51% | +18.0% | +0.7% | 14% | 2% | 153 / 210 | 25.6 | 40 |
+| G20&Q50 | month-end | Caution/Exit or TCB L3 | monthly EW | +24.4% | -27.5% | 2025-04-04 | 1.12 | 680 | 51% | +15.8% | +0.7% | 13% | 1% | 151 / 193 | 24.0 | 40 |
+| Q30>G33 | daily | Caution/Exit | drift | +24.0% | -40.3% | 2026-11-20 | 1.09 | 1168 | 38% | +7.0% | -2.6% | 6% | 0% | 62 / 102 | 21.8 | 34 |
+| Q30>G33 | daily | Caution/Exit | monthly EW | +23.1% | -38.8% | 2026-11-20 | 1.08 | 1168 | 38% | +7.0% | -2.6% | 6% | 0% | 62 / 102 | 21.8 | 34 |
+| Q30>G33 | daily | Caution/Exit or TCB L3 | monthly EW | +22.9% | -30.2% | 2026-11-20 | 1.08 | 1059 | 40% | +7.4% | -2.1% | 6% | 0% | 74 / 109 | 21.1 | 34 |
+| Q30>G33 | daily, 3-day confirmation | Caution/Exit | drift | +26.0% | -35.3% | 2026-11-20 | 1.16 | 698 | 43% | +10.8% | -2.5% | 9% | 0% | 104 / 149 | 19.0 | 34 |
+| Q30>G33 | daily, 3-day confirmation | Caution/Exit | monthly EW | +24.9% | -32.1% | 2026-11-20 | 1.16 | 698 | 43% | +10.8% | -2.5% | 9% | 0% | 104 / 149 | 19.0 | 34 |
+| Q30>G33 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.0% | -28.4% | 2025-04-04 | 1.07 | 640 | 43% | +8.5% | -2.7% | 8% | 0% | 104 / 147 | 17.2 | 34 |
+| Q30>G33 | daily, 5-day confirmation | Caution/Exit | drift | +24.9% | -32.7% | 2026-11-20 | 1.11 | 585 | 47% | +12.7% | -1.6% | 10% | 2% | 126 / 177 | 18.9 | 34 |
+| Q30>G33 | daily, 5-day confirmation | Caution/Exit | monthly EW | +23.5% | -28.5% | 2026-11-20 | 1.10 | 585 | 47% | +12.7% | -1.6% | 10% | 2% | 126 / 177 | 18.9 | 34 |
+| Q30>G33 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +20.6% | -29.6% | 2025-04-04 | 1.01 | 557 | 45% | +10.1% | -2.0% | 8% | 0% | 123 / 167 | 17.0 | 34 |
+| Q30>G33 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +26.7% | -33.1% | 2026-11-20 | 1.13 | 499 | 48% | +12.9% | -1.1% | 10% | 0% | 138 / 179 | 16.4 | 34 |
+| Q30>G33 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +26.1% | -29.2% | 2026-11-20 | 1.15 | 499 | 48% | +12.9% | -1.1% | 10% | 0% | 138 / 179 | 16.4 | 34 |
+| Q30>G33 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.1% | -28.2% | 2025-04-04 | 1.13 | 485 | 49% | +11.7% | -0.5% | 10% | 0% | 133 / 172 | 15.3 | 34 |
+| Q30>G33 | month-end | Caution/Exit | drift | +25.7% | -31.2% | 2026-11-20 | 1.14 | 577 | 52% | +18.9% | +0.9% | 15% | 2% | 154 / 221 | 23.3 | 34 |
+| Q30>G33 | month-end | Caution/Exit | monthly EW | +24.6% | -29.2% | 2026-11-20 | 1.14 | 577 | 52% | +18.9% | +0.9% | 15% | 2% | 154 / 221 | 23.3 | 34 |
+| Q30>G33 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.8% | -28.3% | 2025-04-04 | 1.12 | 597 | 51% | +16.0% | +0.8% | 13% | 1% | 153 / 201 | 22.0 | 34 |
+| G20 | daily | Caution/Exit | drift | +25.3% | -36.6% | 2026-11-20 | 1.16 | 2014 | 38% | +7.8% | -2.8% | 7% | 0% | 58 / 100 | 36.9 | 68 |
+| G20 | daily | Caution/Exit | monthly EW | +24.3% | -34.9% | 2026-11-20 | 1.16 | 2014 | 38% | +7.8% | -2.8% | 7% | 0% | 58 / 100 | 36.9 | 68 |
+| G20 | daily | Caution/Exit or TCB L3 | monthly EW | +23.9% | -31.2% | 2025-04-08 | 1.15 | 1789 | 40% | +8.3% | -2.3% | 7% | 0% | 71 / 109 | 35.5 | 68 |
+| G20 | daily, 3-day confirmation | Caution/Exit | drift | +25.6% | -32.5% | 2026-11-20 | 1.16 | 1254 | 43% | +11.9% | -2.6% | 10% | 1% | 104 / 149 | 34.2 | 68 |
+| G20 | daily, 3-day confirmation | Caution/Exit | monthly EW | +24.3% | -30.0% | 2025-04-08 | 1.16 | 1254 | 43% | +11.9% | -2.6% | 10% | 1% | 104 / 149 | 34.2 | 68 |
+| G20 | daily, 3-day confirmation | Caution/Exit or TCB L3 | monthly EW | +23.1% | -28.9% | 2025-04-04 | 1.13 | 1146 | 44% | +10.6% | -2.6% | 10% | 0% | 105 / 149 | 31.2 | 68 |
+| G20 | daily, 5-day confirmation | Caution/Exit | drift | +25.5% | -31.2% | 2025-04-08 | 1.14 | 1023 | 47% | +14.6% | -1.5% | 11% | 2% | 127 / 178 | 33.4 | 68 |
+| G20 | daily, 5-day confirmation | Caution/Exit | monthly EW | +24.4% | -29.4% | 2025-04-08 | 1.15 | 1023 | 47% | +14.6% | -1.5% | 11% | 2% | 127 / 178 | 33.4 | 68 |
+| G20 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | +22.5% | -28.7% | 2025-04-08 | 1.10 | 980 | 47% | +12.4% | -1.6% | 11% | 1% | 123 / 170 | 30.5 | 68 |
+| G20 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | +26.5% | -34.1% | 2026-11-20 | 1.15 | 901 | 46% | +13.9% | -1.9% | 12% | 1% | 129 / 173 | 28.5 | 68 |
+| G20 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | +25.5% | -29.9% | 2026-11-20 | 1.16 | 901 | 46% | +13.9% | -1.9% | 12% | 1% | 129 / 173 | 28.5 | 68 |
+| G20 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | +25.1% | -28.2% | 2025-04-04 | 1.15 | 854 | 48% | +13.3% | -1.0% | 12% | 1% | 126 / 169 | 26.4 | 68 |
+| G20 | month-end | Caution/Exit | drift | +25.0% | -31.3% | 2026-11-20 | 1.12 | 988 | 51% | +18.2% | +0.6% | 14% | 2% | 153 / 208 | 37.5 | 68 |
+| G20 | month-end | Caution/Exit | monthly EW | +24.1% | -28.1% | 2026-11-20 | 1.13 | 988 | 51% | +18.2% | +0.6% | 14% | 2% | 153 / 208 | 37.5 | 68 |
+| G20 | month-end | Caution/Exit or TCB L3 | monthly EW | +23.4% | -27.5% | 2025-04-08 | 1.11 | 1002 | 51% | +16.1% | +0.5% | 13% | 1% | 151 / 193 | 35.3 | 68 |
+| S&P 500 | | | | +12.3% | -33.9% | 2020-03-23 | 0.78 | | | | | | | | | |
 
 **Calendar years (daily, 5-day confirmation; weights monthly EW; exit on Caution/Exit):**
 
-| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 30/30/25/5/5/0 | 30/30/20/10/10/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | S&P 500 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
-| 2012 | -3.1% | +11.0% | -3.2% | +0.2% | +6.4% | -2.1% | +13.4% |
-| 2013 | +57.1% | +57.3% | +62.4% | +60.0% | +55.7% | +58.3% | +29.6% |
-| 2014 | +21.5% | +18.2% | +17.7% | +19.7% | +16.1% | +24.0% | +11.4% |
-| 2015 | +6.5% | +16.2% | +5.3% | +9.7% | +10.5% | +11.5% | -0.7% |
-| 2016 | +15.9% | +10.7% | +1.6% | +5.5% | +6.5% | +2.7% | +9.5% |
-| 2017 | +54.1% | +61.8% | +60.9% | +65.5% | +63.7% | +64.5% | +19.4% |
-| 2018 | +4.3% | +21.9% | +13.9% | +9.9% | +17.3% | +10.0% | -6.2% |
-| 2019 | +40.4% | +56.9% | +39.4% | +28.9% | +46.0% | +31.1% | +28.9% |
-| 2020 | +37.8% | +91.9% | +72.8% | +72.2% | +85.7% | +67.4% | +16.3% |
-| 2021 | +38.1% | +27.9% | +36.1% | +35.8% | +37.1% | +35.4% | +26.9% |
-| 2022 | -14.4% | -16.1% | -15.2% | -15.3% | -15.6% | -15.3% | -19.4% |
-| 2023 | +32.4% | +38.2% | +37.5% | +34.8% | +37.1% | +34.3% | +24.2% |
-| 2024 | +50.2% | +49.5% | +56.2% | +45.4% | +58.5% | +47.3% | +23.3% |
-| 2025 | +17.6% | +21.3% | +10.1% | +15.4% | +17.1% | +5.6% | +16.4% |
-| 2026 | +15.5% | +34.2% | +13.2% | +9.6% | +13.4% | +20.2% | +5.6% |
+| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 30/30/25/5/5/0 | 30/30/20/10/10/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | G20>Q50 | G15>Q50 | G10>Q50 | G20>Q33 | G20&Q50 | Q30>G33 | G20 | S&P 500 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
+| 2012 | -3.1% | +11.0% | -3.2% | +0.2% | +6.4% | -2.1% | +12.4% | +5.0% | +4.2% | +6.9% | +6.5% | +1.2% | +9.0% | +13.4% |
+| 2013 | +57.1% | +57.3% | +62.4% | +60.0% | +55.7% | +58.3% | +54.6% | +53.4% | +52.5% | +62.5% | +55.2% | +61.7% | +50.0% | +29.6% |
+| 2014 | +21.5% | +18.2% | +17.7% | +19.7% | +16.1% | +24.0% | +25.8% | +23.5% | +26.7% | +24.3% | +23.9% | +20.8% | +19.7% | +11.4% |
+| 2015 | +6.5% | +16.2% | +5.3% | +9.7% | +10.5% | +11.5% | +8.6% | +5.0% | +12.5% | +10.6% | +7.7% | +9.8% | +13.2% | -0.7% |
+| 2016 | +15.9% | +10.7% | +1.6% | +5.5% | +6.5% | +2.7% | +3.6% | +8.3% | +6.2% | +4.9% | +4.1% | +9.7% | +3.6% | +9.5% |
+| 2017 | +54.1% | +61.8% | +60.9% | +65.5% | +63.7% | +64.5% | +57.6% | +52.4% | +60.4% | +58.8% | +57.8% | +52.1% | +55.6% | +19.4% |
+| 2018 | +4.3% | +21.9% | +13.9% | +9.9% | +17.3% | +10.0% | +3.4% | +7.7% | +13.5% | -4.7% | +4.7% | -0.4% | +8.3% | -6.2% |
+| 2019 | +40.4% | +56.9% | +39.4% | +28.9% | +46.0% | +31.1% | +40.2% | +30.5% | +31.1% | +39.6% | +41.7% | +42.6% | +38.0% | +28.9% |
+| 2020 | +37.8% | +91.9% | +72.8% | +72.2% | +85.7% | +67.4% | +56.4% | +68.3% | +65.5% | +34.6% | +56.2% | +32.7% | +62.4% | +16.3% |
+| 2021 | +38.1% | +27.9% | +36.1% | +35.8% | +37.1% | +35.4% | +40.3% | +41.3% | +30.9% | +39.2% | +34.9% | +39.0% | +25.7% | +26.9% |
+| 2022 | -14.4% | -16.1% | -15.2% | -15.3% | -15.6% | -15.3% | -14.0% | -14.3% | -15.0% | -13.7% | -14.1% | -13.6% | -14.8% | -19.4% |
+| 2023 | +32.4% | +38.2% | +37.5% | +34.8% | +37.1% | +34.3% | +35.0% | +38.4% | +46.7% | +23.2% | +32.4% | +37.1% | +31.7% | +24.2% |
+| 2024 | +50.2% | +49.5% | +56.2% | +45.4% | +58.5% | +47.3% | +49.2% | +56.1% | +35.4% | +58.8% | +48.5% | +47.6% | +54.4% | +23.3% |
+| 2025 | +17.6% | +21.3% | +10.1% | +15.4% | +17.1% | +5.6% | +16.2% | +12.8% | +27.9% | +9.6% | +18.7% | +22.3% | +15.2% | +16.4% |
+| 2026 | +15.5% | +34.2% | +13.2% | +9.6% | +13.4% | +20.2% | +17.2% | +21.0% | +23.6% | +15.3% | +21.3% | +17.6% | +21.3% | +5.6% |
 
 **Calendar years (month-end; weights monthly EW; exit on Caution/Exit):**
 
-| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 30/30/25/5/5/0 | 30/30/20/10/10/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | S&P 500 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
-| 2012 | +7.0% | +4.6% | +0.9% | +3.7% | -3.6% | +2.5% | +13.4% |
-| 2013 | +50.0% | +65.1% | +55.4% | +55.3% | +55.5% | +53.6% | +29.6% |
-| 2014 | +24.3% | +22.6% | +21.9% | +25.8% | +21.0% | +25.1% | +11.4% |
-| 2015 | +5.1% | +11.7% | +9.3% | +6.6% | +9.3% | +7.8% | -0.7% |
-| 2016 | +6.5% | +2.4% | +6.6% | +0.1% | +3.4% | +3.9% | +9.5% |
-| 2017 | +49.1% | +56.4% | +57.3% | +61.8% | +57.3% | +58.6% | +19.4% |
-| 2018 | +5.5% | +19.1% | +13.9% | +10.9% | +17.2% | +8.6% | -6.2% |
-| 2019 | +40.5% | +49.2% | +42.6% | +41.0% | +41.2% | +39.1% | +28.9% |
-| 2020 | +42.5% | +83.9% | +72.9% | +64.3% | +73.9% | +68.7% | +16.3% |
-| 2021 | +32.9% | +26.8% | +32.1% | +27.1% | +30.4% | +28.3% | +26.9% |
-| 2022 | -14.0% | -16.0% | -15.9% | -16.3% | -16.0% | -15.5% | -19.4% |
-| 2023 | +34.4% | +52.9% | +38.6% | +39.6% | +40.3% | +35.2% | +24.2% |
-| 2024 | +41.5% | +48.8% | +55.3% | +55.3% | +61.5% | +46.9% | +23.3% |
-| 2025 | +21.8% | +19.8% | +13.8% | +15.7% | +13.5% | +13.4% | +16.4% |
-| 2026 | +21.6% | +29.1% | +14.8% | +14.4% | +24.0% | +25.2% | +5.6% |
+| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 30/30/25/5/5/0 | 30/30/20/10/10/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | G20>Q50 | G15>Q50 | G10>Q50 | G20>Q33 | G20&Q50 | Q30>G33 | G20 | S&P 500 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
+| 2012 | +7.0% | +4.6% | +0.9% | +3.7% | -3.6% | +2.5% | +7.9% | -4.2% | -9.8% | +1.9% | +9.6% | +9.1% | +9.3% | +13.4% |
+| 2013 | +50.0% | +65.1% | +55.4% | +55.3% | +55.5% | +53.6% | +48.6% | +51.4% | +52.6% | +54.5% | +47.7% | +55.8% | +51.5% | +29.6% |
+| 2014 | +24.3% | +22.6% | +21.9% | +25.8% | +21.0% | +25.1% | +26.1% | +25.1% | +22.2% | +26.2% | +25.4% | +25.9% | +21.9% | +11.4% |
+| 2015 | +5.1% | +11.7% | +9.3% | +6.6% | +9.3% | +7.8% | +8.0% | +7.6% | +8.1% | +2.8% | +7.2% | +8.3% | +9.3% | -0.7% |
+| 2016 | +6.5% | +2.4% | +6.6% | +0.1% | +3.4% | +3.9% | -0.7% | -8.6% | +1.8% | +8.7% | +3.6% | +9.1% | +1.6% | +9.5% |
+| 2017 | +49.1% | +56.4% | +57.3% | +61.8% | +57.3% | +58.6% | +53.2% | +51.7% | +58.9% | +53.0% | +51.8% | +49.6% | +52.0% | +19.4% |
+| 2018 | +5.5% | +19.1% | +13.9% | +10.9% | +17.2% | +8.6% | +11.0% | +17.7% | +22.0% | +5.7% | +11.4% | +2.0% | +8.0% | -6.2% |
+| 2019 | +40.5% | +49.2% | +42.6% | +41.0% | +41.2% | +39.1% | +40.9% | +34.9% | +41.5% | +41.5% | +42.7% | +43.5% | +42.5% | +28.9% |
+| 2020 | +42.5% | +83.9% | +72.9% | +64.3% | +73.9% | +68.7% | +59.1% | +73.4% | +75.3% | +46.1% | +59.7% | +40.2% | +57.9% | +16.3% |
+| 2021 | +32.9% | +26.8% | +32.1% | +27.1% | +30.4% | +28.3% | +30.5% | +35.1% | +24.5% | +31.8% | +27.1% | +35.5% | +26.6% | +26.9% |
+| 2022 | -14.0% | -16.0% | -15.9% | -16.3% | -16.0% | -15.5% | -13.8% | -14.4% | -14.0% | -14.1% | -14.4% | -14.4% | -15.0% | -19.4% |
+| 2023 | +34.4% | +52.9% | +38.6% | +39.6% | +40.3% | +35.2% | +36.7% | +41.0% | +53.3% | +23.0% | +32.5% | +33.5% | +30.7% | +24.2% |
+| 2024 | +41.5% | +48.8% | +55.3% | +55.3% | +61.5% | +46.9% | +42.0% | +44.3% | +35.5% | +49.4% | +48.5% | +45.8% | +55.5% | +23.3% |
+| 2025 | +21.8% | +19.8% | +13.8% | +15.7% | +13.5% | +13.4% | +23.5% | +16.5% | +31.9% | +19.7% | +17.2% | +25.4% | +15.4% | +16.4% |
+| 2026 | +21.6% | +29.1% | +14.8% | +14.4% | +24.0% | +25.2% | +28.2% | +29.4% | +29.5% | +18.8% | +25.3% | +23.4% | +21.6% | +5.6% |
 
 **Calendar years (daily, 5-day confirmation; weights drift; exit on Caution/Exit):**
 
-| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 30/30/25/5/5/0 | 30/30/20/10/10/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | S&P 500 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
-| 2012 | -3.2% | +11.3% | -3.8% | -0.5% | +5.5% | -2.2% | +13.4% |
-| 2013 | +57.4% | +57.0% | +62.7% | +60.2% | +56.0% | +58.8% | +29.6% |
-| 2014 | +25.8% | +25.3% | +22.4% | +23.3% | +22.1% | +28.8% | +11.4% |
-| 2015 | +5.8% | +15.1% | +4.8% | +8.9% | +9.9% | +10.9% | -0.7% |
-| 2016 | +14.9% | +10.0% | +1.1% | +5.3% | +6.0% | +2.2% | +9.5% |
-| 2017 | +55.3% | +64.2% | +62.4% | +66.4% | +65.9% | +66.0% | +19.4% |
-| 2018 | +2.6% | +23.4% | +13.4% | +9.1% | +16.8% | +9.3% | -6.2% |
-| 2019 | +41.5% | +56.3% | +39.4% | +28.6% | +44.9% | +30.7% | +28.9% |
-| 2020 | +42.4% | +100.0% | +79.4% | +78.5% | +95.0% | +73.8% | +16.3% |
-| 2021 | +38.2% | +31.0% | +37.6% | +36.9% | +38.6% | +36.3% | +26.9% |
-| 2022 | -14.7% | -16.6% | -15.6% | -15.8% | -16.1% | -15.8% | -19.4% |
-| 2023 | +31.8% | +38.9% | +36.7% | +34.0% | +36.4% | +33.6% | +24.2% |
-| 2024 | +59.5% | +48.3% | +61.2% | +50.3% | +63.6% | +52.4% | +23.3% |
-| 2025 | +18.5% | +22.0% | +11.3% | +17.2% | +18.0% | +7.5% | +16.4% |
-| 2026 | +16.1% | +29.5% | +16.0% | +11.9% | +14.4% | +24.5% | +5.6% |
+| Year | 20/15/15/10/15/10 | 50/50/0/0/0/0 | 30/30/25/5/5/0 | 30/30/20/10/10/0 | 35/35/25/2.5/2.5/0 | 22/35/24/6/7/6 | G20>Q50 | G15>Q50 | G10>Q50 | G20>Q33 | G20&Q50 | Q30>G33 | G20 | S&P 500 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2011 | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | -0.4% |
+| 2012 | -3.2% | +11.3% | -3.8% | -0.5% | +5.5% | -2.2% | +11.3% | +4.5% | +4.4% | +6.1% | +5.5% | +0.5% | +8.4% | +13.4% |
+| 2013 | +57.4% | +57.0% | +62.7% | +60.2% | +56.0% | +58.8% | +55.6% | +54.7% | +53.4% | +63.9% | +56.1% | +62.7% | +50.3% | +29.6% |
+| 2014 | +25.8% | +25.3% | +22.4% | +23.3% | +22.1% | +28.8% | +30.5% | +28.8% | +37.0% | +30.1% | +28.4% | +26.7% | +22.5% | +11.4% |
+| 2015 | +5.8% | +15.1% | +4.8% | +8.9% | +9.9% | +10.9% | +8.1% | +4.8% | +11.6% | +10.4% | +7.2% | +9.1% | +12.7% | -0.7% |
+| 2016 | +14.9% | +10.0% | +1.1% | +5.3% | +6.0% | +2.2% | +3.8% | +7.9% | +5.3% | +4.8% | +4.2% | +9.2% | +3.2% | +9.5% |
+| 2017 | +55.3% | +64.2% | +62.4% | +66.4% | +65.9% | +66.0% | +59.3% | +55.3% | +62.8% | +62.5% | +59.6% | +53.8% | +57.0% | +19.4% |
+| 2018 | +2.6% | +23.4% | +13.4% | +9.1% | +16.8% | +9.3% | +2.0% | +6.8% | +13.2% | -7.1% | +3.6% | -3.0% | +8.5% | -6.2% |
+| 2019 | +41.5% | +56.3% | +39.4% | +28.6% | +44.9% | +30.7% | +40.7% | +29.6% | +30.7% | +38.8% | +42.0% | +42.6% | +39.4% | +28.9% |
+| 2020 | +42.4% | +100.0% | +79.4% | +78.5% | +95.0% | +73.8% | +58.5% | +74.0% | +72.2% | +40.8% | +59.2% | +37.5% | +67.1% | +16.3% |
+| 2021 | +38.2% | +31.0% | +37.6% | +36.9% | +38.6% | +36.3% | +40.1% | +42.0% | +35.1% | +41.1% | +35.1% | +39.1% | +25.7% | +26.9% |
+| 2022 | -14.7% | -16.6% | -15.6% | -15.8% | -16.1% | -15.8% | -14.3% | -14.7% | -15.3% | -14.0% | -14.4% | -14.0% | -15.2% | -19.4% |
+| 2023 | +31.8% | +38.9% | +36.7% | +34.0% | +36.4% | +33.6% | +34.7% | +37.5% | +47.2% | +21.8% | +31.6% | +35.7% | +31.9% | +24.2% |
+| 2024 | +59.5% | +48.3% | +61.2% | +50.3% | +63.6% | +52.4% | +54.5% | +62.6% | +36.3% | +66.1% | +53.0% | +52.4% | +57.9% | +23.3% |
+| 2025 | +18.5% | +22.0% | +11.3% | +17.2% | +18.0% | +7.5% | +17.9% | +15.6% | +30.2% | +12.7% | +21.0% | +26.3% | +16.0% | +16.4% |
+| 2026 | +16.1% | +29.5% | +16.0% | +11.9% | +14.4% | +24.5% | +16.9% | +22.1% | +27.2% | +17.6% | +26.7% | +24.1% | +27.4% | +5.6% |
 
 **12 months after each crash trough** (crash = NASDAQ-100 close 18%+ below its 2-year high; trough = the low; the portfolio's return over the next 365 calendar days, exit on Caution/Exit, breaker on):
 
@@ -398,6 +503,76 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | 22/35/24/6/7/6 | daily, Breakout/Pullback/Ignition events only | monthly EW | +35.9% | +90.5% | +29.7% | +82.4% |  | +59.6% |
 | 22/35/24/6/7/6 | month-end | drift | +47.9% | +99.5% | +35.2% | +72.0% |  | +63.7% |
 | 22/35/24/6/7/6 | month-end | monthly EW | +47.4% | +94.9% | +35.9% | +68.0% |  | +61.5% |
+| G20>Q50 | daily | drift | +54.9% | +67.8% | +31.5% | +83.3% |  | +59.4% |
+| G20>Q50 | daily | monthly EW | +54.9% | +66.1% | +32.5% | +79.8% |  | +58.3% |
+| G20>Q50 | daily, 3-day confirmation | drift | +50.8% | +83.0% | +36.8% | +70.6% |  | +60.3% |
+| G20>Q50 | daily, 3-day confirmation | monthly EW | +50.3% | +80.6% | +36.6% | +68.4% |  | +59.0% |
+| G20>Q50 | daily, 5-day confirmation | drift | +50.1% | +80.3% | +35.4% | +60.7% |  | +56.6% |
+| G20>Q50 | daily, 5-day confirmation | monthly EW | +49.4% | +79.5% | +35.8% | +57.4% |  | +55.5% |
+| G20>Q50 | daily, Breakout/Pullback/Ignition events only | drift | +31.6% | +75.1% | +27.4% | +102.4% |  | +59.1% |
+| G20>Q50 | daily, Breakout/Pullback/Ignition events only | monthly EW | +32.2% | +70.7% | +27.7% | +100.6% |  | +57.8% |
+| G20>Q50 | month-end | drift | +49.6% | +86.3% | +36.6% | +76.9% |  | +62.4% |
+| G20>Q50 | month-end | monthly EW | +48.8% | +84.5% | +37.5% | +73.3% |  | +61.0% |
+| G15>Q50 | daily | drift | +45.4% | +93.4% | +36.1% | +73.2% |  | +62.0% |
+| G15>Q50 | daily | monthly EW | +46.1% | +89.4% | +38.1% | +68.8% |  | +60.6% |
+| G15>Q50 | daily, 3-day confirmation | drift | +43.5% | +105.8% | +40.0% | +62.2% |  | +62.9% |
+| G15>Q50 | daily, 3-day confirmation | monthly EW | +44.2% | +99.8% | +40.3% | +57.2% |  | +60.4% |
+| G15>Q50 | daily, 5-day confirmation | drift | +38.5% | +98.3% | +38.4% | +41.3% |  | +54.1% |
+| G15>Q50 | daily, 5-day confirmation | monthly EW | +39.4% | +93.0% | +39.3% | +35.0% |  | +51.7% |
+| G15>Q50 | daily, Breakout/Pullback/Ignition events only | drift | +28.2% | +89.2% | +33.3% | +77.8% |  | +57.1% |
+| G15>Q50 | daily, Breakout/Pullback/Ignition events only | monthly EW | +29.6% | +84.0% | +33.8% | +74.3% |  | +55.4% |
+| G15>Q50 | month-end | drift | +42.6% | +112.5% | +40.0% | +54.3% |  | +62.4% |
+| G15>Q50 | month-end | monthly EW | +43.0% | +106.7% | +41.8% | +51.4% |  | +60.7% |
+| G10>Q50 | daily | drift | +62.0% | +92.8% | +42.6% | +90.6% |  | +72.0% |
+| G10>Q50 | daily | monthly EW | +62.7% | +86.7% | +43.7% | +84.2% |  | +69.3% |
+| G10>Q50 | daily, 3-day confirmation | drift | +45.2% | +97.8% | +50.2% | +72.1% |  | +66.3% |
+| G10>Q50 | daily, 3-day confirmation | monthly EW | +45.3% | +91.4% | +48.8% | +64.8% |  | +62.6% |
+| G10>Q50 | daily, 5-day confirmation | drift | +40.7% | +92.3% | +48.2% | +65.6% |  | +61.7% |
+| G10>Q50 | daily, 5-day confirmation | monthly EW | +41.2% | +86.5% | +47.7% | +56.1% |  | +57.9% |
+| G10>Q50 | daily, Breakout/Pullback/Ignition events only | drift | +38.9% | +111.3% | +34.4% | +63.3% |  | +62.0% |
+| G10>Q50 | daily, Breakout/Pullback/Ignition events only | monthly EW | +40.7% | +105.9% | +34.1% | +58.9% |  | +59.9% |
+| G10>Q50 | month-end | drift | +50.1% | +111.2% | +54.4% | +80.0% |  | +73.9% |
+| G10>Q50 | month-end | monthly EW | +51.5% | +102.2% | +54.2% | +75.2% |  | +70.8% |
+| G20>Q33 | daily | drift | +49.5% | +68.3% | +22.6% | +85.5% |  | +56.5% |
+| G20>Q33 | daily | monthly EW | +50.6% | +65.0% | +23.0% | +83.2% |  | +55.5% |
+| G20>Q33 | daily, 3-day confirmation | drift | +53.1% | +70.1% | +25.4% | +66.0% |  | +53.6% |
+| G20>Q33 | daily, 3-day confirmation | monthly EW | +54.5% | +65.9% | +26.2% | +63.5% |  | +52.5% |
+| G20>Q33 | daily, 5-day confirmation | drift | +48.0% | +65.1% | +22.3% | +50.7% |  | +46.5% |
+| G20>Q33 | daily, 5-day confirmation | monthly EW | +48.9% | +57.3% | +23.6% | +45.7% |  | +43.9% |
+| G20>Q33 | daily, Breakout/Pullback/Ignition events only | drift | +38.5% | +74.8% | +15.6% | +98.0% |  | +56.7% |
+| G20>Q33 | daily, Breakout/Pullback/Ignition events only | monthly EW | +39.6% | +68.2% | +16.4% | +96.9% |  | +55.3% |
+| G20>Q33 | month-end | drift | +48.7% | +69.2% | +22.1% | +73.4% |  | +53.4% |
+| G20>Q33 | month-end | monthly EW | +48.8% | +65.1% | +23.5% | +71.0% |  | +52.1% |
+| G20&Q50 | daily | drift | +57.5% | +68.1% | +31.2% | +80.2% |  | +59.3% |
+| G20&Q50 | daily | monthly EW | +57.6% | +66.6% | +32.4% | +76.5% |  | +58.3% |
+| G20&Q50 | daily, 3-day confirmation | drift | +50.7% | +83.1% | +33.9% | +75.9% |  | +60.9% |
+| G20&Q50 | daily, 3-day confirmation | monthly EW | +50.2% | +79.9% | +34.2% | +71.9% |  | +59.1% |
+| G20&Q50 | daily, 5-day confirmation | drift | +51.5% | +80.0% | +32.4% | +65.3% |  | +57.3% |
+| G20&Q50 | daily, 5-day confirmation | monthly EW | +51.0% | +78.0% | +33.2% | +60.5% |  | +55.7% |
+| G20&Q50 | daily, Breakout/Pullback/Ignition events only | drift | +35.0% | +73.4% | +25.2% | +99.6% |  | +58.3% |
+| G20&Q50 | daily, Breakout/Pullback/Ignition events only | monthly EW | +35.8% | +69.2% | +25.8% | +97.2% |  | +57.0% |
+| G20&Q50 | month-end | drift | +51.5% | +86.2% | +32.3% | +70.5% |  | +60.1% |
+| G20&Q50 | month-end | monthly EW | +50.8% | +84.1% | +33.3% | +64.8% |  | +58.2% |
+| Q30>G33 | daily | drift | +55.4% | +62.2% | +32.5% | +79.6% |  | +57.4% |
+| Q30>G33 | daily | monthly EW | +56.0% | +59.9% | +33.6% | +76.1% |  | +56.4% |
+| Q30>G33 | daily, 3-day confirmation | drift | +56.7% | +61.8% | +28.9% | +79.8% |  | +56.8% |
+| Q30>G33 | daily, 3-day confirmation | monthly EW | +57.2% | +58.1% | +30.4% | +75.9% |  | +55.4% |
+| Q30>G33 | daily, 5-day confirmation | drift | +51.4% | +59.0% | +36.4% | +67.7% |  | +53.6% |
+| Q30>G33 | daily, 5-day confirmation | monthly EW | +51.5% | +53.7% | +37.8% | +61.4% |  | +51.1% |
+| Q30>G33 | daily, Breakout/Pullback/Ignition events only | drift | +44.5% | +67.9% | +32.9% | +105.3% |  | +62.6% |
+| Q30>G33 | daily, Breakout/Pullback/Ignition events only | monthly EW | +44.8% | +66.6% | +33.9% | +102.2% |  | +61.9% |
+| Q30>G33 | month-end | drift | +50.7% | +64.6% | +33.4% | +76.1% |  | +56.2% |
+| Q30>G33 | month-end | monthly EW | +50.5% | +64.0% | +34.1% | +70.3% |  | +54.7% |
+| G20 | daily | drift | +56.0% | +83.2% | +33.3% | +75.9% |  | +62.1% |
+| G20 | daily | monthly EW | +55.8% | +82.6% | +31.0% | +73.4% |  | +60.7% |
+| G20 | daily, 3-day confirmation | drift | +48.6% | +90.1% | +33.3% | +72.7% |  | +61.2% |
+| G20 | daily, 3-day confirmation | monthly EW | +47.4% | +86.7% | +31.2% | +69.8% |  | +58.8% |
+| G20 | daily, 5-day confirmation | drift | +48.6% | +94.4% | +33.2% | +64.6% |  | +60.2% |
+| G20 | daily, 5-day confirmation | monthly EW | +46.7% | +91.1% | +32.9% | +60.9% |  | +57.9% |
+| G20 | daily, Breakout/Pullback/Ignition events only | drift | +50.7% | +91.7% | +28.6% | +82.3% |  | +63.3% |
+| G20 | daily, Breakout/Pullback/Ignition events only | monthly EW | +49.0% | +89.0% | +27.3% | +79.8% |  | +61.3% |
+| G20 | month-end | drift | +51.3% | +93.8% | +32.7% | +64.5% |  | +60.6% |
+| G20 | month-end | monthly EW | +50.1% | +90.9% | +31.7% | +59.9% |  | +58.2% |
 | S&P 500 | | | +37.1% | +69.8% | +26.4% | +36.1% |  | +42.4% |
 
 ## 5. Named compounders: when did the system first flag them?
