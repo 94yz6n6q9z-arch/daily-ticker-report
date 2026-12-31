@@ -200,6 +200,10 @@ class Mats:
         piv = lambda col, fill=None: p.pivot_table(index="date", columns="ticker", values=col, aggfunc="first").reindex(self.dates)  # noqa: E731
         self.fwd1 = piv("fwd_1M")
         self.tickers = np.array(self.fwd1.columns)
+        self.has_reg = "fwd_1M_ndxsw" in p.columns and p["fwd_1M_ndxsw"].notna().any()
+        self.fwd1_reg = piv("fwd_1M_ndxsw").reindex(columns=self.tickers) if self.has_reg else self.fwd1
+        self.spx_reg = p.groupby("date")["spx_1M_ndxsw"].first().reindex(self.dates) if self.has_reg else None
+        self.expo = p.groupby("date")["expo_ndxsw"].first().reindex(self.dates) if self.has_reg else None
         self.state = piv("state").reindex(columns=self.tickers)
         self.tcb = piv("tcb").reindex(columns=self.tickers).fillna(0).astype(int)
         self.pct = piv("score_pct").reindex(columns=self.tickers)
@@ -226,11 +230,12 @@ EXIT_RULES = {
 
 
 def event_sim(m: Mats, entry: pd.DataFrame, exit_rule, regime_cash: Optional[pd.Series] = None,
-              max_hold_months: Optional[int] = None) -> Tuple[pd.Series, pd.DataFrame]:
+              max_hold_months: Optional[int] = None, ret: str = "raw") -> Tuple[pd.Series, pd.DataFrame]:
     """Enter on the entry flag, hold until the exit rule fires (checked at each month-end), equal weight across
-    open positions, monthly.  Returns the monthly return series and the trade log."""
+    open positions, monthly.  ret='ndxsw' uses the returns with the NDX storm-warning exposure applied day by day
+    inside each month (the market-level circuit breaker).  Returns the monthly return series and the trade log."""
     n_d, n_t = m.fwd1.shape
-    fwd = m.fwd1.values
+    fwd = (m.fwd1_reg if ret == "ndxsw" else m.fwd1).values
     ent = entry.values
     open_pos: Dict[int, int] = {}     # ticker idx -> entry date idx
     rets = np.zeros(n_d)
@@ -319,6 +324,13 @@ def event_portfolios(p: pd.DataFrame, m: Mats) -> Tuple[List[str], pd.DataFrame,
                 st.update({"Universe": uname, "Entry": ename, "Exit": xname, "Avg names": r.attrs.get("avg_names", np.nan)})
                 rows.append(st)
                 series[f"{uname} | {ename} | {xname}"] = r
+                if m.has_reg and xname in ("Caution or Exit (current)", "TCB L3 (sell)", "Caution/Exit or TCB L2"):
+                    rr, trr = event_sim(m, flag, xrule, ret="ndxsw")
+                    st = monthly_stats(rr, spx)
+                    st.update(trade_stats(trr))
+                    st.update({"Universe": uname, "Entry": ename, "Exit": xname + " + NDX storm regime", "Avg names": rr.attrs.get("avg_names", np.nan)})
+                    rows.append(st)
+                    series[f"{uname} | {ename} | {xname} + NDX storm regime"] = rr
     # reference rows
     for name, mask in {"Monthly filter: top decile ∩ buy state (reference)": p["top10"] & p["buy"],
                        "Monthly filter: top decile, any state (reference)": p["top10"]}.items():
@@ -327,10 +339,22 @@ def event_portfolios(p: pd.DataFrame, m: Mats) -> Tuple[List[str], pd.DataFrame,
         st.update({"Universe": "Score top decile", "Entry": name, "Exit": "monthly re-selection", "Avg names": n.mean()})
         rows.append(st)
         series[name] = r.reindex(spx.index).fillna(0.0)
+        if m.has_reg:
+            sel = p[mask & p["fwd_1M_ndxsw"].notna()]
+            rr = sel.groupby("date")["fwd_1M_ndxsw"].mean()
+            st = monthly_stats(rr, spx)
+            st.update({"Universe": "Score top decile", "Entry": name, "Exit": "monthly re-selection + NDX storm regime", "Avg names": n.mean()})
+            rows.append(st)
+            series[name + " + NDX storm regime"] = rr.reindex(spx.index).fillna(0.0)
     st = monthly_stats(spx, spx)
     st.update({"Universe": "", "Entry": "S&P 500", "Exit": "", "Avg names": np.nan})
     rows.append(st)
     series["S&P 500"] = spx
+    if m.has_reg and m.spx_reg is not None:
+        st = monthly_stats(m.spx_reg.reindex(spx.index), spx)
+        st.update({"Universe": "", "Entry": "S&P 500 + NDX storm regime", "Exit": "", "Avg names": np.nan})
+        rows.append(st)
+        series["S&P 500 + NDX storm regime"] = m.spx_reg.reindex(spx.index)
     cols = ["Universe", "Entry", "Exit", "CAGR", "MaxDD", "Sharpe", "Calmar", "Hit months", "Beat S&P months", "Avg names", "Trades", "Win rate", "Beat S&P", "Avg trade", "Median trade", "P(trade +50%)", "P(trade -30%)", "Avg months held"]
     fmt = {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Calmar": "num", "Hit months": "pct0", "Beat S&P months": "pct0", "Avg names": "num",
            "Trades": "int", "Win rate": "pct0", "Beat S&P": "pct0", "Avg trade": "pct", "Median trade": "pct", "P(trade +50%)": "pct0", "P(trade -30%)": "pct0", "Avg months held": "num"}
@@ -356,12 +380,14 @@ def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: f
     buy = sc["buy"].values
     new_buy = (sc["buy"] & sc["prev_known"] & ~sc["prev_buy"]).values
     fwd1 = sc["fwd_1M"].values
+    has_reg = m.has_reg
+    fwd1_reg = sc["fwd_1M_ndxsw"].values if has_reg else fwd1
     x12 = (sc["fwd_12M"] - sc["spx_12M"]).values
     r12 = sc["fwd_12M"].values
     spx = p.groupby("date")["spx_1M"].first().sort_index()
     all_dates = spx.index
     split = all_dates[len(all_dates) // 2]
-    cash = (m.spx_tcb >= 2).reindex(spx.index).fillna(False).astype(bool)
+    cash = (m.spx_tcb >= 2).reindex(spx.index).fillna(False).astype(bool)      # kept for reference only
     sc_dt = sc[["date", "ticker"]].reset_index(drop=True)
     series_cache: Dict[str, pd.Series] = {}
 
@@ -388,7 +414,10 @@ def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: f
             st = monthly_stats(r, spx)
             out.update({k: v for k, v in st.items() if k in ("CAGR", "MaxDD", "Sharpe", "Hit months")})
             halves(r, "", out)
-            rb = r.where(~cash, 0.0)
+            selr = top & buy & np.isfinite(fwd1_reg)
+            rb = pd.Series(fwd1_reg[selr]).groupby(date_codes[selr]).mean()
+            rb.index = date_uniques[rb.index]
+            rb = rb.reindex(spx.index).fillna(0.0)
             stb = monthly_stats(rb, spx)
             out.update({"CAGR_brk": stb.get("CAGR"), "MaxDD_brk": stb.get("MaxDD"), "Sharpe_brk": stb.get("Sharpe")})
             halves(rb, "_brk", out)
@@ -409,10 +438,13 @@ def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: f
             halves(re_, "_ev", out)
             ts = trade_stats(tr)
             out.update({"Trades_ev": ts.get("Trades"), "Win rate_ev": ts.get("Win rate"), "Avg trade_ev": ts.get("Avg trade")})
-            reb = re_.where(~cash, 0.0)
+            reb, trb = event_sim(m, flag, EXIT_RULES["Caution or Exit (current)"], ret="ndxsw")
+            reb = reb.reindex(spx.index).fillna(0.0)
             steb = monthly_stats(reb, spx)
             out.update({"CAGR_evb": steb.get("CAGR"), "MaxDD_evb": steb.get("MaxDD"), "Sharpe_evb": steb.get("Sharpe")})
             halves(reb, "_evb", out)
+            tsb = trade_stats(trb)
+            out.update({"Win rate_evb": tsb.get("Win rate"), "Avg trade_evb": tsb.get("Avg trade")})
             if keep:
                 series_cache[keep + "_ev"] = re_
                 series_cache[keep + "_evb"] = reb
@@ -496,8 +528,8 @@ def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: f
     cur = df[df["name"].str.startswith("Current (")].iloc[0]
     rnd_df = df[df["kind"] == "random"]
     Wm = df[[f"w_{k}" for k in SUBS]].values
-    structures = [("", "Monthly re-selection (weights only)"), ("_brk", "Monthly re-selection + market TCB switch"),
-                  ("_ev", "Event-driven email rule (new buy state → Caution/Exit)"), ("_evb", "Event-driven email rule + market TCB switch")]
+    structures = [("", "Monthly re-selection (weights only)"), ("_brk", "Monthly re-selection + NDX storm-warning regime"),
+                  ("_ev", "Event-driven email rule (new buy state → Caution/Exit)"), ("_evb", "Event-driven email rule + NDX storm-warning regime")]
 
     def wstr(row: pd.Series) -> str:
         return "/".join(f"{row[f'w_{k}'] * 100:.0f}" for k in SUBS)
@@ -505,7 +537,8 @@ def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: f
     md = ["\n## B. Weights — is 20/15/15/10/15/10 the right vector?\n",
           f"**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than {dd_cap:.0%} — overall and in each half of the sample; lower drawdown preferred.** "
           f"{n_random} random weight vectors, {len(vectors)} structured ones and {len(ref_rows)} refinements around the best feasible ones; the event-driven structure is "
-          f"scored for the structured vectors and a shortlist of {len(short)}. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, "
+          f"scored for the structured vectors and a shortlist of {len(short)}. 'NDX storm-warning regime' = Raul's locked NDX strategy exposure (clip 0–1) applied day by day. "
+          f"Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, "
           f"shares of 100. Estimate revisions are not in the backtest. Half A = before {pd.Timestamp(split).date()}, half B = after. {len(spx)} months.\n",
           "\n**Winner under the rule, by structure:**\n"]
     wrows = []
@@ -543,21 +576,21 @@ def weight_sweep(p: pd.DataFrame, m: "Mats", n_random: int, seed: int, dd_cap: f
     md.append("\n**Structured vectors and the proposed candidates, all four structures** (CAGR / max DD):\n")
     srows = []
     for _, r in df[df["kind"] == "structured"].sort_values("CAGR_evb", ascending=False).iterrows():
-        srows.append({"name": r["name"], "weights": wstr(r), "Monthly": f"{_pct(r['CAGR'])} / {_pct(r['MaxDD'])}", "Monthly + TCB": f"{_pct(r['CAGR_brk'])} / {_pct(r['MaxDD_brk'])}",
-                      "Event-driven": f"{_pct(r.get('CAGR_ev'))} / {_pct(r.get('MaxDD_ev'))}", "Event-driven + TCB": f"{_pct(r.get('CAGR_evb'))} / {_pct(r.get('MaxDD_evb'))}",
-                      "Meets cap (ev + TCB)": "yes" if r.get("feasible_evb") else "no", "Win rate (ev)": r.get("Win rate_ev"), "Trades (ev)": r.get("Trades_ev")})
-    md += md_table(srows, ["name", "weights", "Monthly", "Monthly + TCB", "Event-driven", "Event-driven + TCB", "Meets cap (ev + TCB)", "Win rate (ev)", "Trades (ev)"],
-                   {"Win rate (ev)": "pct0", "Trades (ev)": "int"})
+        srows.append({"name": r["name"], "weights": wstr(r), "Monthly": f"{_pct(r['CAGR'])} / {_pct(r['MaxDD'])}", "Monthly + regime": f"{_pct(r['CAGR_brk'])} / {_pct(r['MaxDD_brk'])}",
+                      "Event-driven": f"{_pct(r.get('CAGR_ev'))} / {_pct(r.get('MaxDD_ev'))}", "Event-driven + regime": f"{_pct(r.get('CAGR_evb'))} / {_pct(r.get('MaxDD_evb'))}",
+                      "Meets cap (ev + regime)": "yes" if r.get("feasible_evb") else "no", "Win rate (ev + regime)": r.get("Win rate_evb"), "Trades (ev)": r.get("Trades_ev")})
+    md += md_table(srows, ["name", "weights", "Monthly", "Monthly + regime", "Event-driven", "Event-driven + regime", "Meets cap (ev + regime)", "Win rate (ev + regime)", "Trades (ev)"],
+                   {"Win rate (ev + regime)": "pct0", "Trades (ev)": "int"})
     # calendar years for the recommended structure: winner vs current vs S&P
     wrow = winner("_evb")
     if wrow is not None:
         evaluate(np.array([wrow[f"w_{k}"] for k in SUBS], dtype=float), event=True, keep="winner")
         evaluate(CURRENT_W, event=True, keep="current")
         lab = (spx.index.to_period("M") + 1).year
-        yr = pd.DataFrame({"Winner (ev + TCB)": series_cache["winner_evb"], "Current weights (ev + TCB)": series_cache["current_evb"],
-                           "Current weights, monthly, no switch": series_cache["current"], "S&P 500": spx}).groupby(lab).apply(lambda d: (1 + d).prod() - 1)
+        yr = pd.DataFrame({"Winner (ev + regime)": series_cache["winner_evb"], "Current weights (ev + regime)": series_cache["current_evb"],
+                           "Current weights, monthly, no regime": series_cache["current"], "S&P 500": spx}).groupby(lab).apply(lambda d: (1 + d).prod() - 1)
         nmon = spx.groupby(lab).size()
-        md.append("\n**Calendar years — recommended structure (event-driven + market TCB): winner vs current weights, and today's monthly rule, vs S&P:**\n")
+        md.append("\n**Calendar years — recommended structure (event-driven + NDX storm-warning regime): winner vs current weights, and today's monthly rule, vs S&P:**\n")
         md += md_table([{"Year": int(y), **{c: r[c] for c in yr.columns}, "Months": int(nmon.loc[y])} for y, r in yr.iterrows()],
                        ["Year"] + list(yr.columns) + ["Months"], {**{c: "pct" for c in yr.columns}, "Months": "int"})
         full = nmon[nmon == 12].index
@@ -684,7 +717,7 @@ def breaker(p: pd.DataFrame, m: Mats, ev_series: Dict[str, pd.Series]) -> Tuple[
                "S&P TCB ≥ L3 → cash": (m.spx_tcb >= 3).reindex(spx.index).fillna(False),
                "S&P below 200-DMA → cash": (~m.spx_above200).reindex(spx.index).fillna(False)}
     bases = {"Top decile ∩ buy state": ew_returns(p, base)[0].reindex(spx.index).fillna(0.0), "S&P 500": spx}
-    key = next((k for k in ev_series if k.startswith("Score top decile | Any new buy state | Caution or Exit")), None)
+    key = next((k for k in ev_series if k == "Score top decile | Any new buy state | Caution or Exit (current)"), None)
     if key:
         bases["Event-driven: new buy state → Caution/Exit"] = ev_series[key]
     for bname, r in bases.items():
@@ -693,7 +726,22 @@ def breaker(p: pd.DataFrame, m: Mats, ev_series: Dict[str, pd.Series]) -> Tuple[
             st = monthly_stats(rr, spx)
             st.update({"Portfolio": bname, "Regime rule": rname, "Months in cash": int(cash.sum())})
             reg_rows.append(st)
-    md.append("\n**Market-level breaker (whole portfolio to cash while the index breaker is on):**\n")
+    if m.has_reg:
+        n_out = int((m.expo.reindex(spx.index) <= 0).sum())
+        for bname, rr in {"Top decile ∩ buy state": p[base & p["fwd_1M_ndxsw"].notna()].groupby("date")["fwd_1M_ndxsw"].mean().reindex(spx.index).fillna(0.0),
+                          "S&P 500": m.spx_reg.reindex(spx.index),
+                          "Event-driven: new buy state → Caution/Exit": ev_series.get("Score top decile | Any new buy state | Caution or Exit (current) + NDX storm regime")}.items():
+            if rr is None:
+                continue
+            st = monthly_stats(rr, spx)
+            st.update({"Portfolio": bname, "Regime rule": "NDX storm-warning strategy exposure, applied daily", "Months in cash": n_out})
+            reg_rows.append(st)
+        if "fwd_1M_ndxsw_bin" in p.columns:
+            rr = p[base & p["fwd_1M_ndxsw_bin"].notna()].groupby("date")["fwd_1M_ndxsw_bin"].mean().reindex(spx.index).fillna(0.0)
+            st = monthly_stats(rr, spx)
+            st.update({"Portfolio": "Top decile ∩ buy state", "Regime rule": "NDX storm-warning, all-or-nothing, applied daily", "Months in cash": n_out})
+            reg_rows.append(st)
+    md.append("\n**Market-level breaker (whole portfolio to cash while the index breaker is on; the NDX storm-warning rows apply Raul's strategy exposure day by day):**\n")
     md += md_table(reg_rows, ["Portfolio", "Regime rule", "CAGR", "MaxDD", "Sharpe", "Hit months", "Months in cash"],
                    {"CAGR": "pct", "MaxDD": "pct", "Sharpe": "num", "Hit months": "pct0", "Months in cash": "int"})
     # how do our states and TCB levels overlap?

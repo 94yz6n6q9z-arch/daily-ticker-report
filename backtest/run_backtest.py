@@ -60,6 +60,41 @@ for p in (PRICE_DIR, FMP_DIR, RESULTS):
     p.mkdir(parents=True, exist_ok=True)
 
 BENCH = {"^GSPC": "S&P 500", "ACWI": "MSCI ACWI (ETF)"}
+REGIME_DIR = ROOT / "backtest" / "regimes"
+
+
+def load_regimes() -> Dict[str, pd.Series]:
+    """Daily market-level exposure series in [0, 1] for the long-only portfolio (see backtest/regimes/README.md).
+    'ndxsw' = Raul's NDX Storm-Warning strategy, clip(lev, 0, 1); 'ndxsw_bin' = the same, all-or-nothing
+    (cash whenever the strategy is not long)."""
+    out: Dict[str, pd.Series] = {}
+    f = REGIME_DIR / "ndx_stormwarning_regime.csv"
+    if f.exists():
+        r = pd.read_csv(f, parse_dates=["date"]).set_index("date").sort_index()
+        lev = pd.to_numeric(r["lev"], errors="coerce")
+        out["ndxsw"] = lev.clip(0.0, 1.0)
+        out["ndxsw_bin"] = (lev > 0).astype(float)
+    return out
+
+
+def regime_forward_returns(closes_ff: pd.DataFrame, look: list, exposure: pd.Series) -> pd.DataFrame:
+    """1-month forward return of each ticker with the daily exposure applied inside the month: the exposure
+    known at a close scales the next day's return (cash earns 0).  Rows = formation dates, columns = tickers."""
+    e = exposure.reindex(closes_ff.index).ffill().fillna(1.0)
+    rows = {}
+    for a, b in zip(look[:-1], look[1:]):
+        win = closes_ff.loc[a:b]
+        if len(win) < 2:
+            rows[a] = pd.Series(np.nan, index=closes_ff.columns)
+            continue
+        r = win.pct_change().iloc[1:]                      # returns of the days after the formation close
+        ex = e.loc[win.index].shift(1).iloc[1:].values      # exposure known at the previous close
+        adj = (1.0 + r.values * ex[:, None])
+        adj = np.where(np.isfinite(adj), adj, 1.0)
+        rows[a] = pd.Series(np.prod(adj, axis=0) - 1.0, index=closes_ff.columns).where(win.iloc[-1].notna() & win.iloc[0].notna())
+    out = pd.DataFrame(rows).T
+    out.index = pd.DatetimeIndex(out.index)
+    return out.clip(-0.95, 3.0)
 HORIZONS = {"1M": 1, "3M": 3, "6M": 6, "12M": 12}   # calendar months, month-end to month-end (keys used as labels)
 FMP_BASE = "https://financialmodelingprep.com/stable"
 FMP_LIMIT = 80          # quarters per statement endpoint (20 years); --fmp-limit overrides
@@ -407,6 +442,18 @@ def run(args) -> None:
     # winsorise forward returns (a +300% year is kept as +300%; beyond that it is a data problem)
     fwd = {h: (lvl.shift(-k) / lvl - 1.0).clip(-0.95, 3.0) for h, k in HORIZON_MONTHS.items()}
     fwd_spx = {h: (spx_lvl.shift(-k) / spx_lvl - 1.0) for h, k in HORIZON_MONTHS.items()}
+    # market-level circuit breakers: the same 1-month forward returns with a daily exposure series applied
+    regimes = load_regimes()
+    fwd_reg: Dict[str, pd.DataFrame] = {}
+    spx_reg: Dict[str, pd.Series] = {}
+    reg_expo: Dict[str, pd.Series] = {}
+    for rname, expo in regimes.items():
+        t_r = time.time()
+        fwd_reg[rname] = regime_forward_returns(closes_ff, look, expo)
+        spx_reg[rname] = regime_forward_returns(spx_al.to_frame("spx"), look, expo)["spx"]
+        reg_expo[rname] = expo.reindex(calendar).ffill().fillna(1.0)
+        print(f"[regime] {rname}: forward returns with daily exposure in {time.time() - t_r:.0f}s; "
+              f"share of days fully invested {(reg_expo[rname] >= 1).mean():.0%}, out {(reg_expo[rname] <= 0).mean():.0%}")
 
     sector_map = dict(zip(uni["Ticker"], uni["Sector"]))
     ysector_map = dict(zip(uni["Ticker"], uni["yf_sector"]))
@@ -457,6 +504,10 @@ def run(args) -> None:
             for h in HORIZONS:
                 rec[f"fwd_{h}"] = fwd[h].at[d, t] if t in fwd[h].columns else np.nan
                 rec[f"spx_{h}"] = fwd_spx[h].get(d, np.nan)
+            for rname in fwd_reg:
+                rec[f"fwd_1M_{rname}"] = fwd_reg[rname].at[d, t] if (d in fwd_reg[rname].index and t in fwd_reg[rname].columns) else np.nan
+                rec[f"spx_1M_{rname}"] = spx_reg[rname].get(d, np.nan)
+                rec[f"expo_{rname}"] = float(reg_expo[rname].get(d, 1.0))
             if len(scored) and t in scored.index:
                 s = scored.loc[t]
                 rec.update({"score": s["compounder_score"], "score_pct": s["score_pct"], "status": s["status"],
@@ -693,10 +744,25 @@ def portfolio_analysis(panel, spx_al, bench, calendar, dates) -> List[str]:
         r, n = _portfolio_returns(panel, m)
         series[name] = r
         counts[name] = n
+    # the same selections under the market-level circuit breaker (daily exposure applied inside the month)
+    for rname, label in (("ndxsw", "NDX storm-warning regime"), ("ndxsw_bin", "NDX storm-warning, all-or-nothing")):
+        col = f"fwd_1M_{rname}"
+        if col not in panel.columns or panel[col].notna().sum() == 0:
+            continue
+        for name in ("Score top decile ∩ Buy state", "Score top decile ∩ Confirmed trend", "Score top decile", "Inflection (buy state + accelerating growth)", "Scored universe (equal weight)"):
+            if name not in defs:
+                continue
+            sel = panel[defs[name] & panel[col].notna()]
+            series[f"{name} + {label}"] = sel.groupby("date")[col].mean()
+            counts[f"{name} + {label}"] = sel.groupby("date").size()
     # index monthly returns aligned to the same dates
     idx = pd.Series(dates)
     spx_m = pd.Series([spx_al.get(d, np.nan) for d in dates], index=pd.to_datetime(dates))
     series["S&P 500"] = spx_m.shift(-1) / spx_m - 1.0
+    for rname, label in (("ndxsw", "NDX storm-warning regime"),):
+        col = f"spx_1M_{rname}"
+        if col in panel.columns and panel[col].notna().any():
+            series[f"S&P 500 + {label}"] = panel.groupby("date")[col].first()
     if "ACWI" in bench:
         ac = bench["ACWI"].reindex(calendar).ffill()
         ac_m = pd.Series([ac.get(d, np.nan) for d in dates], index=pd.to_datetime(dates))
