@@ -10,28 +10,28 @@
 [fmp] 538 cached, fetching 0 symbols x 4 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 2006-12-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 35s
+[tech] frames for 1868 tickers in 33s
 [prices] dropping 38 tickers with price glitches: ['MRNA', 'TSEM.TA', 'ENLT.TA', 'EQX.TO', '6823.HK', 'ABVX.PA', '1120.SR', 'KFH.KW', 'NBK.KW', 'SBK.JO', '7010.SR', '1211.SR', 'ETE.AT', 'QIBK.QA', 'DIB.AE'] …
 [sim] 180 month-ends from 2011-12-30 to 2026-11-30
 [sim] 12/180 dates | scored names at 2012-11-30: 304 | 4s
 [sim] 24/180 dates | scored names at 2013-11-29: 314 | 8s
-[sim] 36/180 dates | scored names at 2014-11-30: 325 | 13s
-[sim] 48/180 dates | scored names at 2015-11-30: 335 | 17s
-[sim] 60/180 dates | scored names at 2016-11-30: 338 | 21s
-[sim] 72/180 dates | scored names at 2017-11-30: 344 | 26s
-[sim] 84/180 dates | scored names at 2018-11-30: 352 | 31s
-[sim] 96/180 dates | scored names at 2019-11-29: 358 | 35s
-[sim] 108/180 dates | scored names at 2020-11-30: 373 | 40s
-[sim] 120/180 dates | scored names at 2021-11-30: 378 | 45s
-[sim] 132/180 dates | scored names at 2022-11-30: 385 | 50s
-[sim] 144/180 dates | scored names at 2023-11-30: 387 | 54s
-[sim] 156/180 dates | scored names at 2024-11-29: 389 | 60s
-[sim] 168/180 dates | scored names at 2025-11-30: 396 | 65s
-[sim] 180/180 dates | scored names at 2026-11-30: 401 | 70s
+[sim] 36/180 dates | scored names at 2014-11-30: 325 | 12s
+[sim] 48/180 dates | scored names at 2015-11-30: 335 | 16s
+[sim] 60/180 dates | scored names at 2016-11-30: 338 | 20s
+[sim] 72/180 dates | scored names at 2017-11-30: 344 | 25s
+[sim] 84/180 dates | scored names at 2018-11-30: 352 | 29s
+[sim] 96/180 dates | scored names at 2019-11-29: 358 | 34s
+[sim] 108/180 dates | scored names at 2020-11-30: 373 | 38s
+[sim] 120/180 dates | scored names at 2021-11-30: 378 | 42s
+[sim] 132/180 dates | scored names at 2022-11-30: 385 | 47s
+[sim] 144/180 dates | scored names at 2023-11-30: 387 | 51s
+[sim] 156/180 dates | scored names at 2024-11-29: 389 | 56s
+[sim] 168/180 dates | scored names at 2025-11-30: 396 | 61s
+[sim] 180/180 dates | scored names at 2026-11-30: 401 | 66s
 [sim] panel rows 299132
-# Backtest — Compounder Score v2.2.0 + state machine
+# Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 19:25 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 19:46 UTC · 180 month-ends 2011-12-30 → 2026-11-30 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -249,4 +249,4 @@ Episodes found: **2511** across 1178 tickers (512 episodes in names with fundame
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 136s
+[done] 124s
