@@ -1,6 +1,6 @@
 # Backtest — Compounder Score v2.2.0 + state machine
 
-_Run 2026-12-31 18:50 UTC · 144 month-ends 2014-12-31 → 2026-11-30 · 1840 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 18:54 UTC · 144 month-ends 2014-12-31 → 2026-11-30 · 1840 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -31,8 +31,8 @@ Top decile minus bottom decile, 12M excess return: **+4.2 pp**; rank correlation
 | Score top quintile ∩ buy state | 3762 | 15.3% | 4.0% | 6.4% |
 | Score top decile ∩ buy state | 1942 | 18.0% | 5.1% | 7.4% |
 | Current gates proxy | 6490 | 14.8% | 4.3% | 8.5% |
-| Inflection (buy state + accelerating growth) | 5243 | 13.7% | 3.5% | 6.0% |
-| Score top quintile ∩ buy state OR Inflection | 6790 | 13.3% | 3.4% | 5.7% |
+| Inflection (buy state + accelerating growth) | 6143 | 13.6% | 3.2% | 5.4% |
+| Score top quintile ∩ buy state OR Inflection | 7649 | 13.3% | 3.1% | 5.3% |
 | Buy state, any score (all tickers) | 61005 | 12.3% | 3.5% | 4.8% |
 
 **Top decile 12M excess return by period** (mean / beat rate):
@@ -76,8 +76,8 @@ Common window: 2014-12-31 → 2026-10-30 (143 months)
 | Score top decile ∩ Buy state | +20.9% | +20.9% | 1.02 | -33.4% | 68% | 14 |
 | Score top decile ∩ Confirmed trend | +21.4% | +21.4% | 1.02 | -32.3% | 69% | 12 |
 | Buy state only (all tickers) | +14.3% | +13.6% | 1.06 | -20.3% | 74% | 452 |
-| Inflection (buy state + accelerating growth) | +17.6% | +19.0% | 0.95 | -31.2% | 66% | 39 |
-| Score top quintile ∩ Buy state OR Inflection | +17.0% | +18.6% | 0.94 | -30.8% | 66% | 50 |
+| Inflection (buy state + accelerating growth) | +17.2% | +18.9% | 0.94 | -31.2% | 66% | 45 |
+| Score top quintile ∩ Buy state OR Inflection | +16.7% | +18.5% | 0.93 | -30.8% | 66% | 56 |
 | Current gates proxy (beat≥2Q, rev≥20%) | +20.2% | +20.0% | 1.03 | -32.0% | 64% | 50 |
 | 12-1 momentum top decile (all) | +19.7% | +19.3% | 1.03 | -28.2% | 71% | 171 |
 | Scored universe (equal weight) | +13.5% | +16.3% | 0.86 | -25.4% | 67% | 355 |
@@ -98,8 +98,8 @@ Episodes found: **2117** across 1121 tickers (465 episodes in names with fundame
 | Score top quintile | with fundamentals | 465 | 53% | **42%** | 34% |  |
 | Score top quintile ∩ buy state | with fundamentals | 465 | 45% | **30%** | 17% | 34% |
 | Current gates proxy | with fundamentals | 465 | 55% | **37%** | 27% |  |
-| Inflection (buy state + accelerating growth) | with fundamentals | 465 | 71% | **48%** | 26% | 33% |
-| Score top quintile ∩ buy state OR Inflection | with fundamentals | 465 | 76% | **53%** | 29% | 36% |
+| Inflection (buy state + accelerating growth) | with fundamentals | 465 | 78% | **57%** | 31% | 36% |
+| Score top quintile ∩ buy state OR Inflection | with fundamentals | 465 | 82% | **60%** | 33% | 38% |
 
 **Exit after the peak** (all episodes with a later Caution/Exit, n=2028): median drawdown from peak when the state first turned Caution/Exit **-20%**; median worst drawdown in the 12 months after the peak -40%; episodes with no Caution/Exit within the sample: 4%.
 
@@ -109,23 +109,23 @@ Episodes found: **2117** across 1121 tickers (465 episodes in names with fundame
 | Year | Episodes | Score ∩ buy state | Inflection | Union | Tech buy state |
 |---:|---:|---:|---:|---:|---:|
 | 2015 | 6 | 67% | 100% | 100% | 100% |
-| 2016 | 27 | 52% | 74% | 78% | 85% |
-| 2017 | 21 | 52% | 71% | 86% | 90% |
+| 2016 | 27 | 52% | 81% | 85% | 85% |
+| 2017 | 21 | 52% | 76% | 90% | 90% |
 | 2018 | 12 | 75% | 100% | 100% | 100% |
-| 2019 | 30 | 53% | 73% | 80% | 93% |
-| 2020 | 154 | 14% | 35% | 37% | 71% |
+| 2019 | 30 | 53% | 77% | 83% | 93% |
+| 2020 | 154 | 14% | 51% | 52% | 71% |
 | 2021 | 7 | 0% | 0% | 0% | 14% |
-| 2022 | 55 | 35% | 47% | 53% | 62% |
-| 2023 | 44 | 39% | 57% | 61% | 84% |
+| 2022 | 55 | 35% | 51% | 55% | 62% |
+| 2023 | 44 | 39% | 70% | 73% | 84% |
 | 2024 | 36 | 50% | 53% | 64% | 75% |
-| 2025 | 62 | 15% | 42% | 45% | 77% |
+| 2025 | 62 | 15% | 47% | 50% | 77% |
 | 2026 | 11 | 0% | 0% | 0% | 0% |
 
 **The 25 largest episodes (names with fundamentals):**
 
 | Ticker | Start | Peak | Gain | Score+state flag | Captured | Inflection flag | Captured | Union caught | Exit drawdown |
 |---|---|---|---:|---|---:|---|---:|---|---:|
-| SMCI | 2020-03-18 | 2024-03-13 | +7335% | 2022-08-31 | 24% | 2021-11-30 | 38% | yes | -34% |
+| SMCI | 2020-03-18 | 2024-03-13 | +7335% | 2022-08-31 | 24% | 2021-02-28 | 48% | yes | -34% |
 | FIX | 2020-04-21 | 2026-06-22 | +7141% | 2021-01-31 | 52% | 2021-01-31 | 52% | yes | -25% |
 | SNDK | 2025-02-13 | 2026-06-25 | +6386% | 2026-05-31 | 1% | 2026-01-30 | 5% | yes | -48% |
 | VRT | 2022-06-30 | 2026-05-14 | +4496% | 2023-10-31 | 19% | 2023-04-30 | 54% | yes | -36% |
@@ -133,13 +133,13 @@ Episodes found: **2117** across 1121 tickers (465 episodes in names with fundame
 | SE | 2018-05-09 | 2021-10-19 | +3449% | 2019-06-30 | 29% | 2019-02-28 | 47% | yes | -22% |
 | CVNA | 2017-04-28 | 2021-08-10 | +3234% | – |  | 2018-04-30 | 41% | yes | -18% |
 | RKLB | 2023-12-07 | 2026-05-27 | +3096% | 2025-12-31 | 4% | 2024-09-30 | 47% | yes | -32% |
-| CRDO | 2023-02-17 | 2026-06-22 | +3035% | 2025-06-30 | 7% | 2024-06-30 | 28% | yes | -32% |
+| CRDO | 2023-02-17 | 2026-06-22 | +3035% | 2025-06-30 | 7% | 2024-02-29 | 43% | yes | -32% |
 | BE | 2024-01-30 | 2026-06-22 | +2944% | 2025-10-31 | 5% | 2025-10-31 | 5% | yes | -40% |
-| ATI | 2020-03-16 | 2026-08-17 | +2794% | – |  | 2022-08-31 | 24% | yes | -29% |
+| ATI | 2020-03-16 | 2026-08-17 | +2794% | – |  | 2020-12-31 | 46% | yes | -29% |
 | PLTR | 2022-08-24 | 2025-11-03 | +2458% | 2023-05-31 | 53% | 2023-05-31 | 53% | yes | -29% |
 | CRS | 2022-07-05 | 2026-07-06 | +2365% | – |  | 2023-01-31 | 51% | yes | -37% |
-| LITE | 2024-02-28 | 2026-10-06 | +2303% | 2026-09-30 | 1% | 2024-11-29 | 52% | yes | -26% |
-| PWR | 2020-03-09 | 2026-05-06 | +2297% | – |  | 2021-08-31 | 29% | yes | -15% |
+| LITE | 2024-02-28 | 2026-10-06 | +2303% | 2026-09-30 | 1% | 2024-07-31 | 91% | yes | -26% |
+| PWR | 2020-03-09 | 2026-05-06 | +2297% | – |  | 2020-10-30 | 51% | yes | -15% |
 | TSLA | 2019-03-25 | 2021-11-04 | +2261% | 2020-10-30 | 10% | 2020-04-30 | 30% | yes | -24% |
 | CVNA | 2022-09-27 | 2026-01-22 | +1827% | – |  | 2024-05-31 | 21% | yes | -30% |
 | FUTU | 2019-08-14 | 2021-02-16 | +1810% | 2020-05-31 | 60% | 2020-05-31 | 60% | yes | -26% |
