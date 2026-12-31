@@ -493,6 +493,10 @@ def _fmt_pct(x) -> str:
     return "–" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x * 100:+.1f}%"
 
 
+def _fmt_num(x) -> str:
+    return "" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"{x:.0f}"
+
+
 def decile_analysis(panel: pd.DataFrame) -> List[str]:
     md = ["\n## 1. Does the score rank future returns? (deciles, pooled over all month-ends)\n"]
     sc = panel[panel["status"] == "scored"].copy()
@@ -664,7 +668,7 @@ def portfolio_analysis(panel, spx_al, bench, calendar, dates) -> List[str]:
     md.append("| Portfolio | CAGR | Vol | Sharpe | Max DD | Hit months | Avg names |\n|---|---:|---:|---:|---:|---:|---:|")
     for name, r in tab.iterrows():
         md.append(f"| {name} | {_fmt_pct(r.get('CAGR'))} | {_fmt_pct(r.get('Vol'))} | {r.get('Sharpe', np.nan):.2f} | {_fmt_pct(r.get('MaxDD'))} | "
-                  f"{r.get('Hit', np.nan) * 100:.0f}% | {'' if np.isnan(r.get('Avg names', np.nan)) else f'{r.get('Avg names'):.0f}'} |")
+                  f"{r.get('Hit', np.nan) * 100:.0f}% | {_fmt_num(r.get('Avg names', np.nan))} |")
     # equity curves
     try:
         import matplotlib
