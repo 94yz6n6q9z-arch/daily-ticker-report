@@ -147,87 +147,96 @@ Enter a name at the month-end its trigger appears (among the names in the univer
 
 ## B. Weights — is 20/15/15/10/15/10 the right vector?
 
-**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than -30% — overall and in each half of the sample; lower drawdown preferred.** 300 random weight vectors, 18 structured ones and 180 refinements around the best feasible ones; the event-driven structure is scored for the structured vectors and a shortlist of 70. 'NDX storm-warning regime' = Raul's locked NDX strategy exposure (clip 0–1) applied day by day. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, shares of 100. Estimate revisions are not in the backtest. Half A = before 2017-06-30, half B = after. 228 months.
+**Rule (Raul, 31 Dec 2026): maximise CAGR subject to max drawdown no worse than -30% — overall and in each half of the sample; lower drawdown preferred.** 300 random weight vectors, 27 structured ones and 180 refinements around the best feasible ones; the event-driven structure is scored for the structured vectors and a shortlist of 72. 'NDX storm-warning regime' = Raul's locked NDX strategy exposure (clip 0–1) applied day by day. Weights are level / durability / profitability / ROIC / earnings quality / balance sheet, shares of 100. Estimate revisions are not in the backtest. Half A = before 2017-06-30, half B = after. 228 months.
 
 
 **Winner under the rule, by structure:**
 
 | Structure | Feasible vectors | Winner | Weights | CAGR | MaxDD | CAGR A / B | MaxDD A / B | Neighbours feasible | Neighbours CAGR mean | Current weights: CAGR | Current weights: MaxDD |
 |---|---|---|---|---:|---:|---|---|---:|---:|---:|---:|
-| Monthly re-selection (weights only) | 33 of 498 | refined from random 214 #30 | 29/40/18/3/6/4 | +28.6% | -29.4% | +20.3% / +37.5% | -29.4% / -27.5% | 0% | +25.7% | +20.3% | -50.3% |
-| Monthly re-selection + NDX storm-warning regime | 413 of 498 | refined from random 21 #9 | 16/65/6/0/12/1 | +28.0% | -26.8% | +21.7% / +34.7% | -19.4% / -26.8% | 50% | +26.8% | +23.2% | -26.3% |
-| Event-driven email rule (new buy state → Caution/Exit) | 15 of 88 | refined from random 21 #23 | 14/60/15/4/7/1 | +27.5% | -24.1% | +23.0% / +32.2% | -24.1% / -22.9% | 100% | +26.0% | +20.3% | -39.5% |
-| Event-driven email rule + NDX storm-warning regime | 85 of 88 | Growth only (level+durability) | 50/50/0/0/0/0 | +27.2% | -24.7% | +22.0% / +32.5% | -19.7% / -24.7% |  |  | +20.9% | -24.1% |
+| Monthly re-selection (weights only) | 29 of 507 | refined from random 111 #8 | 34/21/0/15/7/23 | +21.7% | -27.7% | +17.9% / +25.6% | -27.7% / -27.5% | 58% | +20.4% | +20.3% | -50.3% |
+| Monthly re-selection + NDX storm-warning regime | 419 of 507 | refined from Best under cap (2007 run): 16/65/6/0/12/1 #12 | 15/62/13/0/10/0 | +28.7% | -27.0% | +22.9% / +34.8% | -18.8% / -27.0% | 69% | +26.9% | +23.2% | -26.3% |
+| Event-driven email rule (new buy state → Caution/Exit) | 23 of 99 | random 62 | 18/52/14/1/7/8 | +27.3% | -26.3% | +23.3% / +31.5% | -23.6% / -26.3% | 50% | +26.8% | +20.3% | -39.5% |
+| Event-driven email rule + NDX storm-warning regime | 96 of 99 | Growth only (level+durability) | 50/50/0/0/0/0 | +27.2% | -24.7% | +22.0% / +32.5% | -19.7% / -24.7% |  |  | +20.9% | -24.1% |
 
 _Neighbours = vectors within 20 points of the winner (flat-hill check: a robust optimum has feasible neighbours with similar CAGR)._
 
 
-Range across all vectors (monthly, weights only): CAGR +14.0% … +28.6%; max DD -62.7% … -23.7%. Current weights sit at the 62th percentile on CAGR and the 20th on drawdown among the random vectors.
+Range across all vectors (monthly, weights only): CAGR +14.0% … +29.4%; max DD -62.7% … -23.7%. Current weights sit at the 62th percentile on CAGR and the 20th on drawdown among the random vectors.
 
 
 **Monthly re-selection (weights only) — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR | MaxDD | CAGR_A | CAGR_B | MaxDD_A | MaxDD_B | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from random 214 #30 | +28.6% | -29.4% | +20.3% | +37.5% | -29.4% | -27.5% | 59% | 10% | 29% | 40% | 18% | 3% | 6% | 4% |
-| refined from random 214 #28 | +27.9% | -29.4% | +20.7% | +35.6% | -29.4% | -28.5% | 59% | 9% | 19% | 42% | 22% | 0% | 9% | 8% |
-| refined from random 214 #8 | +27.5% | -29.5% | +19.6% | +36.0% | -29.4% | -29.5% | 60% | 10% | 25% | 44% | 12% | 2% | 8% | 9% |
-| refined from random 214 #4 | +25.4% | -29.7% | +20.3% | +30.8% | -29.7% | -29.5% | 59% | 9% | 21% | 38% | 20% | 0% | 8% | 13% |
 | refined from random 111 #8 | +21.7% | -27.7% | +17.9% | +25.6% | -27.7% | -27.5% | 59% | 7% | 34% | 21% | 0% | 15% | 7% | 23% |
 | refined from random 111 #2 | +20.9% | -27.7% | +18.1% | +23.8% | -27.7% | -27.0% | 60% | 7% | 30% | 21% | 4% | 11% | 8% | 27% |
 | refined from random 111 #17 | +20.9% | -29.6% | +17.2% | +24.7% | -29.6% | -26.2% | 60% | 7% | 33% | 12% | 6% | 8% | 14% | 28% |
 | refined from random 111 #20 | +20.9% | -28.2% | +17.0% | +24.9% | -27.7% | -28.2% | 60% | 8% | 35% | 22% | 1% | 12% | 7% | 23% |
+| refined from random 111 #10 | +20.7% | -29.5% | +16.5% | +25.1% | -28.3% | -29.5% | 60% | 7% | 37% | 14% | 3% | 15% | 11% | 21% |
+| random 248 | +20.6% | -25.6% | +18.0% | +23.4% | -25.6% | -22.3% | 59% | 5% | 6% | 22% | 3% | 29% | 5% | 34% |
+| random 111 | +20.5% | -29.6% | +16.8% | +24.2% | -28.3% | -29.6% | 60% | 7% | 36% | 21% | 0% | 11% | 8% | 23% |
+| random 179 | +20.0% | -28.5% | +17.6% | +22.4% | -28.5% | -26.5% | 60% | 6% | 28% | 15% | 3% | 19% | 15% | 20% |
 
 **Monthly re-selection + NDX storm-warning regime — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR_brk | MaxDD_brk | CAGR_A_brk | CAGR_B_brk | MaxDD_A_brk | MaxDD_B_brk | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from random 21 #9 | +28.0% | -26.8% | +21.7% | +34.7% | -19.4% | -26.8% | 59% | 10% | 16% | 65% | 6% | 0% | 12% | 1% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #12 | +28.7% | -27.0% | +22.9% | +34.8% | -18.8% | -27.0% | 59% | 10% | 15% | 62% | 13% | 0% | 10% | 0% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #29 | +28.2% | -25.7% | +21.6% | +35.2% | -19.4% | -25.7% | 59% | 10% | 21% | 58% | 6% | 3% | 11% | 0% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #13 | +28.1% | -24.6% | +21.2% | +35.5% | -18.8% | -24.6% | 59% | 10% | 16% | 63% | 9% | 0% | 12% | 0% |
 | Proposed 30/30/10/0/20/10 | +27.8% | -28.5% | +21.5% | +34.4% | -19.0% | -28.5% | 60% | 9% | 30% | 30% | 10% | 0% | 20% | 10% |
-| refined from random 214 #2 | +27.7% | -28.9% | +21.9% | +33.7% | -18.2% | -28.9% | 59% | 10% | 31% | 45% | 20% | 0% | 3% | 0% |
-| refined from random 176 #13 | +27.4% | -25.2% | +23.6% | +31.4% | -21.2% | -25.2% | 58% | 8% | 10% | 27% | 11% | 0% | 52% | 0% |
-| refined from random 21 #24 | +27.3% | -27.7% | +21.0% | +34.0% | -20.7% | -27.7% | 59% | 10% | 13% | 60% | 5% | 0% | 17% | 5% |
-| refined from random 176 #20 | +27.3% | -24.0% | +23.5% | +31.2% | -20.9% | -24.0% | 59% | 8% | 6% | 31% | 10% | 0% | 51% | 2% |
-| refined from random 21 #23 | +27.2% | -28.1% | +22.3% | +32.4% | -19.2% | -28.1% | 59% | 10% | 14% | 60% | 15% | 4% | 7% | 1% |
-| refined from random 21 #6 | +27.2% | -26.8% | +21.2% | +33.4% | -21.0% | -26.8% | 59% | 10% | 15% | 66% | 1% | 0% | 14% | 4% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #24 | +27.8% | -27.6% | +20.7% | +35.3% | -22.2% | -27.6% | 59% | 9% | 8% | 58% | 6% | 0% | 28% | 0% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #20 | +27.6% | -26.8% | +21.0% | +34.5% | -19.4% | -26.8% | 59% | 10% | 12% | 66% | 8% | 0% | 12% | 1% |
+| refined from random 214 #15 | +27.6% | -27.5% | +22.7% | +32.6% | -20.4% | -27.5% | 59% | 9% | 25% | 39% | 22% | 6% | 8% | 0% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #11 | +27.5% | -27.9% | +20.5% | +34.9% | -19.4% | -27.9% | 59% | 10% | 15% | 60% | 6% | 0% | 18% | 0% |
 
 **Event-driven email rule (new buy state → Caution/Exit) — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR_ev | MaxDD_ev | CAGR_A_ev | CAGR_B_ev | MaxDD_A_ev | MaxDD_B_ev | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| refined from random 21 #23 | +27.5% | -24.1% | +23.0% | +32.2% | -24.1% | -22.9% | 59% | 10% | 14% | 60% | 15% | 4% | 7% | 1% |
 | random 62 | +27.3% | -26.3% | +23.3% | +31.5% | -23.6% | -26.3% | 59% | 10% | 18% | 52% | 14% | 1% | 7% | 8% |
-| refined from random 214 #23 | +27.0% | -23.6% | +22.2% | +32.0% | -23.6% | -20.4% | 59% | 9% | 20% | 48% | 22% | 4% | 3% | 3% |
+| refined from random 214 #8 | +27.3% | -28.8% | +22.6% | +32.1% | -28.8% | -26.3% | 60% | 10% | 22% | 50% | 15% | 1% | 5% | 6% |
 | random 214 | +26.9% | -23.6% | +20.8% | +33.4% | -23.6% | -22.2% | 59% | 9% | 24% | 39% | 24% | 1% | 6% | 6% |
-| refined from random 214 #21 | +26.7% | -23.6% | +22.0% | +31.6% | -23.6% | -20.6% | 59% | 9% | 25% | 43% | 22% | 5% | 2% | 4% |
-| refined from random 214 #27 | +26.0% | -28.8% | +20.1% | +32.2% | -28.8% | -21.2% | 59% | 9% | 29% | 37% | 24% | 0% | 0% | 10% |
-| refined from random 21 #26 | +26.0% | -28.8% | +20.5% | +31.8% | -28.8% | -24.5% | 59% | 10% | 18% | 62% | 10% | 5% | 5% | 0% |
-| refined from random 21 #1 | +25.1% | -25.2% | +22.7% | +27.6% | -25.2% | -25.1% | 59% | 10% | 8% | 60% | 8% | 4% | 10% | 11% |
+| refined from random 214 #26 | +26.8% | -23.6% | +21.6% | +32.1% | -23.6% | -20.8% | 58% | 10% | 25% | 40% | 29% | 4% | 2% | 0% |
+| refined from random 214 #30 | +26.4% | -28.8% | +20.4% | +32.7% | -28.8% | -21.7% | 58% | 9% | 30% | 36% | 23% | 0% | 0% | 11% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #30 | +26.3% | -28.8% | +22.3% | +30.4% | -28.8% | -23.8% | 59% | 10% | 18% | 62% | 7% | 0% | 4% | 9% |
+| refined from random 214 #21 | +26.2% | -28.8% | +22.0% | +30.5% | -28.8% | -24.7% | 59% | 10% | 25% | 47% | 18% | 4% | 0% | 6% |
+| refined from random 214 #16 | +26.1% | -23.6% | +19.9% | +32.7% | -23.6% | -20.5% | 58% | 9% | 25% | 41% | 26% | 6% | 0% | 1% |
 
 **Event-driven email rule + NDX storm-warning regime — top 8 by CAGR among vectors that respect the cap:**
 
 | name | CAGR_evb | MaxDD_evb | CAGR_A_evb | CAGR_B_evb | MaxDD_A_evb | MaxDD_B_evb | 12M beat S&P | P(-30%) | w_growth_level | w_growth_durability | w_profitability | w_returns_on_capital | w_earnings_quality | w_balance_sheet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Growth only (level+durability) | +27.2% | -24.7% | +22.0% | +32.5% | -19.7% | -24.7% | 59% | 11% | 50% | 50% | 0% | 0% | 0% | 0% |
-| refined from random 21 #20 | +26.6% | -25.3% | +24.1% | +29.2% | -16.1% | -25.3% | 59% | 11% | 26% | 68% | 0% | 2% | 5% | 0% |
-| refined from random 21 #28 | +26.5% | -27.8% | +22.0% | +31.3% | -16.8% | -27.8% | 59% | 10% | 19% | 66% | 4% | 0% | 11% | 1% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #11 | +26.6% | -28.7% | +20.7% | +32.9% | -17.0% | -28.7% | 59% | 10% | 15% | 60% | 6% | 0% | 18% | 0% |
 | random 31 | +26.5% | -23.3% | +24.2% | +28.9% | -16.3% | -23.3% | 59% | 11% | 17% | 77% | 2% | 2% | 1% | 2% |
-| refined from random 21 #25 | +26.3% | -27.8% | +22.7% | +30.0% | -17.1% | -27.8% | 59% | 10% | 15% | 70% | 0% | 0% | 13% | 3% |
-| refined from random 214 #30 | +26.2% | -25.6% | +24.3% | +28.1% | -17.9% | -25.6% | 59% | 10% | 29% | 40% | 18% | 3% | 6% | 4% |
-| refined from random 214 #8 | +26.1% | -25.6% | +24.8% | +27.5% | -18.2% | -25.6% | 60% | 10% | 25% | 44% | 12% | 2% | 8% | 9% |
-| refined from random 21 #6 | +26.0% | -26.1% | +21.9% | +30.3% | -17.1% | -26.1% | 59% | 10% | 15% | 66% | 1% | 0% | 14% | 4% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #17 | +26.5% | -28.7% | +21.3% | +31.8% | -18.3% | -28.7% | 59% | 10% | 15% | 63% | 4% | 0% | 18% | 0% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #22 | +26.2% | -27.8% | +22.5% | +30.1% | -16.8% | -27.8% | 58% | 11% | 10% | 75% | 3% | 0% | 12% | 0% |
+| refined from random 214 #5 | +26.2% | -26.8% | +25.0% | +27.4% | -16.8% | -26.8% | 60% | 10% | 20% | 46% | 18% | 0% | 9% | 7% |
+| refined from Best under cap (2007 run): 16/65/6/0/12/1 #7 | +26.1% | -23.1% | +23.3% | +28.9% | -17.7% | -23.1% | 59% | 11% | 23% | 72% | 1% | 0% | 0% | 5% |
+| refined from random 214 #7 | +26.0% | -26.0% | +23.7% | +28.3% | -16.4% | -26.0% | 59% | 10% | 31% | 41% | 24% | 0% | 0% | 4% |
 
 **Structured vectors and the proposed candidates, all four structures** (CAGR / max DD):
 
 | name | weights | Monthly | Monthly + regime | Event-driven | Event-driven + regime | Meets cap (ev + regime) | Win rate (ev + regime) | Trades (ev) |
 |---|---|---|---|---|---|---|---:|---:|
 | Growth only (level+durability) | 50/50/0/0/0/0 | +27.3% / -42.5% | +28.9% / -31.2% | +26.3% / -41.0% | +27.2% / -24.7% | yes | 49% | 513 |
+| Best under cap (2007 run): 16/65/6/0/12/1 | 16/65/6/0/12/1 | +25.5% / -42.7% | +27.3% / -26.8% | +25.7% / -36.7% | +25.7% / -26.1% | yes | 50% | 518 |
 | Growth + earnings quality | 33/33/0/0/33/0 | +22.5% / -58.0% | +27.8% / -32.1% | +22.6% / -59.4% | +25.6% / -31.6% | no | 48% | 547 |
 | Proposed 30/30/10/0/20/10 | 30/30/10/0/20/10 | +27.5% / -44.4% | +27.8% / -28.5% | +25.8% / -33.4% | +25.6% / -26.7% | yes | 49% | 532 |
 | Only growth_durability | 0/100/0/0/0/0 | +22.8% / -57.4% | +24.7% / -28.1% | +24.0% / -44.5% | +25.1% / -22.7% | yes | 49% | 516 |
 | Durability-heavy 20/40/10/0/20/10 | 20/40/10/0/20/10 | +25.5% / -44.4% | +26.0% / -28.7% | +24.9% / -33.4% | +24.6% / -27.6% | yes | 48% | 532 |
 | Only growth_level | 100/0/0/0/0/0 | +24.3% / -44.2% | +27.3% / -34.4% | +20.7% / -45.5% | +24.2% / -29.3% | yes | 50% | 502 |
+| Durability-led, all six: 15/50/10/5/15/5 | 15/50/10/5/15/5 | +24.2% / -43.5% | +25.7% / -30.2% | +24.2% / -32.9% | +23.9% / -26.2% | yes | 49% | 527 |
+| All-six floor 5: 22/35/24/6/7/6 | 22/35/24/6/7/6 | +24.6% / -31.0% | +25.3% / -27.6% | +24.1% / -28.6% | +23.7% / -21.4% | yes | 48% | 521 |
+| All-six, durability 45: 20/45/10/5/10/10 | 20/45/10/5/10/10 | +23.6% / -35.5% | +24.6% / -32.4% | +22.8% / -33.4% | +23.3% / -27.6% | yes | 48% | 528 |
+| All-six, durability tilt: 20/40/10/5/15/10 | 20/40/10/5/15/10 | +24.7% / -33.1% | +25.0% / -30.4% | +22.6% / -33.9% | +23.2% / -24.4% | yes | 48% | 529 |
+| All-six, EQ-heavy: 34/11/7/11/23/13 | 34/11/7/11/23/13 | +21.2% / -51.2% | +24.4% / -26.3% | +20.0% / -54.9% | +22.6% / -22.4% | yes | 49% | 542 |
+| All-six, growth tilt: 30/30/10/5/15/10 | 30/30/10/5/15/10 | +24.0% / -46.7% | +25.6% / -29.3% | +22.3% / -33.4% | +22.6% / -24.4% | yes | 48% | 532 |
 | Current without earnings quality | 29/21/21/14/0/14 | +20.5% / -36.0% | +22.0% / -26.5% | +22.1% / -30.3% | +22.3% / -21.2% | yes | 49% | 516 |
+| All-six floor 8: 20/23/21/11/13/11 | 20/23/21/11/13/11 | +20.5% / -51.3% | +23.9% / -25.4% | +22.6% / -25.5% | +22.0% / -22.2% | yes | 47% | 539 |
+| All-six, floor 10: 25/25/10/10/20/10 | 25/25/10/10/20/10 | +22.1% / -33.0% | +22.8% / -28.9% | +20.1% / -36.5% | +21.3% / -24.6% | yes | 47% | 539 |
 | Proposed-lite 25/25/15/5/20/10 | 25/25/15/5/20/10 | +20.4% / -46.4% | +22.7% / -29.9% | +19.4% / -33.4% | +21.1% / -27.6% | yes | 47% | 537 |
 | Current, growth doubled | 33/25/12/8/12/8 | +23.2% / -36.9% | +24.3% / -27.8% | +18.8% / -38.1% | +21.1% / -26.0% | yes | 47% | 525 |
 | Proposed, ROIC kept 30/25/10/5/20/10 | 30/25/10/5/20/10 | +21.4% / -46.1% | +23.3% / -29.9% | +20.7% / -29.3% | +21.0% / -26.5% | yes | 48% | 542 |

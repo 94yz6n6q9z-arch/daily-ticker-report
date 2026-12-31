@@ -10,34 +10,34 @@
 [fmp] 538 cached, fetching 0 symbols x 4 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 1997-01-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 61s
+[tech] frames for 1868 tickers in 42s
 [prices] dropping 72 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', 'RELIANCE.NS', '1120.SR', 'KOTAKBANK.NS', 'BAJFINANCE.NS'] …
 [sim] 228 month-ends from 2007-12-31 to 2026-11-30
-[regime] ndxsw: forward returns with daily exposure in 45s; share of days fully invested 88%, out 11%
-[regime] ndxsw_bin: forward returns with daily exposure in 44s; share of days fully invested 89%, out 11%
-[sim] 12/228 dates | scored names at 2008-11-30: 307 | 9s
-[sim] 24/228 dates | scored names at 2009-11-30: 316 | 18s
-[sim] 36/228 dates | scored names at 2010-11-30: 326 | 28s
-[sim] 48/228 dates | scored names at 2011-11-30: 330 | 38s
-[sim] 60/228 dates | scored names at 2012-11-30: 339 | 48s
-[sim] 72/228 dates | scored names at 2013-11-29: 349 | 58s
-[sim] 84/228 dates | scored names at 2014-11-30: 361 | 68s
-[sim] 96/228 dates | scored names at 2015-11-30: 371 | 79s
-[sim] 108/228 dates | scored names at 2016-11-30: 374 | 89s
-[sim] 120/228 dates | scored names at 2017-11-30: 380 | 99s
-[sim] 132/228 dates | scored names at 2018-11-30: 388 | 111s
-[sim] 144/228 dates | scored names at 2019-11-29: 394 | 122s
-[sim] 156/228 dates | scored names at 2020-11-30: 410 | 133s
-[sim] 168/228 dates | scored names at 2021-11-30: 416 | 144s
-[sim] 180/228 dates | scored names at 2022-11-30: 423 | 157s
-[sim] 192/228 dates | scored names at 2023-11-30: 425 | 169s
-[sim] 204/228 dates | scored names at 2024-11-29: 427 | 180s
-[sim] 216/228 dates | scored names at 2025-11-30: 434 | 194s
-[sim] 228/228 dates | scored names at 2026-11-30: 439 | 206s
+[regime] ndxsw: forward returns with daily exposure in 40s; share of days fully invested 88%, out 11%
+[regime] ndxsw_bin: forward returns with daily exposure in 38s; share of days fully invested 89%, out 11%
+[sim] 12/228 dates | scored names at 2008-11-30: 307 | 5s
+[sim] 24/228 dates | scored names at 2009-11-30: 316 | 11s
+[sim] 36/228 dates | scored names at 2010-11-30: 326 | 17s
+[sim] 48/228 dates | scored names at 2011-11-30: 330 | 23s
+[sim] 60/228 dates | scored names at 2012-11-30: 339 | 29s
+[sim] 72/228 dates | scored names at 2013-11-29: 349 | 35s
+[sim] 84/228 dates | scored names at 2014-11-30: 361 | 41s
+[sim] 96/228 dates | scored names at 2015-11-30: 371 | 48s
+[sim] 108/228 dates | scored names at 2016-11-30: 374 | 54s
+[sim] 120/228 dates | scored names at 2017-11-30: 380 | 60s
+[sim] 132/228 dates | scored names at 2018-11-30: 388 | 68s
+[sim] 144/228 dates | scored names at 2019-11-29: 394 | 74s
+[sim] 156/228 dates | scored names at 2020-11-30: 410 | 81s
+[sim] 168/228 dates | scored names at 2021-11-30: 416 | 87s
+[sim] 180/228 dates | scored names at 2022-11-30: 423 | 96s
+[sim] 192/228 dates | scored names at 2023-11-30: 425 | 103s
+[sim] 204/228 dates | scored names at 2024-11-29: 427 | 110s
+[sim] 216/228 dates | scored names at 2025-11-30: 434 | 118s
+[sim] 228/228 dates | scored names at 2026-11-30: 439 | 125s
 [sim] panel rows 358841
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2026-12-31 20:57 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2026-12-31 21:25 UTC · 228 month-ends 2007-12-31 → 2026-11-30 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -274,4 +274,4 @@ Episodes found: **3384** across 1345 tickers (741 episodes in names with fundame
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 410s
+[done] 283s
