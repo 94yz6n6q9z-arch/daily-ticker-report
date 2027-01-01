@@ -1,0 +1,139 @@
+variant,file,trades
+Caution/Exit; cyclicals excluded,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals_excluded.csv,435
+Caution/Exit; cyclicals: turn add-on,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__turn_add_on.csv,531
+Caution/Exit; cyclicals: upcycle add-on,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on.csv,648
+Caution/Exit; cyclicals: upcycle only,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_only.csv,632
+Caution/Exit; cyclicals: peak exit,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__peak_exit.csv,473
+Caution/Exit; cyclicals: parabolic trail 1.8x/-12%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_trail_1_8x__12.csv,481
+Caution/Exit; cyclicals: parabolic ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_ema20_1_8x.csv,481
+Caution/Exit; cyclicals: parabolic ema20 1.5x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_ema20_1_5x.csv,483
+"Caution/Exit; cyclicals: parabolic ema20 1.8x, 1 close",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_ema20_1_8x__1_close.csv,481
+Caution/Exit; cyclicals: parabolic chandelier 3 ATR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_chandelier_3_ATR_1_8x.csv,481
+Caution/Exit; cyclicals: parabolic chandelier 4 ATR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_chandelier_4_ATR_1_8x.csv,481
+Caution/Exit; cyclicals: parabolic SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_SAR_1_8x.csv,481
+Caution/Exit; cyclicals: parabolic SAR 1.5x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__parabolic_SAR_1_5x.csv,483
+Caution/Exit; all names: parabolic ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__all_names__parabolic_ema20_1_8x.csv,488
+Caution/Exit; all names: parabolic SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__all_names__parabolic_SAR_1_8x.csv,488
+Caution/Exit; cyclicals: upcycle add-on + ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___ema20_1_8x.csv,652
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x.csv,652
+Caution/Exit; cyclicals: upcycle add-on + chandelier 3 ATR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___chandelier_3_ATR_1_8x.csv,652
+Caution/Exit; cyclicals: upcycle only + ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_only___ema20_1_8x.csv,635
+Caution/Exit; cyclicals: upcycle only + SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_only___SAR_1_8x.csv,635
+Caution/Exit; cyclicals: turn add-on + ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__turn_add_on___ema20_1_8x.csv,533
+Caution/Exit; cyclicals: upcycle add-on + peak exit + ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___peak_exit___ema20_1_8x.csv,649
+Caution/Exit; cyclicals: upcycle add-on + all-names SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___all_names_SAR_1_8x.csv,659
+Caution/Exit; cyclicals: upcycle add-on + all-names ema20 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___all_names_ema20_1_8x.csv,659
+Caution/Exit; cyclicals: upcycle add-on + peak exit + SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___peak_exit___SAR_1_8x.csv,649
+Caution/Exit; cyclicals: upcycle add-on + peak exit + all-names SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___peak_exit___all_names_SAR_1_8x.csv,656
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 4 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_4_per_industry.csv,571
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 3 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_3_per_industry.csv,527
+Caution/Exit; cyclicals: upcycle add-on + peak exit + SAR 1.8x + max 4 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___peak_exit___SAR_1_8x___max_4_p_abce89.csv,583
+Caution/Exit; cyclicals: upcycle add-on + SAR 2.0x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_2_0x.csv,652
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.5x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_5x.csv,663
+Caution/Exit; cyclicals: turn add-on + SAR 1.8x,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__turn_add_on___SAR_1_8x.csv,533
+Caution/Exit; cyclicals: upcycle add-on + all-names SAR 1.8x + max 4 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___all_names_SAR_1_8x___max_4_per_ccc174.csv,582
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 5 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_5_per_industry.csv,604
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 6 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_6_per_industry.csv,621
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 7 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_7_per_industry.csv,632
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 25% of book per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_25__of_book_per_c1381b.csv,609
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 30% of book per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_30__of_book_per_913535.csv,626
+Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 35% of book per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__cyclicals__upcycle_add_on___SAR_1_8x___max_35__of_book_per_811f8c.csv,635
+Caution/Exit; max 4 per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__max_4_per_industry.csv,450
+Caution/Exit; max 30% of book per industry,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__max_30__of_book_per_industry.csv,468
+"Caution/Exit; lane: upcycle + SAR 1.8x + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_1_8x___cap_max_4__25.csv,623
+"Caution/Exit; lane: upcycle + trail -20% + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___trail__20____cap_max_4__25.csv,621
+"Caution/Exit; lane: upcycle + trail -20% idio / -30% macro + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___trail__20__idio____30__macro___cap_max_4__25.csv,621
+"Caution/Exit; lane: upcycle + 20% under a 45-day-old 90-day high + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___20__under_a_45_day_old_90_day_high___cap_max_4__25.csv,616
+"Caution/Exit; lane: upcycle + SAR confirmed by 3 distribution days + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_confirmed_by_3_distribution_days___cap_b574bd.csv,622
+"Caution/Exit; lane: upcycle + SAR confirmed by 2 distribution days + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_confirmed_by_2_distribution_days___cap_371757.csv,622
+"Caution/Exit; lane: upcycle + slow SAR (AF max 0.10) + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___slow_SAR__AF_max_0_10____cap_max_4__25.csv,622
+"Caution/Exit; lane: upcycle + SAR, re-entry on a new high + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR__re_entry_on_a_new_high___cap_max_4__25.csv,625
+"Caution/Exit; lane: upcycle + SAR 1.5x + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_1_5x___cap_max_4__25.csv,638
+"Caution/Exit; lane: upcycle + SAR armed at 2x in 6 months, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_2x_in_6_months__re_entry___ca_c3a5f6.csv,646
+"Caution/Exit; lane: upcycle + SAR armed at 2.5x in 6 months, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_2_5x_in_6_months__re_entry____a0506d.csv,632
+"Caution/Exit; lane: upcycle + SAR armed at 3x in 6 months, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_3x_in_6_months__re_entry___ca_d2c962.csv,626
+"Caution/Exit; lane: upcycle + SAR armed at 4x in 6 months, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_4x_in_6_months__re_entry___ca_92e0ce.csv,622
+"Caution/Exit; lane: upcycle + SAR armed at 3x in 12 months, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_3x_in_12_months__re_entry___c_f37318.csv,643
+"Caution/Exit; lane: upcycle + SAR armed at 1.6x in 3 months, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_1_6x_in_3_months__re_entry____316096.csv,644
+"Caution/Exit; lane: upcycle + SAR 1.8x150d, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_1_8x150d__re_entry___cap_max_4__25.csv,625
+"Caution/Exit; lane: upcycle + slow SAR 1.8x150d, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___slow_SAR_1_8x150d__re_entry___cap_max_4__25.csv,624
+"Caution/Exit; lane: upcycle (proven 15%) + SAR 1.8x150d, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__proven_15_____SAR_1_8x150d__re_entry___cap__43a71d.csv,648
+"Caution/Exit; lane: upcycle (proven 10%) + SAR 1.8x150d, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__proven_10_____SAR_1_8x150d__re_entry___cap__1580ef.csv,652
+"Caution/Exit; lane: upcycle (no proven bar) + SAR 1.8x150d, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__no_proven_bar____SAR_1_8x150d__re_entry___c_95e63e.csv,665
+"Caution/Exit; lane: upcycle (proven 15%) + slow SAR, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__proven_15_____slow_SAR__re_entry___cap_max_4__25.csv,647
+"Caution/Exit; lane: upcycle (proven 15%) + trail -20% idio / -30% macro, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__proven_15_____trail__20__idio____30__macro__be2630.csv,643
+"Caution/Exit; lane: upcycle (no peak block) + SAR, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__no_peak_block____SAR__re_entry___cap_max_4__25.csv,636
+"Caution/Exit; lane: upcycle (no peak block, proven 15%) + SAR, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__no_peak_block__proven_15_____SAR__re_entry__d031c8.csv,659
+"Caution/Exit; lane: upcycle (bare read, 6+ quarters, no bars) + SAR, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__6__quarters__no_bars____SAR__re__97e11d.csv,680
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____SAR__re_aa45f6.csv,662
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR confirmed by 2 distribution days, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____SAR_con_1cfde2.csv,664
+"Caution/Exit; lane: upcycle (no peak block, proven 15%) + SAR confirmed by 2 distribution days, re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__no_peak_block__proven_15_____SAR_confirmed__28a578.csv,661
+"Caution/Exit; lane: upcycle + PCB (brand 4x/6m near 3y high) + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___PCB__brand_4x_6m_near_3y_high____cap_max_4__25.csv,618
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB___c_d291a1.csv,657
+"Caution/Exit; lane: upcycle + PCB stop armed at 1.8x150d + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___PCB_stop_armed_at_1_8x150d___cap_max_4__25.csv,617
+"Caution/Exit; lane: upcycle + PCB stop armed at 3x/6m + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___PCB_stop_armed_at_3x_6m___cap_max_4__25.csv,617
+"Caution/Exit; lane: upcycle + SAR armed at the PCB brand + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___SAR_armed_at_the_PCB_brand___cap_max_4__25.csv,620
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB stop armed at 1.8x150d + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB_sto_e91c89.csv,654
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB without the market-shock excuse + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB_wit_09bf3c.csv,656
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB, floor 25% under the high + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB__fl_35399b.csv,656
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB, fast speed 0.15 once doubled + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB__fa_81e222.csv,657
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB armed at 3x/6m near 3y high + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB_arm_007f06.csv,653
+"Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR 1.8x150d, re-entry + cap max(4, 25%) [ref]",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____SAR_1_8_cb2b53.csv,662
+"Caution/Exit; lane: upcycle (bare read) + PCB on the local tape + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read____PCB_on_the_local_tape___cap_max_4__25.csv,657
+"Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read____PCB_on_the_local_tape__shock_r_c7424f.csv,657
+"Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read____PCB_on_the_local_tape__shock___5eadfa.csv,658
+"Caution/Exit; lane: upcycle (bare read) + PCB (USD tape), shock re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read____PCB__USD_tape___shock_re_entry_9f04c2.csv,658
+"Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or TCB L3 + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__PCB_local__shock_re_entry__cyclicals__or_TCB_L3___ca_168062.csv,640
+"Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or TCB L2 + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__PCB_local__shock_re_entry__cyclicals__or_TCB_L2___ca_4ad6ca.csv,639
+"Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or -20% from the 250-day high + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__PCB_local__shock_re_entry__cyclicals__or__20__from_t_3c7d57.csv,691
+"Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or -25% from the 250-day high + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__PCB_local__shock_re_entry__cyclicals__or__25__from_t_d77bc5.csv,678
+"Caution/Exit or TCB L3; lane: PCB local, shock re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit_or_TCB_L3__lane__PCB_local__shock_re_entry___cap_max_4__25.csv,624
+Caution/Exit; lane PCB local + re-entries; complex cap 50%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_50.csv,651
+Caution/Exit; lane PCB local + re-entries; complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_40.csv,612
+Caution/Exit; lane PCB local + re-entries; complex cap 30%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_30.csv,568
+"Caution/Exit; lane PCB local + re-entries + cap max(4, 25%); trim any name at 2x its share",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries___cap_max_4__25____trim_any_na_502d15.csv,658
+"Caution/Exit; lane PCB local + re-entries + cap max(4, 25%); trim any name at 1.5x its share",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries___cap_max_4__25____trim_any_na_3b5cdb.csv,658
+"Caution/Exit; lane PCB local + re-entries + cap max(4, 25%); trim cyclicals at 2x their share",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries___cap_max_4__25____trim_cyclic_2cd43b.csv,658
+Caution/Exit; lane PCB local + re-entries; complex cap 40% + trim any name at 2x its share,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_40____trim_any_na_e51a61.csv,612
+Caution/Exit; complex cap 40% (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_cap_40___no_lane.csv,473
+Caution/Exit; trim any name at 2x its share (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__trim_any_name_at_2x_its_share__no_lane.csv,480
+Caution/Exit [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__attributed.csv,480
+Caution/Exit; complex cap 40% (no lane) [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_cap_40___no_lane___attributed.csv,473
+"Caution/Exit; lane PCB local + re-entries + cap max(4, 25%) [attributed]",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries___cap_max_4__25____attributed.csv,658
+Caution/Exit; lane PCB local + re-entries; complex cap 40% [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_40___attributed.csv,612
+Caution/Exit; lane PCB local + re-entries; complex cap 30% [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_30___attributed.csv,568
+Caution/Exit; lane; no lane entries while the complex is 10% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_10__under_its_high.csv,632
+Caution/Exit; lane; no lane entries while the complex is 15% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_15__under_its_high.csv,640
+Caution/Exit; lane; no lane entries while the complex is 20% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_20__under_its_high.csv,649
+Caution/Exit; lane; no lane entries while the complex is under its 150-day,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_under_its_150_day.csv,639
+Caution/Exit; lane; no cyclical entries while the complex is 10% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_10__under_its_high.csv,622
+Caution/Exit; lane; no cyclical entries while the complex is 15% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_15__under_its_high.csv,635
+Caution/Exit; lane; no cyclical entries while the complex is 20% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_20__under_its_high.csv,648
+Caution/Exit; lane; no cyclical entries while the complex is 25% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_25__under_its_high.csv,652
+Caution/Exit; lane; no cyclical entries while the complex is under its 150-day,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_under_its_150_day.csv,638
+Caution/Exit; lane; no cyclical entries while the complex is 15% under its high and under its 150-day,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_15__under_i_3d3025.csv,644
+Caution/Exit; lane; no cyclical entries for 126 sessions after 2 PCB exits in 20 sessions,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_for_126_sessions_after_2_PCB_exi_d7ef84.csv,642
+Caution/Exit; lane; no cyclical entries for 252 sessions after 2 PCB exits in 20 sessions,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_for_252_sessions_after_2_PCB_exi_1a082f.csv,642
+Caution/Exit; no cyclical entries while the complex is 15% under its high (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__no_cyclical_entries_while_the_complex_is_15__under_its_hig_48f873.csv,475
+Caution/Exit; no cyclical entries while the complex is under its 150-day (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__no_cyclical_entries_while_the_complex_is_under_its_150_day_33ffd0.csv,478
+Caution/Exit; lane; no cyclical entries while the complex is 8% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_8__under_its_high.csv,618
+Caution/Exit; lane; no cyclical entries while the complex is 12% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_12__under_its_high.csv,627
+Caution/Exit; lane; complex breaker 10% + complex cap 50%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_50.csv,618
+Caution/Exit; lane; complex breaker 10% + complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_40.csv,584
+Caution/Exit; lane; complex breaker 10% + complex cap 30%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_30.csv,543
+Caution/Exit; lane; complex breaker 10% + complex cap 25%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_25.csv,516
+Caution/Exit; lane; PCB lock 126 + complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__PCB_lock_126___complex_cap_40.csv,612
+Caution/Exit; lane; complex breaker 15% + complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_15____complex_cap_40.csv,595
+Caution/Exit; lane; complex breaker 10% + PCB lock 126,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____PCB_lock_126.csv,622
+Caution/Exit; complex breaker 10% + complex cap 40% (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_breaker_10____complex_cap_40___no_lane.csv,466
+Caution/Exit; no cyclical entries while the complex is 10% under its high (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__no_cyclical_entries_while_the_complex_is_10__under_its_hig_7fdceb.csv,472
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out on the first Caution day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__0b45e0.csv,635
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__c8b36a.csv,667
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out below the 20-day EMA",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__e344d3.csv,673
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out 15% under their high",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__4eabd2.csv,642
+"Caution/Exit; lane; complex breaker 10%: no entries, all cyclicals sold",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__all_cyclicals_sold.csv,673
+"Caution/Exit; lane; complex breaker 15%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_15___no_entries__held_cyclicals_out__cf918d.csv,641
+"Caution/Exit; lane; complex breaker 15%: no entries, all cyclicals sold",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_15___no_entries__all_cyclicals_sold.csv,643
+"Caution/Exit; lane; complex breaker 12%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_12___no_entries__held_cyclicals_out__701f96.csv,659
+"Caution/Exit; lane; complex breaker 8%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_8___no_entries__held_cyclicals_out_b_5990fa.csv,679
+"Caution/Exit; complex breaker 10%: no entries, held cyclicals out below the 50-day (no lane)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_breaker_10___no_entries__held_cyclicals_out_below__9fe466.csv,480
