@@ -437,7 +437,9 @@ V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0,
 BEAR_FRESH = {"storm + 2x fresh confirmations in bear recoveries": "storm window",
               "storm 2x V windows + 2x fresh confirmations in bear recoveries": "storm window",
               "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak": "until peak",
-              "storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day": "until below 50-day"}
+              "storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day": "until below 50-day",
+              "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break": "until peak or 150-day break",
+              "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed": "until peak or 150-day break, re-armed"}
 
 
 def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
@@ -660,24 +662,50 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     # pre-bear peak, or until it first closes below its 50-day average after the window opened; the storm's own exit is ~90% of the peak
     ndx_v = ndx_cal.values
     ma50_v = ndx_cal.rolling(50).mean().values
+    ma150_v = ndx_cal.rolling(150).mean().values
+    ma150_up = (ndx_cal.rolling(150).mean() > ndx_cal.rolling(150).mean().shift(20)).values
     lev01 = np.clip(lv_arr, 0, 1)
     bear_alt = {}
-    for label, rule in (("until peak", "peak"), ("until below 50-day", "ma50")):
+    for label, rule in (("until peak", "peak"), ("until below 50-day", "ma50"),
+                        ("until peak or 150-day break", "peak_or_150"), ("until peak or 150-day break, re-armed", "peak_or_150_rearm")):
         day = np.zeros(n_cal, dtype=bool)
         start_arr = np.full(n_cal, -1)
         for a, b in bear_windows:
             pk_val = float(ndx_hi.iloc[a])
-            k = a
             if rule == "peak":
+                k = a
                 while k < n_cal and ndx_v[k] < pk_val:
                     k += 1
-            else:
+                end = min(k, n_cal - 1)
+                day[a:end + 1] = True
+                start_arr[a:end + 1] = a
+            elif rule == "ma50":
                 k = a + 1
                 while k < n_cal and not (ndx_v[k] < ma50_v[k]):
                     k += 1
-            end = min(k, n_cal - 1)
-            day[a:end + 1] = True
-            start_arr[a:end + 1] = a
+                end = min(k, n_cal - 1)
+                day[a:end + 1] = True
+                start_arr[a:end + 1] = a
+            else:
+                # Raul (31 Dec, 20:22 MTY): hold the 2x until the index regains its pre-bear peak, unless it breaks its 150-day average;
+                # re-armed: after a break, lever again once the index is back above a rising 150-day while still below the peak
+                on = True
+                k = a
+                while k < n_cal and ndx_v[k] < pk_val:
+                    if on:
+                        if np.isfinite(ma150_v[k]) and ndx_v[k] < ma150_v[k] and k > a:
+                            on = False
+                            if rule == "peak_or_150":
+                                break
+                        else:
+                            day[k] = True
+                            start_arr[k] = a
+                    else:
+                        if np.isfinite(ma150_v[k]) and ndx_v[k] > ma150_v[k] and ma150_up[k] and lv_arr[k] >= 1:
+                            on = True
+                            day[k] = True
+                            start_arr[k] = a
+                    k += 1
         bear_alt[label] = (day, np.concatenate([[-1], start_arr[:-1]]))
         breakers[f"storm, 2x in bear recoveries {label}"] = pd.Series(np.where(day, 2.0 * lev01, lev01), index=cal)
     bear_start_by = {"storm window": bear_win_start_prev, **{k: v[1] for k, v in bear_alt.items()}}
@@ -870,7 +898,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             if cadence == "daily, 5-day confirmation" and spec in V_SPECS and v_trades:
                 configs += [("Caution/Exit", "monthly EW", b) for b in V_VARIANTS]
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm, 2x in V windows", "storm, 2x in bear recoveries",
-                                                                         "storm, 2x in bear recoveries until peak", "storm, 2x in bear recoveries until below 50-day") + tuple(BEAR_FRESH)]
+                                                                         "storm, 2x in bear recoveries until peak", "storm, 2x in bear recoveries until below 50-day",
+                                                                         "storm, 2x in bear recoveries until peak or 150-day break",
+                                                                         "storm, 2x in bear recoveries until peak or 150-day break, re-armed") + tuple(BEAR_FRESH)]
             for exit_name, rebal, brk in configs:
                 ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
                 lever = lever_by.get(brk)
