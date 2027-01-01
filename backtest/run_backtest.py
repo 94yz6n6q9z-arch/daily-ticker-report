@@ -813,7 +813,8 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
-                     franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core", min_adv_usd: float = 0.0) -> List[str]:
+                     franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core", min_adv_usd: float = 0.0,
+                     adv_exception_growth_pct: float = 0.0) -> List[str]:
     """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
     entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
     each new position takes an equal share of the book; weights then either drift (buy and hold) or are reset to equal weight at
@@ -989,8 +990,17 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     if min_adv_usd > 0 and "adv_usd" in core.columns:
         before = len(core)
         keep = core["adv_usd"].fillna(0.0) >= min_adv_usd
+        if adv_exception_growth_pct > 0:
+            # Raul, 1 Jan 2027: an illiquid name stays eligible only if it is supreme — growth composite in the top
+            # (100 − x)% of the whole universe that month
+            A0 = np.isfinite(S); S0 = np.where(A0, S, 0.0)
+            dc0, _ = pd.factorize(core["date"], sort=True)
+            gp0 = selection._pct(selection.composite(S0, A0, selection.GROWTH_W), dc0)
+            keep = keep | (pd.Series(gp0, index=core.index) >= adv_exception_growth_pct)
         core, S = core[keep], S[keep.values]
-        md.append(f"\n**Liquidity floor:** 60-day median dollar volume ≥ ${min_adv_usd / 1e6:.0f}m — {before - len(core):,} of {before:,} name-months dropped.\n")
+        md.append(f"\n**Liquidity floor:** 60-day median dollar volume ≥ ${min_adv_usd / 1e6:.0f}m"
+                  + (f", except names in the growth top {100 - adv_exception_growth_pct:.0f}%" if adv_exception_growth_pct > 0 else "")
+                  + f" — {before - len(core):,} of {before:,} name-months dropped.\n")
     dcodes, duniq = pd.factorize(core["date"], sort=True)
     extra_cols = {c: pd.to_numeric(core[c], errors="coerce").values.astype(float) if c in core.columns else None for c in selection.EXTRA_COLS}
     # quality percentile (universe level, at each month-end) per name, forward-filled by day: for the V-shape leverage variants
@@ -1713,7 +1723,8 @@ def run(args) -> None:
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
-                               us_days=spx.dropna().index, franchise=franchise, universe=args.universe, min_adv_usd=args.min_adv_usd)
+                               us_days=spx.dropna().index, franchise=franchise, universe=args.universe, min_adv_usd=args.min_adv_usd,
+                               adv_exception_growth_pct=args.adv_exception_growth_pct)
     except Exception as ex:
         traceback.print_exc()
         md.append(f"\n## 7. Daily cadence — failed: {ex}\n")
@@ -2168,6 +2179,7 @@ if __name__ == "__main__":
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
     ap.add_argument("--min-adv-usd", type=float, default=0.0, help="liquidity floor for the daily engine: 60-day median dollar volume in USD (0 = off)")
+    ap.add_argument("--adv-exception-growth-pct", type=float, default=0.0, help="with --min-adv-usd: keep an illiquid name if its growth composite percentile is at least this (e.g. 95)")
     ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon", "us"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
