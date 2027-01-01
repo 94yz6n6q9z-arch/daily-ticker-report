@@ -1,199 +1,199 @@
 definition,legend,months in window,months on list,share,first on list,spells
-2-year relative strength,AMZN 2010–2021,121,13,0.10743801652892562,2015-12-31,2015-12→2016-01; 2016-04→2017-02
+2-year relative strength,AMZN 2010–2021,144,18,0.125,2010-01-31,2010-01→2010-05; 2015-12→2016-01; 2016-04→2017-02
 2-year relative strength,NVDA 2019–2026,96,41,0.4270833333333333,2020-08-31,2020-08→2022-03; 2023-12→2025-08
 2-year relative strength,NVDA 2021–2026,72,36,0.5,2021-01-31,2021-01→2022-03; 2023-12→2025-08
 2-year relative strength,AVGO 2013–2026,168,25,0.1488095238095238,2014-09-30,2014-09→2016-09
-2-year relative strength,AAPL 2009–2015,49,5,0.10204081632653061,2012-08-31,2012-08→2012-12
+2-year relative strength,AAPL 2009–2015,84,5,0.05952380952380952,2012-08-31,2012-08→2012-12
 2-year relative strength,AAPL 2016–2024,108,0,0.0,,
-2-year relative strength,NFLX 2010–2020,109,42,0.3853211009174312,2013-06-30,2013-06→2014-10; 2015-08→2015-12; 2016-05→2016-08; 2016-10→2016-10; 2018-02→2019-04
-2-year relative strength,MELI 2010–2021,121,26,0.21487603305785125,2017-04-30,2017-04→2018-03; 2020-01→2021-02
+2-year relative strength,NFLX 2010–2020,132,63,0.4772727272727273,2010-01-31,2010-01→2011-09; 2013-06→2014-10; 2015-08→2015-12; 2016-05→2016-08; 2016-10→2016-10; 2018-02→2019-04
+2-year relative strength,MELI 2010–2021,144,32,0.2222222222222222,2010-05-31,2010-05→2010-10; 2017-04→2018-03; 2020-01→2021-02
 2-year relative strength,TSLA 2013–2021,108,44,0.4074074074074074,2013-05-31,2013-05→2015-01; 2020-02→2021-12
 2-year relative strength,META 2013–2021,108,11,0.10185185185185185,2014-05-30,2014-05→2015-03
-2-year relative strength,GOOGL 2009–2021,121,0,0.0,,
+2-year relative strength,GOOGL 2009–2021,156,0,0.0,,
 2-year relative strength,MSFT 2014–2024,132,0,0.0,,
-2-year relative strength,BKNG 2009–2018,85,6,0.07058823529411765,2011-12-30,2011-12→2012-05
-2-year relative strength,ISRG 2009–2021,121,2,0.01652892561983471,2012-06-29,2012-06→2012-07
-2-year relative strength,CRM 2009–2021,121,0,0.0,,
-2-year relative strength,ULTA 2010–2019,97,28,0.28865979381443296,2011-12-30,2011-12→2012-12; 2015-12→2017-02
+2-year relative strength,BKNG 2009–2018,120,39,0.325,2009-01-30,2009-01→2010-05; 2010-08→2012-05
+2-year relative strength,ISRG 2009–2021,156,2,0.01282051282051282,2012-06-29,2012-06→2012-07
+2-year relative strength,CRM 2009–2021,156,11,0.07051282051282051,2010-12-31,2010-12→2011-10
+2-year relative strength,ULTA 2010–2019,120,45,0.375,2010-02-28,2010-02→2010-03; 2010-09→2012-12; 2015-12→2017-02
 2-year relative strength,ANET 2015–2026,144,19,0.13194444444444445,2017-09-29,2017-09→2018-09; 2022-04→2022-04; 2022-11→2022-12; 2023-03→2023-05
-2-year relative strength,MA 2009–2021,121,8,0.06611570247933884,2012-07-31,2012-07→2013-02
-"RS + growth (3y, TTM)",AMZN 2010–2021,121,32,0.2644628099173554,2012-01-31,2012-01→2013-02; 2013-10→2013-12; 2016-04→2017-06
+2-year relative strength,MA 2009–2021,156,10,0.0641025641025641,2009-04-30,2009-04→2009-05; 2012-07→2013-02
+"RS + growth (3y, TTM)",AMZN 2010–2021,144,54,0.375,2010-01-31,2010-01→2011-05; 2011-08→2013-02; 2013-10→2013-12; 2016-04→2017-06
 "RS + growth (3y, TTM)",NVDA 2019–2026,96,44,0.4583333333333333,2022-01-31,2022-01→2022-08; 2023-11→2026-10
 "RS + growth (3y, TTM)",NVDA 2021–2026,72,44,0.6111111111111112,2022-01-31,2022-01→2022-08; 2023-11→2026-10
 "RS + growth (3y, TTM)",AVGO 2013–2026,168,33,0.19642857142857142,2015-04-30,2015-04→2017-12
-"RS + growth (3y, TTM)",AAPL 2009–2015,49,14,0.2857142857142857,2011-12-30,2011-12→2013-01
+"RS + growth (3y, TTM)",AAPL 2009–2015,84,41,0.4880952380952381,2009-09-30,2009-09→2013-01
 "RS + growth (3y, TTM)",AAPL 2016–2024,108,0,0.0,,
-"RS + growth (3y, TTM)",NFLX 2010–2020,109,39,0.3577981651376147,2014-05-30,2014-05→2014-11; 2016-05→2017-05; 2018-02→2019-08
-"RS + growth (3y, TTM)",MELI 2010–2021,121,49,0.4049586776859504,2011-12-30,2011-12→2012-02; 2017-02→2018-11; 2019-12→2021-11
+"RS + growth (3y, TTM)",NFLX 2010–2020,132,60,0.45454545454545453,2010-01-31,2010-01→2011-09; 2014-05→2014-11; 2016-05→2017-05; 2018-02→2019-08
+"RS + growth (3y, TTM)",MELI 2010–2021,144,70,0.4861111111111111,2010-03-31,2010-03→2012-02; 2017-02→2018-11; 2019-12→2021-11
 "RS + growth (3y, TTM)",TSLA 2013–2021,108,44,0.4074074074074074,2013-04-30,2013-04→2015-02; 2015-06→2015-09; 2017-06→2017-09; 2018-06→2018-06; 2020-01→2020-06; 2021-07→2021-12
 "RS + growth (3y, TTM)",META 2013–2021,108,36,0.3333333333333333,2014-03-31,2014-03→2015-04; 2015-11→2017-08
-"RS + growth (3y, TTM)",GOOGL 2009–2021,121,2,0.01652892561983471,2013-01-31,2013-01→2013-02
+"RS + growth (3y, TTM)",GOOGL 2009–2021,156,2,0.01282051282051282,2013-01-31,2013-01→2013-02
 "RS + growth (3y, TTM)",MSFT 2014–2024,132,0,0.0,,
-"RS + growth (3y, TTM)",BKNG 2009–2018,85,19,0.2235294117647059,2011-12-30,2011-12→2013-02; 2014-05→2014-08
-"RS + growth (3y, TTM)",ISRG 2009–2021,121,9,0.0743801652892562,2012-05-31,2012-05→2013-01
-"RS + growth (3y, TTM)",CRM 2009–2021,121,0,0.0,,
-"RS + growth (3y, TTM)",ULTA 2010–2019,97,22,0.2268041237113402,2012-11-30,2012-11→2013-02; 2016-01→2017-06
+"RS + growth (3y, TTM)",BKNG 2009–2018,120,54,0.45,2009-01-30,2009-01→2013-02; 2014-05→2014-08
+"RS + growth (3y, TTM)",ISRG 2009–2021,156,18,0.11538461538461539,2009-01-30,2009-01→2009-01; 2010-07→2011-02; 2012-05→2013-01
+"RS + growth (3y, TTM)",CRM 2009–2021,156,19,0.12179487179487179,2010-05-31,2010-05→2011-11
+"RS + growth (3y, TTM)",ULTA 2010–2019,120,34,0.2833333333333333,2010-02-28,2010-02→2011-01; 2012-11→2013-02; 2016-01→2017-06
 "RS + growth (3y, TTM)",ANET 2015–2026,144,52,0.3611111111111111,2016-11-30,2016-11→2016-12; 2017-02→2019-04; 2022-11→2024-09
-"RS + growth (3y, TTM)",MA 2009–2021,121,0,0.0,,
-"durable growth (8q share ≥15%, 3y CAGR)",AMZN 2010–2021,121,37,0.30578512396694213,2011-12-30,2011-12→2014-12
+"RS + growth (3y, TTM)",MA 2009–2021,156,6,0.038461538461538464,2009-01-30,2009-01→2009-06
+"durable growth (8q share ≥15%, 3y CAGR)",AMZN 2010–2021,144,51,0.3541666666666667,2010-10-31,2010-10→2014-12
 "durable growth (8q share ≥15%, 3y CAGR)",NVDA 2019–2026,96,20,0.20833333333333334,2025-05-30,2025-05→2026-12
 "durable growth (8q share ≥15%, 3y CAGR)",NVDA 2021–2026,72,20,0.2777777777777778,2025-05-30,2025-05→2026-12
 "durable growth (8q share ≥15%, 3y CAGR)",AVGO 2013–2026,168,31,0.18452380952380953,2016-06-30,2016-06→2018-08; 2026-09→2026-12
-"durable growth (8q share ≥15%, 3y CAGR)",AAPL 2009–2015,49,23,0.46938775510204084,2012-01-31,2012-01→2013-11
+"durable growth (8q share ≥15%, 3y CAGR)",AAPL 2009–2015,84,38,0.4523809523809524,2010-10-31,2010-10→2013-11
 "durable growth (8q share ≥15%, 3y CAGR)",AAPL 2016–2024,108,0,0.0,,
-"durable growth (8q share ≥15%, 3y CAGR)",NFLX 2010–2020,109,37,0.3394495412844037,2011-12-30,2011-12→2013-01; 2018-05→2018-09; 2019-07→2020-12
-"durable growth (8q share ≥15%, 3y CAGR)",MELI 2010–2021,121,60,0.49586776859504134,2011-12-30,2011-12→2014-05; 2018-02→2018-05; 2019-05→2020-01; 2020-08→2021-12
+"durable growth (8q share ≥15%, 3y CAGR)",NFLX 2010–2020,132,51,0.38636363636363635,2010-10-31,2010-10→2013-01; 2018-05→2018-09; 2019-07→2020-12
+"durable growth (8q share ≥15%, 3y CAGR)",MELI 2010–2021,144,70,0.4861111111111111,2011-02-28,2011-02→2014-05; 2018-02→2018-05; 2019-05→2020-01; 2020-08→2021-12
 "durable growth (8q share ≥15%, 3y CAGR)",TSLA 2013–2021,108,64,0.5925925925925926,2014-08-31,2014-08→2015-10; 2016-02→2019-09; 2020-02→2020-06
 "durable growth (8q share ≥15%, 3y CAGR)",META 2013–2021,108,81,0.75,2015-01-30,2015-01→2021-09
-"durable growth (8q share ≥15%, 3y CAGR)",GOOGL 2009–2021,121,11,0.09090909090909091,2012-07-31,2012-07→2013-05
+"durable growth (8q share ≥15%, 3y CAGR)",GOOGL 2009–2021,156,33,0.21153846153846154,2010-09-30,2010-09→2013-05
 "durable growth (8q share ≥15%, 3y CAGR)",MSFT 2014–2024,132,0,0.0,,
-"durable growth (8q share ≥15%, 3y CAGR)",BKNG 2009–2018,85,41,0.4823529411764706,2011-12-30,2011-12→2015-04
-"durable growth (8q share ≥15%, 3y CAGR)",ISRG 2009–2021,121,19,0.15702479338842976,2011-12-30,2011-12→2013-06
-"durable growth (8q share ≥15%, 3y CAGR)",CRM 2009–2021,121,75,0.6198347107438017,2011-12-30,2011-12→2018-02
-"durable growth (8q share ≥15%, 3y CAGR)",ULTA 2010–2019,97,0,0.0,,
+"durable growth (8q share ≥15%, 3y CAGR)",BKNG 2009–2018,120,54,0.45,2010-11-30,2010-11→2015-04
+"durable growth (8q share ≥15%, 3y CAGR)",ISRG 2009–2021,156,33,0.21153846153846154,2010-10-31,2010-10→2013-06
+"durable growth (8q share ≥15%, 3y CAGR)",CRM 2009–2021,156,88,0.5641025641025641,2010-11-30,2010-11→2018-02
+"durable growth (8q share ≥15%, 3y CAGR)",ULTA 2010–2019,120,0,0.0,,
 "durable growth (8q share ≥15%, 3y CAGR)",ANET 2015–2026,144,47,0.3263888888888889,2016-12-30,2016-12→2020-01; 2025-02→2025-10
-"durable growth (8q share ≥15%, 3y CAGR)",MA 2009–2021,121,0,0.0,,
-dominance: RS + growth vs peers + GP growth + beats (no margin),AMZN 2010–2021,121,36,0.2975206611570248,2012-09-30,2012-09→2012-12; 2015-12→2017-06; 2018-07→2019-07
+"durable growth (8q share ≥15%, 3y CAGR)",MA 2009–2021,156,0,0.0,,
+dominance: RS + growth vs peers + GP growth + beats (no margin),AMZN 2010–2021,144,36,0.25,2012-09-30,2012-09→2012-12; 2015-12→2017-06; 2018-07→2019-07
 dominance: RS + growth vs peers + GP growth + beats (no margin),NVDA 2019–2026,96,29,0.3020833333333333,2022-07-31,2022-07→2022-08; 2023-11→2025-10; 2026-09→2026-11
 dominance: RS + growth vs peers + GP growth + beats (no margin),NVDA 2021–2026,72,29,0.4027777777777778,2022-07-31,2022-07→2022-08; 2023-11→2025-10; 2026-09→2026-11
 dominance: RS + growth vs peers + GP growth + beats (no margin),AVGO 2013–2026,168,15,0.08928571428571429,2015-02-27,2015-02→2016-04
-dominance: RS + growth vs peers + GP growth + beats (no margin),AAPL 2009–2015,49,14,0.2857142857142857,2011-12-30,2011-12→2013-01
+dominance: RS + growth vs peers + GP growth + beats (no margin),AAPL 2009–2015,84,41,0.4880952380952381,2009-09-30,2009-09→2013-01
 dominance: RS + growth vs peers + GP growth + beats (no margin),AAPL 2016–2024,108,0,0.0,,
-dominance: RS + growth vs peers + GP growth + beats (no margin),NFLX 2010–2020,109,0,0.0,,
-dominance: RS + growth vs peers + GP growth + beats (no margin),MELI 2010–2021,121,38,0.3140495867768595,2017-04-30,2017-04→2018-02; 2019-08→2020-06; 2020-08→2021-11
+dominance: RS + growth vs peers + GP growth + beats (no margin),NFLX 2010–2020,132,0,0.0,,
+dominance: RS + growth vs peers + GP growth + beats (no margin),MELI 2010–2021,144,54,0.375,2010-01-31,2010-01→2011-04; 2017-04→2018-02; 2019-08→2020-06; 2020-08→2021-11
 dominance: RS + growth vs peers + GP growth + beats (no margin),TSLA 2013–2021,108,32,0.2962962962962963,2013-11-29,2013-11→2015-01; 2019-12→2020-01; 2020-10→2021-12
 dominance: RS + growth vs peers + GP growth + beats (no margin),META 2013–2021,108,60,0.5555555555555556,2013-03-31,2013-03→2017-12; 2018-06→2018-07
-dominance: RS + growth vs peers + GP growth + beats (no margin),GOOGL 2009–2021,121,0,0.0,,
+dominance: RS + growth vs peers + GP growth + beats (no margin),GOOGL 2009–2021,156,0,0.0,,
 dominance: RS + growth vs peers + GP growth + beats (no margin),MSFT 2014–2024,132,0,0.0,,
-dominance: RS + growth vs peers + GP growth + beats (no margin),BKNG 2009–2018,85,23,0.27058823529411763,2011-12-30,2011-12→2013-02; 2014-03→2014-10
-dominance: RS + growth vs peers + GP growth + beats (no margin),ISRG 2009–2021,121,11,0.09090909090909091,2012-03-30,2012-03→2013-01
-dominance: RS + growth vs peers + GP growth + beats (no margin),CRM 2009–2021,121,21,0.17355371900826447,2012-02-29,2012-02→2013-03; 2016-02→2016-08
-dominance: RS + growth vs peers + GP growth + beats (no margin),ULTA 2010–2019,97,34,0.35051546391752575,2011-12-30,2011-12→2013-03; 2016-01→2017-06
+dominance: RS + growth vs peers + GP growth + beats (no margin),BKNG 2009–2018,120,58,0.48333333333333334,2009-01-30,2009-01→2013-02; 2014-03→2014-10
+dominance: RS + growth vs peers + GP growth + beats (no margin),ISRG 2009–2021,156,22,0.14102564102564102,2009-01-30,2009-01→2009-01; 2010-04→2011-01; 2012-03→2013-01
+dominance: RS + growth vs peers + GP growth + beats (no margin),CRM 2009–2021,156,21,0.1346153846153846,2012-02-29,2012-02→2013-03; 2016-02→2016-08
+dominance: RS + growth vs peers + GP growth + beats (no margin),ULTA 2010–2019,120,57,0.475,2010-01-31,2010-01→2013-03; 2016-01→2017-06
 dominance: RS + growth vs peers + GP growth + beats (no margin),ANET 2015–2026,144,68,0.4722222222222222,2015-05-31,2015-05→2015-12; 2016-09→2019-07; 2022-10→2024-10
-dominance: RS + growth vs peers + GP growth + beats (no margin),MA 2009–2021,121,0,0.0,,
-dominance + margin & ROIC vs peers,AMZN 2010–2021,121,31,0.256198347107438,2016-04-29,2016-04→2017-06; 2018-09→2019-07; 2021-04→2021-08
+dominance: RS + growth vs peers + GP growth + beats (no margin),MA 2009–2021,156,11,0.07051282051282051,2009-01-30,2009-01→2009-11
+dominance + margin & ROIC vs peers,AMZN 2010–2021,144,31,0.2152777777777778,2016-04-29,2016-04→2017-06; 2018-09→2019-07; 2021-04→2021-08
 dominance + margin & ROIC vs peers,NVDA 2019–2026,96,50,0.5208333333333334,2021-09-30,2021-09→2022-08; 2023-11→2026-12
 dominance + margin & ROIC vs peers,NVDA 2021–2026,72,50,0.6944444444444444,2021-09-30,2021-09→2022-08; 2023-11→2026-12
 dominance + margin & ROIC vs peers,AVGO 2013–2026,168,7,0.041666666666666664,2015-11-30,2015-11→2016-05
-dominance + margin & ROIC vs peers,AAPL 2009–2015,49,14,0.2857142857142857,2011-12-30,2011-12→2013-01
+dominance + margin & ROIC vs peers,AAPL 2009–2015,84,42,0.5,2009-08-31,2009-08→2013-01
 dominance + margin & ROIC vs peers,AAPL 2016–2024,108,0,0.0,,
-dominance + margin & ROIC vs peers,NFLX 2010–2020,109,0,0.0,,
-dominance + margin & ROIC vs peers,MELI 2010–2021,121,67,0.5537190082644629,2011-12-30,2011-12→2014-11; 2016-08→2018-04; 2021-02→2021-11
+dominance + margin & ROIC vs peers,NFLX 2010–2020,132,0,0.0,,
+dominance + margin & ROIC vs peers,MELI 2010–2021,144,90,0.625,2010-01-31,2010-01→2014-11; 2016-08→2018-04; 2021-02→2021-11
 dominance + margin & ROIC vs peers,TSLA 2013–2021,108,2,0.018518518518518517,2021-11-30,2021-11→2021-12
 dominance + margin & ROIC vs peers,META 2013–2021,108,92,0.8518518518518519,2013-07-31,2013-07→2019-12; 2020-07→2020-11; 2021-04→2021-12
-dominance + margin & ROIC vs peers,GOOGL 2009–2021,121,0,0.0,,
+dominance + margin & ROIC vs peers,GOOGL 2009–2021,156,0,0.0,,
 dominance + margin & ROIC vs peers,MSFT 2014–2024,132,15,0.11363636363636363,2020-01-31,2020-01→2021-03
-dominance + margin & ROIC vs peers,BKNG 2009–2018,85,39,0.4588235294117647,2011-12-30,2011-12→2015-02
-dominance + margin & ROIC vs peers,ISRG 2009–2021,121,28,0.23140495867768596,2012-04-30,2012-04→2013-01; 2018-04→2019-09
-dominance + margin & ROIC vs peers,CRM 2009–2021,121,0,0.0,,
-dominance + margin & ROIC vs peers,ULTA 2010–2019,97,48,0.4948453608247423,2011-12-30,2011-12→2013-10; 2015-07→2017-07
+dominance + margin & ROIC vs peers,BKNG 2009–2018,120,74,0.6166666666666667,2009-01-30,2009-01→2015-02
+dominance + margin & ROIC vs peers,ISRG 2009–2021,156,41,0.26282051282051283,2009-01-30,2009-01→2009-02; 2010-04→2011-02; 2012-04→2013-01; 2018-04→2019-09
+dominance + margin & ROIC vs peers,CRM 2009–2021,156,0,0.0,,
+dominance + margin & ROIC vs peers,ULTA 2010–2019,120,59,0.49166666666666664,2011-01-31,2011-01→2013-10; 2015-07→2017-07
 dominance + margin & ROIC vs peers,ANET 2015–2026,144,110,0.7638888888888888,2015-03-31,2015-03→2020-01; 2022-10→2026-12
-dominance + margin & ROIC vs peers,MA 2009–2021,121,50,0.4132231404958678,2011-12-30,2011-12→2013-03; 2016-10→2017-02; 2018-02→2020-06
-"growth at scale (top-half revenue, then RS + growth)",AMZN 2010–2021,121,32,0.2644628099173554,2012-01-31,2012-01→2013-02; 2013-10→2013-12; 2016-04→2017-06
+dominance + margin & ROIC vs peers,MA 2009–2021,156,63,0.40384615384615385,2009-01-30,2009-01→2009-05; 2009-07→2010-01; 2011-11→2013-03; 2016-10→2017-02; 2018-02→2020-06
+"growth at scale (top-half revenue, then RS + growth)",AMZN 2010–2021,144,54,0.375,2010-01-31,2010-01→2011-05; 2011-08→2013-02; 2013-10→2013-12; 2016-04→2017-06
 "growth at scale (top-half revenue, then RS + growth)",NVDA 2019–2026,96,44,0.4583333333333333,2022-01-31,2022-01→2022-08; 2023-11→2026-10
 "growth at scale (top-half revenue, then RS + growth)",NVDA 2021–2026,72,44,0.6111111111111112,2022-01-31,2022-01→2022-08; 2023-11→2026-10
 "growth at scale (top-half revenue, then RS + growth)",AVGO 2013–2026,168,18,0.10714285714285714,2016-07-31,2016-07→2017-12
-"growth at scale (top-half revenue, then RS + growth)",AAPL 2009–2015,49,14,0.2857142857142857,2011-12-30,2011-12→2013-01
+"growth at scale (top-half revenue, then RS + growth)",AAPL 2009–2015,84,41,0.4880952380952381,2009-09-30,2009-09→2013-01
 "growth at scale (top-half revenue, then RS + growth)",AAPL 2016–2024,108,0,0.0,,
-"growth at scale (top-half revenue, then RS + growth)",NFLX 2010–2020,109,19,0.1743119266055046,2018-02-28,2018-02→2019-08
-"growth at scale (top-half revenue, then RS + growth)",MELI 2010–2021,121,0,0.0,,
+"growth at scale (top-half revenue, then RS + growth)",NFLX 2010–2020,132,19,0.14393939393939395,2018-02-28,2018-02→2019-08
+"growth at scale (top-half revenue, then RS + growth)",MELI 2010–2021,144,0,0.0,,
 "growth at scale (top-half revenue, then RS + growth)",TSLA 2013–2021,108,15,0.1388888888888889,2017-08-31,2017-08→2017-09; 2018-06→2018-06; 2020-01→2020-06; 2021-07→2021-12
 "growth at scale (top-half revenue, then RS + growth)",META 2013–2021,108,35,0.32407407407407407,2014-04-30,2014-04→2015-04; 2015-11→2017-08
-"growth at scale (top-half revenue, then RS + growth)",GOOGL 2009–2021,121,2,0.01652892561983471,2013-01-31,2013-01→2013-02
+"growth at scale (top-half revenue, then RS + growth)",GOOGL 2009–2021,156,2,0.01282051282051282,2013-01-31,2013-01→2013-02
 "growth at scale (top-half revenue, then RS + growth)",MSFT 2014–2024,132,0,0.0,,
-"growth at scale (top-half revenue, then RS + growth)",BKNG 2009–2018,85,0,0.0,,
-"growth at scale (top-half revenue, then RS + growth)",ISRG 2009–2021,121,0,0.0,,
-"growth at scale (top-half revenue, then RS + growth)",CRM 2009–2021,121,0,0.0,,
-"growth at scale (top-half revenue, then RS + growth)",ULTA 2010–2019,97,0,0.0,,
+"growth at scale (top-half revenue, then RS + growth)",BKNG 2009–2018,120,0,0.0,,
+"growth at scale (top-half revenue, then RS + growth)",ISRG 2009–2021,156,0,0.0,,
+"growth at scale (top-half revenue, then RS + growth)",CRM 2009–2021,156,0,0.0,,
+"growth at scale (top-half revenue, then RS + growth)",ULTA 2010–2019,120,0,0.0,,
 "growth at scale (top-half revenue, then RS + growth)",ANET 2015–2026,144,0,0.0,,
-"growth at scale (top-half revenue, then RS + growth)",MA 2009–2021,121,0,0.0,,
-already doubled in 2y and still growing 20%+ (ranked by growth),AMZN 2010–2021,121,0,0.0,,
+"growth at scale (top-half revenue, then RS + growth)",MA 2009–2021,156,0,0.0,,
+already doubled in 2y and still growing 20%+ (ranked by growth),AMZN 2010–2021,144,45,0.3125,2010-10-31,2010-10→2014-06
 already doubled in 2y and still growing 20%+ (ranked by growth),NVDA 2019–2026,96,35,0.3645833333333333,2024-02-29,2024-02→2026-12
 already doubled in 2y and still growing 20%+ (ranked by growth),NVDA 2021–2026,72,35,0.4861111111111111,2024-02-29,2024-02→2026-12
 already doubled in 2y and still growing 20%+ (ranked by growth),AVGO 2013–2026,168,26,0.15476190476190477,2015-11-30,2015-11→2017-12
-already doubled in 2y and still growing 20%+ (ranked by growth),AAPL 2009–2015,49,18,0.3673469387755102,2012-02-29,2012-02→2013-07
+already doubled in 2y and still growing 20%+ (ranked by growth),AAPL 2009–2015,84,34,0.40476190476190477,2010-10-31,2010-10→2013-07
 already doubled in 2y and still growing 20%+ (ranked by growth),AAPL 2016–2024,108,0,0.0,,
-already doubled in 2y and still growing 20%+ (ranked by growth),NFLX 2010–2020,109,0,0.0,,
-already doubled in 2y and still growing 20%+ (ranked by growth),MELI 2010–2021,121,20,0.1652892561983471,2018-02-28,2018-02→2018-10; 2021-02→2021-12
+already doubled in 2y and still growing 20%+ (ranked by growth),NFLX 2010–2020,132,0,0.0,,
+already doubled in 2y and still growing 20%+ (ranked by growth),MELI 2010–2021,144,20,0.1388888888888889,2018-02-28,2018-02→2018-10; 2021-02→2021-12
 already doubled in 2y and still growing 20%+ (ranked by growth),TSLA 2013–2021,108,82,0.7592592592592593,2013-04-30,2013-04→2020-01
 already doubled in 2y and still growing 20%+ (ranked by growth),META 2013–2021,108,63,0.5833333333333334,2015-01-30,2015-01→2020-03
-already doubled in 2y and still growing 20%+ (ranked by growth),GOOGL 2009–2021,121,0,0.0,,
+already doubled in 2y and still growing 20%+ (ranked by growth),GOOGL 2009–2021,156,0,0.0,,
 already doubled in 2y and still growing 20%+ (ranked by growth),MSFT 2014–2024,132,0,0.0,,
-already doubled in 2y and still growing 20%+ (ranked by growth),BKNG 2009–2018,85,15,0.17647058823529413,2011-12-30,2011-12→2013-02
-already doubled in 2y and still growing 20%+ (ranked by growth),ISRG 2009–2021,121,0,0.0,,
-already doubled in 2y and still growing 20%+ (ranked by growth),CRM 2009–2021,121,0,0.0,,
-already doubled in 2y and still growing 20%+ (ranked by growth),ULTA 2010–2019,97,0,0.0,,
+already doubled in 2y and still growing 20%+ (ranked by growth),BKNG 2009–2018,120,15,0.125,2011-12-30,2011-12→2013-02
+already doubled in 2y and still growing 20%+ (ranked by growth),ISRG 2009–2021,156,6,0.038461538461538464,2010-10-31,2010-10→2011-03
+already doubled in 2y and still growing 20%+ (ranked by growth),CRM 2009–2021,156,0,0.0,,
+already doubled in 2y and still growing 20%+ (ranked by growth),ULTA 2010–2019,120,0,0.0,,
 already doubled in 2y and still growing 20%+ (ranked by growth),ANET 2015–2026,144,21,0.14583333333333334,2017-11-30,2017-11→2019-07
-already doubled in 2y and still growing 20%+ (ranked by growth),MA 2009–2021,121,0,0.0,,
-"dominance, proven 12 months in the top fifth",AMZN 2010–2021,121,28,0.23140495867768596,2012-11-30,2012-11→2012-12; 2016-06→2017-06; 2018-07→2019-07
+already doubled in 2y and still growing 20%+ (ranked by growth),MA 2009–2021,156,0,0.0,,
+"dominance, proven 12 months in the top fifth",AMZN 2010–2021,144,30,0.20833333333333334,2012-09-30,2012-09→2012-12; 2016-06→2017-06; 2018-07→2019-07
 "dominance, proven 12 months in the top fifth",NVDA 2019–2026,96,21,0.21875,2022-07-31,2022-07→2022-08; 2024-07→2025-10; 2026-09→2026-11
 "dominance, proven 12 months in the top fifth",NVDA 2021–2026,72,21,0.2916666666666667,2022-07-31,2022-07→2022-08; 2024-07→2025-10; 2026-09→2026-11
 "dominance, proven 12 months in the top fifth",AVGO 2013–2026,168,14,0.08333333333333333,2015-03-31,2015-03→2016-04
-"dominance, proven 12 months in the top fifth",AAPL 2009–2015,49,3,0.061224489795918366,2012-11-30,2012-11→2013-01
+"dominance, proven 12 months in the top fifth",AAPL 2009–2015,84,38,0.4523809523809524,2009-12-31,2009-12→2013-01
 "dominance, proven 12 months in the top fifth",AAPL 2016–2024,108,0,0.0,,
-"dominance, proven 12 months in the top fifth",NFLX 2010–2020,109,0,0.0,,
-"dominance, proven 12 months in the top fifth",MELI 2010–2021,121,28,0.23140495867768596,2017-06-30,2017-06→2018-02; 2020-04→2020-06; 2020-08→2021-11
+"dominance, proven 12 months in the top fifth",NFLX 2010–2020,132,0,0.0,,
+"dominance, proven 12 months in the top fifth",MELI 2010–2021,144,44,0.3055555555555556,2010-01-31,2010-01→2011-04; 2017-06→2018-02; 2020-04→2020-06; 2020-08→2021-11
 "dominance, proven 12 months in the top fifth",TSLA 2013–2021,108,27,0.25,2014-03-31,2014-03→2015-01; 2020-01→2020-01; 2020-10→2021-12
 "dominance, proven 12 months in the top fifth",META 2013–2021,108,49,0.4537037037037037,2014-02-28,2014-02→2017-12; 2018-06→2018-07
-"dominance, proven 12 months in the top fifth",GOOGL 2009–2021,121,0,0.0,,
+"dominance, proven 12 months in the top fifth",GOOGL 2009–2021,156,0,0.0,,
 "dominance, proven 12 months in the top fifth",MSFT 2014–2024,132,0,0.0,,
-"dominance, proven 12 months in the top fifth",BKNG 2009–2018,85,10,0.11764705882352941,2013-01-31,2013-01→2013-02; 2014-03→2014-10
-"dominance, proven 12 months in the top fifth",ISRG 2009–2021,121,0,0.0,,
-"dominance, proven 12 months in the top fifth",CRM 2009–2021,121,7,0.05785123966942149,2016-02-29,2016-02→2016-08
-"dominance, proven 12 months in the top fifth",ULTA 2010–2019,97,23,0.23711340206185566,2012-11-30,2012-11→2013-03; 2016-01→2017-06
+"dominance, proven 12 months in the top fifth",BKNG 2009–2018,120,49,0.4083333333333333,2009-10-30,2009-10→2013-02; 2014-03→2014-10
+"dominance, proven 12 months in the top fifth",ISRG 2009–2021,156,8,0.05128205128205128,2012-06-29,2012-06→2013-01
+"dominance, proven 12 months in the top fifth",CRM 2009–2021,156,21,0.1346153846153846,2012-02-29,2012-02→2013-03; 2016-02→2016-08
+"dominance, proven 12 months in the top fifth",ULTA 2010–2019,120,46,0.38333333333333336,2010-12-31,2010-12→2013-03; 2016-01→2017-06
 "dominance, proven 12 months in the top fifth",ANET 2015–2026,144,59,0.4097222222222222,2016-09-30,2016-09→2019-07; 2022-11→2024-10
-"dominance, proven 12 months in the top fifth",MA 2009–2021,121,0,0.0,,
-"RS + growth, proven 12 months in the top fifth",AMZN 2010–2021,121,17,0.14049586776859505,2012-11-30,2012-11→2013-02; 2016-06→2017-06
+"dominance, proven 12 months in the top fifth",MA 2009–2021,156,0,0.0,,
+"RS + growth, proven 12 months in the top fifth",AMZN 2010–2021,144,49,0.3402777777777778,2010-01-31,2010-01→2011-05; 2011-08→2013-02; 2016-06→2017-06
 "RS + growth, proven 12 months in the top fifth",NVDA 2019–2026,96,36,0.375,2022-01-31,2022-01→2022-08; 2024-07→2026-10
 "RS + growth, proven 12 months in the top fifth",NVDA 2021–2026,72,36,0.5,2022-01-31,2022-01→2022-08; 2024-07→2026-10
 "RS + growth, proven 12 months in the top fifth",AVGO 2013–2026,168,33,0.19642857142857142,2015-04-30,2015-04→2017-12
-"RS + growth, proven 12 months in the top fifth",AAPL 2009–2015,49,3,0.061224489795918366,2012-11-30,2012-11→2013-01
+"RS + growth, proven 12 months in the top fifth",AAPL 2009–2015,84,40,0.47619047619047616,2009-10-30,2009-10→2013-01
 "RS + growth, proven 12 months in the top fifth",AAPL 2016–2024,108,0,0.0,,
-"RS + growth, proven 12 months in the top fifth",NFLX 2010–2020,109,39,0.3577981651376147,2014-05-30,2014-05→2014-11; 2016-05→2017-05; 2018-02→2019-08
-"RS + growth, proven 12 months in the top fifth",MELI 2010–2021,121,42,0.34710743801652894,2017-06-30,2017-06→2018-11; 2019-12→2021-11
+"RS + growth, proven 12 months in the top fifth",NFLX 2010–2020,132,60,0.45454545454545453,2010-01-31,2010-01→2011-09; 2014-05→2014-11; 2016-05→2017-05; 2018-02→2019-08
+"RS + growth, proven 12 months in the top fifth",MELI 2010–2021,144,61,0.4236111111111111,2010-08-31,2010-08→2012-02; 2017-06→2018-11; 2019-12→2021-11
 "RS + growth, proven 12 months in the top fifth",TSLA 2013–2021,108,24,0.2222222222222222,2014-02-28,2014-02→2015-02; 2015-06→2015-09; 2018-06→2018-06; 2021-07→2021-12
 "RS + growth, proven 12 months in the top fifth",META 2013–2021,108,28,0.25925925925925924,2014-11-30,2014-11→2015-04; 2015-11→2017-08
-"RS + growth, proven 12 months in the top fifth",GOOGL 2009–2021,121,0,0.0,,
+"RS + growth, proven 12 months in the top fifth",GOOGL 2009–2021,156,0,0.0,,
 "RS + growth, proven 12 months in the top fifth",MSFT 2014–2024,132,0,0.0,,
-"RS + growth, proven 12 months in the top fifth",BKNG 2009–2018,85,4,0.047058823529411764,2014-05-30,2014-05→2014-08
-"RS + growth, proven 12 months in the top fifth",ISRG 2009–2021,121,3,0.024793388429752067,2012-11-30,2012-11→2013-01
-"RS + growth, proven 12 months in the top fifth",CRM 2009–2021,121,0,0.0,,
-"RS + growth, proven 12 months in the top fifth",ULTA 2010–2019,97,17,0.17525773195876287,2012-11-30,2012-11→2013-02; 2016-06→2017-06
+"RS + growth, proven 12 months in the top fifth",BKNG 2009–2018,120,45,0.375,2009-10-30,2009-10→2013-02; 2014-05→2014-08
+"RS + growth, proven 12 months in the top fifth",ISRG 2009–2021,156,14,0.08974358974358974,2010-10-31,2010-10→2011-02; 2012-05→2013-01
+"RS + growth, proven 12 months in the top fifth",CRM 2009–2021,156,5,0.03205128205128205,2011-07-31,2011-07→2011-11
+"RS + growth, proven 12 months in the top fifth",ULTA 2010–2019,120,17,0.14166666666666666,2012-11-30,2012-11→2013-02; 2016-06→2017-06
 "RS + growth, proven 12 months in the top fifth",ANET 2015–2026,144,45,0.3125,2017-07-31,2017-07→2019-04; 2022-11→2024-09
-"RS + growth, proven 12 months in the top fifth",MA 2009–2021,121,0,0.0,,
-"dominance, proven 24 months in the top quarter",AMZN 2010–2021,121,19,0.15702479338842976,2017-01-31,2017-01→2017-06; 2018-07→2019-07
+"RS + growth, proven 12 months in the top fifth",MA 2009–2021,156,0,0.0,,
+"dominance, proven 24 months in the top quarter",AMZN 2010–2021,144,23,0.1597222222222222,2012-09-30,2012-09→2012-12; 2017-01→2017-06; 2018-07→2019-07
 "dominance, proven 24 months in the top quarter",NVDA 2019–2026,96,9,0.09375,2022-07-31,2022-07→2022-08; 2025-07→2025-10; 2026-09→2026-11
 "dominance, proven 24 months in the top quarter",NVDA 2021–2026,72,9,0.125,2022-07-31,2022-07→2022-08; 2025-07→2025-10; 2026-09→2026-11
 "dominance, proven 24 months in the top quarter",AVGO 2013–2026,168,0,0.0,,
-"dominance, proven 24 months in the top quarter",AAPL 2009–2015,49,0,0.0,,
+"dominance, proven 24 months in the top quarter",AAPL 2009–2015,84,26,0.30952380952380953,2010-12-31,2010-12→2013-01
 "dominance, proven 24 months in the top quarter",AAPL 2016–2024,108,0,0.0,,
-"dominance, proven 24 months in the top quarter",NFLX 2010–2020,109,0,0.0,,
-"dominance, proven 24 months in the top quarter",MELI 2010–2021,121,19,0.15702479338842976,2017-04-30,2017-04→2018-02; 2021-04→2021-11
+"dominance, proven 24 months in the top quarter",NFLX 2010–2020,132,0,0.0,,
+"dominance, proven 24 months in the top quarter",MELI 2010–2021,144,23,0.1597222222222222,2011-01-31,2011-01→2011-04; 2017-04→2018-02; 2021-04→2021-11
 "dominance, proven 24 months in the top quarter",TSLA 2013–2021,108,15,0.1388888888888889,2020-10-30,2020-10→2021-12
 "dominance, proven 24 months in the top quarter",META 2013–2021,108,37,0.3425925925925926,2015-02-27,2015-02→2017-12; 2018-06→2018-07
-"dominance, proven 24 months in the top quarter",GOOGL 2009–2021,121,0,0.0,,
+"dominance, proven 24 months in the top quarter",GOOGL 2009–2021,156,0,0.0,,
 "dominance, proven 24 months in the top quarter",MSFT 2014–2024,132,0,0.0,,
-"dominance, proven 24 months in the top quarter",BKNG 2009–2018,85,8,0.09411764705882353,2014-03-31,2014-03→2014-10
-"dominance, proven 24 months in the top quarter",ISRG 2009–2021,121,0,0.0,,
-"dominance, proven 24 months in the top quarter",CRM 2009–2021,121,7,0.05785123966942149,2016-02-29,2016-02→2016-08
-"dominance, proven 24 months in the top quarter",ULTA 2010–2019,97,11,0.1134020618556701,2016-08-31,2016-08→2017-06
+"dominance, proven 24 months in the top quarter",BKNG 2009–2018,120,37,0.30833333333333335,2010-10-31,2010-10→2013-02; 2014-03→2014-10
+"dominance, proven 24 months in the top quarter",ISRG 2009–2021,156,0,0.0,,
+"dominance, proven 24 months in the top quarter",CRM 2009–2021,156,7,0.04487179487179487,2016-02-29,2016-02→2016-08
+"dominance, proven 24 months in the top quarter",ULTA 2010–2019,120,32,0.26666666666666666,2011-07-31,2011-07→2013-03; 2016-08→2017-06
 "dominance, proven 24 months in the top quarter",ANET 2015–2026,144,43,0.2986111111111111,2017-02-28,2017-02→2019-07; 2023-10→2024-10
-"dominance, proven 24 months in the top quarter",MA 2009–2021,121,0,0.0,,
-fundamental momentum: beats + SUE + acceleration + growth,AMZN 2010–2021,121,5,0.04132231404958678,2012-10-31,2012-10→2012-12; 2015-08→2015-09
+"dominance, proven 24 months in the top quarter",MA 2009–2021,156,0,0.0,,
+fundamental momentum: beats + SUE + acceleration + growth,AMZN 2010–2021,144,5,0.034722222222222224,2012-10-31,2012-10→2012-12; 2015-08→2015-09
 fundamental momentum: beats + SUE + acceleration + growth,NVDA 2019–2026,96,9,0.09375,2023-11-30,2023-11→2024-07
 fundamental momentum: beats + SUE + acceleration + growth,NVDA 2021–2026,72,9,0.125,2023-11-30,2023-11→2024-07
 fundamental momentum: beats + SUE + acceleration + growth,AVGO 2013–2026,168,20,0.11904761904761904,2014-01-31,2014-01→2014-08; 2014-10→2015-09
-fundamental momentum: beats + SUE + acceleration + growth,AAPL 2009–2015,49,11,0.22448979591836735,2012-01-31,2012-01→2012-03; 2012-10→2012-12; 2015-02→2015-03; 2015-07→2015-09
+fundamental momentum: beats + SUE + acceleration + growth,AAPL 2009–2015,84,35,0.4166666666666667,2009-07-31,2009-07→2010-12; 2011-04→2011-09; 2012-01→2012-03; 2012-10→2012-12; 2015-02→2015-03; 2015-07→2015-09
 fundamental momentum: beats + SUE + acceleration + growth,AAPL 2016–2024,108,0,0.0,,
-fundamental momentum: beats + SUE + acceleration + growth,NFLX 2010–2020,109,5,0.045871559633027525,2016-11-30,2016-11→2017-03
-fundamental momentum: beats + SUE + acceleration + growth,MELI 2010–2021,121,15,0.12396694214876033,2015-05-31,2015-05→2015-07; 2016-08→2017-07
+fundamental momentum: beats + SUE + acceleration + growth,NFLX 2010–2020,132,5,0.03787878787878788,2016-11-30,2016-11→2017-03
+fundamental momentum: beats + SUE + acceleration + growth,MELI 2010–2021,144,22,0.1527777777777778,2010-01-31,2010-01→2010-04; 2011-02→2011-04; 2015-05→2015-07; 2016-08→2017-07
 fundamental momentum: beats + SUE + acceleration + growth,TSLA 2013–2021,108,15,0.1388888888888889,2014-08-31,2014-08→2014-10; 2020-10→2021-09
 fundamental momentum: beats + SUE + acceleration + growth,META 2013–2021,108,37,0.3425925925925926,2013-04-30,2013-04→2013-04; 2013-07→2014-07; 2016-01→2017-01; 2017-11→2018-01; 2018-06→2018-06; 2021-04→2021-09
-fundamental momentum: beats + SUE + acceleration + growth,GOOGL 2009–2021,121,9,0.0743801652892562,2019-07-31,2019-07→2019-09; 2021-04→2021-09
+fundamental momentum: beats + SUE + acceleration + growth,GOOGL 2009–2021,156,9,0.057692307692307696,2019-07-31,2019-07→2019-09; 2021-04→2021-09
 fundamental momentum: beats + SUE + acceleration + growth,MSFT 2014–2024,132,0,0.0,,
-fundamental momentum: beats + SUE + acceleration + growth,BKNG 2009–2018,85,2,0.023529411764705882,2011-12-30,2011-12→2012-01
-fundamental momentum: beats + SUE + acceleration + growth,ISRG 2009–2021,121,14,0.11570247933884298,2011-12-30,2011-12→2012-09; 2018-04→2018-06; 2021-09→2021-09
-fundamental momentum: beats + SUE + acceleration + growth,CRM 2009–2021,121,27,0.2231404958677686,2012-03-30,2012-03→2012-08; 2018-08→2019-07; 2019-12→2020-05; 2021-10→2021-12
-fundamental momentum: beats + SUE + acceleration + growth,ULTA 2010–2019,97,10,0.10309278350515463,2012-02-29,2012-02→2012-09; 2015-07→2015-08
+fundamental momentum: beats + SUE + acceleration + growth,BKNG 2009–2018,120,22,0.18333333333333332,2009-01-30,2009-01→2010-04; 2011-08→2012-01
+fundamental momentum: beats + SUE + acceleration + growth,ISRG 2009–2021,156,22,0.14102564102564102,2010-01-31,2010-01→2010-06; 2011-10→2012-09; 2018-04→2018-06; 2021-09→2021-09
+fundamental momentum: beats + SUE + acceleration + growth,CRM 2009–2021,156,27,0.17307692307692307,2012-03-30,2012-03→2012-08; 2018-08→2019-07; 2019-12→2020-05; 2021-10→2021-12
+fundamental momentum: beats + SUE + acceleration + growth,ULTA 2010–2019,120,35,0.2916666666666667,2010-01-31,2010-01→2012-09; 2015-07→2015-08
 fundamental momentum: beats + SUE + acceleration + growth,ANET 2015–2026,144,51,0.3541666666666667,2015-05-31,2015-05→2016-04; 2016-08→2018-01; 2018-11→2019-07; 2022-10→2023-07; 2026-11→2026-12
-fundamental momentum: beats + SUE + acceleration + growth,MA 2009–2021,121,0,0.0,,
+fundamental momentum: beats + SUE + acceleration + growth,MA 2009–2021,156,8,0.05128205128205128,2009-01-30,2009-01→2009-04; 2009-07→2009-10
