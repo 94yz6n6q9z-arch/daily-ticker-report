@@ -425,6 +425,121 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
 
 
 HEADLINE_SPECS = ("50/50/0/0/0/0", "G10.Q75", "G15.Q75.G67", "G15.Q75.G50", "G20.Q75.G50", "20/15/15/10/15/10")
+V_SPECS = ("G15.Q75.G67", "G15.Q75.G50", "G10.Q75", "50/50/0/0/0/0")          # rules that get the stock-level V-shape channel
+V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0, 1.0), "storm + V 2x all": (2.0, 2.0),
+              "storm + V 3x top-quartile": (3.0, 1.0), "storm + V 3x top-quartile, 2x rest": (3.0, 2.0), "storm + V stop-sized all": (None, None)}
+
+
+def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
+                         hold_n: int = 2, ma_n: int = 20, calm: float = 0.05, hywin: int = 21, shock: float = 1.5, lev_gap: float = 0.05,
+                         db_bounce: float = 0.05, db_dip: float = 0.03, db_near: float = 0.05, db_turn: float = 0.03, db_regain: float = 0.25,
+                         max_hold: int = 252) -> List[Dict[str, Any]]:
+    """The NDX storm-warning V-shape rule (v1opt.vrule_windows, PR 24) ported stock by stock. Market-level, as in the storm rule:
+    the episode opens when the NASDAQ-100 is `depth` below its 2-year high without a structural short (no −1x leg since its peak),
+    and buys need a credit shock (HY OAS at some point since the index peak ≥ 1.5 points above its level that day) that is easing
+    (HY OAS ≤ 95% of its 1-month high on the buy day). Stock-level: each name's own peak (its 250-day high at the index peak), its
+    own low and one-third line, its own confirmation — two closes at or above the one-third line with the close above its 20-day
+    average, or a double bottom (bounce ≥5% off the low, a dip ≥3% to a second low within 5% of the first, then a close 3% above
+    the second low with 25% of the fall regained) — its own stop (the one-third line, or the second low) and its own exit at its
+    pre-crash peak; the fall from the stock's peak must be at least `min_fall`. Stop-sized leverage as in the storm rule: 3x if the
+    stop is within `lev_gap` of the entry close, else 2x. One trade per stock per episode; a stop-out spends it.
+    Returns one record per stock trade with entry/exit day indexes on `closes.index`."""
+    cal = closes.index
+    px = closes.values.astype(float)
+    n_d, n_t = px.shape
+    nd = ndx.reindex(cal).ffill().values.astype(float)
+    hi2y = pd.Series(nd, index=cal).rolling(504, min_periods=120).max().values
+    dd = nd / hi2y - 1.0
+    lv = lev.reindex(cal).ffill().fillna(1.0).values
+    hyv = hy.reindex(cal).ffill().values.astype(float)
+    hym = pd.Series(hyv, index=cal).rolling(hywin, min_periods=1).max().values
+    ma = pd.DataFrame(px, index=cal).rolling(ma_n).mean().values
+    hi250 = pd.DataFrame(px, index=cal).rolling(250, min_periods=60).max().values
+    trades: List[Dict[str, Any]] = []
+    i = 0
+    while i < n_d:
+        if not (np.isfinite(dd[i]) and dd[i] <= -depth):
+            i += 1
+            continue
+        P = float(hi2y[i])
+        pday = int(np.where(nd[:i + 1] >= P - 1e-6)[0][-1])
+        structural = bool((lv[pday:i + 1] < 0).any())
+        # the episode runs until the index regains its peak
+        j_end = i
+        while j_end < n_d and nd[j_end] < P:
+            j_end += 1
+        j_end = min(j_end, n_d - 1)
+        if structural:
+            i = j_end + 1
+            continue
+        hy0 = hyv[pday]
+        ep = {"trigger": cal[i], "ndx_peak": cal[pday], "ndx_peak_px": P, "end": cal[j_end]}
+        for t in range(n_t):
+            Ps = hi250[pday, t]
+            if not np.isfinite(Ps) or Ps <= 0:
+                continue
+            seg = px[pday:i + 1, t]
+            if not np.isfinite(seg).all():
+                continue
+            low = float(np.nanmin(seg)); lowday = pday + int(np.nanargmin(seg))
+            H, L2, l2day, hold, armed = low, None, None, 0, None
+            entry = None
+            j = i
+            while j <= j_end + max_hold and j < n_d:
+                c = px[j, t]
+                if not np.isfinite(c):
+                    j += 1
+                    continue
+                if entry is None:
+                    if j > j_end:
+                        break                                           # the index has recovered: no new entries
+                    if c < low:
+                        low, lowday, hold, H, L2, l2day, armed = c, j, 0, c, None, None, None
+                    fall = 1.0 - low / Ps
+                    third_line = low + (Ps - low) / 3.0
+                    fl = low + db_regain * (Ps - low)
+                    hold = hold + 1 if c >= third_line else 0
+                    if hold >= hold_n and armed is None:
+                        armed = third_line
+                    if armed is not None and c < armed:
+                        armed, hold = None, 0
+                    third = hold >= hold_n and bool(c > ma[j, t]) if np.isfinite(ma[j, t]) else False
+                    dbl = False
+                    if L2 is None:
+                        H = max(H, c)
+                        if H >= low * (1 + db_bounce) and c <= H * (1 - db_dip):
+                            L2, l2day = c, j
+                    else:
+                        if c < L2:
+                            L2, l2day = c, j
+                        dbl = c >= L2 * (1 + db_turn) and c >= fl and L2 <= low * (1 + db_near)
+                    hyhi = np.nanmax(hyv[pday:j + 1])
+                    shock_ok = hyhi - hy0 >= shock
+                    calm_ok = bool(hyv[j] <= (1 - calm) * hym[j])
+                    via = "third" if (shock_ok and calm_ok and third and fall >= min_fall) else ("db" if (shock_ok and calm_ok and dbl and fall >= min_fall) else None)
+                    if via:
+                        stop = third_line if via == "third" else L2
+                        sized = 3.0 if 1 - stop / c <= lev_gap else 2.0
+                        entry = j
+                        tr = {"ticker": closes.columns[t], "episode": str(ep["ndx_peak"].date()), "stock_peak": Ps, "stock_peak_day": cal[int(np.where(px[:pday + 1, t] >= Ps - 1e-6)[0][-1])],
+                              "low": low, "low_day": cal[lowday], "fall": fall, "via": via, "entry_i": j, "entry": cal[j], "entry_px": c, "stop": stop,
+                              "stop_gap": 1 - stop / c, "sized_lev": sized}
+                    elif c >= Ps:
+                        break                                           # recovered before any buy
+                else:
+                    hit = c < tr["stop"]
+                    if c >= Ps or hit or j - entry >= max_hold:
+                        tr.update({"exit_i": j, "exit": cal[j], "exit_px": c, "reason": "stop" if hit else ("peak" if c >= Ps else "time"),
+                                   "ret": c / tr["entry_px"] - 1.0})
+                        trades.append(tr)
+                        entry = None
+                        break
+                j += 1
+            if entry is not None:                                       # still open on the last day
+                tr.update({"exit_i": n_d - 1, "exit": pd.NaT, "exit_px": px[n_d - 1, t], "reason": "open", "ret": px[n_d - 1, t] / tr["entry_px"] - 1.0})
+                trades.append(tr)
+        i = j_end + 1
+    return trades
 
 
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
@@ -495,6 +610,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     lever_by = {"storm, V-shape 2x quality top quintile": np.where((lev_prev[:, None] >= 2.0) & (qpct_d >= 80.0), 2.0, 1.0),
                 "storm, V-shape 2x quality top decile": np.where((lev_prev[:, None] >= 2.0) & (qpct_d >= 90.0), 2.0, 1.0)}
     sim_start = pd.Timestamp(dates[0])
+    # stock-level V-shape channel (Raul, 31 Dec 2026): the storm rule's credit gate, each stock's own confirmation, stop and exit
+    v_trades: List[Dict[str, Any]] = []
+    hyf = REGIME_DIR / "hy_oas.csv"
+    if bench_ndx is not None and lev_raw is not None and hyf.exists():
+        hy_ser = pd.read_csv(hyf, parse_dates=["date"]).set_index("date").iloc[:, 0]
+        t_v = time.time()
+        v_trades = vshape_stock_signals(closes_ff[tickers].reindex(cal), bench_ndx, lev_raw, pd.to_numeric(hy_ser, errors="coerce"))
+        print(f"[daily] V-shape stock signals: {len(v_trades)} candidate trades in {time.time() - t_v:.0f}s")
+    tix = {t: k for k, t in enumerate(tickers)}
+    v_by_day: Dict[int, List[Dict[str, Any]]] = {}
+    for tr in v_trades:
+        v_by_day.setdefault(int(tr["entry_i"]), []).append(tr)
+    v_log: Dict[str, pd.DataFrame] = {}
     results = {}
     curves = {}
     trade_logs = {}
@@ -511,6 +639,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             reset = cs.where(~B).ffill().fillna(0)
             return (cs - reset).where(B, 0).astype(np.int32)
         n_members = float(mem.loc[mem.index.isin(me_days)].sum(axis=1).mean())   # average list size at month-ends
+        # quality top quartile within the list (per month-end), forward-filled by day — the names that get the higher V leverage
+        qin = pd.Series(np.where(mm, qcomp, np.nan)).groupby(dcodes).rank(pct=True).values * 100.0
+        tq = core.assign(_t=np.where(mm, (qin >= 75.0).astype(float), np.nan)).pivot_table(index="date", columns="ticker", values="_t", aggfunc="max")
+        tq = tq.reindex(index=cal, columns=tickers).ffill().fillna(0.0).values.astype(bool)
         buy_run = _runlen(buy)                                          # consecutive days in a buy state
         ex_run = _runlen(exitm)                                         # consecutive days in Caution/Exit
         event_only = code.isin([2, 3, 4]) & ~code.shift(1).isin([2, 3, 4]).fillna(False)   # a fresh Breakout / Pullback-buy / Ignition
@@ -524,23 +656,46 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None):
+            """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
+            are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
+            vm = np.zeros(n_t)                        # V-shape multiplier per name (0 = not a V position)
+            v_exit_i = np.full(n_t, -1)
+            v_open: Dict[int, Dict[str, Any]] = {}
             entry_day = np.full(n_t, -1)
             port = np.zeros(n_d)
             npos = np.zeros(n_d)
             trades = []
+            vlog = []
             for i in range(start_i, n_d):
                 pos = wts > 0
                 if pos.any():
                     r_day = R[i, pos] * (lever[i, pos] if lever is not None else 1.0)
-                    port[i] = float((wts[pos] * r_day).sum()) * expo_prev[i]
+                    scale = np.where(vm[pos] > 0, vm[pos], expo_prev[i])        # V positions: own multiplier, no storm scaling
+                    port[i] = float((wts[pos] * r_day * scale).sum())
                     npos[i] = pos.sum()
-                    wts[pos] = wts[pos] * (1.0 + r_day)        # drift
+                    wts[pos] = wts[pos] * (1.0 + r_day * np.where(vm[pos] > 0, vm[pos], 1.0))        # drift
                     tot = wts.sum()
                     if tot > 0:
                         wts /= tot
-                xo = pos & ex[i]
+                # V-shape exits at today's close (stop / peak / time), before the ordinary exits
+                if vmult is not None:
+                    vx = (vm > 0) & (v_exit_i == i)
+                    if vx.any():
+                        for j in np.flatnonzero(vx):
+                            tr = v_open.pop(j)
+                            vlog.append({**tr, "mult": vm[j], "spec": spec})
+                            e = entry_day[j]
+                            seg = R[e + 1:i + 1, j]
+                            trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
+                                           "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1), "channel": "V"})
+                        wts[vx] = 0.0
+                        vm[vx] = 0.0
+                        tot = wts.sum()
+                        if tot > 0:
+                            wts /= tot
+                xo = pos & ex[i] & (vm <= 0)
                 if xo.any():
                     for j in np.flatnonzero(xo):
                         e = entry_day[j]
@@ -559,6 +714,30 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         wts[wts > 0] *= n_old / (n_old + n_new)
                     wts[eo] = 1.0 / (n_old + n_new)
                     entry_day[eo] = i
+                # V-shape entries at today's close: list names whose own confirmation printed today under the credit gate
+                if vmult is not None and i in v_by_day:
+                    new_v = []
+                    for tr in v_by_day[i]:
+                        j = tix[tr["ticker"]]
+                        if not mem.values[i, j] or vm[j] > 0:
+                            continue
+                        m = tr["sized_lev"] if vmult[0] is None else (vmult[0] if tq[i, j] else vmult[1])
+                        new_v.append((j, m, tr))
+                    if new_v:
+                        fresh = [j for j, m, tr in new_v if wts[j] <= 0]
+                        if fresh:
+                            n_old = int((wts > 0).sum())
+                            n_new = len(fresh)
+                            if n_old > 0:
+                                wts[wts > 0] *= n_old / (n_old + n_new)
+                            for j in fresh:
+                                wts[j] = 1.0 / (n_old + n_new)
+                                entry_day[j] = i
+                        for j, m, tr in new_v:
+                            vm[j] = m
+                            v_exit_i[j] = int(tr["exit_i"])
+                            v_open[j] = {k: v for k, v in tr.items() if k not in ("entry_i", "exit_i")}
+                            v_open[j]["top_quartile"] = bool(tq[i, j])
                 if rebal == "monthly EW" and is_me.values[i]:
                     pos = wts > 0
                     if pos.any():
@@ -567,7 +746,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 e = entry_day[j]
                 seg = R[e + 1:, j]
                 trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": (cal[-1] - cal[e]).days, "ret": float(np.prod(1 + seg) - 1),
-                               "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1)})
+                               "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1), "channel": "V" if vm[j] > 0 else "normal"})
+            for j, tr in v_open.items():
+                vlog.append({**tr, "mult": vm[j], "spec": spec})
+            if vmult is not None:
+                v_log[f"{spec} | {cadence} | {brk}"] = pd.DataFrame(vlog)
             return pd.Series(port, index=cal).iloc[start_i:], pd.DataFrame(trades), npos
 
         start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
@@ -579,9 +762,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
                                                                          "storm, V-shape 2x quality top quintile", "storm, V-shape 2x quality top decile")]
+            if cadence == "daily, 5-day confirmation" and spec in V_SPECS and v_trades:
+                configs += [("Caution/Exit", "monthly EW", b) for b in V_VARIANTS]
             for exit_name, rebal, brk in configs:
                 ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
                 lever = lever_by.get(brk)
+                vmult = V_VARIANTS.get(brk)
                 if brk == "storm + book ladder -15/-20":
                     ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
                     if ref is None:
@@ -589,11 +775,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     eq_ref = (1 + ref).cumprod().reindex(cal).ffill().fillna(1.0)
                     mult = drawdown_ladder(eq_ref, -0.15, -0.20).shift(1).fillna(1.0).values
                     expo_prev = expo_prev_by["storm"] * mult
-                elif lever is not None:
+                elif lever is not None or vmult is not None:
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever)
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -665,6 +851,30 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         seg = spx_d.loc[c["trough"] + pd.Timedelta(days=1): c["trough"] + pd.Timedelta(days=365)]
         vals.append((1 + seg).prod() - 1 if (spx_d.index[-1] - c["trough"]).days >= 300 else np.nan)
     md.append("| S&P 500 | | | | " + " | ".join("" if np.isnan(v) else f"{v * 100:+.1f}%" for v in vals) + f" | {np.nanmean(vals) * 100:+.1f}% |")
+    # V-shape channel: the trades, episode by episode (the example Raul asked for), and the log
+    if v_log:
+        allv = pd.concat([df.assign(config=k) for k, df in v_log.items() if len(df)], ignore_index=True) if any(len(df) for df in v_log.values()) else pd.DataFrame()
+        if len(allv):
+            allv.to_csv(RESULTS / "vshape_trades.csv", index=False)
+            md.append("\n**Stock-level V-shape channel** (the storm rule's credit gate — HY OAS +1.5 points since the index peak, then 5% under its 1-month high — "
+                      "with each stock's own confirmation, stop and exit; a fall of 25%+ from the stock's own peak; one trade per stock per episode). "
+                      "Leverage variants: 1x all; 2x on the list's quality top quartile; 2x all; 3x top quartile; 3x top quartile + 2x rest; stop-sized (3x if the stop is within 5%, else 2x).\n")
+            ex_key = next((k for k in v_log if k.endswith("storm + V 2x top-quartile") and k.startswith(V_SPECS[0] + " |")), None)
+            if ex_key is not None and len(v_log[ex_key]):
+                d0 = v_log[ex_key].copy()
+                md.append(f"Episodes for {V_SPECS[0]} (names on the list at entry; returns unlevered, per trade):\n")
+                md.append("| Episode (index peak) | Trades | via third / double bottom | Median fall | Median stop gap | Win rate | Avg return | Median return | Stopped | Exit at peak | Top-quartile names | Median days |\n|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+                for ep, g in d0.groupby("episode"):
+                    days = (pd.to_datetime(g["exit"]).fillna(pd.Timestamp(cal[-1])) - pd.to_datetime(g["entry"])).dt.days
+                    md.append(f"| {ep} | {len(g)} | {(g['via'] == 'third').sum()} / {(g['via'] == 'db').sum()} | {g['fall'].median() * 100:.0f}% | {g['stop_gap'].median() * 100:.1f}% | "
+                              f"{(g['ret'] > 0).mean() * 100:.0f}% | {g['ret'].mean() * 100:+.1f}% | {g['ret'].median() * 100:+.1f}% | {(g['reason'] == 'stop').sum()} | {(g['reason'] == 'peak').sum()} | "
+                              f"{int(g['top_quartile'].sum())} | {days.median():.0f} |")
+                md.append(f"\nThe trades, {V_SPECS[0]} (multiplier under '2x top-quartile'):\n")
+                md.append("| Episode | Ticker | Stock peak (date) | Low (date) | Fall | Via | Entry (date, price) | Stop gap | Exit (date, price) | Reason | Return | Top quartile | Mult |\n|---|---|---|---|---:|---|---|---:|---|---|---:|---|---:|")
+                for _, x in d0.sort_values(["episode", "entry"]).iterrows():
+                    md.append(f"| {x['episode']} | {x['ticker']} | {x['stock_peak']:.2f} ({pd.Timestamp(x['stock_peak_day']).date()}) | {x['low']:.2f} ({pd.Timestamp(x['low_day']).date()}) | "
+                              f"{x['fall'] * 100:.0f}% | {x['via']} | {pd.Timestamp(x['entry']).date()}, {x['entry_px']:.2f} | {x['stop_gap'] * 100:.1f}% | "
+                              f"{'open' if pd.isna(x['exit']) else pd.Timestamp(x['exit']).date()}, {x['exit_px']:.2f} | {x['reason']} | {x['ret'] * 100:+.1f}% | {'yes' if x['top_quartile'] else ''} | {x['mult']:.0f}x |")
     # persist
     pd.DataFrame({f"{spec} | {cad} | {exn} | {reb} | {brk}": r for (spec, cad, exn, reb, brk), r in curves.items()}).to_csv(RESULTS / "daily_curves.csv")
     for (spec, cad, exn, reb, brk), tr in trade_logs.items():
