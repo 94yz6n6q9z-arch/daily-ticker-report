@@ -8,7 +8,7 @@ _as of 2026-12-31, replay from 2026-10-30; prices: yahoo_
 
 NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LONG, as of 2026-12-31). Back to 1×: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).
 
-Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 29 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG, KLAC…. Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor.
+Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor.
 
 The rule's book since 30 Oct 2026: **-5.7%** (vs NDX -3.9%, S&P -4.1%); 8 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
 
@@ -105,12 +105,12 @@ The rule's book since 30 Oct 2026: **-5.7%** (vs NDX -3.9%, S&P -4.1%); 8 positi
 
 | Ticker | Name | Up-cycle gate | Tape | 6-month multiple · vs 3-year high | Status |
 |---|---|---|---|---|---|
-| 000660.KS | SK hynix | **open** — growth +198% vs +66% the quarter before — accelerating | Exit | x0.5 · -61% | not eligible — complex breaker on |
+| 000660.KS | SK hynix | **open** — growth +328% vs +257% the quarter before — accelerating | Exit | x0.5 · -61% | not eligible — complex breaker on |
 | 005930.KS | SamsungElec | **open** — growth +127% vs +130% the quarter before — 25%+ | Exit | x0.6 · -51% | not eligible — complex breaker on |
 | 2303.TW | UNITED MICRO ELECTRONICS | **open** — growth +26% vs +17% the quarter before — accelerating | Exit | x0.5 · -54% | not eligible — complex breaker on |
 | 2330.TW | TAIWAN SEMICONDUCTOR MAN | **open** — growth +51% vs +36% the quarter before — accelerating | Exit | x0.9 · -17% | not eligible — complex breaker on |
-| 285A.T | KIOXIA HOLDINGS CORPORAT | closed — 5 quarters on file (the read needs 6) | Exit | x0.4 · -75% | not eligible — complex breaker on |
-| 8035.T | TOKYO ELECTRON | **open** — growth +33% vs +11% the quarter before — accelerating | Exit | x0.6 · -48% | not eligible — complex breaker on |
+| 285A.T | KIOXIA HOLDINGS CORPORAT | **open** — growth +453% vs +415% the quarter before — accelerating | Exit | x0.4 · -75% | not eligible — complex breaker on |
+| 8035.T | TOKYO ELECTRON | **open** — growth +48% vs +33% the quarter before — accelerating | Exit | x0.6 · -48% | not eligible — complex breaker on |
 | ADI | Analog Devices, Inc. | **open** — growth +42% vs +40% the quarter before — accelerating | Exit | x0.9 · -21% | not eligible — complex breaker on |
 | ALAB | Astera Labs, Inc. | **open** — growth +154% vs +104% the quarter before — accelerating | Exit | x0.5 · -60% | not eligible — complex breaker on |
 | AMAT | Applied Materials, Inc. | **open** — growth +53% vs +25% the quarter before — accelerating | Exit | x0.5 · -60% | not eligible — complex breaker on |
