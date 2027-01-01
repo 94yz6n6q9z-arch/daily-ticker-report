@@ -903,6 +903,12 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle + PCB stop armed at 3x/6m + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 3.0, "arm": "m126", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle + SAR armed at the PCB brand + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 4.0, "arm": "pcb", "mode": "sar", "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB stop armed at 1.8x150d + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
+    # round 9b: the PCB's give-back in a crowded crash — no market-shock excuse, a tighter floor, the fast speed sooner
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB without the market-shock excuse + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": {**PCB_CONFIG, "excuse_market_shock": False}, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB, floor 25% under the high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": {**PCB_CONFIG, "floor_from_high": 0.25}, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB, fast speed 0.15 once doubled + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": {**PCB_CONFIG, "doubled_speed": 0.15}, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB armed at 3x/6m near 3y high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 3.0, "arm": "pcb", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR 1.8x150d, re-entry + cap max(4, 25%) [ref]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
 }
 
 
