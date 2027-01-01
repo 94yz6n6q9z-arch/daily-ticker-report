@@ -74,6 +74,34 @@ Growth composite = level + durability (50/50); quality composite = profitability
 | SNDK | Technology | Exit | 91 | 100 | 99 | 74 | 96 | 100 | 90 | +272% | +80% | +126% |
 | RDDT | Communication Services | Exit | 91 | 98 | 95 | 78 | 84 | 90 | 90 | +62% | +92% | +32% |
 
+**G15.Q75.G50** — growth top 15% of 382 → 58 → quality top 75% of 58 → 44 → growth top 50% of 44 → 23; in a buy state: 3
+
+| Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ALAB | Technology | Exit | 100 | 85 | 99 | 100 | 64 | 54 | 86 | +115% | +74% | +18% |
+| AVGO | Technology | Caution | 99 | 90 | 96 | 98 | 77 | 77 | 15 | +67% | +69% | +31% |
+| RKLB | Industrials | Exit | 99 | 36 | 96 | 97 | 59 | 1 | 11 | +59% | +36% | -13% |
+| APH | Technology | Caution | 99 | 81 | 95 | 97 | 58 | 70 | 83 | +58% | +39% | +24% |
+| PLTR | Technology | Confirmed trend * | 99 | 99 | 97 | 94 | 94 | 80 | 84 | +87% | +85% | +34% |
+| ANET | Technology | Confirmed trend * | 98 | 79 | 92 | 99 | 55 | 76 | 84 | +41% | +63% | +29% |
+| MPWR | Technology | Caution | 98 | 67 | 92 | 98 | 54 | 75 | 50 | +40% | +55% | +27% |
+| STX | Technology | Exit | 98 | 97 | 92 | 98 | 80 | 97 | 67 | +44% | +50% | +95% |
+| LITE | Technology | Exit | 98 | 76 | 96 | 93 | 65 | 44 | 51 | +103% | +46% | +14% |
+| VRT | Industrials | Exit | 97 | 93 | 90 | 99 | 71 | 94 | 59 | +35% | +38% | +40% |
+| 2330.TW | Technology | Exit | 97 | 96 | 90 | 98 | 82 | 86 | 31 | +36% | +66% | +51% |
+| FIX | Industrials | Exit | 97 | 91 | 94 | 94 | 60 | 100 | 92 | +51% | +26% | +107% |
+| MRVL | Technology | Exit | 96 | 45 | 88 | 98 | 60 | 23 | 10 | +35% | +53% | +7% |
+| SNOW | Technology | Caution | 96 | 64 | 89 | 97 | 64 | 1 | 67 | +36% | +67% | -27% |
+| LRCX | Technology | Exit | 96 | 86 | 86 | 99 | 67 | 94 | 36 | +33% | +51% | +75% |
+| AFRM | Financial Services | Caution | 96 | 90 | 88 | 98 | 75 | 10 | 98 | +30% | +71% | +4% |
+| SOFI | Financial Services | Exit | 95 | 58 | 90 | 94 | 57 | 14 | 71 | +38% | +77% | +6% |
+| SMCI | Technology | Exit | 95 | 46 | 99 | 84 | 38 | 64 | 79 | +156% | +12% | +21% |
+| PWR | Industrials | Caution | 94 | 40 | 90 | 92 | 39 | 44 | 85 | +37% | +15% | +13% |
+| APP | Communication Services | Base | 94 | 99 | 93 | 87 | 94 | 100 | 51 | +46% | +89% | +128% |
+| NVDA | Technology | Exit | 94 | 99 | 98 | 82 | 86 | 91 | 75 | +93% | +75% | +69% |
+| MU | Technology | Exit | 93 | 100 | 100 | 77 | 97 | 96 | 72 | +333% | +85% | +91% |
+| CRWD | Technology | Confirmed trend * | 93 | 84 | 83 | 93 | 80 | 5 | 54 | +26% | +75% | -3% |
+
 **G20.Q75.G50** — growth top 20% of 382 → 77 → quality top 75% of 77 → 58 → growth top 50% of 58 → 30; in a buy state: 4
 
 | Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
@@ -199,16 +227,17 @@ Growth composite = level + durability (50/50); quality composite = profitability
 
 **Overlap between the rules (names in both):**
 
-| | G10.Q75 | G15.Q75.G67 | G20.Q75.G50 | 50/50/0/0/0/0 | 20/15/15/10/15/10 |
-|---|---:|---:|---:|---:|---:|
-| G10.Q75 | 30 | 27 | 28 | 30 | 22 |
-| G15.Q75.G67 | 27 | 30 | 29 | 30 | 20 |
-| G20.Q75.G50 | 28 | 29 | 30 | 30 | 21 |
-| 50/50/0/0/0/0 | 30 | 30 | 30 | 39 | 22 |
-| 20/15/15/10/15/10 | 22 | 20 | 21 | 22 | 39 |
+| | G10.Q75 | G15.Q75.G67 | G15.Q75.G50 | G20.Q75.G50 | 50/50/0/0/0/0 | 20/15/15/10/15/10 |
+|---|---:|---:|---:|---:|---:|---:|
+| G10.Q75 | 30 | 27 | 20 | 28 | 30 | 22 |
+| G15.Q75.G67 | 27 | 30 | 23 | 29 | 30 | 20 |
+| G15.Q75.G50 | 20 | 23 | 23 | 22 | 23 | 16 |
+| G20.Q75.G50 | 28 | 29 | 22 | 30 | 30 | 21 |
+| 50/50/0/0/0/0 | 30 | 30 | 23 | 30 | 39 | 22 |
+| 20/15/15/10/15/10 | 22 | 20 | 16 | 21 | 22 | 39 |
 
 Only in G10.Q75: BE, HPE, ISRG  
 Only in G15.Q75.G67: MRVL, PWR, RKLB
 
-Only in G15.Q75.G67: RKLB  
-Only in G20.Q75.G50: BE
+Only in G15.Q75.G67: CRDO, DDOG, DELL, INSM, IOT, RDDT, SNDK  
+Only in G15.Q75.G50: —
