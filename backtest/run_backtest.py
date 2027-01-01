@@ -529,6 +529,29 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
     return pd.Series(m, index=close.index)
 
 
+def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int = 9, window: int = 12) -> pd.DataFrame:
+    """Raul's "way better than anybody else" test (1 Jan 2027), measured at each month-end within the scored core lane:
+    c1 outgrowth — TTM revenue growth >= 10% and >= the sector median + 5 points; c2 pricing power — gross margin in the
+    sector's top quartile; c3 returns — ROIC in the sector's top quartile; c4 execution — beat on both revenue and EPS in
+    >= 3 of the last 4 quarters. A name is a franchise once it meets >= `min_conditions` of the four in >= `persist` of the
+    last `window` month-ends. Returns a date x ticker boolean frame."""
+    sc = panel[(panel["status"] == "scored") & (panel["lane"] == "core")].copy()
+    if not len(sc):
+        return pd.DataFrame()
+    grp = sc.groupby(["date", "sector"])
+    g_med = grp["g_ttm"].transform("median")
+    gm_p75 = grp["gm_ttm"].transform(lambda x: x.quantile(0.75))
+    roic_p75 = grp["roic"].transform(lambda x: x.quantile(0.75))
+    c1 = (sc["g_ttm"] >= 0.10) & (sc["g_ttm"] >= g_med + 0.05)
+    c2 = sc["gm_ttm"] >= gm_p75
+    c3 = sc["roic"] >= roic_p75
+    c4 = sc["dual4"] >= 0.75 if "dual4" in sc.columns else pd.Series(False, index=sc.index)
+    sc["fr_now"] = (c1.fillna(False).astype(int) + c2.fillna(False).astype(int) + c3.fillna(False).astype(int) + c4.fillna(False).astype(int)) >= min_conditions
+    now = sc.pivot_table(index="date", columns="ticker", values="fr_now", aggfunc="max").fillna(0.0)
+    cnt = now.rolling(window, min_periods=window).sum()
+    return cnt >= persist
+
+
 HEADLINE_SPECS = ("G15.Q75.G67",)                                              # rules that get the ladder / leverage variants
 V_SPECS = ("G15.Q75.G67",)                                                     # rules that get the stock-level V-shape channel
 V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0, 1.0), "storm + V 2x all": (2.0, 2.0),
@@ -681,7 +704,8 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
 
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
-                     bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None) -> List[str]:
+                     bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
+                     franchise: Optional[Dict[str, pd.DataFrame]] = None) -> List[str]:
     """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
     entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
     each new position takes an equal share of the book; weights then either drift (buy and hold) or are reset to equal weight at
@@ -830,6 +854,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     lever_by = {"storm, V-shape 2x quality top quintile": np.where((lev_prev[:, None] >= 2.0) & (qpct_d >= 80.0), 2.0, 1.0),
                 "storm, V-shape 2x quality top decile": np.where((lev_prev[:, None] >= 2.0) & (qpct_d >= 90.0), 2.0, 1.0)}
     sim_start = pd.Timestamp(dates[0])
+    # franchise ("way better than anybody else") flags, per day, per name: core holdings exempt from the stock-level exits
+    fr_daily = {}
+    for fname, fdf in (franchise or {}).items():
+        fr_daily[fname] = fdf.reindex(index=cal, columns=tickers).ffill().fillna(False).astype(bool).values if len(fdf) else np.zeros((len(cal), len(tickers)), dtype=bool)
     # stock-level V-shape channel (Raul, 31 Dec 2026): the storm rule's credit gate, each stock's own confirmation, stop and exit
     v_trades: List[Dict[str, Any]] = []
     hyf = REGIME_DIR / "hy_oas.csv"
@@ -894,9 +922,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None):
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
             wide = mem_wide.get(sticky) if sticky else None
+            frm = fr_daily.get(core) if core else None
             last_exit = np.full(n_t, -10**6)
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
@@ -946,6 +975,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             if tot > 0:
                                 wts /= tot
                 xo = pos & ex[i] & (vm <= 0)
+                if frm is not None:
+                    xo = xo & ~frm[i]                              # franchise cores: no stock-level exit while the status holds
                 if xo.any():
                     for j in np.flatnonzero(xo):
                         e = entry_day[j]
@@ -960,6 +991,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 eo = ent[i] & (wts <= 0) & ~ex[i]
                 if wide is not None:                           # ent was built on the list; add re-entries of recent holdings still in the wide screen
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & wide[i] & (i - last_exit <= 252))
+                if frm is not None:                            # franchise names are eligible whether or not they are on the list
+                    eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & frm[i])
                 if eo.any():
                     n_old = int((wts > 0).sum())
                     n_new = int(eo.sum())
@@ -1012,6 +1045,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             configs = [("Caution/Exit", "drift", "storm"), ("Caution/Exit", "monthly EW", "storm"), ("Caution/Exit or TCB L3", "monthly EW", "storm")]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm, sticky re-entry G30.Q75", "storm, sticky re-entry G40.Q75")]
+                configs += [("Caution/Exit", "monthly EW", f"storm, franchise core {k}") for k in fr_daily]
             if cadence in ("daily, 5-day confirmation", "month-end"):
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + trend half", "storm + trend out", "trend half", "none")]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
@@ -1030,6 +1064,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
                 sticky = brk.split("sticky re-entry ")[1] if "sticky re-entry" in brk else None
+                core = brk.split("franchise core ")[1] if "franchise core" in brk else None
                 if brk == "storm + book ladder -15/-20":
                     ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
                     if ref is None:
@@ -1039,12 +1074,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     expo_prev = expo_prev_by["storm"] * mult
                 elif brk.startswith("storm 2x V windows"):
                     expo_prev = expo_prev_by["storm, 2x in V windows"]             # market-level 2x in the V windows, plus the bear rule
-                elif lever is not None or vmult is not None or fresh2x is not None or sticky is not None:
+                elif lever is not None or vmult is not None or fresh2x is not None or sticky is not None or core is not None:
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky)
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -1117,7 +1152,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         vals.append((1 + seg).prod() - 1 if (spx_d.index[-1] - c["trough"]).days >= 300 else np.nan)
     md.append("| S&P 500 | | | | " + " | ".join("" if np.isnan(v) else f"{v * 100:+.1f}%" for v in vals) + f" | {np.nanmean(vals) * 100:+.1f}% |")
     # Mega-winner capture (Raul, 31 Dec 20:51 MTY): do the exit / re-entry rules lose the +1,000% names?
-    for cap_brk in ("storm", "storm, sticky re-entry G30.Q75"):
+    for cap_brk in ("storm", "storm, sticky re-entry G30.Q75") + tuple(f"storm, franchise core {k}" for k in fr_daily):
       cap_key = (V_SPECS[0], "daily, 5-day confirmation", "Caution/Exit", "monthly EW", cap_brk)
       if cap_key in trade_logs and len(trade_logs[cap_key]):
         tr = trade_logs[cap_key].copy()
@@ -1148,7 +1183,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                          "median_rebuy_vs_exit": float(np.median(reb)) if reb else np.nan, "rebuys_higher": float(np.mean(np.array(reb) > 0)) if reb else np.nan})
         cap = pd.DataFrame(rows).sort_values("buy_and_hold", ascending=False)
         if len(cap):
-            cap.to_csv(RESULTS / f"capture_{selection.slug(V_SPECS[0])}{'' if cap_brk == 'storm' else '_sticky'}.csv", index=False)
+            cap.to_csv(RESULTS / f"capture_{selection.slug(V_SPECS[0])}_{cap_brk.replace('storm, ', '').replace(' ', '_').replace('/', '-') if cap_brk != 'storm' else 'storm'}.csv", index=False)
             big = cap[cap["buy_and_hold"] >= 5.0]
             md.append(f"\n**Mega-winner capture — {V_SPECS[0]}, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions; breaker/eligibility: {cap_brk}.** "
                       f"Buy-and-hold = the stock from the rule's first entry to its last exit; strategy = the rule's trades in that name compounded; capture = "
@@ -1165,6 +1200,30 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                           f"{x['buy_and_hold'] * 100:+.0f}% | {x['strategy_compounded'] * 100:+.0f}% | {_pc(x['capture'])} | "
                           f"{x['stock_max_dd'] * 100:.0f}% | {x['worst_trade'] * 100:+.0f}% | {x['best_trade'] * 100:+.0f}% | "
                           f"{_pcs(x['median_rebuy_vs_exit'])} |")
+    # franchise roster: which names carried the status, and when
+    for fname, fdf in (franchise or {}).items():
+        if not len(fdf):
+            continue
+        fdf = fdf.loc[fdf.index >= sim_start]
+        rows = []
+        for t in fdf.columns:
+            col = fdf[t]
+            if not col.any():
+                continue
+            on = col[col]
+            rows.append({"ticker": t, "first": on.index[0].date(), "last": on.index[-1].date(), "months": int(col.sum()),
+                         "years": ", ".join(str(y) for y in sorted(set(on.index.year)))})
+        if not rows:
+            md.append(f"\n**Franchise roster ({fname})** — no name met the test inside the simulated window.\n")
+            continue
+        ros = pd.DataFrame(rows).sort_values("months", ascending=False)
+        ros.to_csv(RESULTS / f"franchise_roster_{fname.replace(' ', '_')}.csv", index=False)
+        n_by_year = fdf.groupby(fdf.index.year).apply(lambda x: int(x.any(axis=0).sum()))
+        md.append(f"\n**Franchise roster ({fname})** — names that met the test at some month-end; names flagged per year: "
+                  + ", ".join(f"{y}: {n}" for y, n in n_by_year.items()) + ". Longest-standing:\n")
+        md.append("| Ticker | First | Last | Month-ends flagged | Years |\n|---|---|---|---:|---|")
+        for _, x in ros.head(40).iterrows():
+            md.append(f"| {x['ticker']} | {x['first']} | {x['last']} | {x['months']} | {x['years']} |")
     # V-shape channel: the trades, episode by episode (the example Raul asked for), and the log
     if v_log:
         allv = pd.concat([df.assign(config=k) for k, df in v_log.items() if len(df)], ignore_index=True) if any(len(df) for df in v_log.values()) else pd.DataFrame()
@@ -1393,7 +1452,7 @@ def run(args) -> None:
                             "returns_on_capital": s.get("returns_on_capital", np.nan),
                             "balance_sheet": s.get("balance_sheet", np.nan),
                             "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "accel": s.get("accel", np.nan),
-                            "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan),
+                            "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan), "dual4": s.get("dual4", np.nan),
                             "n_rev_quarters": s.get("n_rev_quarters", np.nan),
                             "gm_ttm": s.get("gm_ttm", np.nan), "roic": s.get("roic", np.nan),
                             "ttm_revenue": s.get("ttm_revenue", np.nan)})
@@ -1448,8 +1507,11 @@ def run(args) -> None:
         if rf.exists():
             rr = pd.read_csv(rf, parse_dates=["date"]).set_index("date").sort_index()
             ndx_series = pd.to_numeric(rr["ndx"], errors="coerce")
+        franchise = {"3 of 4": franchise_flags(panel, 3, 9, 12), "2 of 4": franchise_flags(panel, 2, 9, 12), "3 of 4 strict 12 of 12": franchise_flags(panel, 3, 12, 12)}
+        for k, v in franchise.items():
+            print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
-                               us_days=spx.dropna().index)
+                               us_days=spx.dropna().index, franchise=franchise)
     except Exception as ex:
         traceback.print_exc()
         md.append(f"\n## 7. Daily cadence — failed: {ex}\n")
