@@ -1,0 +1,4 @@
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/tools/book_dry_run.py", line 90
+    rows, open_: Dict[str, Dict[str, Any]] = [], {}
+    ^^^^
+SyntaxError: only single target (not tuple) can be annotated
