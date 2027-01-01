@@ -843,6 +843,20 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         tcbm[t] = tech[t]["tcb"].reindex(cal).ffill() if "tcb" in tech[t].columns else pd.Series(0, index=cal)
     code = pd.DataFrame(codes).astype("float32")
     tcb = pd.DataFrame(tcbm).fillna(0).astype("int8")
+    # Raul, 1 Jan 2027 ("memory names go parabolic, then crash 50-60%"): stretch above the 150-day and the extended flag, per day
+    stretch = pd.DataFrame({t: (tech[t]["close"] / tech[t]["sma150"]).reindex(cal).ffill() for t in tickers}).astype("float32")
+    extm = pd.DataFrame({t: tech[t]["extended"].reindex(cal).ffill() if "extended" in tech[t].columns else pd.Series(False, index=cal) for t in tickers}).fillna(False).astype(bool)
+    ind_of = panel.drop_duplicates("ticker", keep="last").set_index("ticker")
+
+    def _group_codes(col: str) -> np.ndarray:
+        """one code per group label; a name without a label gets a group of its own (never capped with the other unknowns)"""
+        labels = []
+        for t in tickers:
+            v = ind_of[col].get(t) if col in ind_of.columns else None
+            v = str(v).strip() if v is not None and not (isinstance(v, float) and np.isnan(v)) else ""
+            labels.append(v if v and v.lower() not in ("none", "nan") else f"__{t}")
+        return pd.factorize(pd.Series(labels))[0]
+    ind_codes, sec_codes = _group_codes("industry"), _group_codes("sector")
     dd252_d = pd.DataFrame({t: tech[t]["dd252"].reindex(cal).ffill() for t in tickers}).astype("float32").values if all("dd252" in tech[t].columns for t in tickers) else None
     buy = code.isin([1, 2, 3, 4])
     exitm = code.isin([5, 6])
@@ -1086,7 +1100,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None):
+            """cap = (group codes per ticker, max positions per group): a new entry is refused while its group is full."""
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
             wide = mem_wide.get(sticky) if sticky else None
             frm = fr_daily.get(core) if core else None
@@ -1161,6 +1176,14 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & wide[i] & (i - last_exit <= 252))
                 if frm is not None:                            # franchise names are eligible whether or not they are on the list
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & frm[i])
+                if eo.any() and cap is not None:
+                    gcodes, gmax = cap
+                    held_g = np.bincount(gcodes[wts > 0], minlength=gcodes.max() + 1) if (wts > 0).any() else np.zeros(gcodes.max() + 1, dtype=int)
+                    for j in np.flatnonzero(eo):
+                        if held_g[gcodes[j]] >= gmax:
+                            eo[j] = False
+                        else:
+                            held_g[gcodes[j]] += 1
                 if eo.any():
                     n_old = int((wts > 0).sum())
                     n_new = int(eo.sum())
@@ -1219,6 +1242,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             if cadence == "daily, 5-day confirmation, list join" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("none", "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed")]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
+                # parabolic / concentration tests (Raul, 1 Jan 2027)
+                configs += [(x, "monthly EW", "storm") for x in ("Caution/Exit or parabolic 1.5x150d", "Caution/Exit or parabolic 1.8x150d",
+                                                                 "Caution/Exit; no entry while extended", "Caution/Exit; no entry while parabolic 1.5x150d",
+                                                                 "Caution/Exit; max 3 per industry", "Caution/Exit; max 2 per industry", "Caution/Exit; max 5 per sector")]
+            if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
                                                                          "storm, V-shape 2x quality top quintile", "storm, V-shape 2x quality top decile")]
@@ -1229,7 +1257,23 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                          "storm, 2x in bear recoveries until peak or 150-day break",
                                                                          "storm, 2x in bear recoveries until peak or 150-day break, re-armed") + tuple(BEAR_FRESH)]
             for exit_name, rebal, brk in configs:
-                ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
+                ent_use, cap_use = ent, None
+                if exit_name == "Caution/Exit or TCB L3":
+                    ex = ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True))
+                elif exit_name.startswith("Caution/Exit or parabolic"):
+                    k = float(exit_name.split("parabolic ")[1].split("x")[0])
+                    ex = ex_base | (stretch.values >= k)
+                    ent_use = ent & ~(stretch.values >= k)                       # and no re-entry while still stretched
+                elif exit_name == "Caution/Exit; no entry while extended":
+                    ex, ent_use = ex_base, ent & ~extm.values
+                elif exit_name.startswith("Caution/Exit; no entry while parabolic"):
+                    ex, ent_use = ex_base, ent & ~(stretch.values >= 1.5)
+                elif exit_name.startswith("Caution/Exit; max"):
+                    ex = ex_base
+                    n_cap = int(exit_name.split("max ")[1].split(" ")[0])
+                    cap_use = (ind_codes if "industry" in exit_name else sec_codes, n_cap)
+                else:
+                    ex = ex_base
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
@@ -1249,7 +1293,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 else:
                     expo_prev = expo_prev_by[brk]
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key)
+                r, tr, npos = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -1504,7 +1548,7 @@ def run(args) -> None:
     t0 = time.time()
     tech: Dict[str, pd.DataFrame] = {}
     states: Dict[str, pd.Series] = {}
-    SLIM = ["close", "sma200", "mom12_1", "rs63", "dd252"]
+    SLIM = ["close", "sma200", "sma150", "mom12_1", "rs63", "dd252"]
     for t, d in prices.items():
         try:
             tf = gs.technical_frame(d.astype("float64"), spx)
