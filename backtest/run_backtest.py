@@ -969,11 +969,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         cyc_upcycle_by_proven[bar] = (cyc_turn_m | cyc_up_m) & prov & ~cyc_peak_m & cyc[None, :]
     # round 8: the peak signature as an entry block kept STX (record margins for a year before the top) out; the bare read
     # (from 6 quarters) lets spin-offs such as SanDisk in
-    cyc_up_raw_m = _cyc_mat("cyc_up_raw")
-    cyc_upcycle_by_proven["nopeak"] = (cyc_turn_m | cyc_up_m) & cyc_proven_m & cyc[None, :]
-    cyc_upcycle_by_proven["nopeak15"] = (cyc_turn_m | cyc_up_m) & (np.nan_to_num(_ommax, nan=-1.0) >= 0.15) & cyc[None, :]
-    cyc_upcycle_by_proven["raw"] = (cyc_turn_m | cyc_up_m | cyc_up_raw_m) & cyc[None, :]
-    cyc_upcycle_by_proven["raw15"] = (cyc_turn_m | cyc_up_m | cyc_up_raw_m) & ((np.nan_to_num(_ommax, nan=-1.0) >= 0.15) | ~np.isfinite(_ommax)) & cyc[None, :]
+    cyc_up_raw_m = _cyc_mat("cyc_up_raw")                      # the up-cycle read WITHOUT the peak-signature block (cyc_up carries it inside)
+    _known12 = np.isfinite(_ommax)                              # names with the 12-quarter history the full read needs
+    cyc_upcycle_by_proven["nopeak"] = (cyc_turn_m | cyc_up_raw_m) & _known12 & cyc_proven_m & cyc[None, :]
+    cyc_upcycle_by_proven["nopeak15"] = (cyc_turn_m | cyc_up_raw_m) & (np.nan_to_num(_ommax, nan=-1.0) >= 0.15) & cyc[None, :]
+    cyc_upcycle_by_proven["raw"] = (cyc_turn_m | cyc_up_raw_m) & cyc[None, :]
+    cyc_upcycle_by_proven["raw15"] = (cyc_turn_m | cyc_up_raw_m) & ((np.nan_to_num(_ommax, nan=-1.0) >= 0.15) | ~_known12) & cyc[None, :]
     ema20_d = pd.DataFrame({t: tech[t]["ema20"].reindex(cal).ffill() if "ema20" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     # the memory project's tape ingredients (Raul, 1 Jan 2027): distribution days (close <= -1.5% on volume >= 1.3x the 50-day median,
     # counted over 20 sessions), the 90-day high and its age, and whether the market itself is in a drawdown (macro-excused falls)
