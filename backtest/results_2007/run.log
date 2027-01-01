@@ -20,62 +20,52 @@
 [prices] 1925 cached, downloading 0 (chunks of 50)
 [prices] 1868 tickers with >= 300 bars
 [fmp] 538 cached, fetching 0 symbols x 4 endpoints
-[fmp-rev] 0 cached, fetching 538 symbols x 2 endpoints
-[fmp-rev] 50/538 | calls 100 | 41s
-[fmp-rev] 100/538 | calls 200 | 81s
-[fmp-rev] 150/538 | calls 302 | 138s
-[fmp-rev] 200/538 | calls 404 | 212s
-[fmp-rev] 250/538 | calls 504 | 255s
-[fmp-rev] 300/538 | calls 606 | 312s
-[fmp-rev] 350/538 | calls 706 | 355s
-[fmp-rev] 400/538 | calls 808 | 415s
-[fmp-rev] 450/538 | calls 910 | 487s
-[fmp-rev] 500/538 | calls 1010 | 530s
+[fmp-rev] 538 cached, fetching 0 symbols x 2 endpoints
 [fmp] coverage: symbols 538 | with >=8 quarters: 527 | median first income date: 1997-01-31
 [fund] 531 tickers with >= 4 quarters of FMP fundamentals
-[tech] frames for 1868 tickers in 46s
-[prices] dropping 72 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', 'RELIANCE.NS', '1120.SR', 'KOTAKBANK.NS', 'BAJFINANCE.NS'] …
+[tech] frames for 1868 tickers in 60s
+[prices] dropping 72 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', 'RELIANCE.NS', '1120.SR', 'BAJFINANCE.NS', 'KOTAKBANK.NS'] …
 [sim] 229 month-ends from 2007-12-31 to 2026-12-31
-[regime] ndxsw: forward returns with daily exposure in 44s; share of days fully invested 88%, out 11%
-[regime] ndxsw_bin: forward returns with daily exposure in 40s; share of days fully invested 89%, out 11%
-[fmp-rev] revision features for 538 tickers in 229s; 9% of rows with a target revision
-[sim] 12/229 dates | scored names at 2008-11-30: 307 | 7s
-[sim] 24/229 dates | scored names at 2009-11-30: 316 | 13s
-[sim] 36/229 dates | scored names at 2010-11-30: 326 | 20s
-[sim] 48/229 dates | scored names at 2011-11-30: 330 | 27s
-[sim] 60/229 dates | scored names at 2012-11-30: 339 | 33s
-[sim] 72/229 dates | scored names at 2013-11-29: 349 | 41s
-[sim] 84/229 dates | scored names at 2014-11-30: 361 | 48s
-[sim] 96/229 dates | scored names at 2015-11-30: 371 | 55s
-[sim] 108/229 dates | scored names at 2016-11-30: 374 | 63s
-[sim] 120/229 dates | scored names at 2017-11-30: 380 | 70s
-[sim] 132/229 dates | scored names at 2018-11-30: 388 | 77s
-[sim] 144/229 dates | scored names at 2019-11-29: 394 | 86s
-[sim] 156/229 dates | scored names at 2020-11-30: 410 | 94s
-[sim] 168/229 dates | scored names at 2021-11-30: 416 | 101s
-[sim] 180/229 dates | scored names at 2022-11-30: 423 | 109s
-[sim] 192/229 dates | scored names at 2023-11-30: 425 | 119s
-[sim] 204/229 dates | scored names at 2024-11-29: 427 | 127s
-[sim] 216/229 dates | scored names at 2025-11-30: 434 | 136s
-[sim] 228/229 dates | scored names at 2026-11-30: 439 | 146s
+[regime] ndxsw: forward returns with daily exposure in 45s; share of days fully invested 88%, out 11%
+[regime] ndxsw_bin: forward returns with daily exposure in 44s; share of days fully invested 89%, out 11%
+[fmp-rev] revision features for 538 tickers in 381s; 9% of rows with a target revision
+[sim] 12/229 dates | scored names at 2008-11-30: 307 | 10s
+[sim] 24/229 dates | scored names at 2009-11-30: 316 | 21s
+[sim] 36/229 dates | scored names at 2010-11-30: 326 | 31s
+[sim] 48/229 dates | scored names at 2011-11-30: 330 | 42s
+[sim] 60/229 dates | scored names at 2012-11-30: 339 | 53s
+[sim] 72/229 dates | scored names at 2013-11-29: 349 | 64s
+[sim] 84/229 dates | scored names at 2014-11-30: 361 | 75s
+[sim] 96/229 dates | scored names at 2015-11-30: 371 | 87s
+[sim] 108/229 dates | scored names at 2016-11-30: 374 | 98s
+[sim] 120/229 dates | scored names at 2017-11-30: 380 | 110s
+[sim] 132/229 dates | scored names at 2018-11-30: 388 | 122s
+[sim] 144/229 dates | scored names at 2019-11-29: 394 | 135s
+[sim] 156/229 dates | scored names at 2020-11-30: 410 | 147s
+[sim] 168/229 dates | scored names at 2021-11-30: 416 | 160s
+[sim] 180/229 dates | scored names at 2022-11-30: 423 | 174s
+[sim] 192/229 dates | scored names at 2023-11-30: 425 | 186s
+[sim] 204/229 dates | scored names at 2024-11-29: 427 | 199s
+[sim] 216/229 dates | scored names at 2025-11-30: 434 | 212s
+[sim] 228/229 dates | scored names at 2026-11-30: 439 | 227s
 [sim] panel rows 360637
-[daily] V-shape stock signals: 2778 candidate trades (2778 with the index exit; 1915 bear-recovery trades) in 5s
-[daily] G15.Q75.G67 done 32s
-[daily] 50/50/0/0/0/0 done 41s
-[daily] 20/15/15/10/15/10 done 48s
-[daily] G15.Q75.M67 done 54s
-[daily] H15.Q75.H67 done 63s
-[daily] G15.Q75.H67 done 69s
-[daily] G15.Q75.R67 done 75s
-[daily] G15.Q75.S67 done 83s
-[daily] G15.K75.G67 done 90s
-[daily] E15.Q75.E67 done 96s
-[daily] G15.Q75.G67.V75 done 104s
-[daily] G15.Q75.G67.V67 done 111s
-[daily] all vectors done in 113s
+[daily] V-shape stock signals: 2778 candidate trades (2778 with the index exit; 1915 bear-recovery trades) in 7s
+[daily] G15.Q75.G67 done 49s
+[daily] 50/50/0/0/0/0 done 59s
+[daily] 20/15/15/10/15/10 done 70s
+[daily] G15.Q75.M67 done 82s
+[daily] H15.Q75.H67 done 92s
+[daily] G15.Q75.H67 done 102s
+[daily] G15.Q75.R67 done 112s
+[daily] G15.Q75.S67 done 121s
+[daily] G15.K75.G67 done 132s
+[daily] E15.Q75.E67 done 142s
+[daily] G15.Q75.G67.V75 done 152s
+[daily] G15.Q75.G67.V67 done 163s
+[daily] all vectors done in 166s
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2027-01-01 03:15 UTC · 229 month-ends 2007-12-31 → 2026-12-31 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2027-01-01 03:35 UTC · 229 month-ends 2007-12-31 → 2026-12-31 · 1796 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -268,6 +258,8 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | drift | storm | +28.7% | -32.6% | 2025-04-08 | 1.16 | 494 | 49% | +18.0% | -0.3% | 14% | 2% | 132 / 183 | 13.3 | 26 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm | +28.0% | -31.1% | 2025-04-07 | 1.17 | 494 | 49% | +18.0% | -0.3% | 14% | 2% | 132 / 183 | 13.3 | 26 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit or TCB L3 | monthly EW | storm | +26.7% | -33.5% | 2025-04-08 | 1.13 | 468 | 49% | +15.3% | -0.6% | 13% | 0% | 126 / 172 | 12.0 | 26 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, sticky re-entry G30.Q75 | +27.1% | -30.2% | 2025-04-07 | 1.19 | 610 | 49% | +17.2% | -0.8% | 14% | 2% | 134 / 184 | 16.6 | 26 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, sticky re-entry G40.Q75 | +26.6% | -30.2% | 2025-04-07 | 1.18 | 613 | 49% | +17.3% | -0.8% | 14% | 2% | 134 / 185 | 16.7 | 26 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + trend half | +24.5% | -28.8% | 2025-04-07 | 1.13 | 494 | 49% | +18.0% | -0.3% | 14% | 2% | 132 / 183 | 13.3 | 26 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + trend out | +20.6% | -32.8% | 2019-10-02 | 1.02 | 494 | 49% | +18.0% | -0.3% | 14% | 2% | 132 / 183 | 13.3 | 26 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | trend half | +24.4% | -29.0% | 2025-04-07 | 1.08 | 494 | 49% | +18.0% | -0.3% | 14% | 2% | 132 / 183 | 13.3 | 26 |
@@ -653,6 +645,8 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 3-day confirmation | monthly EW | storm | +36.6% | +53.9% | +120.0% | +45.4% | +57.6% |  | +62.7% |
 | G15.Q75.G67 | daily, 5-day confirmation | drift | storm | +38.1% | +54.5% | +129.8% | +42.4% | +66.4% |  | +66.2% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm | +38.7% | +55.9% | +122.0% | +42.9% | +61.4% |  | +64.2% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm, sticky re-entry G30.Q75 | +38.1% | +61.1% | +121.1% | +40.7% | +52.4% |  | +62.7% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm, sticky re-entry G40.Q75 | +38.7% | +60.1% | +121.0% | +40.7% | +50.7% |  | +62.2% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + trend half | +35.8% | +37.0% | +94.3% | +38.3% | +43.6% |  | +49.8% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + trend out | +32.9% | +19.8% | +69.3% | +33.7% | +26.8% |  | +36.5% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | trend half | +36.7% | +41.3% | +106.3% | +36.4% | +48.2% |  | +53.8% |
@@ -900,6 +894,8 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | Rule | Breaker | 2007-10-31 → 2008-11-20 (-54%) | 2018-08-29 → 2018-12-24 (-23%) | 2020-02-19 → 2020-03-20 (-28%) | 2021-11-19 → 2022-12-28 (-36%) | 2025-02-19 → 2025-04-08 (-23%) | 2026-10-06 → 2026-11-20 (-20%) |
 |---|---|---:|---:|---:|---:|---:|---:|
 | G15.Q75.G67 | storm | -4.4% | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm, sticky re-entry G30.Q75 | -4.4% | -25.4% | -24.2% | -23.4% | -28.2% | -26.0% |
+| G15.Q75.G67 | storm, sticky re-entry G40.Q75 | -4.4% | -25.4% | -24.2% | -23.4% | -28.2% | -25.5% |
 | G15.Q75.G67 | storm + trend half | -2.2% | -26.3% | -20.6% | -22.0% | -26.9% | -25.4% |
 | G15.Q75.G67 | storm + trend out | 0.0% | -28.4% | -16.6% | -22.0% | -24.8% | -24.5% |
 | G15.Q75.G67 | trend half | -22.2% | -28.2% | -25.5% | -27.4% | -27.1% | -25.4% |
@@ -999,7 +995,7 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | S&P 500 | | -48.8% | -19.8% | -31.9% | -25.4% | -18.9% | -11.6% |
 | S&P 500 | | | | +45.0% | +37.1% | +69.8% | +26.4% | +36.1% |  | +42.9% |
 
-**Mega-winner capture — G15.Q75.G67, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions.** Buy-and-hold = the stock from the rule's first entry to its last exit; strategy = the rule's trades in that name compounded; capture = log-return share. Names with buy-and-hold ≥ +500% over their span: 37; median capture 35%, median share of time held 44%, median round trips 6, median re-buy price vs the previous exit +23.9% (100% of re-entries above the exit price), median worst stock drawdown in the span -51% vs median worst trade -15%.
+**Mega-winner capture — G15.Q75.G67, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions; breaker/eligibility: storm.** Buy-and-hold = the stock from the rule's first entry to its last exit; strategy = the rule's trades in that name compounded; capture = log-return share. Names with buy-and-hold ≥ +500% over their span: 37; median capture 35%, median share of time held 44%, median round trips 6, median re-buy price vs the previous exit +23.9% (100% of re-entries above the exit price), median worst stock drawdown in the span -51% vs median worst trade -15%.
 
 | Ticker | Span | Years | Trades | Time held | Buy & hold | Strategy (compounded) | Capture | Stock max DD | Worst trade | Best trade | Re-buy vs exit (median) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -1033,6 +1029,41 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | CRWD | 2020-06-24 → 2026-12-31 | 6.5 | 5 | 54% | +931% | +321% | 62% | -68% | -2% | +68% | +38% |
 | VEEV | 2015-02-10 → 2021-10-01 | 6.6 | 8 | 54% | +856% | +84% | 27% | -37% | -21% | +43% | +30% |
 | RKLB | 2024-10-01 → 2026-06-26 | 1.7 | 2 | 31% | +816% | +45% | 17% | -48% | -28% | +102% | +530% |
+
+**Mega-winner capture — G15.Q75.G67, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions; breaker/eligibility: storm, sticky re-entry G30.Q75.** Buy-and-hold = the stock from the rule's first entry to its last exit; strategy = the rule's trades in that name compounded; capture = log-return share. Names with buy-and-hold ≥ +500% over their span: 40; median capture 40%, median share of time held 46%, median round trips 8, median re-buy price vs the previous exit +20.0% (100% of re-entries above the exit price), median worst stock drawdown in the span -51% vs median worst trade -15%.
+
+| Ticker | Span | Years | Trades | Time held | Buy & hold | Strategy (compounded) | Capture | Stock max DD | Worst trade | Best trade | Re-buy vs exit (median) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| AVGO | 2010-08-20 → 2026-08-20 | 16.0 | 6 | 20% | +25288% | +31% | 5% | -48% | -16% | +67% | +34% |
+| MELI | 2009-07-24 → 2025-08-14 | 16.1 | 20 | 47% | +7747% | +50% | 9% | -69% | -28% | +75% | +18% |
+| NFLX | 2010-02-03 → 2022-01-05 | 11.9 | 7 | 38% | +6313% | +566% | 46% | -82% | -19% | +231% | +37% |
+| ANET | 2015-06-18 → 2026-12-31 | 11.5 | 8 | 46% | +4069% | +369% | 41% | -52% | -27% | +224% | +25% |
+| BKNG | 2008-05-30 → 2025-10-02 | 17.3 | 15 | 41% | +3990% | +159% | 26% | -66% | -22% | +67% | +19% |
+| SMCI | 2014-06-11 → 2024-04-25 | 9.9 | 3 | 20% | +3376% | +806% | 62% | -72% | +36% | +159% | +114% |
+| AMZN | 2008-01-02 → 2021-08-17 | 13.6 | 10 | 33% | +3268% | +114% | 22% | -64% | -17% | +97% | +19% |
+| PANW | 2014-02-07 → 2026-11-12 | 12.8 | 11 | 44% | +2844% | +159% | 28% | -48% | -16% | +105% | +24% |
+| NVDA | 2018-05-09 → 2026-11-05 | 8.5 | 4 | 22% | +2777% | -3% | -1% | -66% | -15% | +13% | +239% |
+| REGN | 2009-07-29 → 2022-06-08 | 12.9 | 14 | 36% | +2740% | -24% | -8% | -54% | -18% | +42% | +20% |
+| AXON | 2015-01-05 → 2025-05-02 | 10.3 | 9 | 30% | +2345% | +57% | 14% | -59% | -18% | +45% | +11% |
+| TDG | 2008-01-03 → 2020-03-11 | 12.2 | 7 | 70% | +2223% | +871% | 72% | -47% | -10% | +255% | +11% |
+| 2330.TW | 2015-01-22 → 2026-11-09 | 11.8 | 3 | 22% | +2089% | +143% | 29% | -44% | -0% | +89% | +359% |
+| FTNT | 2010-11-23 → 2023-08-10 | 12.7 | 15 | 46% | +1826% | +65% | 17% | -51% | -19% | +83% | +20% |
+| TSLA | 2014-10-24 → 2022-02-02 | 7.3 | 4 | 18% | +1825% | +286% | 46% | -61% | -5% | +322% | +54% |
+| HEI | 2011-12-02 → 2026-12-31 | 15.1 | 11 | 45% | +1784% | +274% | 45% | -58% | -14% | +147% | +14% |
+| ULTA | 2010-02-26 → 2019-08-20 | 9.5 | 11 | 68% | +1682% | +268% | 45% | -39% | -23% | +250% | +18% |
+| CRM | 2008-02-13 → 2021-12-20 | 13.9 | 14 | 53% | +1668% | +194% | 38% | -70% | -18% | +142% | +19% |
+| META | 2013-08-15 → 2025-11-04 | 12.2 | 9 | 50% | +1626% | +90% | 23% | -77% | -20% | +71% | +23% |
+| XYZ | 2016-12-13 → 2021-03-29 | 4.3 | 4 | 67% | +1372% | +504% | 67% | -62% | -45% | +373% | +13% |
+| PLTR | 2023-06-02 → 2026-12-31 | 3.6 | 5 | 69% | +1331% | +361% | 57% | -48% | -14% | +207% | +32% |
+| DXCM | 2013-11-13 → 2024-06-05 | 10.6 | 8 | 37% | +1303% | +245% | 47% | -58% | -16% | +88% | +12% |
+| URI | 2013-04-11 → 2024-12-24 | 11.7 | 6 | 22% | +1248% | +67% | 20% | -64% | -12% | +55% | +16% |
+| 0700.HK | 2012-08-23 → 2021-04-26 | 8.7 | 8 | 58% | +1196% | +330% | 57% | -47% | -10% | +79% | +17% |
+| NOW | 2015-07-29 → 2025-07-16 | 10.0 | 10 | 58% | +1140% | +196% | 43% | -51% | -14% | +104% | +19% |
+| GOOG | 2009-08-06 → 2022-01-20 | 12.5 | 10 | 60% | +1090% | +191% | 43% | -31% | -15% | +79% | +14% |
+| GOOGL | 2009-08-06 → 2022-01-24 | 12.5 | 10 | 55% | +1061% | +130% | 34% | -31% | -15% | +74% | +16% |
+| UTHR | 2008-06-27 → 2026-07-01 | 18.0 | 8 | 24% | +1035% | +142% | 36% | -60% | -8% | +59% | +31% |
+| FIX | 2023-06-15 → 2026-08-07 | 3.1 | 3 | 89% | +953% | +586% | 82% | -46% | -5% | +240% | +24% |
+| CRWD | 2020-06-24 → 2026-12-31 | 6.5 | 6 | 57% | +931% | +280% | 57% | -68% | -10% | +68% | +31% |
 
 **Stock-level V-shape channel** (the storm rule's credit gate — HY OAS +1.5 points since the index peak, then 5% under its 1-month high — with each stock's own confirmation, stop and exit; a fall of 25%+ from the stock's own peak; one trade per stock per episode). Leverage variants: 1x all; 2x on the list's quality top quartile; 2x all; 3x top quartile; 3x top quartile + 2x rest; stop-sized (3x if the stop is within 5%, else 2x).
 
@@ -1167,4 +1198,4 @@ The trades, G15.Q75.G67 (multiplier under '2x top-quartile'):
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 1224s
+[done] 979s
