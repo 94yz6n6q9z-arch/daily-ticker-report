@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MRVL,Semiconductors,True,True,-0.03210122138261795,20
+CRDO,Semiconductors,True,True,-0.027279775589704514,18
+BE,Electrical Equipment & Parts,False,False,-0.024980491027235985,18
+TER,Semiconductor Equipment & Materials,True,True,-0.024594176560640335,58
+PLTR,Software - Infrastructure,False,False,-0.023640602827072144,18
+VRT,Electrical Equipment & Parts,False,False,-0.020694125443696976,28
+DDOG,Software - Application,False,False,-0.019006330519914627,85
+WDC,Computer Hardware,True,True,-0.018743308261036873,11
+ADI,Semiconductors,True,True,-0.018383745104074478,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.01653508096933365,36
+MCHP,Semiconductors,True,True,-0.015327678062021732,28
+SNOW,Software - Application,False,False,-0.013911835849285126,76
+8035.T,Semiconductor Equipment & Materials,True,True,-0.013704963028430939,54
+KLAC,Semiconductor Equipment & Materials,True,True,-0.012853985652327538,28
+APH,Electronic Components,True,False,-0.01168627105653286,77
+NVDA,Semiconductors,True,True,-0.011653549037873745,41
+LRCX,Semiconductor Equipment & Materials,True,True,-0.011282563209533691,29
+AFRM,Credit Services,False,False,-0.010465934872627258,61
+SNDK,Computer Hardware,True,True,-0.010027269832789898,9
+ALAB,Semiconductors,True,True,-0.009440448135137558,13
+STX,Computer Hardware,True,True,-0.00917770341038704,63
+AVGO,Semiconductors,True,True,-0.008708267472684383,8
+RKLB,Aerospace & Defense,False,False,-0.007945485413074493,5
+FIX,Engineering & Construction,False,False,-0.006452389061450958,34
+AMAT,Semiconductor Equipment & Materials,True,True,-0.0062628379091620445,46
+LITE,Communication Equipment,False,False,-0.006091716233640909,20
+TEAM,Software - Application,False,False,-0.004404877312481403,63
+MU,Semiconductors,True,True,-0.004015433136373758,8
+IOT,Software - Infrastructure,False,False,-0.0022162050008773804,38
+AMD,Semiconductors,True,True,-0.0016198903322219849,108
+LLY,Drug Manufacturers - General,False,False,0.007086825557053089,101
+NTAP,Software - Infrastructure,True,True,0.008033769205212593,108
+ANET,Computer Hardware,True,False,0.008475477807223797,108
+CRWD,Software - Infrastructure,False,False,0.02722586691379547,87
