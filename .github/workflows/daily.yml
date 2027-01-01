@@ -50,12 +50,39 @@ jobs:
           SCHEDULE_EXPR: ${{ github.event.schedule }}
           WF_RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           WF_RUN_NAME: ${{ github.event.workflow_run.name }}
+          NDXSW_TOKEN: ${{ secrets.NDXSW_TOKEN }}
         run: |
           python - <<'PY'
           import json
           import os
-          from datetime import datetime, time, timezone
+          from datetime import datetime, time, timezone, timedelta, date
           from pathlib import Path
+
+          # ── Storm confirmation (Raul, 1 Jan 2027): an automatic run waits for the NDX storm-warning brief of the
+          #    same close (its state/position.json carries the close it reports) and goes ahead without it only after
+          #    the escape time. Manual runs never wait. No token → no check.
+          STORM_ESCAPE = time(5, 0)            # Europe/Vienna: after this the email goes out even without the storm brief
+          storm_ok, storm_note = None, "no NDXSW_TOKEN — storm confirmation not checked"
+          tok = (os.environ.get("NDXSW_TOKEN") or "").strip()
+          if tok:
+              try:
+                  import sys, urllib.request
+                  sys.path.insert(0, os.getcwd())
+                  from gc_book import trading_days
+                  from zoneinfo import ZoneInfo
+                  now_ny = datetime.now(ZoneInfo("America/New_York"))
+                  cutoff = now_ny.date() if now_ny.time() >= time(16, 30) else now_ny.date() - timedelta(days=1)
+                  want = trading_days(cutoff - timedelta(days=10), cutoff)[-1]
+                  req = urllib.request.Request(
+                      "https://api.github.com/repos/94yz6n6q9z-arch/ndx-stormwarning/contents/state/position.json?ref=main",
+                      headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github.raw", "User-Agent": "daily-ticker-report"})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      pos = json.loads(r.read().decode("utf-8"))
+                  as_of = date.fromisoformat(str((pos.get("today") or {}).get("as_of", ""))[:10])
+                  storm_ok = as_of >= want
+                  storm_note = f"storm position as of {as_of} (want {want})"
+              except Exception as ex:
+                  storm_ok, storm_note = None, f"storm check failed: {ex}"
 
           event_name       = (os.environ.get("EVENT_NAME") or "").strip()
           schedule_expr    = (os.environ.get("SCHEDULE_EXPR") or "").strip()
@@ -95,9 +122,12 @@ jobs:
               elif already_sent:
                   run    = False
                   reason = f"already_sent_today ({last}) — workflow_run duplicate"
+              elif storm_ok is False and now_local.time() < STORM_ESCAPE:
+                  run    = False
+                  reason = f"waiting_for_storm_brief ({storm_note}; escape {STORM_ESCAPE:%H:%M} Europe/Vienna)"
               else:
                   run    = True
-                  reason = f"workflow_run_trigger gc_data_succeeded"
+                  reason = f"workflow_run_trigger gc_data_succeeded ({storm_note})"
 
           else:
               # Scheduled cron — fallback path.
@@ -112,9 +142,12 @@ jobs:
               elif already_sent:
                   run    = False
                   reason = f"already_sent_today ({last})"
+              elif storm_ok is False and now_local.time() < STORM_ESCAPE:
+                  run    = False
+                  reason = f"waiting_for_storm_brief ({storm_note}; escape {STORM_ESCAPE:%H:%M} Europe/Vienna)"
               else:
                   run    = True
-                  reason = "scheduled_in_window_and_not_sent"
+                  reason = f"scheduled_in_window_and_not_sent ({storm_note})"
 
           out = os.environ["GITHUB_OUTPUT"]
           with open(out, "a", encoding="utf-8") as f:
