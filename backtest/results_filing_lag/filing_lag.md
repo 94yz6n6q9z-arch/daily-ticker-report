@@ -35,16 +35,43 @@ _1299 cache files (_L120), 103,371 quarters with revenue; bad = filing date miss
 
 Bad quarters with an earnings-release date on file: 39,474; the release came a median 42 days after the period end (90th percentile 92). The fallback (period end + 60 days) is later than the release in 64% of them.
 
+## Bad quarters: what else dates them
+
+| filer | era | bad quarters | acceptedDate 10+ days after the period end | earnings release on file | median release lag | 90th pct | neither |
+|---|---|---|---|---|---|---|---|
+| US filer | –2004 | 1,359 | 0% | 85% | 29 d | 92 d | 15% |
+| US filer | 2005–07 | 452 | 0% | 83% | 34 d | 92 d | 17% |
+| US filer | 2008–10 | 352 | 1% | 78% | 35 d | 92 d | 22% |
+| US filer | 2011–14 | 546 | 0% | 81% | 39 d | 92 d | 19% |
+| US filer | 2015–19 | 532 | 0% | 79% | 90 d | 92 d | 21% |
+| US filer | 2020– | 398 | 0% | 75% | 49 d | 92 d | 25% |
+| foreign filer, in this run's ADR map | –2004 | 2,010 | 0% | 75% | 38 d | 92 d | 25% |
+| foreign filer, in this run's ADR map | 2005–07 | 717 | 0% | 86% | 34 d | 92 d | 14% |
+| foreign filer, in this run's ADR map | 2008–10 | 790 | 0% | 79% | 37 d | 92 d | 21% |
+| foreign filer, in this run's ADR map | 2011–14 | 1,085 | 0% | 84% | 36 d | 92 d | 16% |
+| foreign filer, in this run's ADR map | 2015–19 | 1,394 | 0% | 93% | 32 d | 60 d | 7% |
+| foreign filer, in this run's ADR map | 2020– | 1,552 | 0% | 95% | 33 d | 47 d | 5% |
+| foreign filer, outside the map | –2004 | 3,723 | 0% | 48% | 91 d | 92 d | 52% |
+| foreign filer, outside the map | 2005–07 | 1,872 | 0% | 53% | 91 d | 92 d | 47% |
+| foreign filer, outside the map | 2008–10 | 3,980 | 0% | 65% | 91 d | 92 d | 35% |
+| foreign filer, outside the map | 2011–14 | 7,193 | 0% | 68% | 91 d | 92 d | 32% |
+| foreign filer, outside the map | 2015–19 | 9,904 | 0% | 78% | 40 d | 92 d | 22% |
+| foreign filer, outside the map | 2020– | 13,653 | 0% | 89% | 40 d | 90 d | 11% |
+
+Date fields present on the statement rows: acceptedDate,date,filingDate: 103,371
+
+Good quarters with a release on file: 51,186; the release came before or on the filing day in 98% (median release 29 d, median filing 38 d after the period end).
+
 ## Symbols
 
-- every quarter bad: 586 symbols (TTDKF, KNBWY, KUBTF, WNGRF, NHYKF, NTIOF, DASTF, PWCDF, MKTAY, FUJIF, CCDBF, BOMBF, ASMXF, CDNTF, TMTNF, VLVLY, LBLCF, IGIFF, BDNNY, SAPIF, FQVLF, GPAGF, ORKLF, HLTOF, SCMWY, BESIY, REPYY, YZCHF, TELNY, SEOAY, BEP, SMAWF, BAYRY, CGMBF, EDVMF, HSHCY, ISMAF, CIHHF, FYGGY, EADSY)
+- every quarter bad: 586 symbols (ASMXF, MKTAY, TMTNF, KUBTF, KNBWY, BOMBF, PWCDF, TTDKF, NTIOF, CCDBF, CDNTF, NHYKF, FUJIF, DASTF, WNGRF, VLVLY, IGIFF, LBLCF, SAPIF, FQVLF, BDNNY, GPAGF, ORKLF, HLTOF, SCMWY, BESIY, REPYY, YZCHF, SEOAY, TELNY, BEP, SMAWF, BAYRY, CGMBF, HSHCY, EDVMF, AHCHY, TSGTF, FYGGY, JIAXF)
 - more than half bad: 744 symbols
 - none bad: 210 of 1289 symbols
 - US filer: 500 symbols — every quarter bad 1, more than half bad 28, none bad 206
 - foreign filer, in this run's ADR map: 125 symbols — every quarter bad 15, more than half bad 84, none bad 0
 - foreign filer, outside the map: 664 symbols — every quarter bad 570, more than half bad 632, none bad 4
 
-US filers with the most bad quarters: EG (108/120), CI (88/120), COHR (87/120), EVRG (86/120), LIN (85/120), MRVL (84/107), DD (83/120), BVN (74/119), MDT (72/120), CCEP (69/81), STE (67/120), ETN (63/120), SW (60/71), FTI (59/101), CDW (55/120), GOOG (54/99), GOOGL (54/99), WCN (54/115), TT (50/120), BAP (49/115), CPAMF (49/49), CHKP (47/120), NBIS (47/67), AWK (45/120), VMC (44/120), BNY (43/120), PSA (42/120), AVGO (39/74), CRH (38/79), CEG (37/57), DUK (37/120), EXE (35/119), TEVA (35/120), FERG (32/55), BLK (31/111), ACN (31/101), RF (30/120), ICE (29/83), TPL (29/120), RCL (26/120)
+US filers with the most bad quarters: EG (108/120), CI (88/120), COHR (87/120), EVRG (86/120), LIN (85/120), MRVL (84/107), DD (83/120), BVN (74/119), MDT (72/120), CCEP (69/81), STE (67/120), ETN (63/120), SW (60/71), FTI (59/101), CDW (55/120), WCN (54/115), GOOG (54/99), GOOGL (54/99), TT (50/120), BAP (49/115), CPAMF (49/49), CHKP (47/120), NBIS (47/67), AWK (45/120), VMC (44/120), BNY (43/120), PSA (42/120), AVGO (39/74), CRH (38/79), DUK (37/120), CEG (37/57), EXE (35/119), TEVA (35/120), FERG (32/55), ACN (31/101), BLK (31/111), RF (30/120), ICE (29/83), TPL (29/120), RCL (26/120)
 
 ## US filers by year (share of quarters bad)
 
