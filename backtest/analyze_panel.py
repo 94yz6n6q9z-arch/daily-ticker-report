@@ -1001,6 +1001,76 @@ def _crash_episodes(level: pd.Series, depth: float = -0.18) -> List[Dict]:
     return out
 
 
+
+def current_lists(p: pd.DataFrame, specs: List[str], out: Path) -> List[str]:
+    """What each selection rule holds at the panel's last month-end: stage-by-stage counts, the names with their growth and
+    quality standing and state, and the overlap between rules. Written to lists_latest.md / lists_latest.csv."""
+    last = p["date"].max()
+    sc = p[(p["date"] == last) & (p["status"] == "scored") & (p["lane"] == "core")].copy()
+    S = sc[SUBS].values.astype(float)
+    A = np.isfinite(S)
+    S0 = np.where(A, S, 0.0)
+    dc = np.zeros(len(sc), dtype=int)
+    g = selection.composite(S0, A, selection.GROWTH_W)
+    q = selection.composite(S0, A, selection.QUALITY_W)
+    sc["growth_comp"] = g
+    sc["quality_comp"] = q
+    sc["growth_pct"] = pd.Series(g).rank(pct=True).values * 100.0
+    sc["quality_pct"] = pd.Series(q).rank(pct=True).values * 100.0
+    md = [f"\n## L. Current lists — what each rule holds at {pd.Timestamp(last).date()} (core lane, {len(sc)} scored names)\n",
+          "Growth composite = level + durability (50/50); quality composite = profitability 25 / ROIC 5 / earnings quality 5 (the balance sheet left out). "
+          "Percentiles are within the scored core universe at that date; a later stage re-ranks among the survivors of the previous one. "
+          "'Positions' = the list's names that were in a buy state at that close (the daily engine then buys once the state has held five sessions).\n"]
+    flags = {}
+    for spec in specs:
+        r = selection.parse(spec)
+        keep = np.ones(len(sc), dtype=bool)
+        stages = []
+        if r["kind"] == "blend":
+            keep = selection.member_mask(S, dc, spec)
+            stages.append(f"top decile of the {spec} blend → {keep.sum()}")
+        elif r["op"] == "+":
+            keep = selection.member_mask(S, dc, spec)
+            stages.append(f"intersection → {keep.sum()}")
+        else:
+            for metric, pct in r["stages"]:
+                name = {"G": "growth", "Q": "quality", "B": "30/30/25/5/5 blend"}[metric]
+                c = selection.composite(S0, A, selection.METRICS[metric])
+                pc = np.full(len(c), np.nan)
+                idx = np.flatnonzero(keep)
+                pc[idx] = pd.Series(c[idx]).rank(pct=True).values * 100.0
+                keep = np.isfinite(pc) & (pc >= 100.0 - pct)
+                stages.append(f"{name} top {pct:.0f}% of {len(idx)} → {keep.sum()}")
+        flags[spec] = keep
+        sub = sc[keep].copy()
+        sub["buy"] = sub["state"].isin(gs.BUY_STATES)
+        md.append(f"\n**{spec}** — {' → '.join(stages)}; in a buy state: {int(sub['buy'].sum())}\n")
+        md.append("| Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for _, x in sub.sort_values("growth_pct", ascending=False).iterrows():
+            f = lambda v, pct=True: ("" if pd.isna(v) else (f"{v:.0f}" if pct else f"{v * 100:+.0f}%"))  # noqa: E731
+            md.append(f"| {x['ticker']} | {x.get('sector', '') or ''} | {x['state']}{' *' if x['buy'] else ''} | {x['growth_pct']:.0f} | {x['quality_pct']:.0f} | "
+                      f"{f(x['growth_level'])} | {f(x['growth_durability'])} | {f(x['profitability'])} | {f(x['returns_on_capital'])} | {f(x['earnings_quality'])} | "
+                      f"{f(x.get('g_ttm', np.nan), False)} | {f(x.get('gm_ttm', np.nan), False)} | {f(x.get('roic', np.nan), False)} |")
+    # overlap matrix
+    md.append("\n**Overlap between the rules (names in both):**\n")
+    md.append("| | " + " | ".join(specs) + " |\n|---|" + "---:|" * len(specs))
+    for a_ in specs:
+        md.append(f"| {a_} | " + " | ".join(str(int((flags[a_] & flags[b_]).sum())) for b_ in specs) + " |")
+    # names that differ between the first two gated specs
+    if len(specs) >= 2:
+        for a_, b_ in ((specs[0], specs[1]),) + (((specs[1], specs[2]),) if len(specs) >= 3 else ()):
+            only_a = sorted(sc["ticker"][flags[a_] & ~flags[b_]])
+            only_b = sorted(sc["ticker"][flags[b_] & ~flags[a_]])
+            md.append(f"\nOnly in {a_}: {', '.join(only_a) or '—'}  \nOnly in {b_}: {', '.join(only_b) or '—'}")
+    keep_cols = ["ticker", "sector", "industry", "state", "growth_pct", "quality_pct"] + SUBS + ["g_ttm", "g_q", "gm_ttm", "roic", "ttm_revenue", "close"]
+    tab = sc[[c for c in keep_cols if c in sc.columns]].copy()
+    for spec in specs:
+        tab[spec] = flags[spec]
+    tab.sort_values("growth_pct", ascending=False).to_csv(out / "lists_latest.csv", index=False)
+    (out / "lists_latest.md").write_text("\n".join(md))
+    return md
+
+
 def crash_recovery(p: pd.DataFrame, m: Mats, vectors: Dict[str, np.ndarray], out: Path) -> List[str]:
     md = ["\n## G. All-weather test — what each weight mix held going into a crash, how far it fell, and who came back\n",
           "Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regime file); peak = the last high before the trough. "
@@ -1102,6 +1172,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--dd-cap", type=float, default=-0.30, help="max drawdown allowed in the weight rule (Raul: -0.30)")
     ap.add_argument("--focus", default="", help="comma-separated weight vectors to break down, e.g. 50/50/0/0/0/0,22/35/24/6/7/6")
+    ap.add_argument("--lists", default="G10.Q75,G15.Q75.G67,G20.Q75.G50,50/50/0/0/0/0,20/15/15/10/15/10", help="rules to list at the last month-end (lists_latest.md)")
     ap.add_argument("--crash-vectors", default="20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,0/0/33/33/0/33,G20.Q50,G15.Q50,G10.Q50,G20.Q33,G20+Q50,Q30.G33,G20,G20.Q50.G50,G25.Q50.G50,G20.Q50.B50,G10.Q75,G10.Q67,G15.Q75,G15.Q67,G20.Q75.G50,G15.Q75.G67",
                     help="weight vectors for the all-weather crash test")
     args = ap.parse_args()
@@ -1142,6 +1213,10 @@ def main() -> None:
     e_df.to_csv(out / "coverage_by_year.csv")
     pd.DataFrame(ev_series).to_csv(out / "event_monthly_returns.csv")
     try:
+        try:
+            md += current_lists(p, [x.strip() for x in args.lists.split(",") if x.strip()], out)
+        except Exception as ex:                      # never let the listing stop the analysis
+            print(f"[lists] failed: {ex!r}")
         cv = {spec: spec for spec in [x.strip() for x in args.crash_vectors.split(",") if x.strip()]}   # labels; selection.member_mask parses them
         md += crash_recovery(p, m, cv, out)
         print(f"[crash] done {time.time() - t0:.0f}s")

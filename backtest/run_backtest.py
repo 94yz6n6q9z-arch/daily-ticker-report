@@ -74,6 +74,7 @@ def load_regimes() -> Dict[str, pd.Series]:
         lev = pd.to_numeric(r["lev"], errors="coerce")
         out["ndxsw"] = lev.clip(0.0, 1.0)
         out["ndxsw_bin"] = (lev > 0).astype(float)
+        out["ndxsw_lev"] = lev                                   # the strategy's own exposure, −1x … 3x (V-shape leverage tests)
     return out
 
 
@@ -386,6 +387,46 @@ def _crash_episodes_from_series(level: pd.Series, depth: float = -0.18) -> List[
     return out
 
 
+def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -> pd.Series:
+    """Exposure multiplier from a drawdown ladder on `close` (an index or an equity curve), decided at each close:
+    full → half when the drawdown from the rolling `window`-day high reaches l1, → out at l2; out → half once the close is back
+    above its 20-day average; half → full once the close is above a rising 50-day average or the drawdown is inside −5%.
+    (The NDX storm-warning strategy's own ladder is −18% → 0.5× / −25% → cash with re-entry above a rising 50-day.)"""
+    hi = close.rolling(window, min_periods=60).max()
+    dd = (close / hi - 1.0).values
+    ma50 = close.rolling(50).mean()
+    rising = (ma50 > ma50.shift(10)).values
+    above50 = (close > ma50).values
+    above20 = (close > close.rolling(20).mean()).values
+    m = np.ones(len(close))
+    level = 1.0
+    for i in range(len(close)):
+        d = dd[i]
+        if np.isnan(d):
+            m[i] = level
+            continue
+        if level == 1.0:
+            if d <= l2:
+                level = 0.0
+            elif d <= l1:
+                level = 0.5
+        elif level == 0.5:
+            if d <= l2:
+                level = 0.0
+            elif (above50[i] and rising[i]) or d > -0.05:
+                level = 1.0
+        else:
+            if above50[i] and rising[i]:
+                level = 1.0
+            elif above20[i]:
+                level = 0.5
+        m[i] = level
+    return pd.Series(m, index=close.index)
+
+
+HEADLINE_SPECS = ("50/50/0/0/0/0", "G10.Q75", "G15.Q75.G67", "G20.Q75.G50", "20/15/15/10/15/10")
+
+
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None) -> List[str]:
@@ -431,12 +472,28 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     # the exposure known at the previous close, per breaker variant
     breakers = {"storm": expo_d, "storm + trend half": expo_d * trend_half, "storm + trend out": expo_d * trend_out,
                 "trend half": trend_half, "none": pd.Series(1.0, index=cal)}
+    ndx_c = bench_ndx.reindex(cal).ffill() if bench_ndx is not None else spx_c
+    lad_a = drawdown_ladder(ndx_c, -0.10, -0.15)
+    lad_b = drawdown_ladder(ndx_c, -0.12, -0.20)
+    breakers.update({"storm + NDX ladder -10/-15": expo_d * lad_a, "storm + NDX ladder -12/-20": expo_d * lad_b,
+                     "NDX ladder -10/-15 alone": lad_a})
+    lev_raw = regimes.get("ndxsw_lev")                                              # the storm strategy's own exposure (up to 3x)
+    lev_d = lev_raw.reindex(cal).ffill().fillna(1.0) if lev_raw is not None else expo_d
+    breakers["storm, V-shape 2x all"] = lev_d.clip(0.0, 2.0)
     expo_prev_by = {k: v.shift(1).fillna(1.0).values for k, v in breakers.items()}
+    lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
     spx_ret = spx_al.reindex(cal).ffill().pct_change().fillna(0.0)
     core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
     S = core[SUBS6].values.astype(float)
     dcodes, duniq = pd.factorize(core["date"], sort=True)
+    # quality percentile (universe level, at each month-end) per name, forward-filled by day: for the V-shape leverage variants
+    qcomp = selection.composite(np.where(np.isfinite(S), S, 0.0), np.isfinite(S), selection.QUALITY_W)
+    qpct = pd.Series(qcomp).groupby(dcodes).rank(pct=True).values * 100.0
+    qpct_d = core.assign(_q=qpct).pivot_table(index="date", columns="ticker", values="_q", aggfunc="max")
+    qpct_d = qpct_d.reindex(index=cal, columns=tickers).ffill().fillna(0.0).values
+    lever_by = {"storm, V-shape 2x quality top quintile": np.where((lev_prev[:, None] >= 2.0) & (qpct_d >= 80.0), 2.0, 1.0),
+                "storm, V-shape 2x quality top decile": np.where((lev_prev[:, None] >= 2.0) & (qpct_d >= 90.0), 2.0, 1.0)}
     sim_start = pd.Timestamp(dates[0])
     results = {}
     curves = {}
@@ -464,65 +521,81 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             "daily, Breakout/Pullback/Ignition events only": ((event_only & mem).values, (ex_run >= 3).values),
             "month-end": ((buy & mem & is_me.values[:, None]).values, (exitm & is_me.values[:, None]).values),
         }
+        n_d, n_t = rets.shape
+        R = rets.values
+
+        def simulate(ent, ex, expo_prev, rebal, lever=None):
+            wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
+            entry_day = np.full(n_t, -1)
+            port = np.zeros(n_d)
+            npos = np.zeros(n_d)
+            trades = []
+            for i in range(start_i, n_d):
+                pos = wts > 0
+                if pos.any():
+                    r_day = R[i, pos] * (lever[i, pos] if lever is not None else 1.0)
+                    port[i] = float((wts[pos] * r_day).sum()) * expo_prev[i]
+                    npos[i] = pos.sum()
+                    wts[pos] = wts[pos] * (1.0 + r_day)        # drift
+                    tot = wts.sum()
+                    if tot > 0:
+                        wts /= tot
+                xo = pos & ex[i]
+                if xo.any():
+                    for j in np.flatnonzero(xo):
+                        e = entry_day[j]
+                        seg = R[e + 1:i + 1, j]
+                        trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
+                                       "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1)})
+                    wts[xo] = 0.0
+                    tot = wts.sum()
+                    if tot > 0:
+                        wts /= tot                             # proceeds re-spread over the remaining names
+                eo = ent[i] & (wts <= 0) & ~ex[i]
+                if eo.any():
+                    n_old = int((wts > 0).sum())
+                    n_new = int(eo.sum())
+                    if n_old > 0:
+                        wts[wts > 0] *= n_old / (n_old + n_new)
+                    wts[eo] = 1.0 / (n_old + n_new)
+                    entry_day[eo] = i
+                if rebal == "monthly EW" and is_me.values[i]:
+                    pos = wts > 0
+                    if pos.any():
+                        wts[pos] = 1.0 / pos.sum()                 # month-end reset to equal weight
+            for j in np.flatnonzero(wts > 0):
+                e = entry_day[j]
+                seg = R[e + 1:, j]
+                trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": (cal[-1] - cal[e]).days, "ret": float(np.prod(1 + seg) - 1),
+                               "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1)})
+            return pd.Series(port, index=cal).iloc[start_i:], pd.DataFrame(trades), npos
+
+        start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
         for cadence, (ent, ex_base) in cadences.items():
             configs = [("Caution/Exit", "drift", "storm"), ("Caution/Exit", "monthly EW", "storm"), ("Caution/Exit or TCB L3", "monthly EW", "storm")]
             if cadence in ("daily, 5-day confirmation", "month-end"):
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + trend half", "storm + trend out", "trend half", "none")]
+            if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
+                configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
+                                                                         "storm + book ladder -15/-20", "storm, V-shape 2x all",
+                                                                         "storm, V-shape 2x quality top quintile", "storm, V-shape 2x quality top decile")]
             for exit_name, rebal, brk in configs:
-                expo_prev = expo_prev_by[brk]
-                n_d, n_t = rets.shape
-                R = rets.values
                 ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
-                wts = np.zeros(n_t)                       # weights of the invested book (sum 1 when any position); drift = buy and hold
-                entry_day = np.full(n_t, -1)
-                port = np.zeros(n_d)
-                npos = np.zeros(n_d)
-                trades = []
-                start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
-                for i in range(start_i, n_d):
-                    pos = wts > 0
-                    if pos.any():
-                        r_day = R[i, pos]
-                        port[i] = float((wts[pos] * r_day).sum()) * expo_prev[i]
-                        npos[i] = pos.sum()
-                        wts[pos] = wts[pos] * (1.0 + r_day)        # drift
-                        tot = wts.sum()
-                        if tot > 0:
-                            wts /= tot
-                    # exits at today's close
-                    xo = pos & ex[i]
-                    if xo.any():
-                        for j in np.flatnonzero(xo):
-                            e = entry_day[j]
-                            seg = R[e + 1:i + 1, j]
-                            trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
-                                           "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1)})
-                        wts[xo] = 0.0
-                        tot = wts.sum()
-                        if tot > 0:
-                            wts /= tot                             # proceeds re-spread over the remaining names
-                    # entries at today's close: each new name gets an equal share of the book, funded pro rata
-                    eo = ent[i] & (wts <= 0) & ~ex[i]
-                    if eo.any():
-                        n_old = int((wts > 0).sum())
-                        n_new = int(eo.sum())
-                        if n_old > 0:
-                            wts[wts > 0] *= n_old / (n_old + n_new)
-                        wts[eo] = 1.0 / (n_old + n_new)
-                        entry_day[eo] = i
-                    if rebal == "monthly EW" and is_me.values[i]:
-                        pos = wts > 0
-                        if pos.any():
-                            wts[pos] = 1.0 / pos.sum()                 # month-end reset to equal weight
-                for j in np.flatnonzero(wts > 0):
-                    e = entry_day[j]
-                    seg = R[e + 1:, j]
-                    trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": (cal[-1] - cal[e]).days, "ret": float(np.prod(1 + seg) - 1),
-                                   "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1)})
-                r = pd.Series(port, index=cal).iloc[start_i:]
+                lever = lever_by.get(brk)
+                if brk == "storm + book ladder -15/-20":
+                    ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
+                    if ref is None:
+                        continue
+                    eq_ref = (1 + ref).cumprod().reindex(cal).ffill().fillna(1.0)
+                    mult = drawdown_ladder(eq_ref, -0.15, -0.20).shift(1).fillna(1.0).values
+                    expo_prev = expo_prev_by["storm"] * mult
+                elif lever is not None:
+                    expo_prev = expo_prev_by["storm"]
+                else:
+                    expo_prev = expo_prev_by[brk]
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
-                tr = pd.DataFrame(trades)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
                            "Median trade": tr["ret"].median() if len(tr) else np.nan, "P(trade +50%)": (tr["ret"] >= 0.5).mean() if len(tr) else np.nan,
                            "P(trade -30%)": (tr["ret"] <= -0.3).mean() if len(tr) else np.nan,
@@ -577,7 +650,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             seg = eq.loc[c["peak"]:c["trough"]]
             vals.append((seg / seg.cummax() - 1).min() if len(seg) else np.nan)
         md.append(f"| {spec} | {brk} | " + " | ".join("" if np.isnan(v) else f"{v * 100:.1f}%" for v in vals) + " |")
-    for name, ser in (("storm", breakers["storm"]), ("storm + trend half", breakers["storm + trend half"]), ("trend half", breakers["trend half"])):
+    for name, ser in (("storm", breakers["storm"]), ("storm + trend half", breakers["storm + trend half"]), ("trend half", breakers["trend half"]),
+                      ("storm + NDX ladder -10/-15", breakers["storm + NDX ladder -10/-15"]), ("storm + NDX ladder -12/-20", breakers["storm + NDX ladder -12/-20"]),
+                      ("storm, V-shape 2x all", breakers["storm, V-shape 2x all"])):
         vals = [ser.loc[c["peak"]:c["trough"]].mean() for c in crashes]
         md.append(f"| exposure: {name} (mean in window) | | " + " | ".join(f"{v:.2f}" for v in vals) + " |")
     vals = []
@@ -713,6 +788,8 @@ def run(args) -> None:
     spx_reg: Dict[str, pd.Series] = {}
     reg_expo: Dict[str, pd.Series] = {}
     for rname, expo in regimes.items():
+        if rname == "ndxsw_lev":                      # raw leverage: used by the daily engine only
+            continue
         t_r = time.time()
         fwd_reg[rname] = regime_forward_returns(closes_ff, look, expo)
         spx_reg[rname] = regime_forward_returns(spx_al.to_frame("spx"), look, expo)["spx"]
