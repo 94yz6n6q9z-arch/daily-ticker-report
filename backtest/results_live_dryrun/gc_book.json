@@ -1,41 +1,47 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "rule": "G15.Q75.G67",
  "confirm_days": 5,
  "start": "2026-10-30",
  "as_of": "2026-12-31",
  "lane_on": true,
+ "leverage_on": true,
  "value": 0.9434188516093954,
  "positions": {
   "CRWD": {
    "entry": "2026-10-30",
    "entry_close": 250.42999267578125,
    "weight": 0.125,
-   "via": "list"
+   "via": "list",
+   "init": true
   },
   "GMAB.CO": {
    "entry": "2026-10-30",
    "entry_close": 3912.0,
    "weight": 0.125,
-   "via": "list"
+   "via": "list",
+   "init": true
   },
   "IOT": {
    "entry": "2026-10-30",
    "entry_close": 42.06999969482422,
    "weight": 0.125,
-   "via": "list"
+   "via": "list",
+   "init": true
   },
   "PLTR": {
    "entry": "2026-10-30",
    "entry_close": 184.11000061035156,
    "weight": 0.125,
-   "via": "list"
+   "via": "list",
+   "init": true
   },
   "SHOP.TO": {
    "entry": "2026-10-30",
    "entry_close": 220.3699951171875,
    "weight": 0.125,
-   "via": "list"
+   "via": "list",
+   "init": true
   },
   "NET": {
    "entry": "2026-11-18",
@@ -102,259 +108,344 @@
    "date": "2026-10-30",
    "value": 1.0,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0
   },
   {
    "date": "2026-11-02",
-   "value": 0.970739,
+   "value": 0.97073863,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-03",
-   "value": 0.953862,
+   "value": 0.95386228,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-04",
-   "value": 0.957276,
+   "value": 0.95727635,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-05",
-   "value": 0.898041,
+   "value": 0.8980409,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-06",
-   "value": 0.904294,
+   "value": 0.90429371,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-09",
-   "value": 0.941799,
+   "value": 0.94179941,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-10",
-   "value": 0.925919,
+   "value": 0.92591917,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-11",
-   "value": 0.940694,
+   "value": 0.94069378,
    "n": 6,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-12",
-   "value": 0.927755,
+   "value": 0.92775531,
    "n": 5,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-13",
-   "value": 0.917649,
+   "value": 0.91764929,
    "n": 5,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-16",
-   "value": 0.910004,
+   "value": 0.91000394,
    "n": 5,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-17",
-   "value": 0.88648,
+   "value": 0.88648022,
    "n": 5,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-18",
-   "value": 0.900225,
+   "value": 0.90022497,
    "n": 7,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-19",
-   "value": 0.888224,
+   "value": 0.88822358,
    "n": 7,
-   "exposure": 1.0
+   "exposure": 1.0,
+   "gross": 1.0,
+   "n2x": 0
   },
   {
    "date": "2026-11-20",
-   "value": 0.83369,
+   "value": 0.83368968,
    "n": 7,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-11-23",
-   "value": 0.850058,
+   "value": 0.85005836,
    "n": 7,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-11-24",
-   "value": 0.851327,
+   "value": 0.85132657,
    "n": 7,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-11-25",
-   "value": 0.848145,
+   "value": 0.84814475,
    "n": 7,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-11-27",
-   "value": 0.868646,
+   "value": 0.86864607,
    "n": 6,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-11-30",
-   "value": 0.878926,
+   "value": 0.87892617,
    "n": 6,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-01",
-   "value": 0.886563,
+   "value": 0.88656287,
    "n": 6,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-02",
-   "value": 0.89328,
+   "value": 0.89327975,
    "n": 6,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-03",
-   "value": 0.913617,
+   "value": 0.91361664,
    "n": 7,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-04",
-   "value": 0.913875,
+   "value": 0.91387477,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-07",
-   "value": 0.897428,
+   "value": 0.89742774,
    "n": 9,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-08",
-   "value": 0.910097,
+   "value": 0.91009697,
    "n": 9,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-09",
-   "value": 0.905439,
+   "value": 0.90543856,
    "n": 9,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-10",
-   "value": 0.889086,
+   "value": 0.88908634,
    "n": 9,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-11",
-   "value": 0.890592,
+   "value": 0.89059208,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-14",
-   "value": 0.885267,
+   "value": 0.88526651,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-15",
-   "value": 0.895467,
+   "value": 0.89546723,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-16",
-   "value": 0.901218,
+   "value": 0.90121847,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-17",
-   "value": 0.915964,
+   "value": 0.91596406,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-18",
-   "value": 0.926269,
+   "value": 0.92626919,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-21",
-   "value": 0.935594,
+   "value": 0.93559363,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-22",
-   "value": 0.933327,
+   "value": 0.93332745,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-23",
-   "value": 0.938028,
+   "value": 0.93802803,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-24",
-   "value": 0.941344,
+   "value": 0.94134419,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-28",
-   "value": 0.94115,
+   "value": 0.94114972,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-29",
-   "value": 0.942071,
+   "value": 0.94207131,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-30",
-   "value": 0.949096,
+   "value": 0.94909584,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   },
   {
    "date": "2026-12-31",
-   "value": 0.943419,
+   "value": 0.94341885,
    "n": 8,
-   "exposure": 0.5
+   "exposure": 0.5,
+   "gross": 0.5,
+   "n2x": 0
   }
  ],
  "log": [
@@ -519,7 +610,7 @@
   ]
  },
  "lane": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "states": {},
   "breaker": {
    "on": true,
@@ -527,7 +618,15 @@
    "since": "2026-10-08",
    "n": 63,
    "shock": true,
+   "market_fall": true,
+   "bear": false,
    "as_of": "2026-12-31"
   }
+ },
+ "leverage": {
+  "state": "none",
+  "two_x": [],
+  "v": false,
+  "bear_start": null
  }
 }

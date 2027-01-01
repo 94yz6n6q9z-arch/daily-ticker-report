@@ -2,7 +2,7 @@
 
 complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: []); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T22:33:56+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
-## Breaker spells (shock days excused) since 2024
+## Breaker spells (exogenous market falls excused) since 2024
 
       from         to  sessions   deepest
 2024-08-16 2025-01-21       107 -0.220128
@@ -12,7 +12,7 @@ complex index: 63 names today (of 64 cyclical names in the cache; left out for b
 2026-07-07 2026-10-01        62 -0.309778
 2026-10-08 2026-12-31        59 -0.427284
 
-Days the S&P 500 was itself in a drawdown (the PCB's market test) since 2025: 141; since 2008: 186
+Market-fall days by the PCB's S&P test since 2025: 141, of which excused (no storm bear) 141; since 2008: 186, excused 186; storm-bear sessions in the window: 0 (regime on file: True)
 
 ## Brands, excuses and PCB exits in the log
 

@@ -8,7 +8,9 @@ _as of 2026-12-31, replay from 2026-10-30; prices: yahoo_
 
 NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LONG, as of 2026-12-31). Back to 1×: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).
 
-Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. The S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its 250-session high, or a -2 sigma day): a close under a PCB stop is excused while it holds above the floor.
+Leverage: none — the storm strategy is not in a recovery trade. (2x needs one: the whole book inside a storm V-shape trade; names bought inside a bear-recovery window.)
+
+Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. Today is an excused market fall — the S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its 250-session high, or a -2 sigma day) and the storm strategy is not in a bear posture: a close under a PCB stop is excused while it holds above the floor, and the complex breaker cannot switch on today.
 
 The rule's book since 30 Oct 2026: **-5.7%** (vs NDX -3.9%, S&P -4.1%); 8 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
 
