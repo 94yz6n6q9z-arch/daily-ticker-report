@@ -37,20 +37,28 @@ FMP_BASE = "https://financialmodelingprep.com/stable"
 
 
 # ----------------------------------------------------------------------------- fetch
-def _fmp(path: str, params: Dict[str, Any], key: str, min_gap: float = 0.26) -> Any:
+_LAST_CALL = [0.0]
+
+
+def _fmp(path: str, params: Dict[str, Any], key: str, min_gap: float = 0.5) -> Any:
+    """One FMP call, at most ~120 a minute, backing off on 429; never raises."""
     qs = urllib.parse.urlencode({**params, "apikey": key})
     req = urllib.request.Request(f"{FMP_BASE}{path}?{qs}", headers={"User-Agent": "robotrader-estimates"})
-    for attempt in range(3):
+    last = "failed"
+    for attempt in range(4):
         try:
-            time.sleep(min_gap)
+            wait = min_gap - (time.time() - _LAST_CALL[0])
+            if wait > 0:
+                time.sleep(wait)
+            _LAST_CALL[0] = time.time()
             with urllib.request.urlopen(req, timeout=20) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep(5 * (attempt + 1)); continue
+                last = "http 429"; time.sleep(15 * (attempt + 1)); continue
             return {"_error": f"http {e.code}"}
         except Exception as ex:  # noqa: BLE001
-            last = repr(ex); time.sleep(2)
+            last = repr(ex)[:120]; time.sleep(2)
     return {"_error": last}
 
 
@@ -112,18 +120,24 @@ def record(limit: int = 0, symbols: Optional[List[str]] = None) -> Path:
     today = dt.date.today().isoformat()
     rows = {}
     t0 = time.time()
+    n_err = 0
     for i, sym in enumerate(symbols):
         rec: Dict[str, Any] = {"asof": today}
-        if key:
-            rec.update(fmp_snapshot(sym, key))
-        rec.update(yahoo_snapshot(sym))
+        try:
+            if key:
+                rec.update(fmp_snapshot(sym, key))
+            rec.update(yahoo_snapshot(sym))
+        except Exception as ex:  # noqa: BLE001 — one name never stops the night's snapshot
+            rec["error"] = repr(ex)[:160]; n_err += 1
         rows[sym] = rec
         if (i + 1) % 50 == 0:
             print(f"[estimates] {i + 1}/{len(symbols)} in {time.time() - t0:.0f}s", flush=True)
     path = SNAP_DIR / f"{today}.json.gz"
     with gzip.open(path, "wt", encoding="utf-8") as f:
         json.dump({"asof": today, "n": len(rows), "rows": rows}, f)
-    print(f"[estimates] wrote {path} ({len(rows)} names, {time.time() - t0:.0f}s)")
+    n_fmp = sum(1 for r in rows.values() if r.get("fmp_quarters") or r.get("fmp_years"))
+    n_y = sum(1 for r in rows.values() if r.get("y_eps_trend"))
+    print(f"[estimates] wrote {path} ({len(rows)} names; FMP consensus for {n_fmp}, Yahoo trend for {n_y}, errors {n_err}; {time.time() - t0:.0f}s)")
     return path
 
 
