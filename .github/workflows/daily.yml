@@ -200,7 +200,7 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install markdown
 
-      - name: Fetch the NDX storm-warning position (needs the NDXSW_TOKEN secret: read access to ndx-stormwarning)
+      - name: Fetch the NDX storm-warning position (NDXSW_TOKEN secret = read access to ndx-stormwarning)
         if: ${{ steps.gate.outputs.run == 'true' }}
         continue-on-error: true
         env:
