@@ -172,6 +172,13 @@ jobs:
             echo "No result changes to commit."
           else
             git commit -m "Backtest results $(date -u +%Y-%m-%d-%H%M) [skip ci]"
-            git pull --rebase origin "${{ inputs.ref }}" || true
-            git push origin HEAD:"${{ inputs.ref }}"
+            # two runs finishing together used to lose one push (and mail a "run failed"): rebase and push again, up to 6 times
+            for attempt in 1 2 3 4 5 6; do
+              git pull --rebase origin "${{ inputs.ref }}" || true
+              if git push origin HEAD:"${{ inputs.ref }}"; then
+                echo "pushed on attempt $attempt"; break
+              fi
+              if [ "$attempt" = "6" ]; then echo "push failed after 6 attempts"; exit 1; fi
+              sleep $((attempt * 7))
+            done
           fi
