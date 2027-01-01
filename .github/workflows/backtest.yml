@@ -100,6 +100,7 @@ jobs:
         run: |
           mkdir -p "${{ inputs.results_dir }}"
           python backtest/legend_sleeve.py --results-dir "${{ inputs.results_dir }}" 2>&1 | tee "${{ inputs.results_dir }}/legend_sleeve.log"
+          python backtest/legend_exante.py --results-dir "${{ inputs.results_dir }}" 2>&1 | tail -c 20000 > "${{ inputs.results_dir }}/legend_exante.log"
 
       - name: Run backtest
         if: ${{ inputs.mode == 'full' }}
