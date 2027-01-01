@@ -1,7 +1,7 @@
 
 ## Breakdown — weights 50/50/0/0/0/0 (50/50/0/0/0/0), event-driven + storm-warning breaker
 
-CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positive, 64% of months ahead of the S&P; without the breaker +26.3% / -41.0%; S&P +8.7% / -47.5%. 228 months.
+CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positive, 64% of months ahead of the S&P; without the breaker +26.3% / -41.0%; S&P +8.7% / -47.5%. 229 months.
 
 **Calendar years:**
 
@@ -26,6 +26,7 @@ CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positi
 | 2024 | +46.9% | +46.9% | +23.3% | 0 | 0 | 34 |
 | 2025 | +25.0% | +32.3% | +16.4% | 0 | 0 | 43 |
 | 2026 | +21.6% | +31.9% | +5.6% | 0 | 1 | 26 |
+| 2027 | +0.0% | +0.0% | +0.0% | 0 | 1 | 0 |
 
 **Drawdowns deeper than 10% (strategy with breaker):**
 
@@ -41,7 +42,7 @@ CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positi
 | 2021-09 | 2023-01 | -24.3% | 2023-11 | 26 |
 | 2024-12 | 2025-02 | -18.6% | 2025-05 | 5 |
 | 2025-09 | 2026-02 | -16.3% | 2026-03 | 6 |
-| 2026-05 | 2026-10 | -24.7% | not yet | 6 |
+| 2026-05 | 2026-10 | -24.7% | not yet | 7 |
 
 **Drawdowns deeper than 10% without the breaker (same picks):**
 
@@ -59,7 +60,7 @@ CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positi
 | 2023-06 | 2023-09 | -14.9% | 2023-10 | 4 |
 | 2024-12 | 2025-02 | -18.6% | 2025-05 | 5 |
 | 2025-09 | 2026-02 | -16.3% | 2026-03 | 6 |
-| 2026-05 | 2026-10 | -20.7% | not yet | 6 |
+| 2026-05 | 2026-10 | -20.7% | not yet | 7 |
 
 **Breaker periods (exposure below 100% at a month-end; the storm-warning strategy was in cash, short or at the 0.5× ladder step):**
 
@@ -69,7 +70,7 @@ CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positi
 | 2018-12 | 2018-12 | 1 | 50% | +7.9% | +14.7% |
 | 2020-03 | 2020-03 | 1 | 0% | +12.7% | +16.8% |
 | 2022-01 | 2023-01 | 13 | 0% | -12.1% | +10.1% |
-| 2026-11 | open | 1 | 50% | -1.6% | +6.5% |
+| 2026-11 | open | 2 | 50% | -1.6% | +6.5% |
 
 **Trades:** 513 round trips, win rate 49%, 45% beat the S&P over their holding period, average +20.7%, median +0.0%, 15% gained 50%+, 1% lost 30%+, average holding 6.6 months.
 
@@ -157,7 +158,7 @@ CAGR +27.2%, max drawdown -24.7%, Sharpe 1.13, Calmar 1.10, 58% of months positi
 | PANW | 4 | 43 | +46.2% | +185.0% |
 | INCY | 5 | 43 | +32.5% | +162.5% |
 
-**Open positions at the last month-end (2026-11-30), 9 names:** APH (since 2026-06, -17.1%), CRWD (since 2026-05, +36.4%), INSM (since 2026-11, -0.1%), IOT (since 2026-10, -3.5%), LLY (since 2026-06, +11.8%), NET (since 2026-07, +20.9%), NTRA (since 2026-07, +8.3%), PLTR (since 2026-10, -5.8%), SNOW (since 2026-07, -4.2%)
+**Open positions at the last month-end (2026-12-31), 0 names:** 
 
 
 **Most-held names by year:**
