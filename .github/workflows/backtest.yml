@@ -46,6 +46,10 @@ on:
         required: false
         default: 'backtest/results'
         type: string
+      cache_tag:
+        description: 'optional tag appended to the cache key (e.g. intl) so a run with a different universe keeps its own panel'
+        required: false
+        default: ''
       n_sweep:
         description: 'Random weight vectors in the sweep'
         required: false
@@ -85,8 +89,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: backtest/cache
-          key: gc-backtest-cache-v1-${{ inputs.start_year }}-${{ github.run_id }}
+          key: gc-backtest-cache-v1-${{ inputs.start_year }}${{ inputs.cache_tag }}-${{ github.run_id }}
           restore-keys: |
+            gc-backtest-cache-v1-${{ inputs.start_year }}${{ inputs.cache_tag }}-
             gc-backtest-cache-v1-${{ inputs.start_year }}-
             gc-backtest-cache-v1-
 

@@ -188,6 +188,93 @@ def download_prices(tickers: List[str], skip_download: bool = False, chunk: int 
         time.sleep(1.0)
 
 
+# ──────────────────────────────────────────────────────────────────────────────
+# International names (Raul, 1 Jan 2027): FMP symbols for the local listings, prices in USD, revenue gate in USD
+# ──────────────────────────────────────────────────────────────────────────────
+SUFFIX_CCY = {"L": "GBp", "DE": "EUR", "F": "EUR", "PA": "EUR", "AS": "EUR", "MI": "EUR", "MC": "EUR", "BR": "EUR", "HE": "EUR",
+              "VI": "EUR", "LS": "EUR", "IR": "EUR", "AT": "EUR", "SW": "CHF", "ST": "SEK", "OL": "NOK", "CO": "DKK", "WA": "PLN",
+              "PR": "CZK", "BD": "HUF", "IS": "TRY", "TA": "ILS", "JO": "ZAR", "SR": "SAR", "QA": "QAR", "KW": "KWD", "AE": "AED",
+              "T": "JPY", "HK": "HKD", "KS": "KRW", "KQ": "KRW", "TW": "TWD", "TWO": "TWD", "SS": "CNY", "SZ": "CNY", "NS": "INR",
+              "BO": "INR", "SI": "SGD", "KL": "MYR", "BK": "THB", "JK": "IDR", "AX": "AUD", "NZ": "NZD", "TO": "CAD", "V": "CAD",
+              "CN": "CAD", "SA": "BRL", "MX": "MXN", "SN": "CLP", "BA": "ARS", "PS": "PHP", "AD": "AED"}
+FX_DIR = CACHE / "fx"
+
+
+def ticker_ccy(t: str) -> str:
+    """Trading currency from the Yahoo exchange suffix ('USD' for US listings and ADRs)."""
+    if "." not in t:
+        return "USD"
+    return SUFFIX_CCY.get(t.rsplit(".", 1)[1], "USD")
+
+
+def backtest_fmp_symbol(t: str) -> str:
+    """FMP statement symbol for a Yahoo ticker. London keeps its .L (stripping it would hit the US namesake: BA.L → BA)."""
+    from gc_engine import _yahoo_to_fmp
+    if t.endswith(".L"):
+        return t
+    return _yahoo_to_fmp(t)
+
+
+def load_fx(ccys: List[str], skip_download: bool = False) -> Dict[str, pd.Series]:
+    """USD per unit of each currency (Yahoo '<CCY>USD=X'), cached in backtest/cache/fx/. GBp = GBP / 100."""
+    FX_DIR.mkdir(parents=True, exist_ok=True)
+    out: Dict[str, pd.Series] = {}
+    need = sorted({("GBP" if c == "GBp" else c) for c in ccys if c not in ("USD",)})
+    for c in need:
+        f = FX_DIR / f"{c}USD.parquet"
+        ser = None
+        if f.exists():
+            try:
+                ser = pd.read_parquet(f)["fx"]
+            except Exception:
+                ser = None
+        if (ser is None or not skip_download) and not skip_download:
+            try:
+                import yfinance as yf
+                d = yf.download(f"{c}USD=X", period="max", interval="1d", auto_adjust=False, progress=False, threads=False)
+                if isinstance(d.columns, pd.MultiIndex):
+                    d.columns = d.columns.get_level_values(0)
+                if len(d):
+                    ser = d["Close"].astype("float64").dropna()
+                    ser.index = pd.to_datetime(ser.index).tz_localize(None) if getattr(ser.index, "tz", None) is not None else pd.to_datetime(ser.index)
+                    ser = ser[~ser.index.duplicated()].sort_index()
+                    ser.to_frame("fx").to_parquet(f)
+            except Exception as ex:
+                print(f"[fx] {c}: {ex}")
+        if ser is not None and len(ser):
+            out[c] = ser
+    out["GBp"] = out["GBP"] / 100.0 if "GBP" in out else None
+    return {k: v for k, v in out.items() if v is not None}
+
+
+def prices_to_usd(prices: Dict[str, pd.DataFrame], fx: Dict[str, pd.Series]) -> Dict[str, pd.DataFrame]:
+    """Open/High/Low/Close of every non-USD listing converted at the day's rate (forward-filled); volume unchanged."""
+    out = {}
+    dropped = []
+    for t, d in prices.items():
+        c = ticker_ccy(t)
+        if c == "USD":
+            out[t] = d
+            continue
+        rate = fx.get(c)
+        if rate is None:
+            dropped.append(t)
+            continue
+        r = rate.reindex(d.index.union(rate.index)).ffill().reindex(d.index)
+        if r.isna().all():
+            dropped.append(t)
+            continue
+        r = r.bfill()
+        dd = d.copy()
+        for col in ("Open", "High", "Low", "Close"):
+            if col in dd.columns:
+                dd[col] = dd[col].astype("float64") * r.values
+        out[t] = dd
+    if dropped:
+        print(f"[fx] no rate for {len(dropped)} names, dropped: {dropped[:12]}{'…' if len(dropped) > 12 else ''}")
+    return out
+
+
 def load_prices(tickers: List[str], min_rows: int = 300, since: Optional[str] = None) -> Dict[str, pd.DataFrame]:
     out = {}
     for t in tickers:
@@ -726,7 +813,7 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
-                     franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core") -> List[str]:
+                     franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core", min_adv_usd: float = 0.0) -> List[str]:
     """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
     entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
     each new position takes an equal share of the book; weights then either drift (buy and hold) or are reset to equal weight at
@@ -890,9 +977,20 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         core = panel[panel["status_nx"] == "scored"]
         S = core[[f"{c}_nx" for c in SUBS6]].values.astype(float)
         md.append("\n**Universe: no sector/industry exclusions** — every name with fundamentals, one pool, the same rules.\n")
+    elif universe == "us":
+        # the backtested universe inside an international panel: US listings and ADR-mapped names only
+        from universe import ADR_MAP as _ADR
+        core = panel[(panel["status"] == "scored") & (panel["lane"] == "core") & panel["ticker"].map(lambda t: ("." not in t) or (t in _ADR)).astype(bool)]
+        S = core[SUBS6].values.astype(float)
+        md.append("\n**Universe: US listings + ADR-mapped names only** (the ranks are those of the full international pool).\n")
     else:
         core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
         S = core[SUBS6].values.astype(float)
+    if min_adv_usd > 0 and "adv_usd" in core.columns:
+        before = len(core)
+        keep = core["adv_usd"].fillna(0.0) >= min_adv_usd
+        core, S = core[keep], S[keep.values]
+        md.append(f"\n**Liquidity floor:** 60-day median dollar volume ≥ ${min_adv_usd / 1e6:.0f}m — {before - len(core):,} of {before:,} name-months dropped.\n")
     dcodes, duniq = pd.factorize(core["date"], sort=True)
     extra_cols = {c: pd.to_numeric(core[c], errors="coerce").values.astype(float) if c in core.columns else None for c in selection.EXTRA_COLS}
     # quality percentile (universe level, at each month-end) per name, forward-filled by day: for the V-shape leverage variants
@@ -1329,6 +1427,14 @@ def run(args) -> None:
     download_prices(tickers + list(BENCH), skip_download=args.skip_download)
     # keep 3 years of history before the first simulation date (lookbacks need < 2y)
     prices = load_prices(tickers, since=f"{args.start_year - 3}-01-01")
+    intl = args.fmp_scope == "all"
+    fx: Dict[str, pd.Series] = {}
+    if intl:
+        # local listings get their FMP statement symbol and their prices in USD
+        uni["fmp_symbol"] = [fs if isinstance(fs, str) and fs else backtest_fmp_symbol(t) for t, fs in zip(uni["Ticker"], uni["fmp_symbol"])]
+        fx = load_fx(sorted({ticker_ccy(t) for t in tickers}), skip_download=args.skip_download)
+        print(f"[fx] {len(fx)} currencies; converting {sum(1 for t in prices if ticker_ccy(t) != 'USD')} local listings to USD")
+        prices = prices_to_usd(prices, fx)
     bench = {}
     for b in BENCH:
         p = _price_path(b)
@@ -1342,9 +1448,8 @@ def run(args) -> None:
 
     # fundamentals
     fmp_syms = sorted(set(uni.loc[uni["fmp_symbol"].notna(), "fmp_symbol"]))
-    if args.fmp_scope == "all":
-        from gc_engine import _yahoo_to_fmp
-        fmp_syms = sorted(set(fmp_syms) | {_yahoo_to_fmp(t) for t in tickers})
+    if intl:
+        fmp_syms = sorted(set(fmp_syms) | {backtest_fmp_symbol(t) for t in tickers})
     fund_raw = fetch_fundamentals(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download)
     rev_raw = fetch_revisions(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download) if not args.no_revisions else {}
     cov = fundamentals_coverage(fund_raw)
@@ -1366,6 +1471,24 @@ def run(args) -> None:
         if len(q) >= 4:
             quarters[r["Ticker"]] = q
     print(f"[fund] {len(quarters)} tickers with >= 4 quarters of FMP fundamentals")
+    # reporting currency per ticker (FMP's reportedCurrency on the latest income statement) → the $100m revenue gate in USD
+    rep_ccy: Dict[str, str] = {}
+    if intl:
+        for _, r in uni.iterrows():
+            rec = fund_raw.get(r["fmp_symbol"]) if r["fmp_symbol"] else None
+            inc = rec.get("income") if isinstance(rec, dict) else None
+            if isinstance(inc, list) and inc and isinstance(inc[0], dict):
+                rep_ccy[r["Ticker"]] = str(inc[0].get("reportedCurrency") or ticker_ccy(r["Ticker"]))
+        print(f"[fx] reporting currencies: {pd.Series(list(rep_ccy.values())).value_counts().head(8).to_dict()}")
+
+    def usd_rate(ccy: str, d: pd.Timestamp) -> float:
+        if ccy in ("USD", "", None):
+            return 1.0
+        ser = fx.get("GBp" if ccy == "GBp" else ccy)
+        if ser is None:
+            return np.nan
+        v = ser[ser.index <= d]
+        return float(v.iloc[-1]) if len(v) else np.nan
 
     # technical frames
     t0 = time.time()
@@ -1456,6 +1579,9 @@ def run(args) -> None:
     print(f"[fmp-rev] revision features for {len(sym_of)} tickers in {time.time() - t_r:.0f}s; "
           f"{(revf['pt_rev_90'].notna().mean() * 100 if len(revf) and 'pt_rev_90' in revf else 0):.0f}% of rows with a target revision")
     ret504 = (closes_ff / closes_ff.shift(504) - 1.0).reindex(pd.DatetimeIndex(dates), method="ffill")   # 2-year return at each month-end
+    # liquidity: 60-day median dollar volume (USD) at each month-end
+    dollar_vol = pd.DataFrame({t: (d["Close"].astype("float64") * d["Volume"].astype("float64")) for t, d in prices.items()}).sort_index()
+    adv60 = dollar_vol.rolling(60, min_periods=20).median().reindex(pd.DatetimeIndex(dates), method="ffill")
     panel_rows = []
     t0 = time.time()
     for di, d in enumerate(dates):
@@ -1468,6 +1594,11 @@ def run(args) -> None:
             f["ticker"] = t
             f["sector"] = ysector_map.get(t) or sector_map.get(t)
             f["industry"] = industry_map.get(t)
+            if intl and f.get("ttm_revenue") is not None:
+                rate = usd_rate(rep_ccy.get(t, ticker_ccy(t)), d)
+                if np.isfinite(rate):
+                    f["ttm_revenue_usd"] = f["ttm_revenue"] * rate
+                    f["ttm_revenue"] = f["ttm_revenue_usd"]          # growth rates are ratios, unaffected; the gate is in USD
             f["excluded"] = gs.exclusion_reason(f["sector"], f["industry"], f)
             f["current_gates"] = current_gates(qs, asof)
             feats.append(f)
@@ -1496,6 +1627,8 @@ def run(args) -> None:
             rec = {"date": d, "ticker": t, "state": row["state"], "extended": bool(row["extended"]),
                    "mom12_1": row["mom12_1"], "rs63": row["rs63"], "dd252": row["dd252"],
                    "ret504": (ret504.at[d, t] if (t in ret504.columns and d in ret504.index) else np.nan),
+                   "adv_usd": (adv60.at[d, t] if (t in adv60.columns and d in adv60.index) else np.nan),
+                   "ccy": ticker_ccy(t),
                    "close": row["close"], "tcb": int(row.get("tcb", 0)),
                    "spx_tcb": int(spx_tcb.get(d, 0)), "spx_above200": bool(spx_above200.get(d, True)),
                    "sector": ysector_map.get(t) or sector_map.get(t), "industry": industry_map.get(t)}
@@ -1580,7 +1713,7 @@ def run(args) -> None:
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
-                               us_days=spx.dropna().index, franchise=franchise, universe=args.universe)
+                               us_days=spx.dropna().index, franchise=franchise, universe=args.universe, min_adv_usd=args.min_adv_usd)
     except Exception as ex:
         traceback.print_exc()
         md.append(f"\n## 7. Daily cadence — failed: {ex}\n")
@@ -2034,7 +2167,8 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
-    ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
+    ap.add_argument("--min-adv-usd", type=float, default=0.0, help="liquidity floor for the daily engine: 60-day median dollar volume in USD (0 = off)")
+    ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon", "us"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)

@@ -200,20 +200,12 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install markdown
 
-      - name: Fetch the NDX storm-warning position (NDXSW_TOKEN secret = read access to ndx-stormwarning)
+      - name: Fetch the NDX storm-warning position (waits for the storm run of the same close; NDXSW_TOKEN secret)
         if: ${{ steps.gate.outputs.run == 'true' }}
         continue-on-error: true
         env:
           NDXSW_TOKEN: ${{ secrets.NDXSW_TOKEN }}
-        run: |
-          mkdir -p data
-          if [ -z "$NDXSW_TOKEN" ]; then
-            echo "NDXSW_TOKEN not set — the book falls back to the regime export in backtest/regimes/ (stale)."
-            exit 0
-          fi
-          curl -sSf -H "Authorization: Bearer $NDXSW_TOKEN" -H "Accept: application/vnd.github.raw" \
-            "https://api.github.com/repos/94yz6n6q9z-arch/ndx-stormwarning/contents/state/position.json?ref=main" \
-            -o data/ndxsw_position.json && python -c "import json; d=json.load(open('data/ndxsw_position.json')); t=d['today']; print('storm position', t['as_of'], t['stance'])"
+        run: python tools/fetch_storm_position.py --max-minutes 30
 
       - name: Run scan (capture log)
         if: ${{ steps.gate.outputs.run == 'true' }}

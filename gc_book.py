@@ -557,7 +557,14 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     if expo_chg:
         parts.append("**EXPOSURE** " + expo_chg[0]["detail"] + (" — halve every position" if e_book < 1 and e_book > 0 else (" — sell everything to cash" if e_book == 0 else " — back to full size")))
     action_line = " · ".join(parts) if parts else "**No action today** — hold."
-    # storm line
+    # storm line (+ a flag when the storm run has not yet reported this close)
+    if storm_today and storm_today.get("as_of"):
+        try:
+            storm_as_of = dt.date.fromisoformat(str(storm_today["as_of"])[:10])
+            if storm_as_of < last_close:
+                warnings.insert(0, f"Storm position is from {storm_as_of:%d %b}, one close behind this report — exposure assumed unchanged until the storm run reports {last_close:%d %b}.")
+        except Exception:
+            pass
     if storm_today:
         storm_line = (f"NASDAQ storm-warning: **{storm_today.get('stance', storm_today.get('label', ''))}** since {storm_today.get('since', '?')} "
                       f"(score {float(storm_today.get('score', float('nan'))):.0f}, regime {storm_today.get('regime', '?')}, as of {storm_today.get('as_of', '?')}). "
