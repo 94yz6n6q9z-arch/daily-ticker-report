@@ -726,7 +726,7 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
-                     franchise: Optional[Dict[str, pd.DataFrame]] = None) -> List[str]:
+                     franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core") -> List[str]:
     """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
     entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
     each new position takes an equal share of the book; weights then either drift (buy and hold) or are reset to equal weight at
@@ -864,8 +864,16 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
     spx_ret = spx_al.reindex(cal).ffill().pct_change().fillna(0.0)
-    core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
-    S = core[SUBS6].values.astype(float)
+    if universe == "nx":
+        # no sector/industry exclusions: every name with fundamentals (size and history gates kept), scored as one pool
+        # (banks, insurers, energy, utilities, REITs ranked with everyone else by the same sub-scores; a bank's margin and
+        # ROIC sub-scores are empty, so its quality cut rests on earnings quality alone)
+        core = panel[panel["status_nx"] == "scored"]
+        S = core[[f"{c}_nx" for c in SUBS6]].values.astype(float)
+        md.append("\n**Universe: no sector/industry exclusions** — every name with fundamentals, one pool, the same rules.\n")
+    else:
+        core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
+        S = core[SUBS6].values.astype(float)
     dcodes, duniq = pd.factorize(core["date"], sort=True)
     extra_cols = {c: pd.to_numeric(core[c], errors="coerce").values.astype(float) if c in core.columns else None for c in selection.EXTRA_COLS}
     # quality percentile (universe level, at each month-end) per name, forward-filled by day: for the V-shape leverage variants
@@ -1442,6 +1450,7 @@ def run(args) -> None:
             fx = feat_df.copy()
             fx["excluded"] = [None if (isinstance(e, str) and (e.startswith("sector:") or e.startswith("industry:"))) else e
                               for e in fx["excluded"]]
+            fx["lane"] = "core"                      # one pool: banks, insurers, energy, utilities ranked with everyone else (Raul, 1 Jan 2027)
             scored_nx = gs.score_universe(fx)
         else:
             scored_nx = pd.DataFrame()
@@ -1492,7 +1501,7 @@ def run(args) -> None:
                 if len(scored_nx) and t in scored_nx.index:
                     sx = scored_nx.loc[t]
                     rec.update({"score_nx": sx["compounder_score"], "score_pct_nx": sx["score_pct"], "status_nx": sx["status"],
-                                "coverage_nx": sx["coverage"]})
+                                "coverage_nx": sx["coverage"], **{f"{c}_nx": sx.get(c, np.nan) for c in SUBS6}})
             else:
                 rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "lane": None, "coverage": np.nan,
                             "current_gates": False})
@@ -1543,7 +1552,7 @@ def run(args) -> None:
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
-                               us_days=spx.dropna().index, franchise=franchise)
+                               us_days=spx.dropna().index, franchise=franchise, universe=args.universe)
     except Exception as ex:
         traceback.print_exc()
         md.append(f"\n## 7. Daily cadence — failed: {ex}\n")
@@ -1997,6 +2006,7 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
+    ap.add_argument("--universe", choices=["core", "nx"], default="core", help="daily engine universe: core lane with exclusions (default) or nx = no sector/industry exclusions")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)

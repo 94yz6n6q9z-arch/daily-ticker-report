@@ -37,7 +37,7 @@ on:
         default: ''
         type: string
       mode:
-        description: 'full = simulate + analyse; analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; probe = only backtest/fmp_probe.py (prints, commits nothing)'
+        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; probe = only backtest/fmp_probe.py (prints, commits nothing)'
         required: false
         default: 'full'
         type: string
@@ -104,7 +104,7 @@ jobs:
           python backtest/legend_exante.py --results-dir "${{ inputs.results_dir }}" 2>&1 | tail -c 20000 > "${{ inputs.results_dir }}/legend_exante.log"
 
       - name: Run backtest
-        if: ${{ inputs.mode == 'full' }}
+        if: ${{ inputs.mode == 'full' || inputs.mode == 'simulate' }}
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: |
