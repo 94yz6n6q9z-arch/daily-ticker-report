@@ -32,7 +32,7 @@ import pandas as pd
 
 import gc_score as gs
 
-GC_REPORT_VERSION = "2.3.0"   # 2.3.0: financials lane table (banks, insurers, brokers; own ranking)
+GC_REPORT_VERSION = "2.4.0"   # 2.4.0: section renumbered behind the book (gc_book.py); 2.3.0: financials lane table
 TOP_TABLE = 25
 FIN_TABLE = 10          # financials lane rows shown
 TOP_TRACK = 50          # names persisted to picks_history.jsonl per day
@@ -375,7 +375,7 @@ def build_section7_v2(
 
     # ── render ──
     md: List[str] = []
-    md.append("\n## 7) Compounders — ranked by Compounder Score (v2)\n")
+    md.append("\n## 10) Compounder universe — ranked by Compounder Score (reference)\n")
     md.append(f"_Scored {len(scored)} of {len(table)} tickers with fundamentals in the core lane, {len(fin)} in the financials lane "
               f"({int((table['status'] == 'excluded').sum())} excluded: energy, utilities, REITs, airlines, shipping, commodity producers; "
               f"{int((table['status'] == 'insufficient data').sum())} with insufficient data). "

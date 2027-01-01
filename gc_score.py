@@ -88,7 +88,7 @@ FINANCIALS_DROP = ("gm_ttm", "gm_chg", "om_chg", "fcf_margin", "nd_ebitda")
 
 def lane_for(sector: Optional[str], industry: Optional[str]) -> str:
     """'financials' for the lane industries (when the lane is on), else 'core'."""
-    i = (industry or "").strip().lower()
+    i = (industry if isinstance(industry, str) else "").strip().lower()      # NaN / None → core
     if FINANCIALS_LANE and any(sub in i for sub in FINANCIALS_LANE_SUBSTRINGS):
         return "financials"
     return "core"

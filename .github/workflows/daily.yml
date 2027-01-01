@@ -200,6 +200,21 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install markdown
 
+      - name: Fetch the NDX storm-warning position (needs the NDXSW_TOKEN secret: read access to ndx-stormwarning)
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        continue-on-error: true
+        env:
+          NDXSW_TOKEN: ${{ secrets.NDXSW_TOKEN }}
+        run: |
+          mkdir -p data
+          if [ -z "$NDXSW_TOKEN" ]; then
+            echo "NDXSW_TOKEN not set — the book falls back to the regime export in backtest/regimes/ (stale)."
+            exit 0
+          fi
+          curl -sSf -H "Authorization: Bearer $NDXSW_TOKEN" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/94yz6n6q9z-arch/ndx-stormwarning/contents/state/position.json?ref=main" \
+            -o data/ndxsw_position.json && python -c "import json; d=json.load(open('data/ndxsw_position.json')); t=d['today']; print('storm position', t['as_of'], t['stance'])"
+
       - name: Run scan (capture log)
         if: ${{ steps.gate.outputs.run == 'true' }}
         id: scan1
@@ -319,6 +334,9 @@ jobs:
                   reports || true
           # Section 7 v2 persistence (ranked scores, picks history for the scoreboard, moat cache)
           git add docs/gc_scores_latest.json docs/picks_history.jsonl docs/gc_moat_cache.json 2>/dev/null || true
+          # the rule's paper book (gc_book.py) and the storm position it used
+          git add docs/gc_book.json 2>/dev/null || true
+          git add data/ndxsw_position.json 2>/dev/null || true
           # Staged separately on purpose: `git add` aborts the WHOLE command if
           # any one pathspec is missing, so folding this in would mean a missing
           # journal silently stages nothing at all — no report, no archive.

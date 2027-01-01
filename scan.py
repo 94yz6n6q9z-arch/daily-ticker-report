@@ -104,7 +104,7 @@ from universe import (
     FMP_ALPHA_BATCH_SUFFIXES,
 )
 
-SCAN_VERSION: str = "v103"
+SCAN_VERSION: str = "v104"
 # ----------------------------
 # Public asset URLs (email-safe) + cache busting
 # ----------------------------
@@ -1779,6 +1779,9 @@ D) Contextualize today inside the last 3–4 weeks as a narrative (continuation/
 E) Mention watchlist movers ≥4% on BOTH sides if present (up to 2 gainers + 2 losers). If none, say so.
 F) Use provided mover labels verbatim (e.g., "SK Hynix", not raw ticker codes) when available.
 G) Only mention oil/FX when justified by headlines or clear linkage; otherwise omit.
+H) If OUR_BOOK is present in the payload, end with ONE more sentence about our own book: what the rule says to do today
+   (its action_line, verbatim in substance), the storm-warning stance, and the held names among the movers or warnings.
+   Never invent a position or an action that is not in OUR_BOOK.
 Style: crisp, specific, FT-like. No filler (“markets moved”), no hype, no jargon like “risk-on”.
 """
     def _extract_text(data: dict) -> str:
@@ -2085,6 +2088,7 @@ def build_exec_summary(
     snapshot_df: pd.DataFrame,
     rss_items: List[Dict[str, str]],
     watchlist_movers: Dict[str, List[Tuple[str, float]]],
+    book_context: Optional[Dict[str, Any]] = None,
 ) -> str:
     """Executive summary (2–3 sentences).
     Prefer GPT prose via OpenAI API; fall back to deterministic text if API missing/fails.
@@ -2148,6 +2152,7 @@ def build_exec_summary(
         },
         "theme_phrase": theme_phrase,
         "headlines": top_headlines,
+        "our_book": book_context,
     }
     _exec_debug_on = str(os.environ.get("EXEC_SUMMARY_DEBUG", "0")).strip().lower() in ("1", "true", "yes", "on")
     if _exec_debug_on:
@@ -2553,23 +2558,27 @@ def get_watchlist_earnings_next_days(tickers: List[str], days: int = 14) -> "pd.
         return df_out
     df_out = df_out.sort_values(["Days", "Ticker"]).reset_index(drop=True)
     return df_out
-def earnings_section_md(watchlist: List[str], days: int = 14) -> str:
+def earnings_section_md(watchlist: List[str], days: int = 14, title: Optional[str] = None, note: Optional[str] = None,
+                        holdings: Optional[List[str]] = None) -> str:
     """
-    Markdown section for upcoming earnings for watchlist tickers.
+    Markdown section for upcoming earnings for the given tickers (v104: the book's names, holdings marked).
     """
+    title = title or f"## 3) Earnings next {days} days (your watchlist)"
+    note = note or "_Upcoming earnings dates for your  watchlist._"
     try:
         import pandas as pd  # type: ignore
         df = get_watchlist_earnings_next_days(watchlist, days=days)
         if df is None or df.empty:
-            return f"## 3) Earnings next {days} days (your watchlist)\n\n_None from watchlist in the next {days} days._\n"
-        # Render as markdown table (right-align numeric)
+            return f"{title}\n\n_None in the next {days} days._\n"
+        if holdings:
+            df["Ticker"] = [f"**{t}** (held)" if t in set(holdings) else t for t in df["Ticker"]]
         md = []
-        md.append(f"## 3) Earnings next {days} days (your watchlist)\n")
-        md.append("_Upcoming earnings dates for your  watchlist._\n")
+        md.append(f"{title}\n")
+        md.append(note + "\n")
         md.append(md_table_from_df(df, cols=["Ticker", "Earnings Date", "Days"]))
         return "\n".join(md) + "\n"
     except Exception:
-        return f"## 3) Earnings next {days} days (your watchlist)\n\n_(Failed to fetch earnings calendar.)_\n"
+        return f"{title}\n\n_(Failed to fetch earnings calendar.)_\n"
 # ----------------------------
 # Technical patterns (deterministic rules engine)
 # ----------------------------
@@ -7587,14 +7596,93 @@ def main():
     df_conf_old = signals_to_df(conf_old, sector_resolver=sector_resolver, name_resolver=company_name_for_ticker, country_resolver=country_for_ticker)
     df_val_new = signals_to_df(val_new, sector_resolver=sector_resolver, name_resolver=company_name_for_ticker, country_resolver=country_for_ticker)
     df_val_old = signals_to_df(val_old, sector_resolver=sector_resolver, name_resolver=company_name_for_ticker, country_resolver=country_for_ticker)
+    # ── v104: the rule's book (gc_book.py) — computed first, it steers the summary and scopes movers / earnings ──
+    _book = None
+    _book_universe: List[str] = []
+    try:
+        import gc_book as _gcb
+        import gc_report as _gcr
+        _gc_state_path = DOCS_DIR / "gc_state.json"
+        if _gc_state_path.exists():
+            _gc_state_b = json.loads(_gc_state_path.read_text(encoding="utf-8"))
+            _ec_b = _gc_state_b.get("earnings_cache", {})
+            _meta_b = {t: {"name": company_name_for_ticker(t), "sector": sector_resolver(t)} for t in _ec_b}
+            _spx_b = _gcr._spx_series(ohlcv)
+            _last_close_b = None
+            if _spx_b is not None and len(_spx_b.dropna()):
+                _last_close_b = pd.Timestamp(_spx_b.dropna().index[-1]).date()
+            else:
+                _ax = [pd.Timestamp(d.index[-1]).date() for d in ohlcv.values() if d is not None and not d.empty]
+                _last_close_b = max(_ax) if _ax else dt.date.today()
+            _earn_b: Dict[str, dt.date] = {}
+            _book = _gcb.build_sections(_ec_b, _meta_b, ohlcv, _spx_b, _last_close_b, company_name_for_ticker, earnings_dates=_earn_b,
+                                        html_table=_gcr._html_table)
+            _book_universe = list(_book.get("universe") or [])
+            print(f"[gc_book] as of {_last_close_b}: {_book['action_line'][:120]} | {len(_book.get('holdings') or [])} positions, {len(_book_universe)} names in scope")
+    except Exception as _book_err:
+        print(f"[gc_book] failed: {_book_err}")
+        traceback.print_exc()
+        _book = None
+
+    def _our_movers_md() -> str:
+        """Session moves of the book's names (from the downloaded OHLCV) and their after-hours moves."""
+        if not _book_universe:
+            return "_Book not available this run._\n"
+        rows = []
+        for t in _book_universe:
+            d = ohlcv.get(t)
+            if d is None or d.empty or len(d) < 2:
+                continue
+            try:
+                c = d["Close"].dropna()
+                if len(c) >= 2 and c.iloc[-2] > 0:
+                    rows.append({"symbol": t, "pct": float(c.iloc[-1] / c.iloc[-2] - 1.0) * 100.0})
+            except Exception:
+                continue
+        held = set(_book.get("holdings") or []) if _book else set()
+        out = []
+        if rows:
+            dfm = pd.DataFrame(rows).sort_values("pct", ascending=False)
+            def _fmt(d_: pd.DataFrame) -> str:
+                return ", ".join(f"{'**' if r['symbol'] in held else ''}{display_ticker(str(r['symbol']))}{'**' if r['symbol'] in held else ''} ({r['pct']:+.1f}%)" for _, r in d_.iterrows())
+            out.append("**Session — strongest:** " + _fmt(dfm.head(5)))
+            out.append("**Session — weakest:** " + _fmt(dfm.tail(5).iloc[::-1]))
+        try:
+            ah = fetch_watchlist_afterhours_movers_yahoo(list(_book_universe))
+            if ah is not None and not ah.empty:
+                ah["pct"] = pd.to_numeric(ah["pct"], errors="coerce")
+                ah = ah.dropna(subset=["pct"])
+                big = ah[ah["pct"].abs() >= 2.0].sort_values("pct", ascending=False)
+                if not big.empty:
+                    out.append("**After-hours (≥2%):** " + ", ".join(f"{'**' if r['symbol'] in held else ''}{display_ticker(str(r['symbol']))}{'**' if r['symbol'] in held else ''} ({r['pct']:+.1f}%)" for _, r in big.iterrows()))
+                else:
+                    out.append("**After-hours:** no move of 2% or more among our names.")
+        except Exception as _ah_err:
+            out.append(f"_After-hours moves unavailable ({_ah_err})._")
+        out.append("_Bold = held. Names = the book's positions plus the locked and live lists._")
+        return "\n\n".join(out) + "\n"
+
     # Assemble markdown
     md: List[str] = []
     md.append("# Daily Report\n")
     md.append(f"_Generated: **{header_time}** | Version: **{SCAN_VERSION}**_\n")
-    # 1) Market recap & positioning (EXEC SUMMARY FIRST)
-    md.append("## 1) Market recap & positioning\n")
+    # 1) Action & state — the so-what first (v104)
+    md.append("## 1) Action & state\n")
+    if _book:
+        md.append(_book["action_line"] + "\n")
+        md.append(_book["storm_line"] + "\n")
+        md.append(_book["book_line"] + "\n")
+        if _book.get("warnings"):
+            md.append("**Watch:**\n")
+            for w in _book["warnings"][:10]:
+                md.append(f"- {w}")
+            md.append("")
+    else:
+        md.append("_The rule's book could not be computed this run (see scan.log); nothing to act on from this email._\n")
+    # 2) Market recap & positioning
+    md.append("## 2) Market recap & positioning\n")
     md.append("**Executive summary:**\n")
-    exec_summary = build_exec_summary(snapshot_df, rss_items, watchlist_movers)
+    exec_summary = build_exec_summary(snapshot_df, rss_items, watchlist_movers, book_context=(_book or {}).get("context"))
     md.append(exec_summary)
     md.append("")
     md.append("**Key tape (multi-horizon):**\n")
@@ -7615,16 +7703,35 @@ def main():
     elif eur_card:
         md.append(f"<img src='{_cb_img(eur_card)}' width='{W}' style='width:{W}px;max-width:{W}px;height:auto;'>\n")
     md.append("")
-    # 2) Movers
-    md.append("## 2) Biggest movers (≥ 4%)\n")
+    # 3) Movers — our names (v104: the book's names; the market-wide ≥4% screens stay in the appendix)
+    md.append("## 3) Movers — our names\n")
+    md.append(_our_movers_md())
+    # 4) Earnings — our names
+    md.append(earnings_section_md(_book_universe or WATCHLIST_44, days=14, title="## 4) Earnings next 14 days — our names",
+                                  note="_The book's positions and the list._" if _book_universe else "_Watchlist (book unavailable)._",
+                                  holdings=(_book or {}).get("holdings")))
+    # 5) The book and the list
+    md.append("## 5) The book\n")
+    if _book:
+        md.append(_book["book_table"] + "\n")
+        md.append("_Since = entry close (the 5th session in a buy state). State (day n) = consecutive sessions in that state. "
+                  "A position leaves on the 5th session in Caution / Exit; the rule never sells for any other reason. Weights reset to equal at each month-end._\n")
+        md.append("## 6) The list — growth top 15%, worst quality quarter dropped, top two-thirds by growth\n")
+        md.append(_book["list_table"] + "\n")
+        md.append("**Candidates — listed, not held, and what they are waiting for:**\n")
+        md.append(_book["cand_table"] + "\n")
+        md.append("_Growth pct / Quality pct = universe percentiles of the two composites (growth level + durability; profitability, ROIC, earnings quality). "
+                  "Book: held / locked = on the month-end list the rule trades from / joins at month-end = on today's ranks only._\n")
+    else:
+        md.append("_unavailable this run_\n")
+    # 7) Market-wide movers (≥ 4%) — appendix
+    md.append("## 7) Market-wide movers (≥ 4%)\n")
     md.append(movers_table(session_gf, "Session gainers"))
     md.append(movers_table(session_lf, "Session losers"))
     md.append(movers_table(ah_gf, "After-hours gainers"))
     md.append(movers_table(ah_lf, "After-hours losers"))
-    # 3) Earnings (watchlist)
-    md.append(earnings_section_md(WATCHLIST_44, days=14))
-    # 4) Technical triggers
-    md.append("## 4) Technical triggers\n")
+    # 8) Technical triggers & data completeness
+    md.append("## 8) Technical triggers & data completeness\n")
 # ----------------------------
     # Signal engine health (diagnostics)
     # ----------------------------
@@ -8560,7 +8667,7 @@ def main():
             md.append(f"- {x}")
         md.append("")
     md.append("")
-    md.append("## 5) Needle-moving catalysts (RSS digest)\n")
+    md.append("## 9) Needle-moving catalysts (RSS digest)\n")
     md.append("_Linked digest for drill-down._\n")
     md.append(format_rss_digest(rss_items, max_items=10))
     md.append("")
