@@ -37,7 +37,7 @@ on:
         default: ''
         type: string
       mode:
-        description: 'full = simulate + analyse; analyze = only re-run backtest/analyze_panel.py on the cached panel'
+        description: 'full = simulate + analyse; analyze = only re-run backtest/analyze_panel.py on the cached panel; probe = only backtest/fmp_probe.py (prints, commits nothing)'
         required: false
         default: 'full'
         type: string
@@ -89,8 +89,14 @@ jobs:
           restore-keys: |
             gc-backtest-cache-v1-
 
+      - name: Probe FMP endpoints (mode = probe)
+        if: ${{ inputs.mode == 'probe' }}
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python backtest/fmp_probe.py
+
       - name: Run backtest
-        if: ${{ inputs.mode != 'analyze' }}
+        if: ${{ inputs.mode == 'full' }}
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: |
@@ -101,13 +107,14 @@ jobs:
           python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} --results-dir "${{ inputs.results_dir }}" $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/run.log"
 
       - name: Analyse the panel (actions, weights, exclusions, circuit breaker)
+        if: ${{ inputs.mode != 'probe' }}
         run: |
           set -o pipefail
           mkdir -p "${{ inputs.results_dir }}"
           python backtest/analyze_panel.py --results-dir "${{ inputs.results_dir }}" --n-sweep ${{ inputs.n_sweep }} ${{ inputs.analyze_args }} 2>&1 | tee "${{ inputs.results_dir }}/analysis.log"
 
       - name: Upload results artifact
-        if: always()
+        if: ${{ always() && inputs.mode != 'probe' }}
         uses: actions/upload-artifact@v4
         with:
           name: gc-backtest-results
@@ -117,7 +124,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit results to the code branch
-        if: always()
+        if: ${{ always() && inputs.mode != 'probe' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
