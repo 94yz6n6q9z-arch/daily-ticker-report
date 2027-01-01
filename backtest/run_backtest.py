@@ -920,6 +920,17 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or -20% from the 250-day high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cyc_exit": "trail20", "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or -25% from the 250-day high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cyc_exit": "trail25", "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit or TCB L3; lane: PCB local, shock re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "all_exit": "tcb3", "cap_industry": 4, "cap_share": 0.25},
+    # round 12 (the drawdown): the June 2026 book was 16 of 23 names in the semis complex — a complex cap, and an intra-month trim
+    "Caution/Exit; lane PCB local + re-entries; complex cap 50%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.50, "cap_complex_min": 4},
+    "Caution/Exit; lane PCB local + re-entries; complex cap 40%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.40, "cap_complex_min": 4},
+    "Caution/Exit; lane PCB local + re-entries; complex cap 30%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.30, "cap_complex_min": 4},
+    "Caution/Exit; lane PCB local + re-entries + cap max(4, 25%); trim any name at 2x its share": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "trim_mult": 2.0},
+    "Caution/Exit; lane PCB local + re-entries + cap max(4, 25%); trim any name at 1.5x its share": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "trim_mult": 1.5},
+    "Caution/Exit; lane PCB local + re-entries + cap max(4, 25%); trim cyclicals at 2x their share": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "trim_mult": 2.0, "trim_scope": "cyclicals"},
+    "Caution/Exit; lane PCB local + re-entries; complex cap 40% + trim any name at 2x its share": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.40, "cap_complex_min": 4, "trim_mult": 2.0},
+    # and the canon itself under the complex cap (no lane), for the attribution
+    "Caution/Exit; complex cap 40% (no lane)": {"entry": "none", "cap_complex": 0.40, "cap_complex_min": 4},
+    "Caution/Exit; trim any name at 2x its share (no lane)": {"entry": "none", "stop_k": None, "trim_mult": 2.0},
 }
 
 
@@ -971,6 +982,20 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             labels.append(v if v and v.lower() not in ("none", "nan") else f"__{t}")
         return pd.factorize(pd.Series(labels))[0]
     ind_codes, sec_codes = _group_codes("industry"), _group_codes("sector")
+    COMPLEX = ("semiconductors", "semiconductor equipment & materials", "computer hardware", "electronic components")
+    def _complex_codes() -> np.ndarray:
+        """the semis complex (the 2026 unwind was the whole complex, not one industry) as one group; every other industry as itself"""
+        labels = []
+        for t in tickers:
+            v = ind_of["industry"].get(t) if "industry" in ind_of.columns else None
+            v = str(v).strip() if v is not None and not (isinstance(v, float) and np.isnan(v)) else ""
+            if v.lower() in COMPLEX or t in gs.CYCLICAL_TICKERS:
+                labels.append("__complex")
+            else:
+                labels.append(v if v and v.lower() not in ("none", "nan") else f"__{t}")
+        return pd.factorize(pd.Series(labels))[0]
+    cx_codes = _complex_codes()
+    print(f"[complex] {int((pd.Series(cx_codes).value_counts().max()))} names in the semis complex group")
     # cyclicals lane (Raul, 1 Jan 2027): which names are cyclical, and their month-end turn / late / peak signals carried by day
     cyc = np.array([bool(gs.is_cyclical(ind_of["industry"].get(t) if "industry" in ind_of.columns else None, t)) for t in tickers])
     px_d = closes_ff[tickers].reindex(cal).ffill().astype("float64").values
@@ -1325,6 +1350,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
+            trim_mult = float(cyc_rule["trim_mult"]) if (cyc_rule and cyc_rule.get("trim_mult")) else None
+            trim_scope = (cyc if (cyc_rule and cyc_rule.get("trim_scope") == "cyclicals") else None) if trim_mult is not None else None
+            n_trims = 0
             vm = np.zeros(n_t)                        # V-shape multiplier per name (0 = not a V position)
             v_exit_i = np.full(n_t, -1)
             v_open: Dict[int, Dict[str, Any]] = {}
@@ -1346,6 +1374,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     tot = wts.sum()
                     if tot > 0:
                         wts /= tot
+                    if trim_mult is not None:
+                        # Raul's drawdown rule (1 Jan 2027): a name that has outgrown trim_mult x its equal-weight share is cut back to that share
+                        n_p = int(pos.sum()); tgt = 1.0 / n_p
+                        big = pos & (wts > trim_mult * tgt) & (vm <= 0)
+                        if trim_scope is not None:
+                            big &= trim_scope
+                        if big.any():
+                            excess = float((wts[big] - tgt).sum())
+                            wts[big] = tgt
+                            rest = pos & ~big
+                            if rest.any():
+                                wts[rest] += excess * wts[rest] / wts[rest].sum()
+                            n_trims += int(big.sum())
                 # V-shape exits at today's close (stop / peak / time), before the ordinary exits
                 if vmult is not None:
                     vx = (vm > 0) & (v_exit_i == i)
@@ -1645,10 +1686,14 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         ex = ex | (extra & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
-                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share")}
+                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit")}
                         if cv.get("mode") in ("trail_idio", "p5c") and "stop_pct" not in cv:
                             cyc_use["stop_pct"] = 0.20
-                    if cv.get("cap_industry") and cv.get("cap_share"):
+                    elif cv.get("trim_mult"):
+                        cyc_use = {"trim_mult": cv["trim_mult"], "trim_scope": cv.get("trim_scope")}
+                    if cv.get("cap_complex"):
+                        cap_use = (cx_codes, (float(cv["cap_complex"]), int(cv.get("cap_complex_min", 4))))
+                    elif cv.get("cap_industry") and cv.get("cap_share"):
                         cap_use = (ind_codes, (float(cv["cap_share"]), int(cv["cap_industry"])))
                     elif cv.get("cap_industry"):
                         cap_use = (ind_codes, int(cv["cap_industry"]))
