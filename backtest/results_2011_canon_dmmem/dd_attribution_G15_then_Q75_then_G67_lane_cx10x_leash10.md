@@ -1,14 +1,14 @@
-# worst drawdown -31.5%: 2026-06-22 → 2026-11-20
+# worst drawdown -31.3%: 2026-06-22 → 2026-11-20
 
-sum of daily contributions over the episode -32.1% (arithmetic; the compounded fall is -31.5%)
+sum of daily contributions over the episode -32.0% (arithmetic; the compounded fall is -31.3%)
 
-semis complex -16.4% (22 names), everything else -15.7% (15 names)
+semis complex -16.2% (22 names), everything else -15.7% (15 names)
 
 | industry | contribution | names |
 |---|---:|---:|
-| Semiconductor Equipment & Materials | -7.6% | 7 |
+| Semiconductor Equipment & Materials | -7.4% | 7 |
 | Software - Application | -7.4% | 3 |
-| Semiconductors | -5.2% | 7 |
+| Semiconductors | -5.3% | 7 |
 | Electrical Equipment & Parts | -4.5% | 2 |
 | Electronic Components | -2.7% | 2 |
 | Computer Hardware | -2.4% | 4 |
@@ -16,7 +16,7 @@ semis complex -16.4% (22 names), everything else -15.7% (15 names)
 | Credit Services | -0.9% | 1 |
 | Communication Equipment | -0.9% | 1 |
 | Aerospace & Defense | -0.6% | 1 |
-| Lodging | -0.5% | 1 |
+| Lodging | -0.6% | 1 |
 | Engineering & Construction | -0.5% | 1 |
 | Biotechnology | -0.0% | 1 |
 | Drug Manufacturers - General | +1.0% | 1 |
@@ -37,20 +37,20 @@ semis complex -16.4% (22 names), everything else -15.7% (15 names)
 | WDC | Computer Hardware | yes | -1.4% | 11 |
 | TEAM | Software - Application |  | -1.3% | 63 |
 | STX | Computer Hardware | yes | -1.1% | 20 |
-| 8035.T | Semiconductor Equipment & Materials | yes | -1.1% | 23 |
 | NVMI.TA | Semiconductor Equipment & Materials | yes | -1.1% | 19 |
 | AFRM | Credit Services |  | -0.9% | 61 |
+| ASML.AS | Semiconductor Equipment & Materials | yes | -0.9% | 25 |
 | CLS.TO | Electronic Components |  | -0.9% | 18 |
 | STMPA.PA | Semiconductors | yes | -0.9% | 20 |
 | CRDO | Semiconductors | yes | -0.9% | 16 |
 | LITE | Communication Equipment |  | -0.9% | 20 |
-| MCHP | Semiconductors | yes | -0.8% | 20 |
+| MCHP | Semiconductors | yes | -0.9% | 20 |
 | SNDK | Computer Hardware | yes | -0.7% | 9 |
 | LRCX | Semiconductor Equipment & Materials | yes | -0.7% | 20 |
 | IOT | Software - Infrastructure |  | -0.6% | 38 |
 | RKLB | Aerospace & Defense |  | -0.6% | 5 |
 | ADI | Semiconductors | yes | -0.6% | 20 |
-| IHG.L | Lodging |  | -0.5% | 66 |
+| IHG.L | Lodging |  | -0.6% | 66 |
 | KLAC | Semiconductor Equipment & Materials | yes | -0.5% | 20 |
 | FIX | Engineering & Construction |  | -0.5% | 34 |
 | MU | Semiconductors | yes | -0.3% | 8 |

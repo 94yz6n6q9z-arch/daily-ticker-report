@@ -1,14 +1,14 @@
-# worst drawdown -30.6%: 2026-06-22 → 2026-11-20
+# worst drawdown -30.2%: 2026-06-22 → 2026-11-20
 
-sum of daily contributions over the episode -31.0% (arithmetic; the compounded fall is -30.6%)
+sum of daily contributions over the episode -30.6% (arithmetic; the compounded fall is -30.2%)
 
-semis complex -13.6% (22 names), everything else -17.3% (15 names)
+semis complex -13.2% (22 names), everything else -17.4% (15 names)
 
 | industry | contribution | names |
 |---|---:|---:|
 | Software - Application | -7.3% | 3 |
 | Electrical Equipment & Parts | -5.5% | 2 |
-| Semiconductor Equipment & Materials | -5.5% | 7 |
+| Semiconductor Equipment & Materials | -5.1% | 7 |
 | Semiconductors | -4.6% | 7 |
 | Electronic Components | -3.2% | 2 |
 | Computer Hardware | -2.4% | 4 |
@@ -24,7 +24,7 @@ semis complex -13.6% (22 names), everything else -17.3% (15 names)
 
 | ticker | industry | cyclical | contribution | days held |
 |---|---|---|---:|---:|
-| DDOG | Software - Application |  | -3.9% | 85 |
+| DDOG | Software - Application |  | -4.0% | 85 |
 | PLTR | Software - Infrastructure |  | -3.6% | 18 |
 | BE | Electrical Equipment & Parts |  | -2.9% | 18 |
 | VRT | Electrical Equipment & Parts |  | -2.6% | 28 |
@@ -32,14 +32,14 @@ semis complex -13.6% (22 names), everything else -17.3% (15 names)
 | APH | Electronic Components |  | -2.0% | 77 |
 | MRVL | Semiconductors | yes | -1.5% | 7 |
 | WDC | Computer Hardware | yes | -1.4% | 11 |
-| 8035.T | Semiconductor Equipment & Materials | yes | -1.4% | 23 |
-| CLS.TO | Electronic Components |  | -1.2% | 18 |
 | AFRM | Credit Services |  | -1.2% | 61 |
+| CLS.TO | Electronic Components |  | -1.2% | 18 |
 | TEAM | Software - Application |  | -1.2% | 63 |
-| LITE | Communication Equipment |  | -1.1% | 20 |
 | STX | Computer Hardware | yes | -1.1% | 9 |
+| LITE | Communication Equipment |  | -1.1% | 20 |
 | TER | Semiconductor Equipment & Materials | yes | -1.0% | 13 |
 | 005930.KS | Consumer Electronics | yes | -1.0% | 9 |
+| ASML.AS | Semiconductor Equipment & Materials | yes | -1.0% | 25 |
 | ENTG | Semiconductor Equipment & Materials | yes | -0.9% | 6 |
 | SNDK | Computer Hardware | yes | -0.7% | 9 |
 | CRDO | Semiconductors | yes | -0.7% | 13 |
