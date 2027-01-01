@@ -864,6 +864,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
     spx_ret = spx_al.reindex(cal).ffill().pct_change().fillna(0.0)
+    addon_mask = None
+    if universe == "fin_addon":
+        # the core list as is, plus financials-lane names that individually clear a stricter bar in the pooled ranks
+        # (growth composite top 5% of core + lane, quality composite not in the bottom quarter): fintech as an add-on, not a pool
+        pooled = panel[(panel["status"] == "scored") & (panel["status_nx"] == "scored")]
+        Sp = pooled[[f"{c}_nx" for c in SUBS6]].values.astype(float)
+        Ap = np.isfinite(Sp); Sp0 = np.where(Ap, Sp, 0.0)
+        dcp, _ = pd.factorize(pooled["date"], sort=True)
+        gp = selection._pct(selection.composite(Sp0, Ap, selection.GROWTH_W), dcp)
+        qp = selection._pct(selection.composite(Sp0, Ap, selection.QUALITY_W), dcp)
+        ok = (pooled["lane"].values == "financials") & (gp >= 95.0) & (qp >= 25.0)
+        addon_mask = pooled.assign(_m=ok.astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
+        md.append("\n**Universe: core list + fintech add-on** (financials-lane names in the pooled growth top 5% with quality above the bottom quarter join the list; exclusions kept).\n")
     if universe == "fin":
         # core + the financials lane pooled (banks, insurers, brokers, fintech scored with the core sub-scores in one pool;
         # the sector/industry exclusions stay): Raul's "keep fintech" test, 1 Jan 2027
@@ -924,6 +937,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     for spec in [x.strip() for x in vectors_spec.split(",") if x.strip()]:
         mm = selection.member_mask(S, dcodes, spec, extra_cols)           # flat blend (top decile) or gated screen
         mem = core.assign(_m=mm.astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
+        if addon_mask is not None:                                       # fintech add-on names join the month-end list
+            cols = mem.columns.union(addon_mask.columns)
+            am = addon_mask.reindex(index=mem.index, columns=cols).fillna(0.0)
+            mem = ((mem.reindex(columns=cols).fillna(0.0) > 0) | (am > 0)).astype(float)
         mem = mem.reindex(index=cal, columns=tickers).ffill().fillna(0).astype(bool)      # membership from the month-end onwards
         # confirmation filters for the daily cadence
         def _runlen(B: pd.DataFrame) -> pd.DataFrame:
@@ -2012,7 +2029,7 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
-    ap.add_argument("--universe", choices=["core", "nx", "fin"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
+    ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
