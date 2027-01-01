@@ -1,0 +1,26 @@
+ticker,industry,complex,cyclical,contribution,days_held
+GRAB,Software - Application,False,False,-0.029247457161545753,39
+AFRM,Credit Services,False,False,-0.027502328157424927,20
+NET,Software - Infrastructure,False,False,-0.02152393013238907,24
+TEAM,Software - Application,False,False,-0.02084818296134472,24
+MELI,Internet Retail,False,False,-0.020373033359646797,8
+CRWD,Software - Infrastructure,False,False,-0.018147330731153488,40
+CCL,Travel Services,False,False,-0.016937563195824623,22
+RBLX,Electronic Gaming & Multimedia,False,False,-0.016805963590741158,40
+YMM,Software - Application,False,False,-0.01670616865158081,40
+RKLB,Aerospace & Defense,False,False,-0.01608382537961006,15
+DASH,Internet Retail,False,False,-0.01568664237856865,40
+AVGO,Semiconductors,True,True,-0.01480543240904808,31
+ZS,Software - Infrastructure,False,False,-0.013185551390051842,40
+IOT,Software - Infrastructure,False,False,-0.01194244995713234,17
+AXP,Credit Services,False,False,-0.011227168142795563,22
+RCL,Travel Services,False,False,-0.011049911379814148,24
+ANET,Computer Hardware,True,False,-0.010723522864282131,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.010685740038752556,18
+AXON,Aerospace & Defense,False,False,-0.009149456396698952,17
+DDOG,Software - Application,False,False,-0.008940894156694412,11
+3690.HK,Internet Retail,False,False,-0.008841145783662796,17
+NTRA,Diagnostics & Research,False,False,-0.007982328534126282,22
+FIX,Engineering & Construction,False,False,-0.006411476526409388,7
+NOW,Software - Application,False,False,-0.003995790146291256,13
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0002597609127406031,1
