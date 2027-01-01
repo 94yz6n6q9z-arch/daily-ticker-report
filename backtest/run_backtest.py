@@ -1660,10 +1660,12 @@ def run(args) -> None:
     # keep 3 years of history before the first simulation date (lookbacks need < 2y)
     prices = load_prices(tickers, since=f"{args.start_year - 3}-01-01")
     intl = args.fmp_scope == "all"
+    fxon = intl or bool(getattr(args, "usd", True))       # 1 Jan 2027: every non-USD listing in USD (ADR-mapped names included), unless --no-usd
     fx: Dict[str, pd.Series] = {}
     if intl:
-        # local listings get their FMP statement symbol and their prices in USD
+        # local listings get their FMP statement symbol
         uni["fmp_symbol"] = [fs if isinstance(fs, str) and fs else backtest_fmp_symbol(t) for t, fs in zip(uni["Ticker"], uni["fmp_symbol"])]
+    if fxon:
         fx = load_fx(sorted({ticker_ccy(t) for t in tickers}), skip_download=args.skip_download)
         print(f"[fx] {len(fx)} currencies; converting {sum(1 for t in prices if ticker_ccy(t) != 'USD')} local listings to USD")
         prices = prices_to_usd(prices, fx)
@@ -1705,7 +1707,7 @@ def run(args) -> None:
     print(f"[fund] {len(quarters)} tickers with >= 4 quarters of FMP fundamentals")
     # reporting currency per ticker (FMP's reportedCurrency on the latest income statement) → the $100m revenue gate in USD
     rep_ccy: Dict[str, str] = {}
-    if intl:
+    if fxon:
         for _, r in uni.iterrows():
             rec = fund_raw.get(r["fmp_symbol"]) if r["fmp_symbol"] else None
             inc = rec.get("income") if isinstance(rec, dict) else None
@@ -1826,7 +1828,7 @@ def run(args) -> None:
             f["ticker"] = t
             f["sector"] = ysector_map.get(t) or sector_map.get(t)
             f["industry"] = industry_map.get(t)
-            if intl and f.get("ttm_revenue") is not None:
+            if fxon and f.get("ttm_revenue") is not None:
                 rate = usd_rate(rep_ccy.get(t, ticker_ccy(t)), d)
                 if np.isfinite(rate):
                     f["ttm_revenue_usd"] = f["ttm_revenue"] * rate
@@ -2402,6 +2404,8 @@ if __name__ == "__main__":
     ap.add_argument("--results-dir", default=str(RESULTS), help="where summary.md / CSVs / PNGs go")
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
+    ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,
+                    help="convert every non-USD listing (ADR-mapped names included) to USD with Yahoo FX; --no-usd keeps local currencies (the pre-2027 convention)")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
     ap.add_argument("--min-adv-usd", type=float, default=0.0, help="liquidity floor for the daily engine: 60-day median dollar volume in USD (0 = off)")
     ap.add_argument("--adv-exception-growth-pct", type=float, default=0.0, help="with --min-adv-usd: keep an illiquid name if its growth composite percentile is at least this (e.g. 95)")
