@@ -40,12 +40,12 @@ NVDA,2025-07-09,5th session in a buy state (Breakout),2026-03-05,0.126,5th sessi
 LLY,2025-11-18,5th session in a buy state (Breakout),2026-03-24,-0.122,5th session in Caution
 RKLB,2025-12-15,5th session in a buy state (Confirmed trend),2026-04-01,0.182,5th session in Exit
 FTAI,2026-04-07,5th session in a buy state (Confirmed trend),2026-04-27,-0.046,5th session in Caution
-BBVA.MC,2026-02-20,5th session in a buy state (Confirmed trend),2026-04-29,-0.039,5th session in Caution
+BBVA.MC,2026-02-23,5th session in a buy state (Confirmed trend),2026-04-29,-0.049,5th session in Caution
 RKLB,2026-05-12,5th session in a buy state (Confirmed trend),2026-06-26,-0.281,5th session in Exit
 000660.KS,2025-06-16,up-cycle gate open and 5th session in a buy state (Breakout),2026-07-01,9.366,"PCB stop broken: close 2,510,832.50 under the stop 2,523,192.93 (-12% from the highest close 2,862,937.50; bra"
 MU,2025-08-21,5th session in a buy state (Confirmed trend),2026-07-01,7.928,"PCB stop broken: close 1,031.76 under the stop 1,092.68 (-15% from the highest close 1,212.94; branded 2026-02"
 STX,2025-07-24,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-02,4.414,complex breaker on and the close (818.45) is under the 50-day (837.93)
-NVMI.TA,2025-07-28,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-02,0.653,"complex breaker on and the close (149,300.00) is under the 50-day (152,854.60)"
+NVMI.TA,2025-07-25,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-02,0.6890000000000001,"complex breaker on and the close (149,300.00) is under the 50-day (152,854.60)"
 ADI,2025-08-26,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-02,0.495,complex breaker on and the close (374.83) is under the 50-day (405.59)
 MPWR,2025-09-09,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-02,0.512,"complex breaker on and the close (1,286.26) is under the 50-day (1,537.85)"
 TER,2025-11-11,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-02,1.0859999999999999,complex breaker on and the close (368.71) is under the 50-day (384.22)
@@ -58,7 +58,7 @@ KLAC,2025-06-13,up-cycle gate open and 5th session in a buy state (Breakout),202
 2330.TW,2025-08-13,up-cycle gate open and 5th session in a buy state (Breakout),2026-07-17,0.934,"complex breaker on and the close (2,275.74) is under the 50-day (2,331.35)"
 NBIS,2026-04-10,5th session in a buy state (Confirmed trend),2026-07-20,0.26,5th session in Exit
 AMAT,2025-09-26,up-cycle gate open and 5th session in a buy state (Breakout),2026-07-20,1.589,complex breaker on and the close (524.35) is under the 50-day (526.09)
-8035.T,2025-11-07,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-24,0.9279999999999999,"complex breaker on and the close (12,439.66) is under the 50-day (12,699.65)"
+8035.T,2025-11-06,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-07-24,0.902,"complex breaker on and the close (12,439.66) is under the 50-day (12,699.65)"
 VRT,2025-10-14,5th session in a buy state (Confirmed trend),2026-07-30,0.3,5th session in Exit
 FIX,2025-06-20,5th session in a buy state (Confirmed trend),2026-08-07,2.397,5th session in Caution
 TER,2026-10-07,up-cycle gate open and 5th session in a buy state (Confirmed trend),2026-10-13,-0.076,complex breaker on and the close (380.05) is under the 50-day (383.19)
@@ -82,5 +82,5 @@ PLTR,2026-10-27,5th session in a buy state (Confirmed trend),,,open
 SHOP.TO,2026-10-30,5th session in a buy state (Confirmed trend),,,open
 PANW,2026-11-24,5th session in a buy state (Confirmed trend),,,open
 ZS,2026-11-30,5th session in a buy state (Confirmed trend),,,open
-BAM.TO,2026-12-02,5th session in a buy state (Breakout),,,open
+BAM.TO,2026-12-03,5th session in a buy state (Breakout),,,open
 ANET,2026-12-07,5th session in a buy state (Confirmed trend),,,open

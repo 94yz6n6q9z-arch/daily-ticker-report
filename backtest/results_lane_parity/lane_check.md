@@ -1,28 +1,28 @@
 # Lane check
 
-complex index: 62 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T21:40:31+00:00', 'age_days': 0, 'missing': False, 'n': 38})
+complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T21:40:31+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
 ## Breaker spells (shock days excused) since 2024
 
       from         to  sessions   deepest
-2024-08-16 2025-01-21       107 -0.220333
-2025-01-24 2025-02-14        16 -0.163878
-2025-05-05 2025-06-04        22 -0.211988
-2026-07-02 2026-07-02         1 -0.107572
-2026-07-07 2026-10-01        62 -0.310803
-2026-10-08 2026-12-31        59 -0.425373
+2024-08-16 2025-01-21       107 -0.218408
+2025-01-24 2025-02-14        16 -0.160134
+2025-05-05 2025-06-05        23 -0.212425
+2026-07-02 2026-07-02         1 -0.106368
+2026-07-07 2026-09-30        61 -0.308288
+2026-10-08 2026-12-31        59 -0.424542
 
 S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-13', '2025-01-14', '2025-01-15', '2025-02-21', '2025-02-24', '2025-02-27', '2025-02-28', '2025-03-03', '2025-03-04', '2025-03-05', '2025-03-06', '2025-03-07', '2025-03-10', '2025-03-11', '2025-03-12', '2025-03-13', '2025-03-14', '2025-03-17', '2025-03-18', '2025-03-19', '2025-03-20', '2025-03-21', '2025-03-24', '2025-03-25', '2025-03-26', '2025-03-27', '2025-03-28', '2025-03-31', '2025-04-01', '2025-04-02', '2025-04-03', '2025-04-04', '2025-04-07', '2025-04-08', '2025-04-09', '2025-04-10', '2025-04-11', '2025-04-14', '2025-04-15', '2025-04-16', '2025-04-17', '2025-04-21', '2025-04-22', '2025-04-23', '2025-04-24', '2025-04-25', '2025-04-28', '2025-04-29', '2025-04-30', '2025-05-01', '2025-05-02', '2025-05-06', '2025-05-07', '2025-05-08', '2025-08-01', '2025-08-04', '2025-10-10', '2025-10-13', '2025-11-13', '2025-11-14', '2025-11-17', '2025-11-18', '2025-11-19', '2025-11-20', '2025-11-21', '2025-11-24', '2026-01-20', '2026-01-21', '2026-02-12', '2026-02-13', '2026-03-06', '2026-03-09', '2026-03-11', '2026-03-12', '2026-03-13', '2026-03-16', '2026-03-17']
 
 ## Brands, excuses and PCB exits in the log
 
 - 2025-05-30 BREAKER  — complex breaker on at the start (since 2025-05-05; cyclical index -13% from its 250-session high)
-- 2025-06-05 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
+- 2025-06-06 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2025-06-13 BUY KLAC — up-cycle gate open and 5th session in a buy state (Breakout); 1/11 of the book
 - 2025-06-16 BUY 000660.KS — up-cycle gate open and 5th session in a buy state (Breakout); 1/11 of the book
 - 2025-06-26 BUY LRCX — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/13 of the book
 - 2025-07-24 BUY STX — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/24 of the book
-- 2025-07-28 BUY NVMI.TA — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/26 of the book
+- 2025-07-25 BUY NVMI.TA — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/26 of the book
 - 2025-08-05 BUY WDC — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/27 of the book
 - 2025-08-13 BUY 2330.TW — up-cycle gate open and 5th session in a buy state (Breakout); 1/29 of the book
 - 2025-08-26 BUY ADI — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/30 of the book
@@ -31,7 +31,7 @@ S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-1
 - 2025-09-17 BUY AMD — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/36 of the book
 - 2025-09-26 BUY AMAT — up-cycle gate open and 5th session in a buy state (Breakout); 1/37 of the book
 - 2025-10-06 BRAND WDC — branded: 4x in 126 sessions at its 3-year high (close 124.98); now on the PCB stop, first stop 87.49
-- 2025-11-07 BUY 8035.T — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/36 of the book
+- 2025-11-06 BUY 8035.T — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/37 of the book
 - 2025-11-11 BUY TER — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/36 of the book
 - 2026-01-15 BUY SNDK — up-cycle gate open and 5th session in a buy state (Breakout); 1/31 of the book
 - 2026-02-02 BRAND MU — branded: 4x in 126 sessions at its 3-year high (close 437.39); now on the PCB stop, first stop 306.18
@@ -50,7 +50,7 @@ S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-1
 - 2026-07-01 SELL MU — PCB stop broken: close 1,031.76 under the stop 1,092.68 (-15% from the highest close 1,212.94; branded 2026-02-02); +792.8% since 2025-08-21
 - 2026-07-02 BREAKER  — complex breaker ON — the cyclical index is -11% from its 250-session high: no new cyclical buys, unbranded cyclicals sell on the first close under their 50-day
 - 2026-07-02 SELL STX — complex breaker on and the close (818.45) is under the 50-day (837.93); +441.4% since 2025-07-24
-- 2026-07-02 SELL NVMI.TA — complex breaker on and the close (149,300.00) is under the 50-day (152,854.60); +65.3% since 2025-07-28
+- 2026-07-02 SELL NVMI.TA — complex breaker on and the close (149,300.00) is under the 50-day (152,854.60); +68.9% since 2025-07-25
 - 2026-07-02 SELL ADI — complex breaker on and the close (374.83) is under the 50-day (405.59); +49.5% since 2025-08-26
 - 2026-07-02 SELL MPWR — complex breaker on and the close (1,286.26) is under the 50-day (1,537.85); +51.2% since 2025-09-09
 - 2026-07-02 SELL TER — complex breaker on and the close (368.71) is under the 50-day (384.22); +108.6% since 2025-11-11
@@ -63,8 +63,8 @@ S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-1
 - 2026-07-17 SELL KLAC — complex breaker on and the close (212.19) is under the 50-day (217.00); +146.8% since 2025-06-13
 - 2026-07-17 SELL 2330.TW — complex breaker on and the close (2,275.74) is under the 50-day (2,331.35); +93.4% since 2025-08-13
 - 2026-07-20 SELL AMAT — complex breaker on and the close (524.35) is under the 50-day (526.09); +158.9% since 2025-09-26
-- 2026-07-24 SELL 8035.T — complex breaker on and the close (12,439.66) is under the 50-day (12,699.65); +92.8% since 2025-11-07
-- 2026-10-02 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
+- 2026-07-24 SELL 8035.T — complex breaker on and the close (12,439.66) is under the 50-day (12,699.65); +90.2% since 2025-11-06
+- 2026-10-01 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2026-10-07 BUY ENTG — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/14 of the book
 - 2026-10-07 BUY MRVL — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/14 of the book
 - 2026-10-07 BUY TER — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/14 of the book

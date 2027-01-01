@@ -8,23 +8,23 @@ _as of 2026-12-31, replay from 2025-05-30; prices: cache_
 
 NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LONG, as of 2026-12-31). Back to 1×: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).
 
-Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (62 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 29 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG, KLAC…. Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor.
+Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 29 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG, KLAC…. Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor.
 
-The rule's book since 30 May 2025: **+208.2%** (vs S&P +22.3%); 10 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
+The rule's book since 30 May 2025: **+208.5%** (vs S&P +22.3%); 10 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
 
 ## 5) The book
 
 | Ticker | Name | Since | Weight | P&L | State | vs 52w hi | Notes |
 |---|---|---|---|---|---|---|---|
 | NET | Cloudflare, Inc. | 2026-08-03 | 10.0% | +43.6% | Confirmed trend (day 24) | -3% |  |
-| CP.TO | CANADIAN PACIFIC KANSAS CI | 2026-08-10 | 10.0% | +4.3% | Confirmed trend (day 9) | -4% | off today's list (stays until an exit; no re-entry) |
+| CP.TO | CANADIAN PACIFIC KANSAS CI | 2026-08-10 | 10.0% | +4.3% | Confirmed trend (day 10) | -4% | off today's list (stays until an exit; no re-entry) |
 | LLY | Eli Lilly and Company | 2026-09-21 | 10.0% | +13.9% | Confirmed trend (day 55) | -8% |  |
-| GMAB.CO | Genmab A/S | 2026-10-26 | 10.0% | +25.7% | Confirmed trend (day 50) | -11% | off today's list (stays until an exit; no re-entry) |
+| GMAB.CO | Genmab A/S | 2026-10-26 | 10.0% | +25.7% | Confirmed trend (day 51) | -11% | off today's list (stays until an exit; no re-entry) |
 | PLTR | Palantir Technologies Inc. | 2026-10-27 | 10.0% | +4.6% | Confirmed trend (day 22) | -2% |  |
-| SHOP.TO | SHOPIFY INC | 2026-10-30 | 10.0% | +11.7% | Confirmed trend (day 23) | -5% | off today's list (stays until an exit; no re-entry) |
+| SHOP.TO | SHOPIFY INC | 2026-10-30 | 10.0% | +11.7% | Confirmed trend (day 24) | -5% | off today's list (stays until an exit; no re-entry) |
 | PANW | Palo Alto Networks, Inc. | 2026-11-24 | 10.0% | +44.3% | Confirmed trend (day 30) | -3% | extended above trend; off today's list (stays until an exit; no re-entry) |
 | ZS | Zscaler, Inc. | 2026-11-30 | 10.0% | +14.6% | Confirmed trend (day 27) | -2% | off today's list (stays until an exit; no re-entry) |
-| BAM.TO | BROOKFIELD ASSET MANAGEMEN | 2026-12-02 | 10.0% | -7.0% | Base | -8% |  |
+| BAM.TO | BROOKFIELD ASSET MANAGEMEN | 2026-12-03 | 10.0% | -7.6% | Base | -8% |  |
 | ANET | Arista Networks, Inc. | 2026-12-07 | 10.0% | +18.6% | Confirmed trend (day 22) | -3% |  |
 
 ## 6) The list
@@ -160,7 +160,7 @@ The rule's book since 30 May 2025: **+208.2%** (vs S&P +22.3%); 10 positions at 
 - 2026-09-24 **BUY** LITE — 5th session in a buy state (Confirmed trend); 1/10 of the book
 - 2026-09-30 **REBALANCE**  — month-end: 10 names to equal weight
 - 2026-09-30 **LIST**  — 36 names; in: BX, MDB, NVT, SNOW; out: CIEN, CRDO, INSM, LITE
-- 2026-10-02 **BREAKER**  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
+- 2026-10-01 **BREAKER**  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2026-10-06 **SKIP** MU — 5th session in a buy state, not bought — sold by the PCB — out until the run ends or a re-buy signal
 - 2026-10-07 **BUY** ENTG — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/14 of the book
 - 2026-10-07 **BUY** MRVL — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/14 of the book
@@ -193,9 +193,9 @@ The rule's book since 30 May 2025: **+208.2%** (vs S&P +22.3%); 10 positions at 
 - 2026-11-30 **BUY** ZS — 5th session in a buy state (Confirmed trend); 1/8 of the book
 - 2026-11-30 **REBALANCE**  — month-end: 8 names to equal weight
 - 2026-11-30 **LIST**  — 36 names; in: APP, BAM.TO, BE, DASH, FIX, KEYS, SNPS; out: AMD, AXON, GMAB.CO, PANW, SHOP.TO, STN.TO, ZS
-- 2026-12-02 **BUY** BAM.TO — 5th session in a buy state (Breakout); 1/9 of the book
 - 2026-12-03 **SKIP** CRWD — buy signal (list), not bought — industry cap: 4 Software - Infrastructure names held, cap 4
 - 2026-12-03 **SKIP** IOT — buy signal (list), not bought — industry cap: 4 Software - Infrastructure names held, cap 4
+- 2026-12-03 **BUY** BAM.TO — 5th session in a buy state (Breakout); 1/9 of the book
 - 2026-12-04 **BUY** APH — 5th session in a buy state (Confirmed trend); 1/10 of the book
 - 2026-12-07 **BUY** ANET — 5th session in a buy state (Confirmed trend); 1/11 of the book
 - 2026-12-11 **SELL** APH — 5th session in Caution; -6.0% since 2026-12-04
