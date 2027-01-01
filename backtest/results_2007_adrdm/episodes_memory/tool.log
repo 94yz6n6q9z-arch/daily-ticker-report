@@ -1,0 +1,52 @@
+[universe] ADR_MAP: +745 mappings from config/adr_map_auto.csv (785 total)
+[cyc] /home/runner/work/daily-ticker-report/daily-ticker-report/backtest/results_2007_adrdm/cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB___cap_max_4.csv: 335 cyclical trades, 18 names
+# Cyclicals, episode by episode (cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read__proven_15__or_unknown____PCB___cap_max_4.csv; parabolic = close >= 1.8x the 150-day average)
+
+19 episodes on 12 names since 2008; 14 with a leg of +50% or more from the arming day (median leg +155%, median 144 days from arming to peak, median fall from the peak within a year -52%).
+
+**Were we in before the parabola?** In before: 6 (43%), entered during: 1, missed: 7 (up-cycle gate open at the start in 0 of the missed).
+
+**For the episodes we were in before:** median 68 days in before the arming day, build-up gain to that day +82% (median), share of the parabolic leg kept 63% (median), exit -23% from the peak (median; worst -64%), capture of the whole move from entry to peak 71% (median), median trade +362%.
+
+**Entered during the parabola:** 1 episodes, median entry -82% below the peak, median trade +326%.
+
+| Ticker | Armed | Peak (date) | Leg | Days to peak | Fall 1y | Gate open | Status | Entry (date, px) | Days in before | Build-up | Exit (date, px) | Exit vs peak | Leg kept | Trade | Exit via |
+|---|---|---|---:|---:|---:|---|---|---|---:|---:|---|---:|---:|---:|---|
+| STX | 2009-07-22 | 10.05 (2010-01-21) | +64% | 183 | -48% | no | missed |  |  |  |  |  |  |  | nan |
+| SMCI | 2023-05-25 | 35.33 (2023-08-07) | +71% | 74 | -34% | no | in before | 2023-02-14, 9.29 | 100 | +123% | 2023-10-26, 23.95 | -32% | 22% | +158% | armed |
+| SMCI | 2024-01-31 | 118.81 (2024-03-13) | +124% | 42 | -85% | no | in before | 2023-11-20, 30.46 | 72 | +74% | 2024-04-09, 90.42 | -24% | 57% | +197% | parabolic |
+| 285A.T | 2025-09-12 | 4432.51 (2025-11-10) | +200% | 59 | -37% | no | missed |  |  |  |  |  |  |  | nan |
+| SNDK | 2025-09-18 | 35.39 (2025-11-12) | +186% | 55 | -31% | no | missed |  |  |  |  |  |  |  | nan |
+| WDC | 2025-09-18 | 745.59 (2026-06-18) | +611% | 273 | -65% | no | in before | 2025-08-05, 75.57 | 44 | +39% | 2026-02-24, 270.14 | -64% | 26% | +257% | parabolic |
+| STX | 2025-09-22 | 1090.98 (2026-06-22) | +381% | 273 | -58% | no | in before | 2025-07-24, 151.16 | 60 | +50% | 2026-09-18, 856.99 | -21% | 73% | +467% | nan |
+| 6857.T | 2025-10-06 | 28534.59 (2026-02-25) | +60% | 142 | -29% | no | missed |  |  |  |  |  |  |  | nan |
+| 000660.KS | 2025-10-16 | 2862937.50 (2026-06-22) | +547% | 249 | -65% | no | missed |  |  |  |  |  |  |  | nan |
+| MU | 2025-10-24 | 461.30 (2026-03-18) | +111% | 145 | -30% | yes | in before | 2025-08-21, 115.56 | 64 | +89% | 2026-07-01, 1031.76 | 124% | 335% | +793% | parabolic |
+| SNDK | 2025-11-21 | 291.88 (2026-06-25) | +1066% | 216 | -75% | no | entered during | 2026-01-15, 51.15 | -55 | -51% | 2026-07-02, 218.12 | -25% | 72% | +326% | parabolic |
+| 285A.T | 2025-11-27 | 36172.20 (2026-06-22) | +1101% | 207 | -81% | no | missed |  |  |  |  |  |  |  | nan |
+| 005930.KS | 2026-02-12 | 355930.22 (2026-06-18) | +103% | 126 | -52% | no | missed |  |  |  |  |  |  |  | nan |
+| MU | 2026-05-05 | 1212.94 (2026-06-25) | +90% | 51 | -51% | yes | in before | 2025-08-21, 115.56 | 257 | +454% | 2026-07-01, 1031.76 | -15% | 68% | +793% | parabolic |
+
+**Early detection, name by name:** when the up-cycle gate opened, when the lane bought, when the price went parabolic (1.8× the 150-day) and when it met the PCB brand (4× in 6 months near the 3-year high).
+
+| Ticker | Gate opened | Lane entry (px) | Parabolic (1.8×150d) | PCB brand (4×/6m) | Months entry → parabolic | Peak (date) | Exit (px) | Exit vs peak | Trade |
+|---|---|---|---|---|---:|---|---|---:|---:|
+| 000660.KS | — | — (missed) | 2025-10-16 | 2026-02-26 |  | 2862937.50 (2026-06-22) |  |  |  |
+| 005930.KS | — | — (missed) | 2026-02-12 | — |  | 355930.22 (2026-06-18) |  |  |  |
+| 285A.T | — | — (missed) | 2025-09-12 | — |  | 4432.51 (2025-11-10) |  |  |  |
+| 285A.T | — | — (missed) | 2025-11-27 | 2026-01-07 |  | 36172.20 (2026-06-22) |  |  |  |
+| 6857.T | — | — (missed) | 2025-10-06 | 2025-10-31 |  | 28534.59 (2026-02-25) |  |  |  |
+| MU | 2024-01-31 | 2025-08-21 (115.56) | 2025-10-24 | 2026-02-02 | 2.1 | 461.30 (2026-03-18) | 2026-07-01 (1031.76) | 124% | +793% |
+| MU | 2024-01-31 | 2025-08-21 (115.56) | 2026-05-05 | 2026-05-26 | 8.5 | 1212.94 (2026-06-25) | 2026-07-01 (1031.76) | -15% | +793% |
+| SMCI | 2016-02-29 | 2023-02-14 (9.29) | 2023-05-25 | 2023-07-21 | 3.3 | 35.33 (2023-08-07) | 2023-10-26 (23.95) | -32% | +158% |
+| SMCI | 2016-02-29 | 2023-11-20 (30.46) | 2024-01-31 | 2024-03-06 | 2.4 | 118.81 (2024-03-13) | 2024-04-09 (90.42) | -24% | +197% |
+| SNDK | — | — (missed) | 2025-09-18 | — |  | 35.39 (2025-11-12) |  |  |  |
+| SNDK | — | 2026-01-15 (51.15) | 2025-11-21 | 2026-02-23 | -1.8 | 291.88 (2026-06-25) | 2026-07-02 (218.12) | -25% | +326% |
+| STX | — | — (missed) | 2009-07-22 | — |  | 10.05 (2010-01-21) |  |  |  |
+| STX | 2021-04-30 | 2025-07-24 (151.16) | 2025-09-22 | — | 2.0 | 1090.98 (2026-06-22) | 2026-09-18 (856.99) | -21% | +467% |
+| WDC | — | 2025-08-05 (75.57) | 2025-09-18 | 2025-10-06 | 1.4 | 745.59 (2026-06-18) | 2026-02-24 (270.14) | -64% | +257% |
+
+**Build-up trades (cyclical trades that never reached a parabola):** 329, win rate 46%, average +15%, median -2%, median 126 days.
+
+**Re-entries on a new high (the name had been sold by the parabolic stop, then closed above its pre-exit high):** 0 trades, win rate nan%, average +nan%, median +nan%, 0 made +30% or more, 0 lost 15% or more.
+
