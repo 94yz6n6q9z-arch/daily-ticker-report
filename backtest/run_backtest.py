@@ -824,6 +824,15 @@ PCB_CONFIG = dict(first_stop=0.30, start_speed=0.015, step=0.001, max_speed=0.07
                   excuse_market_shock=True, floor_from_high=0.35, lapse_sessions=126, run_end_fall=0.50)
 
 
+# the canon since 1 Jan 2027 (Raul, 15:05 MTY: "go ahead... this will be the new canon"): the cyclicals lane with the PCB on the stock's own
+# tape, the two re-buys, the industry cap max(4, 25%) and the complex breaker (shock days excused; entry block + 50-day leash for unbranded names)
+CANON_LANE = "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt"
+CANON_LEVER = "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed"
+# lane variants that also run under the leverage rules (the decided one and the V windows alone)
+LEVERED_LANES = (CANON_LANE,
+                 "Caution/Exit; lane; no cyclical entries while the complex is 10% under its high",
+                 "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)")
+LANE_LEVERS = ("storm, 2x in V windows", CANON_LEVER)
 # cyclicals lane variants (exit-name keyed; all with the 5-day confirmation, monthly EW, storm breaker)
 CYC_VARIANTS = {
     "Caution/Exit; cyclicals excluded": {"entry": "excluded"},
@@ -1808,6 +1817,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                          "storm, 2x in bear recoveries until peak", "storm, 2x in bear recoveries until below 50-day",
                                                                          "storm, 2x in bear recoveries until peak or 150-day break",
                                                                          "storm, 2x in bear recoveries until peak or 150-day break, re-armed") + tuple(BEAR_FRESH)]
+                # the leverage rules on top of the lane (Raul, 1 Jan 2027 15:05 MTY)
+                configs += [(x, "monthly EW", b) for x in LEVERED_LANES for b in LANE_LEVERS]
             for exit_name, rebal, brk in configs:
                 ent_use, cap_use, cyc_use = ent, None, None
                 if exit_name in CYC_VARIANTS:
@@ -1897,6 +1908,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     cap_use = (ind_codes if "industry" in exit_name else sec_codes, n_cap)
                 else:
                     ex = ex_base
+                if cyc_use is not None and cyc_use.get("attrib") and brk != "storm":
+                    cyc_use["attrib"] = f'{cyc_use["attrib"]} {"levered" if brk == CANON_LEVER else "V2x"}'   # own attribution file per breaker
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
