@@ -327,6 +327,23 @@ ADR_MAP: dict = {
     # ── China A-shares ─────────────────────────────────────────────────────
     # A-shares (.SS/.SZ) generally have no US ADR; omitted.
     # Exceptions handled via HK dual-listings if applicable.
+    # ── Hand-written supplements (1 Jan 2027) for names the automatic discovery (config/adr_map_auto.csv) could not match ──
+    "NESN.SW": "NSRGY",      # Nestlé → OTC ADR
+    "OR.PA": "LRLCY",        # L'Oréal → OTC ADR
+    "ERIC-B.ST": "ERIC",     # Ericsson → NASDAQ ADR
+    "ITUB4.SA": "ITUB",      # Itaú Unibanco → NYSE ADR
+    "PETR4.SA": "PBR",       # Petrobras → NYSE ADR (common; the preferred trades as PBR-A)
+    "AMXB.MX": "AMX",        # América Movil → NYSE ADR
+    "AIR.PA": "EADSY",       # Airbus → OTC ADR (Dutch-registered, hence the country mismatch)
+    "MC.PA": "LVMUY",        # LVMH → OTC ADR
+    "RMS.PA": "HESAY",       # Hermès → OTC ADR
+    "PRX.AS": "PROSY",       # Prosus → OTC ADR
+    "ATCO-A.ST": "ATLKY",    # Atlas Copco → OTC ADR
+    "VOLV-B.ST": "VLVLY",    # Volvo → OTC ADR
+    "ORSTED.CO": "DNNGY",    # Ørsted → OTC ADR
+    "ADS.DE": "ADDYY",       # adidas → OTC ADR
+    "WALMEX.MX": "WMMVY",    # Walmart de México → OTC ADR
+    "2318.HK": "PNGAY",      # Ping An → OTC ADR
 }
 
 
