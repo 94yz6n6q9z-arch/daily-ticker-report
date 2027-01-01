@@ -433,7 +433,7 @@ V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0,
 def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
                          hold_n: int = 2, ma_n: int = 20, calm: float = 0.05, hywin: int = 21, shock: float = 1.5, lev_gap: float = 0.05,
                          db_bounce: float = 0.05, db_dip: float = 0.03, db_near: float = 0.05, db_turn: float = 0.03, db_regain: float = 0.25,
-                         max_hold: int = 252) -> List[Dict[str, Any]]:
+                         max_hold: int = 252, calm_ref: str = "episode") -> List[Dict[str, Any]]:
     """The NDX storm-warning V-shape rule (v1opt.vrule_windows, PR 24) ported stock by stock. Market-level, as in the storm rule:
     the episode opens when the NASDAQ-100 is `depth` below its 2-year high without a structural short (no −1x leg since its peak),
     and buys need a credit shock (HY OAS at some point since the index peak ≥ 1.5 points above its level that day) that is easing
@@ -515,7 +515,10 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
                         dbl = c >= L2 * (1 + db_turn) and c >= fl and L2 <= low * (1 + db_near)
                     hyhi = np.nanmax(hyv[pday:j + 1])
                     shock_ok = hyhi - hy0 >= shock
-                    calm_ok = bool(hyv[j] <= (1 - calm) * hym[j])
+                    # easing: the spread receding from its episode high (Raul, 31 Dec 2026: "5% below its peak"); the index
+                    # rule in v1opt uses the 1-month high — the same day in every episode since 2007 except when the spread
+                    # re-widens within the episode
+                    calm_ok = bool(hyv[j] <= (1 - calm) * (hyhi if calm_ref == "episode" else hym[j]))
                     via = "third" if (shock_ok and calm_ok and third and fall >= min_fall) else ("db" if (shock_ok and calm_ok and dbl and fall >= min_fall) else None)
                     if via:
                         stop = third_line if via == "third" else L2
