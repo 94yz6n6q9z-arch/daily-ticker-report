@@ -391,12 +391,13 @@ def cyclical_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str
       cyc_turn   — coming off a slowdown (YoY growth <= +5% somewhere in the last 6 quarters), YoY growth has now
                    improved two quarters in a row, and the TTM operating margin is still below its 5-year median:
                    early in an up-cycle.
-      cyc_late   — TTM operating margin at 90%+ of its 10-year high: late cycle (no new entry).
+      cyc_up     — YoY growth positive and accelerating (or 25%+) with no peak signature: mid-cycle, still eligible.
+      cyc_late   — TTM operating margin at 90%+ of its 10-year high: late cycle.
       cyc_peak   — late AND YoY growth decelerating: the peak signature (exit).
       cyc_proven — the business earned a 20%+ TTM operating margin at some point in the last 10 years.
       cyc_amp_hi / cyc_amp_lo — highest / lowest quarterly YoY growth in the last 10 years (an empirical cyclicality
                    measure: boom and bust both seen)."""
-    f: Dict[str, Any] = {"cyc_turn": False, "cyc_late": False, "cyc_peak": False, "cyc_proven": False,
+    f: Dict[str, Any] = {"cyc_turn": False, "cyc_up": False, "cyc_late": False, "cyc_peak": False, "cyc_proven": False,
                          "cyc_amp_hi": None, "cyc_amp_lo": None, "cyc_om_ttm": None, "cyc_om_med5y": None, "cyc_om_max10y": None}
     vis = _visible(quarters, asof)
     revq = [q for q in vis if q.get("revenue") not in (None, 0) and q["revenue"] > 0]
@@ -429,6 +430,10 @@ def cyclical_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str
     if om_ttm[-1] is not None and m10 and f["cyc_om_max10y"] > 0:
         f["cyc_late"] = bool(om_ttm[-1] >= 0.90 * f["cyc_om_max10y"])
         f["cyc_peak"] = bool(f["cyc_late"] and y1 is not None and y2 is not None and y1 < y2)
+    # up-cycle: growth positive and still accelerating (or running at 25%+), and no peak signature yet — the gate that stays
+    # open through the middle of the cycle (the turn gate closes once margins cross their 5-year median)
+    if y1 is not None and y2 is not None:
+        f["cyc_up"] = bool(y1 > 0 and (y1 > y2 or y1 >= 0.25) and not f["cyc_peak"])
     return f
 
 
