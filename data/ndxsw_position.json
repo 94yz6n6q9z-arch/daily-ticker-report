@@ -1,0 +1,153 @@
+{
+ "history": {
+  "2026-12-29": {
+   "exposure": 0.5,
+   "regime": "LONG"
+  },
+  "2026-12-30": {
+   "exposure": 0.5,
+   "regime": "LONG"
+  },
+  "2026-12-31": {
+   "exposure": 0.5,
+   "regime": "LONG"
+  }
+ },
+ "revisions": [],
+ "today": {
+  "as_of": "2026-12-31",
+  "close": 27264.36,
+  "exposure": 0.5,
+  "label": "0.5\u00d7",
+  "nearest": {
+   "dir": "up",
+   "dist": 0.03073099827026926,
+   "gate": null,
+   "gated": false,
+   "level": 28102.220999999998,
+   "rule": "ladder release",
+   "text": "Back to 1\u00d7: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).",
+   "to": "1\u00d7"
+  },
+  "notes": [
+   "V-shape rule watching since 20 Nov 2026 (a close 18%+ below the 2-year peak of 31,225): price is ready \u2014 2+ closes above the one-third line 27,094 and a double bottom on 15 Dec 2026 (25,728, 2.8% above the 25,029 low); credit never shocked: the HY spread peaked at 3.91% against the 4.53% needed. No trade unless spreads reach 4.53% and then ease before the index is back at 31,225.",
+   "Today's NASDAQ-100 close (2026-12-31) is the provisional same-day close; FRED's close replaces it on the next run, and the replay guard flags it if that changes the position."
+  ],
+  "peak2y": 31224.69,
+  "regime": "LONG",
+  "score": 44.84490837699414,
+  "since": "2026-11-20",
+  "stance": "0.5\u00d7 NASDAQ-100",
+  "triggers": [
+   {
+    "dir": "up",
+    "dist": 0.03073099827026926,
+    "gate": null,
+    "gated": false,
+    "level": 28102.220999999998,
+    "needs": [
+     {
+      "ok": true,
+      "what": "close above the 50-day line (27,501)"
+     },
+     {
+      "ok": false,
+      "what": "50-day line rising"
+     }
+    ],
+    "rule": "ladder release",
+    "text": "Back to 1\u00d7: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).",
+    "to": "1\u00d7"
+   },
+   {
+    "dir": "down",
+    "dist": -0.14105750144144236,
+    "gate": null,
+    "gated": false,
+    "level": 23418.517499999998,
+    "needs": [
+     {
+      "ok": true,
+      "what": "score below 60 (now 44.8)"
+     }
+    ],
+    "rule": "drawdown ladder",
+    "text": "Cash: a close at or below 23,419 (\u221225%, \u221214.1% from today), while the score is below 60.",
+    "to": "cash"
+   },
+   {
+    "dir": "down",
+    "dist": 0.007825864975374408,
+    "gate": "score \u2265 60",
+    "gated": true,
+    "level": 27477.727199999998,
+    "needs": [
+     {
+      "ok": false,
+      "what": "a STORM that arms the pre-peak latch \u2014 score \u2265 60 (now 44.8) while within 10% of the 2-year high (close \u2265 28,102), with no close 15%+ below it in the prior 63 trading days (clears in 54 trading days)"
+     },
+     {
+      "ok": true,
+      "what": "close below the 50-day line"
+     }
+    ],
+    "rule": "storm shield",
+    "text": "Storm shield to cash: score \u2265 60 (now 44.8) and a close at or below 27,478 (\u221212%, +0.8% from today) below the 50-day line.",
+    "to": "cash"
+   },
+   {
+    "dir": "down",
+    "dist": -0.02653183496696787,
+    "gate": "score \u2265 60",
+    "gated": true,
+    "level": 26540.9865,
+    "needs": [
+     {
+      "ok": false,
+      "what": "a STORM that arms the pre-peak latch \u2014 score \u2265 60 (now 44.8) while within 10% of the 2-year high (close \u2265 28,102), with no close 15%+ below it in the prior 63 trading days (clears in 54 trading days)"
+     },
+     {
+      "ok": true,
+      "what": "close below the 50-day line"
+     },
+     {
+      "ok": true,
+      "what": "15 trading days since the last cover"
+     }
+    ],
+    "rule": "bear leg",
+    "text": "Short \u22121\u00d7: score \u2265 60 and a close at or below 26,541 (\u221215%, \u22122.7% from today) below the 50-day line.",
+    "to": "\u22121\u00d7 short"
+   },
+   {
+    "dir": "up",
+    "dist": -0.006240503475355097,
+    "gate": "credit shock",
+    "gated": true,
+    "level": 27094.216666666667,
+    "needs": [
+     {
+      "ok": false,
+      "what": "a credit shock: the HY spread at 4.53%+ (1.5 points above the peak day's; high so far 3.91%)"
+     },
+     {
+      "ok": true,
+      "what": "spreads easing: HY at or below 3.71% (5% under its 1-month high; now 3.56%)"
+     },
+     {
+      "ok": true,
+      "what": "2 closes in a row at or above 27,094 (now 10)"
+     },
+     {
+      "ok": true,
+      "what": "close above the 20-day line (27,088)"
+     }
+    ],
+    "rule": "V-shape entry",
+    "text": "V-shape entry 3\u00d7: buys on the one-third line 27,094 (one third back from the low of 25,029 to the peak of 31,225) once a credit shock eases \u2014 the HY spread at 4.53%+ (1.5 points above the peak day's; high so far 3.91%), then at or below 3.71% (5% under its 1-month high; now 3.56%); stop: a close below 27,094; 3\u00d7 if the stop is within 5% of the buy, else 2\u00d7; sells at the pre-crash peak of 31,225.",
+    "to": "3\u00d7"
+   }
+  ],
+  "why": "drawdown ladder: the NASDAQ-100 closed 19.8% below its 2-year peak of 31,225 with the score below STORM (33.8); rule: \u221218% \u2192 0.5\u00d7, \u221225% \u2192 cash"
+ }
+}
