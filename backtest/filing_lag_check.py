@@ -89,8 +89,10 @@ def main() -> None:
             fd = _d(r.get("filingDate") or r.get("fillingDate") or r.get("acceptedDate"))
             lag = (fd - pe).days if fd else None
             rl = [x for x in rel if 10 <= (x - pe).days <= 120]
+            acc = _d(r.get("acceptedDate"))
             rows.append({"symbol": sym, "kind": kind, "period_end": pe, "year": pe.year, "lag": lag, "bucket": bucket(lag),
-                         "release_lag": (min(rl) - pe).days if rl else None})
+                         "release_lag": (min(rl) - pe).days if rl else None,
+                         "accepted_lag": (acc - pe).days if acc else None, "keys": ",".join(sorted(k for k in r.keys() if "ate" in k))})
     df = pd.DataFrame(rows)
     if df.empty:
         print("no cache files found under", FMP_DIR, "with suffix", a.suffix)
@@ -120,6 +122,19 @@ def main() -> None:
     if len(b):
         L += ["", f"Bad quarters with an earnings-release date on file: {len(b):,}; the release came a median {b['release_lag'].median():.0f} days after the period end "
                   f"(90th percentile {b['release_lag'].quantile(0.9):.0f}). The fallback (period end + 60 days) is later than the release in {float((b['release_lag'] <= 60).mean()) * 100:.0f}% of them."]
+    # what else could date a bad quarter: FMP's acceptedDate, or the earnings-release date
+    L += ["", "## Bad quarters: what else dates them", "", "| filer | era | bad quarters | acceptedDate 10+ days after the period end | earnings release on file | median release lag | 90th pct | neither |", "|---|---|---|---|---|---|---|---|"]
+    bd = df[df["bad"]].copy()
+    bd["acc_ok"] = bd["accepted_lag"].map(lambda x: x is not None and not pd.isna(x) and x >= 10)
+    bd["rel_ok"] = bd["release_lag"].notna()
+    for (k, e), g in bd.groupby(["kind", "era"], observed=True):
+        L.append(f"| {k} | {e} | {len(g):,} | {g['acc_ok'].mean() * 100:.0f}% | {g['rel_ok'].mean() * 100:.0f}% | {g['release_lag'].median():.0f} d | {g['release_lag'].quantile(0.9):.0f} d | {float((~g['acc_ok'] & ~g['rel_ok']).mean()) * 100:.0f}% |")
+    L += ["", "Date fields present on the statement rows: " + "; ".join(f"{k or '(none)'}: {v:,}" for k, v in Counter(df["keys"]).most_common(6))]
+    # good quarters: does the release come before the filing (it should)?
+    gd = df[~df["bad"] & df["release_lag"].notna()]
+    if len(gd):
+        L += ["", f"Good quarters with a release on file: {len(gd):,}; the release came before or on the filing day in {float((gd['release_lag'] <= gd['lag']).mean()) * 100:.0f}% "
+                  f"(median release {gd['release_lag'].median():.0f} d, median filing {gd['lag'].median():.0f} d after the period end)."]
     # symbols: share of bad quarters
     s = df.groupby(["symbol", "kind"]).agg(quarters=("bad", "size"), bad=("bad", "sum"), share_bad=("bad", "mean"), first=("period_end", "min"), last=("period_end", "max")).reset_index()
     s.sort_values(["share_bad", "quarters"], ascending=[False, False]).to_csv(out / "filing_lag_symbols.csv", index=False)
