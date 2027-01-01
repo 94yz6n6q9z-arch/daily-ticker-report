@@ -1,40 +1,8 @@
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
-/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/selection.py:79: RuntimeWarning: Mean of empty slice
-  return np.nanmean(M, axis=1)
 [panel] 300962 rows, 1830 tickers, 181 month-ends 2011-12-30 → 2026-12-31
-[actions] done 3s
+[actions] done 2s
 [sweep] stage 1: 327 vectors in 6s
 [sweep] stage 2: event-driven for 56 shortlisted vectors in 4s
 [weights] done 15s
-[crash] done 20s
-[breakdown] 50/50/0/0/0/0 done 20s
-[done] analysis.md written in 20s
+[crash] done 17s
+[breakdown] 50/50/0/0/0/0 done 17s
+[done] analysis.md written in 17s
