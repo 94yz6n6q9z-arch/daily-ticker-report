@@ -29,7 +29,7 @@ Cyclical trades entered from 2025-05-30: backtest 28, live replay 23; same ticke
 
    ticker      entry    exit_bt    ret_bt channel entry_channel
 005930.KS 2026-04-08 2026-07-02  0.313994     NaN           NaN
-   8035.T 2025-10-22 2026-07-24  0.908136     NaN           NaN
+   8035.T 2025-11-03 2026-07-24  0.738205     NaN           NaN
      AMAT 2025-10-21 2026-07-20  1.336473     NaN           NaN
      AVGO 2026-01-02 2026-02-04 -0.113831     NaN           NaN
      CRDO 2025-07-01 2025-12-18  0.582031     NaN           NaN

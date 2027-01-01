@@ -1,6 +1,6 @@
 # Lane check
 
-complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T21:40:31+00:00', 'age_days': 0, 'missing': False, 'n': 38})
+complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T22:33:56+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
 ## Breaker spells (shock days excused) since 2024
 
@@ -100,15 +100,15 @@ S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-1
 
 ## Gate readings today
 
-- 000660.KS  OPEN   growth +198% vs +66% the quarter before — accelerating
+- 000660.KS  OPEN   growth +328% vs +257% the quarter before — accelerating
 - 005930.KS  OPEN   growth +127% vs +130% the quarter before — 25%+
 - 2303.TW    OPEN   growth +26% vs +17% the quarter before — accelerating
 - 2330.TW    OPEN   growth +51% vs +36% the quarter before — accelerating
 - 2454.TW    closed no statements on file
-- 285A.T     closed 5 quarters on file (the read needs 6)
+- 285A.T     OPEN   growth +453% vs +415% the quarter before — accelerating
 - 3711.TW    closed growth +45% vs +34% the quarter before — accelerating; peak operating margin 12% in ten years (needs 15%)
 - 6857.T     closed no statements on file
-- 8035.T     OPEN   growth +33% vs +11% the quarter before — accelerating
+- 8035.T     OPEN   growth +48% vs +33% the quarter before — accelerating
 - ADI        OPEN   growth +42% vs +40% the quarter before — accelerating
 - ALAB       OPEN   growth +154% vs +104% the quarter before — accelerating
 - AMAT       OPEN   growth +53% vs +25% the quarter before — accelerating

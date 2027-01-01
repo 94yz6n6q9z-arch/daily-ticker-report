@@ -1,10 +1,10 @@
 [universe] ADR_MAP: +101 mappings from config/adr_map_auto.csv (129 total)
 [dry-run] 138 names to price (64 cyclical); ADR map 129; prices: cache
 [dry-run] prices for 137 of 138 names; missing: ['^NDX']
-[dry-run] book 2025-05-30 -> 2026-12-31 in 15s: value +208.5%, 10 positions, 85 buys, 75 sells; lane on: True
+[dry-run] book 2025-05-30 -> 2026-12-31 in 14s: value +208.5%, 10 positions, 85 buys, 75 sells; lane on: True
 # Lane check
 
-complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T21:40:31+00:00', 'age_days': 0, 'missing': False, 'n': 38})
+complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T22:33:56+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
 ## Breaker spells (shock days excused) since 2024
 
@@ -86,7 +86,7 @@ Cyclical trades entered from 2025-05-30: backtest 28, live replay 23; same ticke
 
    ticker      entry    exit_bt    ret_bt channel entry_channel
 005930.KS 2026-04-08 2026-07-02  0.313994     NaN           NaN
-   8035.T 2025-10-22 2026-07-24  0.908136     NaN           NaN
+   8035.T 2025-11-03 2026-07-24  0.738205     NaN           NaN
      AMAT 2025-10-21 2026-07-20  1.336473     NaN           NaN
      AVGO 2026-01-02 2026-02-04 -0.113831     NaN           NaN
      CRDO 2025-07-01 2025-12-18  0.582031     NaN           NaN
