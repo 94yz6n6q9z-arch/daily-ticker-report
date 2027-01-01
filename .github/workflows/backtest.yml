@@ -37,7 +37,7 @@ on:
         default: ''
         type: string
       mode:
-        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; probe = only backtest/fmp_probe.py (prints, commits nothing)'
+        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; compare = backtest/compare_names.py (groups in analyze_args); probe = only backtest/fmp_probe.py (prints, commits nothing)'
         required: false
         default: 'full'
         type: string
@@ -100,6 +100,12 @@ jobs:
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: python backtest/fmp_probe.py
+
+      - name: Compare two groups of names (mode = compare; groups in analyze_args as "label:T1,T2;label2:T3")
+        if: ${{ inputs.mode == 'compare' }}
+        run: |
+          mkdir -p "${{ inputs.results_dir }}"
+          python backtest/compare_names.py --groups "${{ inputs.analyze_args }}" --results-dir "${{ inputs.results_dir }}"
 
       - name: Legend sleeve (mode = legend)
         if: ${{ inputs.mode == 'legend' }}
