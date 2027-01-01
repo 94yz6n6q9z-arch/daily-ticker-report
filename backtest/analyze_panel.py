@@ -1074,6 +1074,137 @@ def current_lists(p: pd.DataFrame, specs: List[str], out: Path) -> List[str]:
     return md
 
 
+
+def legend_study(p: pd.DataFrame, out: Path) -> List[str]:
+    """Raul (31 Dec, 22:14 MTY): among the names a franchise screen flags, which were the real legends — the highest CAGR over
+    the following years — and what distinguished them at the time, so the screen can be trimmed from 20–40 names to ~5.
+    Label = forward 3-year CAGR from the month-end (month-end closes). Features = everything the panel knows at that date,
+    plus relative-to-sector versions. Reports: legend rate by feature quintile, medians legends vs rest, a greedy search for
+    the best one- and two-condition trims among the relative-strength candidates, and the realised legends list."""
+    md = ["\n## M. Legend study — what distinguished the decade-long compounders at the time\n"]
+    sc = p[(p["status"] == "scored") & (p["lane"] == "core")].copy()
+    if not len(sc) or "close" not in sc.columns:
+        return md + ["No scored rows with prices.\n"]
+    px = p.pivot_table(index="date", columns="ticker", values="close", aggfunc="first").sort_index()
+    f36 = (px.shift(-36) / px) ** (1 / 3) - 1.0
+    f60 = (px.shift(-60) / px) ** (1 / 5) - 1.0
+    # forward max drawdown over the next 36 month-ends
+    dd36 = pd.DataFrame(index=px.index, columns=px.columns, dtype=float)
+    arr = px.values
+    for i in range(len(px) - 1):
+        seg = arr[i:i + 37]
+        if len(seg) < 13:
+            continue
+        run = np.fmax.accumulate(np.where(np.isfinite(seg), seg, -np.inf), axis=0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            dd36.iloc[i] = np.nanmin(seg / run - 1.0, axis=0)
+    sc["fwd36_cagr"] = [f36.at[d, t] if (d in f36.index and t in f36.columns) else np.nan for d, t in zip(sc["date"], sc["ticker"])]
+    sc["fwd60_cagr"] = [f60.at[d, t] if (d in f60.index and t in f60.columns) else np.nan for d, t in zip(sc["date"], sc["ticker"])]
+    sc["fwd36_maxdd"] = [dd36.at[d, t] if (d in dd36.index and t in dd36.columns) else np.nan for d, t in zip(sc["date"], sc["ticker"])]
+    sc = sc[sc["fwd36_cagr"].notna()].copy()
+    if not len(sc):
+        return md + ["No rows with a 3-year forward window.\n"]
+    # relative-to-sector features
+    grp = sc.groupby(["date", "sector"])
+    for c in ("g_ttm", "g_3y", "gm_ttm", "roic", "ret504", "mom12_1"):
+        if c in sc.columns:
+            sc[f"{c}_vs_sector"] = sc[c] - grp[c].transform("median")
+    if "ret504" in sc.columns:
+        sc["ret504_pct"] = sc.groupby("date")["ret504"].rank(pct=True)
+    sc["size_log_rev"] = np.log10(sc["ttm_revenue"].where(sc["ttm_revenue"] > 0))
+    feats = [c for c in ("g_q", "g_ttm", "g_3y", "accel", "growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality",
+                         "balance_sheet", "gm_ttm", "roic", "dual4", "sue4", "ret504", "ret504_pct", "mom12_1", "rs63", "dd252", "size_log_rev", "ev_sales",
+                         "cash_conv", "gp_growth", "g_ttm_vs_sector", "g_3y_vs_sector", "gm_ttm_vs_sector", "roic_vs_sector", "ret504_vs_sector", "mom12_1_vs_sector",
+                         "pt_rev_90", "grade_breadth_90") if c in sc.columns]
+    legend = sc["fwd36_cagr"] >= 0.25
+    md.append(f"Rows (scored core name × month-end with a 3-year forward window): {len(sc):,}; 'legend window' = forward 3-year CAGR ≥ 25%: "
+              f"{legend.mean() * 100:.1f}% of rows; ≥ 35%: {(sc['fwd36_cagr'] >= 0.35).mean() * 100:.1f}%.\n")
+    # 1. univariate: Spearman with forward CAGR, legend rate in top vs bottom quintile (quintiles within date)
+    rows = []
+    for c in feats:
+        v = sc[c]
+        ok = v.notna()
+        if ok.sum() < 500:
+            continue
+        q = sc.loc[ok].groupby("date")[c].rank(pct=True)
+        top, bot = legend[ok][q >= 0.8], legend[ok][q <= 0.2]
+        rows.append({"feature": c, "rows": int(ok.sum()), "spearman": float(pd.Series(v[ok].values).corr(sc.loc[ok, "fwd36_cagr"], method="spearman")),
+                     "legend rate top quintile": top.mean(), "legend rate bottom quintile": bot.mean(), "lift": (top.mean() / legend[ok].mean()) if legend[ok].mean() else np.nan,
+                     "median (legends)": float(v[ok & legend].median()), "median (rest)": float(v[ok & ~legend].median())})
+    uni = pd.DataFrame(rows).sort_values("lift", ascending=False)
+    uni.to_csv(out / "legend_univariate.csv", index=False)
+    md.append("**Which signals, measured at the time, foretold a legend window (all scored names):**\n")
+    md.append("| Feature | Spearman vs fwd 3y CAGR | Legend rate, top quintile | bottom quintile | Lift | Median legends | Median rest |\n|---|---:|---:|---:|---:|---:|---:|")
+    for _, x in uni.iterrows():
+        md.append(f"| {x['feature']} | {x['spearman']:+.3f} | {x['legend rate top quintile'] * 100:.0f}% | {x['legend rate bottom quintile'] * 100:.0f}% | {x['lift']:.2f} | "
+                  f"{x['median (legends)']:.3g} | {x['median (rest)']:.3g} |")
+    # 2. among relative-strength candidates (2-year return top quartile of the universe), greedy trims
+    cand = sc[sc.get("ret504_pct", pd.Series(0, index=sc.index)) >= 0.75].copy() if "ret504_pct" in sc.columns else sc.copy()
+    base = (cand["fwd36_cagr"] >= 0.25).mean()
+    md.append(f"\n**Trimming the relative-strength candidates** ({len(cand):,} rows; legend rate {base * 100:.0f}%, median forward 3y CAGR {cand['fwd36_cagr'].median() * 100:.1f}%, "
+              f"median forward 3y max drawdown {cand['fwd36_maxdd'].median() * 100:.0f}%). Conditions = feature in the top half / top quarter within the date among candidates; "
+              "the best single and paired conditions by median forward CAGR, requiring ≥ 8% of candidate rows:\n")
+    conds = {}
+    for c in feats:
+        if c not in cand.columns or cand[c].notna().sum() < 300:
+            continue
+        r = cand.groupby("date")[c].rank(pct=True)
+        conds[f"{c} top half"] = (r >= 0.5).fillna(False)
+        conds[f"{c} top quarter"] = (r >= 0.75).fillna(False)
+        if c in ("dd252", "ev_sales", "size_log_rev"):
+            conds[f"{c} bottom half"] = (r <= 0.5).fillna(False)
+    res = []
+    for name, mask in conds.items():
+        if mask.mean() < 0.08:
+            continue
+        sub = cand[mask]
+        res.append({"rule": name, "share of candidates": mask.mean(), "rows": int(mask.sum()), "legend rate": (sub["fwd36_cagr"] >= 0.25).mean(),
+                    "median fwd 3y CAGR": sub["fwd36_cagr"].median(), "median fwd 5y CAGR": sub["fwd60_cagr"].median(), "median fwd 3y max DD": sub["fwd36_maxdd"].median()})
+    single = pd.DataFrame(res).sort_values("median fwd 3y CAGR", ascending=False)
+    pairs = []
+    top_names = single.head(12)["rule"].tolist()
+    for i_, a_ in enumerate(top_names):
+        for b_ in top_names[i_ + 1:]:
+            mask = conds[a_] & conds[b_]
+            if mask.mean() < 0.05:
+                continue
+            sub = cand[mask]
+            pairs.append({"rule": f"{a_} & {b_}", "share of candidates": mask.mean(), "rows": int(mask.sum()), "legend rate": (sub["fwd36_cagr"] >= 0.25).mean(),
+                          "median fwd 3y CAGR": sub["fwd36_cagr"].median(), "median fwd 5y CAGR": sub["fwd60_cagr"].median(), "median fwd 3y max DD": sub["fwd36_maxdd"].median()})
+    pair_df = pd.DataFrame(pairs).sort_values("median fwd 3y CAGR", ascending=False) if pairs else pd.DataFrame()
+    pd.concat([single, pair_df]).to_csv(out / "legend_trims.csv", index=False)
+    _p5 = lambda v: "" if pd.isna(v) else f"{v * 100:+.1f}%"   # noqa: E731
+    md.append("| Rule (among RS candidates) | Share of candidates | Legend rate | Median fwd 3y CAGR | Median fwd 5y CAGR | Median fwd 3y max DD |\n|---|---:|---:|---:|---:|---:|")
+    for _, x in pd.concat([single.head(12), pair_df.head(10)]).iterrows():
+        md.append(f"| {x['rule']} | {x['share of candidates'] * 100:.0f}% | {x['legend rate'] * 100:.0f}% | {x['median fwd 3y CAGR'] * 100:+.1f}% | "
+                  f"{_p5(x['median fwd 5y CAGR'])} | {x['median fwd 3y max DD'] * 100:.0f}% |")
+    # 3. the realised legends: best 5-year CAGR window per name, with its features at the start of that window
+    best = []
+    for t in px.columns:
+        s_ = f60[t].dropna()
+        if len(s_) < 12:
+            continue
+        d0 = s_.idxmax()
+        row = sc[(sc["ticker"] == t) & (sc["date"] == d0)]
+        best.append({"ticker": t, "window start": d0.date(), "5y CAGR": float(s_.max()),
+                     **({c: float(row.iloc[0][c]) for c in ("g_ttm", "g_3y", "gm_ttm", "roic", "dual4", "ret504", "ret504_pct", "g_ttm_vs_sector", "gm_ttm_vs_sector", "size_log_rev") if len(row) and c in row.columns} if len(row) else {})})
+    bd = pd.DataFrame(best).sort_values("5y CAGR", ascending=False)
+    bd.to_csv(out / "legend_realised.csv", index=False)
+    top = bd.head(25)
+    md.append("\n**The realised legends** — each name's best 5-year window (CAGR) and what the panel saw at its start (blank = not scored then):\n")
+    md.append("| Ticker | Window start | 5y CAGR | Rev growth TTM | 3y CAGR | vs sector | Gross margin | vs sector | ROIC | Dual beats | 2y return pct | log10 revenue |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    g = lambda x, c, pct=True: ("" if (c not in x or pd.isna(x[c])) else (f"{x[c] * 100:.0f}%" if pct else f"{x[c]:.2f}"))  # noqa: E731
+    for _, x in top.iterrows():
+        md.append(f"| {x['ticker']} | {x['window start']} | {x['5y CAGR'] * 100:.0f}% | {g(x, 'g_ttm')} | {g(x, 'g_3y')} | {g(x, 'g_ttm_vs_sector')} | {g(x, 'gm_ttm')} | "
+                  f"{g(x, 'gm_ttm_vs_sector')} | {g(x, 'roic')} | {g(x, 'dual4')} | {g(x, 'ret504_pct')} | {g(x, 'size_log_rev', False)} |")
+    leg_ok = bd[bd["5y CAGR"] >= 0.30]
+    rest = bd[(bd["5y CAGR"] < 0.30) & bd["g_ttm"].notna()] if "g_ttm" in bd.columns else pd.DataFrame()
+    if len(leg_ok) and len(rest):
+        md.append(f"\nMedians at the window start — legends (5y CAGR ≥ 30%, n={len(leg_ok)}) vs the rest (n={len(rest)}): "
+                  + "; ".join(f"{c}: {leg_ok[c].median():.3g} vs {rest[c].median():.3g}" for c in ("g_ttm", "g_3y", "g_ttm_vs_sector", "gm_ttm", "gm_ttm_vs_sector", "roic", "dual4", "ret504_pct", "size_log_rev") if c in bd.columns))
+    return md
+
+
 def crash_recovery(p: pd.DataFrame, m: Mats, vectors: Dict[str, np.ndarray], out: Path) -> List[str]:
     md = ["\n## G. All-weather test — what each weight mix held going into a crash, how far it fell, and who came back\n",
           "Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regime file); peak = the last high before the trough. "
@@ -1221,6 +1352,13 @@ def main() -> None:
             md += current_lists(p, [x.strip() for x in args.lists.split(",") if x.strip()], out)
         except Exception as ex:                      # never let the listing stop the analysis
             print(f"[lists] failed: {ex!r}")
+        try:
+            t_l = time.time()
+            md += legend_study(p, out)
+            print(f"[legend] done in {time.time() - t_l:.0f}s")
+        except Exception as ex:
+            import traceback; traceback.print_exc()
+            print(f"[legend] failed: {ex!r}")
         cv = {spec: spec for spec in [x.strip() for x in args.crash_vectors.split(",") if x.strip()]}   # labels; selection.member_mask parses them
         md += crash_recovery(p, m, cv, out)
         print(f"[crash] done {time.time() - t0:.0f}s")
