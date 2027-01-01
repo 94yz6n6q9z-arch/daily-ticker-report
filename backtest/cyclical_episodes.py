@@ -76,6 +76,8 @@ def main() -> None:
     ap.add_argument("--arm", default="x150", choices=["x150", "m63", "m126", "m252"])
     ap.add_argument("--arm-k", type=float, default=1.8)
     ap.add_argument("--start-year", type=int, default=2008)
+    ap.add_argument("--names", default="", help="comma-separated tickers to restrict the table to (e.g. the memory names)")
+    ap.add_argument("--min-leg", type=float, default=0.5)
     args = ap.parse_args()
     rd = ROOT / args.results_dir
     files = sorted(glob.glob(str(rd / args.pattern))) or sorted(glob.glob(str(rd / "cyc_trades_*SAR*.csv")))
@@ -85,6 +87,8 @@ def main() -> None:
     tr = tr[tr["cyclical"] == True].copy()     # noqa: E712
     sig = pd.read_csv(rd / "cyclical_signals.csv", parse_dates=["from", "to"]) if (rd / "cyclical_signals.csv").exists() else pd.DataFrame()
     names = sorted(set(tr.ticker) | set(sig.ticker if len(sig) else []))
+    if args.names:
+        names = [t for t in args.names.split(",") if t]
     print(f"[cyc] {files[0]}: {len(tr)} cyclical trades, {len(names)} names")
     rows = []
     for t in names:
@@ -94,14 +98,20 @@ def main() -> None:
         eps = episodes(c, args.arm, args.arm_k, args.start_year)
         tt = tr[tr.ticker == t].sort_values("entry")
         up = sig[(sig.ticker == t) & (sig.signal == "upcycle")] if len(sig) else pd.DataFrame()
+        brand = (c / c.shift(126) >= 4.0) & (c >= 0.95 * c.rolling(756, min_periods=252).max())
         for e in eps:
             # the lane's position around the episode
             held_at_start = tt[(tt.entry <= e["start"]) & ((tt.exit.isna()) | (tt.exit >= e["start"]))]
             entered_during = tt[(tt.entry > e["start"]) & (tt.entry <= e["end"])]
             gate_open = bool(((up["from"] <= e["start"]) & ((up["to"].isna()) | (up["to"] >= e["start"]))).any()) if len(up) else False
+            # when the up-cycle gate first opened ahead of this episode (the latest window starting before the arming day)
+            prior = up[up["from"] <= e["start"]].sort_values("from") if len(up) else up
+            gate_opened = prior["from"].iloc[-1].date() if len(prior) else None
+            bwin = brand[(brand.index >= e["start"] - pd.Timedelta(days=90)) & (brand.index <= e["end"])]
+            brand_day = bwin[bwin].index[0].date() if bwin.any() else None
             row = {"ticker": t, "start": e["start"].date(), "start_px": e["start_px"], "peak": e["peak"].date(), "peak_px": e["peak_px"],
                    "leg": e["leg"], "days_start_to_peak": e["days_start_to_peak"], "fall_from_peak_1y": e["fall_from_peak_1y"],
-                   "gate_open_at_start": gate_open, "status": "missed", "entry": None, "entry_px": np.nan, "days_in_before_start": np.nan,
+                   "gate_open_at_start": gate_open, "gate_opened": gate_opened, "brand_day": brand_day, "status": "missed", "entry": None, "entry_px": np.nan, "days_in_before_start": np.nan,
                    "buildup_gain": np.nan, "exit": None, "exit_px": np.nan, "exit_vs_peak": np.nan, "days_exit_to_peak": np.nan,
                    "leg_captured": np.nan, "trade_ret": np.nan, "move_entry_to_peak": np.nan, "capture_of_move": np.nan, "exit_channel": None}
             pos = held_at_start.iloc[0] if len(held_at_start) else (entered_during.iloc[0] if len(entered_during) else None)
@@ -121,7 +131,7 @@ def main() -> None:
     if not len(ep):
         print("no episodes"); return
     ep.to_csv(rd / "cyclical_episodes.csv", index=False)
-    big = ep[ep.leg >= 0.5]          # a real parabola: +50% or more from the arming day to the peak
+    big = ep[ep.leg >= args.min_leg]          # a real parabola: +50% or more from the arming day to the peak
     inb = big[big.status == "in before"]
     dur = big[big.status == "entered during"]
     mis = big[big.status == "missed"]
@@ -146,6 +156,14 @@ def main() -> None:
         md.append(f"| {x.ticker} | {x.start} | {x.peak_px:.2f} ({x.peak}) | {fs(x.leg)} | {x.days_start_to_peak} | {f0(x.fall_from_peak_1y)} | {'yes' if x.gate_open_at_start else 'no'} | {x.status} | "
                   f"{(str(x.entry) + ', ' + format(x.entry_px, '.2f')) if x.entry else ''} | {fd(x.days_in_before_start)} | {fs(x.buildup_gain)} | "
                   f"{(str(x.exit) + ', ' + format(x.exit_px, '.2f')) if x.exit else ''} | {f0(x.exit_vs_peak)} | {f0(x.leg_captured)} | {fs(x.trade_ret)} | {x.exit_channel or ''} |")
+    if args.names:
+        md.append("\n**Early detection, name by name:** when the up-cycle gate opened, when the lane bought, when the price went parabolic (1.8× the 150-day) and when it met the PCB brand (4× in 6 months near the 3-year high).\n")
+        md.append("| Ticker | Gate opened | Lane entry (px) | Parabolic (1.8×150d) | PCB brand (4×/6m) | Months entry → parabolic | Peak (date) | Exit (px) | Exit vs peak | Trade |")
+        md.append("|---|---|---|---|---|---:|---|---|---:|---:|")
+        for _, x in big.sort_values(["ticker", "start"]).iterrows():
+            months = "" if pd.isna(x.days_in_before_start) else f"{x.days_in_before_start / 30.4:.1f}"
+            md.append(f"| {x.ticker} | {x.gate_opened or '—'} | {(str(x.entry) + ' (' + format(x.entry_px, '.2f') + ')') if x.entry else '— (' + x.status + ')'} | {x.start} | {x.brand_day or '—'} | {months} | "
+                      f"{x.peak_px:.2f} ({x.peak}) | {(str(x.exit) + ' (' + format(x.exit_px, '.2f') + ')') if x.exit else ''} | {f0(x.exit_vs_peak)} | {fs(x.trade_ret)} |")
     # build-up (non-parabolic) cyclical trades and the re-entries
     para_t = set(zip(big.ticker, big.entry.astype(str)))
     ramp = tr[~tr.apply(lambda r: (r.ticker, str(r.entry.date())) in para_t, axis=1)]
