@@ -1,0 +1,60 @@
+ticker,entry,how,exit,ret,why
+CRDO,2023-01-30,up-cycle gate open and 5th session in a buy state (Confirmed trend),2023-02-22,-0.414,5th session in Exit
+STMPA.PA,2023-02-01,up-cycle gate open and 5th session in a buy state (Breakout),2023-05-03,-0.13,5th session in Caution
+MCHP,2023-02-01,up-cycle gate open and 5th session in a buy state (Breakout),2023-05-11,-0.095,5th session in Caution
+2303.TW,2023-03-21,up-cycle gate open and 5th session in a buy state (Confirmed trend),2023-07-03,-0.02,5th session in Caution
+ASML.AS,2023-03-20,up-cycle gate open and 5th session in a buy state (Confirmed trend),2023-08-17,-0.006999999999999999,5th session in Caution
+ENTG,2023-06-30,up-cycle gate open and 5th session in a buy state (Confirmed trend),2023-09-01,-0.07400000000000001,5th session in Caution
+ON,2023-01-31,up-cycle gate open and 5th session in a buy state (Confirmed trend),2023-10-25,0.105,5th session in Caution
+INTC,2023-11-02,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-02-27,0.14,5th session in Caution
+AMD,2023-12-12,up-cycle gate open and 5th session in a buy state (Breakout),2024-04-25,0.11699999999999999,5th session in Caution
+LRCX,2024-06-14,up-cycle gate open and 5th session in a buy state (Breakout),2024-07-30,-0.17300000000000001,5th session in Caution
+MU,2024-02-29,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-02,0.025,5th session in Exit
+AMAT,2024-06-11,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-07,-0.22399999999999998,5th session in Caution
+000660.KS,2024-02-20,up-cycle gate open and 5th session in a buy state (Breakout),2024-08-08,0.095,5th session in Exit
+005930.KS,2024-04-02,up-cycle gate open and 5th session in a buy state (Breakout),2024-08-09,-0.11699999999999999,5th session in Exit
+STX,2024-04-09,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-16,0.14400000000000002,complex breaker on and the close (97.95) is under the 50-day (97.98)
+TER,2024-05-20,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-16,-0.045,complex breaker on and the close (132.03) is under the 50-day (139.74)
+AVGO,2024-05-01,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-26,0.28800000000000003,complex breaker on and the close (156.10) is under the 50-day (157.26)
+NVMI.TA,2024-08-12,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-26,-0.038,"complex breaker on and the close (80,250.00) is under the 50-day (82,218.80)"
+NVDA,2023-09-29,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-29,1.704,complex breaker on and the close (117.08) is under the 50-day (119.77)
+NTAP,2024-02-29,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-08-29,0.349,complex breaker on and the close (114.57) is under the 50-day (122.41)
+2303.TW,2024-08-15,up-cycle gate open and 5th session in a buy state (Confirmed trend),2024-09-04,-0.026000000000000002,complex breaker on and the close (49.23) is under the 50-day (49.40)
+3690.HK,2024-09-17,5th session in a buy state (Confirmed trend),2025-01-08,0.141,5th session in Exit
+IHG.L,2024-11-04,5th session in a buy state (Confirmed trend),2025-03-13,0.005,5th session in Caution
+RCL,2025-02-28,5th session in a buy state (Confirmed trend),2025-03-14,-0.135,5th session in Caution
+NVMI.TA,2025-02-24,up-cycle gate open and 5th session in a buy state (Confirmed trend),2025-03-21,-0.22899999999999998,5th session in Caution
+AVGO,2025-03-17,up-cycle gate open and 5th session in a buy state (Confirmed trend),2025-03-26,-0.076,5th session in Caution
+3690.HK,2025-03-11,5th session in a buy state (Confirmed trend),2025-04-04,-0.08,5th session in Caution
+MELI,2025-03-25,5th session in a buy state (Confirmed trend),2025-04-04,-0.16,5th session in Caution
+TAL,2025-03-20,5th session in a buy state (Confirmed trend),2025-04-11,-0.313,5th session in Exit
+YMM,2025-04-28,5th session in a buy state (Confirmed trend),2025-06-16,0.065,5th session in Caution
+BZ,2025-05-27,5th session in a buy state (Confirmed trend),2025-06-18,0.01,5th session in Caution
+NOW,2025-07-07,5th session in a buy state (Confirmed trend),2025-07-16,-0.066,5th session in Exit
+YMM,2025-07-17,5th session in a buy state (Confirmed trend),2025-07-30,-0.064,5th session in Caution
+DASH,2025-04-15,5th session in a buy state (Confirmed trend),,,open
+RBLX,2025-04-17,5th session in a buy state (Confirmed trend),,,open
+PLTR,2025-04-28,5th session in a buy state (Confirmed trend),,,open
+ZS,2025-04-30,5th session in a buy state (Confirmed trend),,,open
+CRWD,2025-05-08,5th session in a buy state (Confirmed trend),,,open
+FUTU,2025-05-08,5th session in a buy state (Confirmed trend),,,open
+HOOD,2025-05-14,5th session in a buy state (Confirmed trend),,,open
+NET,2025-05-22,5th session in a buy state (Breakout),,,open
+SNOW,2025-05-29,5th session in a buy state (Confirmed trend),,,open
+ALNY,2025-06-05,5th session in a buy state (Breakout),,,open
+KLAC,2025-06-13,up-cycle gate open and 5th session in a buy state (Breakout),,,open
+000660.KS,2025-06-16,up-cycle gate open and 5th session in a buy state (Breakout),,,open
+FIX,2025-06-20,5th session in a buy state (Confirmed trend),,,open
+RKLB,2025-06-20,5th session in a buy state (Confirmed trend),,,open
+LRCX,2025-06-26,up-cycle gate open and 5th session in a buy state (Confirmed trend),,,open
+INSM,2025-06-27,5th session in a buy state (Confirmed trend),,,open
+META,2025-06-30,5th session in a buy state (Breakout),,,open
+NVDA,2025-07-09,5th session in a buy state (Breakout),,,open
+GRAB,2025-07-11,5th session in a buy state (Confirmed trend),,,open
+SOFI,2025-07-11,5th session in a buy state (Confirmed trend),,,open
+BZ,2025-07-15,5th session in a buy state (Confirmed trend),,,open
+AFRM,2025-07-17,5th session in a buy state (Confirmed trend),,,open
+SHOP.TO,2025-07-23,5th session in a buy state (Confirmed trend),,,open
+STX,2025-07-24,up-cycle gate open and 5th session in a buy state (Confirmed trend),,,open
+ALAB,2025-07-25,5th session in a buy state (Breakout),,,open
+NVMI.TA,2025-07-25,up-cycle gate open and 5th session in a buy state (Confirmed trend),,,open
