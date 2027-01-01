@@ -347,7 +347,7 @@ import selection  # noqa: E402  (backtest/selection.py: flat blends and gated sc
 SUBS6 = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
 DEFAULT_DAILY_VECTORS = ("20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,"
                          "G20.Q50,G15.Q50,G10.Q50,G20.Q33,G20+Q50,Q30.G33,G20,G20.Q50.G50,G25.Q50.G50,G20.Q50.B50,"
-                         "G10.Q75,G10.Q67,G15.Q75,G15.Q67,G20.Q75.G50,G15.Q75.G67")   # gated screens (Raul, 31 Dec 2026): selection.py; the last six = loose quality gate ("remove the junk")
+                         "G10.Q75,G10.Q67,G15.Q75,G15.Q67,G20.Q75.G50,G15.Q75.G67,G15.Q75.G50")   # gated screens (Raul, 31 Dec 2026): selection.py; the last six = loose quality gate ("remove the junk")
 
 
 def _dstats(r: pd.Series) -> Dict[str, float]:
@@ -424,7 +424,7 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
     return pd.Series(m, index=close.index)
 
 
-HEADLINE_SPECS = ("50/50/0/0/0/0", "G10.Q75", "G15.Q75.G67", "G20.Q75.G50", "20/15/15/10/15/10")
+HEADLINE_SPECS = ("50/50/0/0/0/0", "G10.Q75", "G15.Q75.G67", "G15.Q75.G50", "G20.Q75.G50", "20/15/15/10/15/10")
 
 
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,

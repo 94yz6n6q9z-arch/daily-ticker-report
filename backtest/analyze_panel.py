@@ -1172,8 +1172,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--dd-cap", type=float, default=-0.30, help="max drawdown allowed in the weight rule (Raul: -0.30)")
     ap.add_argument("--focus", default="", help="comma-separated weight vectors to break down, e.g. 50/50/0/0/0/0,22/35/24/6/7/6")
-    ap.add_argument("--lists", default="G10.Q75,G15.Q75.G67,G20.Q75.G50,50/50/0/0/0/0,20/15/15/10/15/10", help="rules to list at the last month-end (lists_latest.md)")
-    ap.add_argument("--crash-vectors", default="20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,0/0/33/33/0/33,G20.Q50,G15.Q50,G10.Q50,G20.Q33,G20+Q50,Q30.G33,G20,G20.Q50.G50,G25.Q50.G50,G20.Q50.B50,G10.Q75,G10.Q67,G15.Q75,G15.Q67,G20.Q75.G50,G15.Q75.G67",
+    ap.add_argument("--lists", default="G10.Q75,G15.Q75.G67,G15.Q75.G50,G20.Q75.G50,50/50/0/0/0/0,20/15/15/10/15/10", help="rules to list at the last month-end (lists_latest.md)")
+    ap.add_argument("--crash-vectors", default="20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,0/0/33/33/0/33,G20.Q50,G15.Q50,G10.Q50,G20.Q33,G20+Q50,Q30.G33,G20,G20.Q50.G50,G25.Q50.G50,G20.Q50.B50,G10.Q75,G10.Q67,G15.Q75,G15.Q67,G20.Q75.G50,G15.Q75.G67,G15.Q75.G50",
                     help="weight vectors for the all-weather crash test")
     args = ap.parse_args()
     out = Path(args.results_dir)
