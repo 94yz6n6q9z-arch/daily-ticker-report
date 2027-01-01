@@ -51,6 +51,7 @@ LANE_VERSION = "1.0.0"
 ROOT = Path(__file__).resolve().parent
 FEED_PATH = ROOT / "data" / "cyclical_quarters.json"
 FEED_MAX_AGE_DAYS = 10            # older than this the gate is not trusted: no new lane entries (exits and the breaker still run)
+STALE_DAYS = 200                  # the latest quarter on file ends longer ago than this: a report is missing, the gate stays closed
 
 # the memory project's Parabola Circuit Breaker (Raul's file, 1 Jan 2027) — same constants as PCB_CONFIG in the backtest
 PCB = dict(brand_multiple=4.0, brand_window=126, high_window=756, high_min=252, near_high=0.95,
@@ -106,9 +107,29 @@ def _pct(x: Optional[float]) -> str:
     return "n/a" if x is None or not math.isfinite(x) else f"{x * 100:+.0f}%"
 
 
+def extend_with_cache(quarters: List[Dict[str, Any]], entry: Optional[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], int]:
+    """FMP's file can end quarters before the company's latest report (SK Hynix via SKHYV: Q1 2026 on 1 Jan 2027, while the
+    nightly Yahoo layer holds Q2 and Q3 with the same figures). Quarters in the live cache that end more than 45 days after
+    FMP's last one are appended, so the gate reads the newest report. Returns (quarters, how many were added)."""
+    if not entry:
+        return quarters, 0
+    try:
+        yq = [q for q in gs.quarters_from_gc_state(entry) if q.get("revenue") not in (None, 0) and q.get("period_end")]
+    except Exception:  # noqa: BLE001
+        return quarters, 0
+    if not yq:
+        return quarters, 0
+    last = max((q["period_end"] for q in quarters), default=None)
+    add = [q for q in yq if last is None or (q["period_end"] - last).days > 45] if quarters else []
+    if not add:
+        return quarters, 0
+    return sorted(list(quarters) + add, key=lambda q: q["period_end"]), len(add)
+
+
 def gate(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str, Any]:
     """The up-cycle gate on the statements visible at `asof` (backtest: cyc_upcycle_by_proven['raw15']):
-    (turn OR growth positive and accelerating / 25%+) AND (ten-year peak operating margin >= 15% OR no ten-year record)."""
+    (turn OR growth positive and accelerating / 25%+) AND (ten-year peak operating margin >= 15% OR no ten-year record).
+    Live safeguard: closed when the latest quarter visible ends more than STALE_DAYS before `asof` (a report is missing)."""
     f = gs.cyclical_features(quarters or [], asof)
     om = f.get("cyc_om_max10y")
     proven = (om is None) or (om >= GATE_PROVEN)
@@ -138,7 +159,11 @@ def gate(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str, Any]:
             why = g + " — slowing, under 25%"
         if (turn or up) and not proven:
             why += f"; peak operating margin {om * 100:.0f}% in ten years (needs {GATE_PROVEN * 100:.0f}%)"
-    return {"open": is_open, "turn": turn, "up": up, "y1": y1, "y2": y2, "om_max": om, "proven": proven,
+    stale = bool(revq) and (asof - revq[-1]["period_end"]).days > STALE_DAYS
+    if stale:
+        is_open = False
+        why = f"statements stale — the last quarter on file ends {last_pe}"
+    return {"open": is_open, "turn": turn, "up": up, "y1": y1, "y2": y2, "om_max": om, "proven": proven, "stale": stale,
             "n_quarters": len(revq), "last_period": last_pe, "why": why}
 
 
@@ -247,8 +272,13 @@ class Lane:
         dd = (idx / idx.rolling(BREAKER["high_window"], min_periods=BREAKER["high_min"]).max() - 1.0).fillna(0.0)
         on = latch((dd <= -BREAKER["threshold"]).values, self.shock.reindex(self.us_days).fillna(False).values)
         self.cx = pd.DataFrame({"index": idx, "dd": dd, "on": on, "n": R.notna().sum(axis=1)}, index=self.us_days)
-        # the gate's statements
+        # the gate's statements: FMP's quarterly file, with any newer quarter the nightly Yahoo layer already holds
         self.feed, self.feed_meta = load_feed(feed_path)
+        self.extended: Dict[str, int] = {}
+        for t in list(self.feed):
+            self.feed[t], n_add = extend_with_cache(self.feed[t], ec.get(t))
+            if n_add:
+                self.extended[t] = n_add
         age = self.feed_meta.get("age_days")
         self.feed_ok = bool(self.feed) and not self.feed_meta.get("missing") and (age is None or age <= FEED_MAX_AGE_DAYS)
         if not self.feed:

@@ -282,7 +282,10 @@ def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow:
             continue
         filing = _date(r.get("filingDate") or r.get("fillingDate") or r.get("acceptedDate"))
         q = by_pe.setdefault(pe, {"period_end": pe})
-        q["avail_date"] = filing if filing and filing >= pe else pe + dt.timedelta(days=60)
+        # FMP stamps many non-US filers' statements with the period end itself (Samsung, SK Hynix, Tokyo Electron: every
+        # quarter; ASML, STMicro: most of the older ones — found 1 Jan 2027). Nobody files within ten days of a quarter's
+        # end, so such a date is treated as missing: visible 60 days after the period end, never on the day it ends.
+        q["avail_date"] = filing if (filing and filing >= pe + dt.timedelta(days=10)) else pe + dt.timedelta(days=60)
         q["revenue"] = _f(r.get("revenue"))
         q["gross_profit"] = _f(r.get("grossProfit"))
         q["operating_income"] = _f(r.get("operatingIncome"))
