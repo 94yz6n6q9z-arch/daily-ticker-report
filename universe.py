@@ -360,10 +360,18 @@ def _merge_auto_adr_map() -> None:
     mode = os.environ.get("GC_ADR_AUTO", "1").strip().lower()
     if mode in ("0", "false", "no"):                                  # the original 24 hand-written mappings only
         return
-    major_only = mode == "major"                                       # NYSE / NASDAQ / AMEX listings only (no OTC)
+    major_only = mode in ("major", "dmmajor")                          # NYSE / NASDAQ / AMEX listings only (no OTC)
+    dm_only = mode in ("dm", "dmmajor")                                # developed markets only (the MSCI World file; no EM names)
     _major_sup = {"ERIC-B.ST", "ITUB4.SA", "PETR4.SA", "AMXB.MX"}
+    _em_sup = {"ITUB4.SA", "PETR4.SA", "AMXB.MX", "WALMEX.MX", "2318.HK"}
+    dm_tickers = None
+    if dm_only:
+        try:
+            dm_tickers = set(pd.read_csv(MSCI_CSV, dtype=str)["Ticker"].astype(str).str.strip())
+        except Exception:
+            dm_tickers = set()
     for k, v in ADR_MAP_SUPPLEMENT.items():
-        if not major_only or k in _major_sup:
+        if (not major_only or k in _major_sup) and (not dm_only or k not in _em_sup):
             ADR_MAP.setdefault(k, v)
     if not auto.exists():
         return
@@ -373,6 +381,8 @@ def _merge_auto_adr_map() -> None:
             for row in _csv.DictReader(f):
                 if str(row.get("accepted", "")).strip().lower() in ("true", "1", "yes") and row.get("ticker") and row.get("adr_symbol"):
                     if major_only and str(row.get("exchange", "")).strip().upper() not in ("NYSE", "NASDAQ", "AMEX"):
+                        continue
+                    if dm_only and dm_tickers is not None and row["ticker"] not in dm_tickers:
                         continue
                     if row["ticker"] not in ADR_MAP:
                         ADR_MAP[row["ticker"]] = row["adr_symbol"].strip()
