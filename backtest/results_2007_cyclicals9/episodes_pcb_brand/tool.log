@@ -1,0 +1,18 @@
+[universe] ADR_MAP: +745 mappings from config/adr_map_auto.csv (785 total)
+[cyc] /home/runner/work/daily-ticker-report/daily-ticker-report/backtest/results_2007_cyclicals9/cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___PCB__brand_4x_6m_near_3y_high____cap_max_4__25.csv: 206 cyclical trades, 30 names
+# Cyclicals, episode by episode (cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle___PCB__brand_4x_6m_near_3y_high____cap_max_4__25.csv; parabolic = close >= 4.0x its level 126 sessions earlier)
+
+12 episodes on 8 names since 2008; 3 with a leg of +50% or more from the arming day (median leg +497%, median 216 days from arming to peak, median fall from the peak within a year -65%).
+
+**Were we in before the parabola?** In before: 0 (0%), entered during: 0, missed: 3 (up-cycle gate open at the start in 0 of the missed).
+
+| Ticker | Armed | Peak (date) | Leg | Days to peak | Fall 1y | Gate open | Status | Entry (date, px) | Days in before | Build-up | Exit (date, px) | Exit vs peak | Leg kept | Trade | Exit via |
+|---|---|---|---:|---:|---:|---|---|---|---:|---:|---|---:|---:|---:|---|
+| SNDK | 2025-10-06 | 35.39 (2025-11-12) | +134% | 37 | -31% | no | missed |  |  |  |  |  |  |  | nan |
+| WDC | 2025-10-06 | 745.59 (2026-06-18) | +497% | 255 | -65% | no | missed |  |  |  |  |  |  |  | nan |
+| SNDK | 2025-11-21 | 291.88 (2026-06-25) | +1066% | 216 | -75% | no | missed |  |  |  |  |  |  |  | nan |
+
+**Build-up trades (cyclical trades that never reached a parabola):** 206, win rate 50%, average +15%, median -0%, median 135 days.
+
+**Re-entries on a new high (the name had been sold by the parabolic stop, then closed above its pre-exit high):** 0 trades, win rate nan%, average +nan%, median +nan%, 0 made +30% or more, 0 lost 15% or more.
+
