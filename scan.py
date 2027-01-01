@@ -7721,7 +7721,8 @@ def main():
         md.append("**Candidates — listed, not held, and what they are waiting for:**\n")
         md.append(_book["cand_table"] + "\n")
         md.append("_Growth pct / Quality pct = universe percentiles of the two composites (growth level + durability; profitability, ROIC, earnings quality). "
-                  "Book: held / locked = on the month-end list the rule trades from / joins at month-end = on today's ranks only._\n")
+                  "Book: held / locked = on the month-end list the rule trades from / joins at month-end = on today's ranks only. "
+                  "ᶠ = fintech add-on: a financials-lane name in the pooled growth top 5% with quality above the bottom quarter._\n")
     else:
         md.append("_unavailable this run_\n")
     # 7) Market-wide movers (≥ 4%) — appendix

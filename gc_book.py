@@ -41,6 +41,8 @@ import gc_selection as sel
 
 GC_BOOK_VERSION = "1.0.0"
 RULE = os.environ.get("GC_RULE", "G15.Q75.G67")
+FINTECH_ADDON = os.environ.get("GC_FINTECH_ADDON", "1") not in ("0", "false", "no")   # backtest 1 Jan 2027: +0.2–0.3 pp, −1 pt DD
+ADDON_GROWTH_PCT, ADDON_QUALITY_PCT = 95.0, 25.0
 CONFIRM = int(os.environ.get("GC_CONFIRM_DAYS", "5"))
 START_DEFAULT = os.environ.get("GC_BOOK_START", "2026-10-30")      # a month-end close: the first list is locked there
 SUBS6 = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
@@ -144,6 +146,31 @@ def scored_table(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], asof: dt.d
         core["quality_in_cohort_pct"] = q_in.reindex(core.index)
     else:
         core["quality_in_cohort_pct"] = np.nan
+    core["addon"] = False
+    if FINTECH_ADDON:
+        # fintech add-on: financials-lane names (banks, brokers, lenders, insurers) that rank in the pooled growth top 5% with
+        # quality above the bottom quarter join the list — the disruptors (NU, HOOD, FUTU…), never the lane as a whole
+        lane = table[(table["status"] == "scored") & (table["lane"].fillna("core") == "financials")]
+        if len(lane):
+            pooled = gs.score_gc_state(ec, asof=asof, meta=meta, pool_lanes=True)
+            pooled = pooled[pooled["status"] == "scored"]
+            if len(pooled):
+                Sp = pooled[SUBS6].values.astype(float)
+                Ap = np.isfinite(Sp)
+                Sp0 = np.where(Ap, Sp, 0.0)
+                dcp = np.zeros(len(pooled), dtype=int)
+                gp = pd.Series(sel._pct(sel.composite(Sp0, Ap, sel.GROWTH_W), dcp), index=pooled.index)
+                qp = pd.Series(sel._pct(sel.composite(Sp0, Ap, sel.QUALITY_W), dcp), index=pooled.index)
+                hits = [t for t in lane.index if t in gp.index and gp[t] >= ADDON_GROWTH_PCT and qp[t] >= ADDON_QUALITY_PCT]
+                if hits:
+                    add = lane.loc[hits].copy()
+                    add["growth_pct"] = gp.loc[hits].values
+                    add["quality_pct"] = qp.loc[hits].values
+                    add["on_list"] = True
+                    add["growth_cut"] = g_cut
+                    add["quality_in_cohort_pct"] = np.nan
+                    add["addon"] = True
+                    core = pd.concat([core, add])
     return core.sort_values(["on_list", "growth_pct"], ascending=[False, False])
 
 
@@ -546,7 +573,7 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         for t, r in live[live["on_list"]].iterrows():
             rr = last(t)
             held = "held" if t in pos else ("locked" if t in listed else "joins at month-end")
-            rows_list.append([t, name_of(t)[:26], str(r.get("sector_display") or r.get("sector") or "")[:16], f"{r['growth_pct']:.0f}", f"{r['quality_pct']:.0f}",
+            rows_list.append([t + (" ᶠ" if bool(r.get("addon")) else ""), name_of(t)[:26], str(r.get("sector_display") or r.get("sector") or "")[:16], f"{r['growth_pct']:.0f}", f"{r['quality_pct']:.0f}",
                               (str(rr["state"]) + (f" ({int(rr['buy_run'])}d)" if rr is not None and int(rr["buy_run"]) > 0 else "")) if rr is not None else "–", held,
                               _pct(float(rr["dd252"]), 0) if rr is not None and np.isfinite(rr["dd252"]) else "–"])
     list_table = tbl(["Ticker", "Name", "Sector", "Growth pct", "Quality pct", "State", "Book", "vs 52w hi"], rows_list, numeric={"Growth pct", "Quality pct", "vs 52w hi"}) if rows_list else "_No scored names._"

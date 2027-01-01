@@ -843,8 +843,9 @@ def tcb_levels(df: pd.DataFrame) -> pd.Series:
 # Live report helper: rank the whole earnings cache
 # ──────────────────────────────────────────────────────────────────────────────
 def score_gc_state(earnings_cache: Dict[str, Dict[str, Any]], asof: Optional[dt.date] = None,
-                   meta: Optional[Dict[str, Dict[str, str]]] = None) -> pd.DataFrame:
-    """Compounder Score for every ticker in docs/gc_state.json (fundamentals only)."""
+                   meta: Optional[Dict[str, Dict[str, str]]] = None, pool_lanes: bool = False) -> pd.DataFrame:
+    """Compounder Score for every ticker in docs/gc_state.json (fundamentals only).
+    pool_lanes=True scores the financials lane together with the core names in one pool (the fintech add-on ranks)."""
     asof = asof or dt.date.today()
     rows = []
     for t, entry in earnings_cache.items():
@@ -872,4 +873,6 @@ def score_gc_state(earnings_cache: Dict[str, Dict[str, Any]], asof: Optional[dt.
     if not rows:
         return pd.DataFrame()
     feat = pd.DataFrame(rows).set_index("ticker")
+    if pool_lanes:
+        feat["lane"] = "core"
     return score_universe(feat)
