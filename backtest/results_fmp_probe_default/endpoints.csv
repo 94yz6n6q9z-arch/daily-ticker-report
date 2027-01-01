@@ -1,0 +1,35 @@
+symbol,endpoint,ok,rows,note,first,last,filingDate,acceptedDate,currency,keys
+6857.T,/income-statement,False,0,http 402,,,,,,
+2454.TW,/income-statement,False,0,http 402,,,,,,
+285A.T,/income-statement,False,0,http 402,,,,,,
+000660.KS,/income-statement,False,0,http 402,,,,,,
+005930.KS,/income-statement,False,0,http 402,,,,,,
+8035.T,/income-statement,False,0,http 402,,,,,,
+ASML.AS,/income-statement,False,0,http 402,,,,,,
+BESI.AS,/income-statement,False,0,http 402,,,,,,
+IFX.DE,/income-statement,False,0,http 402,,,,,,
+STMPA.PA,/income-statement,False,0,http 402,,,,,,
+NVDA,/income-statement,True,111,,1999-05-02,2026-10-25,True,True,USD,"acceptedDate, bottomLineNetIncome, cik, costAndExpenses, costOfRevenue, date, depreciationAndAmortization, ebit, ebitda, eps, epsDiluted, filingDate, fiscalYear, generalAndAdministrativeExpenses, grossProfit, incomeBeforeTax, incomeTaxExpense, interestExpense, interestIncome, netIncome, netIncomeDeductions, netIncomeFromContinuingOperations, netIncomeFromDiscontinuedOperations, netInterestIncome, "
+MU,/income-statement,True,120,,1997-02-27,2026-12-03,True,True,USD,"acceptedDate, bottomLineNetIncome, cik, costAndExpenses, costOfRevenue, date, depreciationAndAmortization, ebit, ebitda, eps, epsDiluted, filingDate, fiscalYear, generalAndAdministrativeExpenses, grossProfit, incomeBeforeTax, incomeTaxExpense, interestExpense, interestIncome, netIncome, netIncomeDeductions, netIncomeFromContinuingOperations, netIncomeFromDiscontinuedOperations, netInterestIncome, "
+CRWD,/income-statement,True,36,,2018-01-31,2026-10-31,True,True,USD,"acceptedDate, bottomLineNetIncome, cik, costAndExpenses, costOfRevenue, date, depreciationAndAmortization, ebit, ebitda, eps, epsDiluted, filingDate, fiscalYear, generalAndAdministrativeExpenses, grossProfit, incomeBeforeTax, incomeTaxExpense, interestExpense, interestIncome, netIncome, netIncomeDeductions, netIncomeFromContinuingOperations, netIncomeFromDiscontinuedOperations, netInterestIncome, "
+,/delisted-companies,True,100,,1992-10-21,2026-11-09,False,False,,"companyName, delistedDate, exchange, ipoDate, symbol"
+,/historical-sp500-constituent,False,0,http 402,,,,,,
+,/historical-nasdaq-constituent,False,0,http 402,,,,,,
+,/sp500-constituent,False,0,http 402,,,,,,
+NVDA,/historical-market-capitalization,True,252,,2009-01-02,2009-12-31,False,False,,"date, marketCap, symbol"
+6857.T,/historical-market-capitalization,False,0,http 402,,,,,,
+6857.T,/historical-price-eod/full,False,0,http 402,,,,,,
+LEHMQ,/historical-price-eod/full,False,0,empty,,,,,,
+LEHMQ,/income-statement,False,0,empty,,,,,,
+NVDA,/analyst-estimates,False,0,http 402,,,,,,
+6857.T,/analyst-estimates,False,0,http 402,,,,,,
+NVDA,/grades-historical,True,94,,2019-01-01,2026-12-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol"
+6857.T,/price-target-news,False,0,empty,,,,,,
+,/income-statement-bulk,False,0,http 402,,,,,,
+,/earnings-calendar,False,0,http 402,,,,,,
+NVDA,/shares-float,True,1,,2027-01-01,2027-01-01,False,False,,"date, floatShares, freeFloat, outstandingShares, source, symbol"
+NVDA,/employee-count,True,28,,,,True,False,,"acceptanceTime, cik, companyName, employeeCount, filingDate, formType, periodOfReport, source, symbol"
+,/financial-statement-symbol-list,True,26288,,,,False,False,,"companyName, reportingCurrency, symbol, tradingCurrency"
+,/available-exchanges,True,64,,,,False,False,,"countryCode, countryName, delay, exchange, name, symbolSuffix"
+000660.KS,/profile,True,1,,1996-12-26,1996-12-26,False,False,KRW,"address, averageVolume, beta, ceo, change, changePercentage, cik, city, companyName, country, currency, cusip, defaultImage, description, exchange, exchangeFullName, fullTimeEmployees, image, industry, ipoDate, isActivelyTrading, isAdr, isEtf, isFund, isin, lastDividend, marketCap, phone, price, range, sector, state, symbol, volume, website, zip"
+MU,/income-statement-as-reported,True,4,,2025-02-27,2026-02-26,False,False,USD,"data, date, fiscalYear, period, reportedCurrency, symbol"
