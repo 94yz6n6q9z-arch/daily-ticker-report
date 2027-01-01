@@ -529,7 +529,7 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
     return pd.Series(m, index=close.index)
 
 
-def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int = 9, window: int = 12, mode: str = "quality") -> pd.DataFrame:
+def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int = 9, window: int = 12, mode: str = "quality", cap: int = 0) -> pd.DataFrame:
     """Raul's "way better than anybody else" test (1 Jan 2027), measured at each month-end within the scored core lane:
     c1 outgrowth — TTM revenue growth >= 10% and >= the sector median + 5 points; c2 pricing power — gross margin in the
     sector's top quartile; c3 returns — ROIC in the sector's top quartile; c4 execution — beat on both revenue and EPS in
@@ -558,11 +558,19 @@ def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int =
         r3 = sc["ret504"] >= sc.groupby("date")["ret504"].transform(lambda x: x.quantile(0.75)) if "ret504" in sc.columns else pd.Series(False, index=sc.index)
         gm_med = grp["gm_ttm"].transform("median")
         r4 = sc["gm_ttm"] >= gm_med
-        others = c1.fillna(False).astype(int) + r2.fillna(False).astype(int) + r4.fillna(False).astype(int)
+        if mode == "relative":
+            others = c1.fillna(False).astype(int) + r2.fillna(False).astype(int) + r4.fillna(False).astype(int)
+        else:                                            # "growth": no margin condition at all (Raul, 21:59 MTY — Amazon is famously thin)
+            others = c1.fillna(False).astype(int) + r2.fillna(False).astype(int)
         sc["fr_now"] = r3.fillna(False) & (others >= max(min_conditions - 1, 1))
     now = sc.pivot_table(index="date", columns="ticker", values="fr_now", aggfunc="max").fillna(0.0)
     cnt = now.rolling(window, min_periods=window).sum()
-    return cnt >= persist
+    flags = cnt >= persist
+    if cap and "ret504" in sc.columns:                   # at most `cap` franchises at a time: the strongest by 2-year relative strength
+        rs = sc.pivot_table(index="date", columns="ticker", values="ret504", aggfunc="max").reindex(index=flags.index, columns=flags.columns)
+        ranked = rs.where(flags).rank(axis=1, ascending=False)
+        flags = flags & (ranked <= cap)
+    return flags
 
 
 HEADLINE_SPECS = ("G15.Q75.G67",)                                              # rules that get the ladder / leverage variants
@@ -747,6 +755,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         tcbm[t] = tech[t]["tcb"].reindex(cal).ffill() if "tcb" in tech[t].columns else pd.Series(0, index=cal)
     code = pd.DataFrame(codes).astype("float32")
     tcb = pd.DataFrame(tcbm).fillna(0).astype("int8")
+    dd252_d = pd.DataFrame({t: tech[t]["dd252"].reindex(cal).ffill() for t in tickers}).astype("float32").values if all("dd252" in tech[t].columns for t in tickers) else None
     buy = code.isin([1, 2, 3, 4])
     exitm = code.isin([5, 6])
     new_buy = buy & ~buy.shift(1).fillna(False)
@@ -939,6 +948,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
             wide = mem_wide.get(sticky) if sticky else None
             frm = fr_daily.get(core) if core else None
+            core_stop = -0.40 if (core and "stop -40%" in core) else None
             last_exit = np.full(n_t, -10**6)
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
@@ -989,7 +999,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                 wts /= tot
                 xo = pos & ex[i] & (vm <= 0)
                 if frm is not None:
-                    xo = xo & ~frm[i]                              # franchise cores: no stock-level exit while the status holds
+                    keep_core = frm[i].copy()
+                    if core_stop is not None and dd252_d is not None:
+                        keep_core &= ~(dd252_d[i] <= core_stop)    # a core is still sold on a fall of 40%+ from its 52-week high
+                    xo = xo & ~keep_core                           # franchise cores: no stock-level exit while the status holds
                 if xo.any():
                     for j in np.flatnonzero(xo):
                         e = entry_day[j]
@@ -1522,9 +1535,11 @@ def run(args) -> None:
         if rf.exists():
             rr = pd.read_csv(rf, parse_dates=["date"]).set_index("date").sort_index()
             ndx_series = pd.to_numeric(rr["ndx"], errors="coerce")
-        franchise = {"quality 3 of 4": franchise_flags(panel, 3, 9, 12), "quality 2 of 4": franchise_flags(panel, 2, 9, 12),
-                     "relative strength + 2 of 3": franchise_flags(panel, 3, 9, 12, mode="relative"),
-                     "relative strength + 1 of 3": franchise_flags(panel, 2, 9, 12, mode="relative")}
+        franchise = {"relative strength + 2 of 3": franchise_flags(panel, 3, 9, 12, mode="relative"),
+                     "RS + growth vs peers (no margin)": franchise_flags(panel, 3, 9, 12, mode="growth"),
+                     "RS + growth vs peers, top 8 by RS": franchise_flags(panel, 3, 9, 12, mode="growth", cap=8),
+                     "RS + growth vs peers, top 8, stop -40%": franchise_flags(panel, 3, 9, 12, mode="growth", cap=8),
+                     "RS + 2 of 3, top 8, stop -40%": franchise_flags(panel, 3, 9, 12, mode="relative", cap=8)}
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
