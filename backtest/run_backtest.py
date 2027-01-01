@@ -864,7 +864,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
     spx_ret = spx_al.reindex(cal).ffill().pct_change().fillna(0.0)
-    if universe == "nx":
+    if universe == "fin":
+        # core + the financials lane pooled (banks, insurers, brokers, fintech scored with the core sub-scores in one pool;
+        # the sector/industry exclusions stay): Raul's "keep fintech" test, 1 Jan 2027
+        core = panel[(panel["status"] == "scored") & (panel["status_nx"] == "scored")]
+        S = core[[f"{c}_nx" for c in SUBS6]].values.astype(float)
+        md.append("\n**Universe: core + financials lane in one pool** (exclusions kept; a bank enters the list only if its revenue growth makes the cut).\n")
+    elif universe == "nx":
         # no sector/industry exclusions: every name with fundamentals (size and history gates kept), scored as one pool
         # (banks, insurers, energy, utilities, REITs ranked with everyone else by the same sub-scores; a bank's margin and
         # ROIC sub-scores are empty, so its quality cut rests on earnings quality alone)
@@ -2006,7 +2012,7 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
-    ap.add_argument("--universe", choices=["core", "nx"], default="core", help="daily engine universe: core lane with exclusions (default) or nx = no sector/industry exclusions")
+    ap.add_argument("--universe", choices=["core", "nx", "fin"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
