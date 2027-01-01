@@ -84,7 +84,8 @@ def main() -> None:
             rr = r[(r.index > start)]
             port = rr.mean(axis=1, skipna=True).fillna(0.0)
             v = (1 + port).cumprod()
-            basket_lines.append(f"{y}y: **{v.iloc[-1] - 1:+.0%}**, max DD **{(v / v.cummax() - 1).min():+.0%}**")
+            if len(v):
+                basket_lines.append(f"{y}y: **{v.iloc[-1] - 1:+.0%}**, max DD **{(v / v.cummax() - 1).min():+.0%}**")
         g = pd.DataFrame([x for x in rows if x["group"] == label])
         md.append(f"\nAverage of the names: 1y {g['ret1'].mean():+.0%} (median {g['ret1'].median():+.0%}), 2y {g['ret2'].mean():+.0%}, 3y {g['ret3'].mean():+.0%}; "
                   f"average max drawdown 1y {g['dd1'].mean():+.0%}, 2y {g['dd2'].mean():+.0%}, 3y {g['dd3'].mean():+.0%}.")
