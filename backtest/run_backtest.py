@@ -964,6 +964,17 @@ CYC_VARIANTS = {
     "Caution/Exit; lane; complex breaker 10% + PCB lock 126": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "pcb_lock": {"n": 2, "window": 20, "days": 126}},
     "Caution/Exit; complex breaker 10% + complex cap 40% (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd10"}, "cap_complex": 0.40, "cap_complex_min": 4},
     "Caution/Exit; no cyclical entries while the complex is 10% under its high (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd10"}},
+    # round 16: the breaker also tightens the leash on the cyclicals already held (branded names keep the PCB)
+    "Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out on the first Caution day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "caution1"}},
+    "Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out below the 50-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "sma50"}, "attrib": "lane cx10 sma50"},
+    "Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out below the 20-day EMA": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "ema20"}},
+    "Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out 15% under their high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "trail15"}},
+    "Caution/Exit; lane; complex breaker 10%: no entries, all cyclicals sold": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "flat"}},
+    "Caution/Exit; lane; complex breaker 15%: no entries, held cyclicals out below the 50-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd15"}, "cx_exit": {"rule": "dd15", "mode": "sma50"}},
+    "Caution/Exit; lane; complex breaker 15%: no entries, all cyclicals sold": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd15"}, "cx_exit": {"rule": "dd15", "mode": "flat"}},
+    "Caution/Exit; lane; complex breaker 12%: no entries, held cyclicals out below the 50-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd12"}, "cx_exit": {"rule": "dd12", "mode": "sma50"}},
+    "Caution/Exit; lane; complex breaker 8%: no entries, held cyclicals out below the 50-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd8"}, "cx_exit": {"rule": "dd8", "mode": "sma50"}},
+    "Caution/Exit; complex breaker 10%: no entries, held cyclicals out below the 50-day (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "sma50"}},
 }
 
 
@@ -1072,6 +1083,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     dist20_d = ((_ret1 <= -0.015) & (_volr >= 1.3)).astype(float).rolling(20, min_periods=1).sum().values
     hi90_d = _px.rolling(90, min_periods=20).max().values
     dd250_d = (_px / _px.rolling(250, min_periods=20).max() - 1.0).values
+    sma50_d = _px.rolling(50, min_periods=30).mean().values
     _idx = _px.rolling(90, min_periods=20).apply(lambda a: float(np.argmax(a[::-1])), raw=True)   # sessions since the 90-day high
     hi90_age_d = _idx.fillna(0).values
     _spx_lvl = spx_al.reindex(cal).ffill()
@@ -1770,6 +1782,22 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         entm = entm & ~(cyc_peak_m & cyc[None, :])
                     if cv.get("cx_block") and cv["cx_block"].get("scope") == "all":
                         entm = entm & ~(cyc[None, :] & ~cx_ok_by[cv["cx_block"]["rule"]][:, None])   # ...and no cyclical entries from the list either
+                    if cv.get("cx_exit"):
+                        # the same complex breaker as a tighter leash on the cyclicals already held (the PCB keeps the branded ones)
+                        ce = cv["cx_exit"]; off = ~cx_ok_by[ce["rule"]][:, None]
+                        if ce["mode"] == "caution1":
+                            cond = exitm.values                              # the first Caution/Exit day, no 5-day confirmation
+                        elif ce["mode"] == "sma50":
+                            cond = px_d < sma50_d
+                        elif ce["mode"] == "ema20":
+                            cond = px_d < ema20_d
+                        elif ce["mode"] == "trail15":
+                            cond = dd250_d <= -0.15
+                        elif ce["mode"] == "flat":
+                            cond = np.ones_like(off, dtype=bool)
+                        else:
+                            raise ValueError(ce["mode"])
+                        ex = ex | (cyc[None, :] & off & np.nan_to_num(cond, nan=False).astype(bool))
                     if cv.get("all_exit") == "tcb3":
                         ex = ex | (tcb.values >= 3)
                     if cv.get("cyc_exit"):
@@ -1786,7 +1814,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         ex = ex | (extra & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
-                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit", "cx_block")}
+                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit", "cx_block", "cx_exit")}
                         if cv.get("mode") in ("trail_idio", "p5c") and "stop_pct" not in cv:
                             cyc_use["stop_pct"] = 0.20
                     elif cv.get("trim_mult") or cv.get("attrib"):
