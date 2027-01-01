@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.03968970105051994,85
+PLTR,Software - Infrastructure,False,False,-0.0357169508934021,18
+BE,Electrical Equipment & Parts,False,False,-0.031536199152469635,18
+VRT,Electrical Equipment & Parts,False,False,-0.025968603789806366,28
+SNOW,Software - Application,False,False,-0.02215483784675598,76
+APH,Electronic Components,True,False,-0.020749740302562714,77
+LITE,Communication Equipment,False,False,-0.014439232647418976,20
+WDC,Computer Hardware,True,True,-0.01432755310088396,11
+8035.T,Semiconductor Equipment & Materials,True,True,-0.013876829296350479,23
+AFRM,Credit Services,False,False,-0.01193858589977026,61
+CLS.TO,Electronic Components,True,False,-0.011811938136816025,18
+STX,Computer Hardware,True,True,-0.010715736076235771,9
+TEAM,Software - Application,False,False,-0.009938289411365986,63
+005930.KS,Consumer Electronics,True,True,-0.009695850312709808,9
+ON,Semiconductors,True,True,-0.009554860182106495,9
+SNDK,Computer Hardware,True,True,-0.00735398568212986,9
+CRDO,Semiconductors,True,True,-0.007262888364493847,13
+IHG.L,Lodging,False,False,-0.007035036571323872,66
+MCHP,Semiconductors,True,True,-0.006349008996039629,9
+RKLB,Aerospace & Defense,False,False,-0.006324176676571369,5
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0062273358926177025,9
+KLAC,Semiconductor Equipment & Materials,True,True,-0.005778467282652855,19
+ADI,Semiconductors,True,True,-0.005326809361577034,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.005289120599627495,15
+AMAT,Semiconductor Equipment & Materials,True,True,-0.005240508355200291,20
+TER,Semiconductor Equipment & Materials,True,True,-0.004914379678666592,9
+IOT,Software - Infrastructure,False,False,-0.00488662626594305,38
+FIX,Engineering & Construction,False,False,-0.004857345018535852,34
+ARGX.BR,Biotechnology,False,False,-0.003960203379392624,78
+MU,Semiconductors,True,True,-0.0029025624971836805,8
+000660.KS,Semiconductors,True,True,-0.001958016073331237,8
+ANET,Computer Hardware,True,False,0.006208531558513641,108
+LLY,Drug Manufacturers - General,False,False,0.010119332931935787,101
+CRWD,Software - Infrastructure,False,False,0.027293216437101364,87
+NTAP,Software - Infrastructure,True,True,0.028937341645359993,93
