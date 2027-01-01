@@ -357,10 +357,14 @@ def _merge_auto_adr_map() -> None:
     import csv as _csv
     from pathlib import Path as _Path
     auto = _Path(__file__).resolve().parent / "config" / "adr_map_auto.csv"
-    if os.environ.get("GC_ADR_AUTO", "1") in ("0", "false", "no"):   # GC_ADR_AUTO=0: the original 24 hand-written mappings only
+    mode = os.environ.get("GC_ADR_AUTO", "1").strip().lower()
+    if mode in ("0", "false", "no"):                                  # the original 24 hand-written mappings only
         return
+    major_only = mode == "major"                                       # NYSE / NASDAQ / AMEX listings only (no OTC)
+    _major_sup = {"ERIC-B.ST", "ITUB4.SA", "PETR4.SA", "AMXB.MX"}
     for k, v in ADR_MAP_SUPPLEMENT.items():
-        ADR_MAP.setdefault(k, v)
+        if not major_only or k in _major_sup:
+            ADR_MAP.setdefault(k, v)
     if not auto.exists():
         return
     try:
@@ -368,6 +372,8 @@ def _merge_auto_adr_map() -> None:
             n = 0
             for row in _csv.DictReader(f):
                 if str(row.get("accepted", "")).strip().lower() in ("true", "1", "yes") and row.get("ticker") and row.get("adr_symbol"):
+                    if major_only and str(row.get("exchange", "")).strip().upper() not in ("NYSE", "NASDAQ", "AMEX"):
+                        continue
                     if row["ticker"] not in ADR_MAP:
                         ADR_MAP[row["ticker"]] = row["adr_symbol"].strip()
                         n += 1
