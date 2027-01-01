@@ -1,85 +1,126 @@
 kind,year,quarters,bad,share_bad
-ADR / foreign filer,1985,7,7,1.0
-ADR / foreign filer,1986,9,9,1.0
-ADR / foreign filer,1987,10,10,1.0
-ADR / foreign filer,1988,10,10,1.0
-ADR / foreign filer,1989,12,12,1.0
-ADR / foreign filer,1990,12,11,0.9166666666666666
-ADR / foreign filer,1991,12,11,0.9166666666666666
-ADR / foreign filer,1992,11,11,1.0
-ADR / foreign filer,1993,10,10,1.0
-ADR / foreign filer,1994,10,10,1.0
-ADR / foreign filer,1995,14,14,1.0
-ADR / foreign filer,1996,53,51,0.9622641509433962
-ADR / foreign filer,1997,212,206,0.9716981132075472
-ADR / foreign filer,1998,225,216,0.96
-ADR / foreign filer,1999,251,240,0.9561752988047809
-ADR / foreign filer,2000,286,271,0.9475524475524476
-ADR / foreign filer,2001,299,252,0.842809364548495
-ADR / foreign filer,2002,312,227,0.7275641025641025
-ADR / foreign filer,2003,319,215,0.6739811912225705
-ADR / foreign filer,2004,318,217,0.6823899371069182
-ADR / foreign filer,2005,333,240,0.7207207207207207
-ADR / foreign filer,2006,337,232,0.6884272997032641
-ADR / foreign filer,2007,350,245,0.7
-ADR / foreign filer,2008,370,258,0.6972972972972973
-ADR / foreign filer,2009,389,257,0.6606683804627249
-ADR / foreign filer,2010,403,275,0.6823821339950372
-ADR / foreign filer,2011,406,268,0.6600985221674877
-ADR / foreign filer,2012,410,269,0.6560975609756098
-ADR / foreign filer,2013,428,271,0.633177570093458
-ADR / foreign filer,2014,439,277,0.6309794988610479
-ADR / foreign filer,2015,440,266,0.6045454545454545
-ADR / foreign filer,2016,441,273,0.6190476190476191
-ADR / foreign filer,2017,449,291,0.6481069042316259
-ADR / foreign filer,2018,452,287,0.6349557522123894
-ADR / foreign filer,2019,454,277,0.6101321585903083
-ADR / foreign filer,2020,454,268,0.5903083700440529
-ADR / foreign filer,2021,460,288,0.6260869565217392
-ADR / foreign filer,2022,461,287,0.6225596529284165
-ADR / foreign filer,2023,464,264,0.5689655172413793
-ADR / foreign filer,2024,467,238,0.5096359743040685
-ADR / foreign filer,2025,469,131,0.279317697228145
-ADR / foreign filer,2026,347,76,0.21902017291066284
-US filer,1985,18,18,1.0
-US filer,1986,28,28,1.0
-US filer,1987,26,26,1.0
-US filer,1988,30,30,1.0
-US filer,1989,42,42,1.0
-US filer,1990,43,43,1.0
-US filer,1991,42,42,1.0
-US filer,1992,43,43,1.0
-US filer,1993,52,52,1.0
-US filer,1994,58,58,1.0
-US filer,1995,72,72,1.0
-US filer,1996,363,158,0.43526170798898073
-US filer,1997,1372,409,0.2981049562682216
-US filer,1998,1476,433,0.29336043360433606
-US filer,1999,1571,486,0.30935709739019734
-US filer,2000,1690,533,0.3153846153846154
-US filer,2001,1808,578,0.3196902654867257
-US filer,2002,1932,643,0.33281573498964806
-US filer,2003,1983,682,0.34392334846192635
-US filer,2004,2036,706,0.3467583497053045
-US filer,2005,2099,743,0.3539780848022868
-US filer,2006,2176,789,0.3625919117647059
-US filer,2007,2231,792,0.3549977588525325
-US filer,2008,2452,989,0.4033442088091354
-US filer,2009,3128,1639,0.5239769820971867
-US filer,2010,3249,1704,0.5244690674053555
-US filer,2011,3352,1792,0.5346062052505967
-US filer,2012,3470,1875,0.5403458213256485
-US filer,2013,3667,2022,0.5514044177802018
-US filer,2014,3716,2050,0.5516684607104413
-US filer,2015,3754,2045,0.5447522642514651
-US filer,2016,3846,2080,0.5408216328653146
-US filer,2017,3891,2094,0.5381649961449498
-US filer,2018,3942,2096,0.5317097919837646
-US filer,2019,4028,2121,0.5265640516385303
-US filer,2020,4084,2145,0.5252203721841332
-US filer,2021,4127,2140,0.518536467167434
-US filer,2022,4157,2125,0.5111859514072649
-US filer,2023,4167,2126,0.5101991840652748
-US filer,2024,4185,2090,0.4994026284348865
-US filer,2025,4202,2007,0.47762970014278916
-US filer,2026,3148,1418,0.45044472681067343
+US filer,1986,2,2,1.0
+US filer,1987,2,2,1.0
+US filer,1988,2,2,1.0
+US filer,1989,4,4,1.0
+US filer,1990,4,4,1.0
+US filer,1991,4,4,1.0
+US filer,1992,4,4,1.0
+US filer,1993,6,6,1.0
+US filer,1994,9,9,1.0
+US filer,1995,12,12,1.0
+US filer,1996,253,57,0.22529644268774704
+US filer,1997,1117,190,0.1700984780662489
+US filer,1998,1174,167,0.14224872231686542
+US filer,1999,1223,175,0.14309076042518398
+US filer,2000,1276,159,0.12460815047021943
+US filer,2001,1313,141,0.10738766184310738
+US filer,2002,1355,143,0.1055350553505535
+US filer,2003,1360,140,0.10294117647058823
+US filer,2004,1381,138,0.0999275887038378
+US filer,2005,1420,153,0.10774647887323943
+US filer,2006,1464,170,0.11612021857923498
+US filer,2007,1474,129,0.08751696065128901
+US filer,2008,1477,106,0.07176709546377792
+US filer,2009,1522,131,0.08607095926412615
+US filer,2010,1555,115,0.07395498392282958
+US filer,2011,1591,129,0.08108108108108109
+US filer,2012,1622,133,0.08199753390875462
+US filer,2013,1668,138,0.08273381294964029
+US filer,2014,1693,146,0.08623744831659776
+US filer,2015,1707,116,0.06795547744581136
+US filer,2016,1761,114,0.06473594548551959
+US filer,2017,1775,108,0.06084507042253521
+US filer,2018,1803,95,0.05268996117581808
+US filer,2019,1863,99,0.05314009661835749
+US filer,2020,1892,107,0.056553911205074
+US filer,2021,1922,80,0.04162330905306972
+US filer,2022,1944,61,0.03137860082304527
+US filer,2023,1948,63,0.03234086242299795
+US filer,2024,1967,49,0.02491103202846975
+US filer,2025,1985,25,0.012594458438287154
+US filer,2026,1562,13,0.008322663252240717
+"foreign filer, in this run's ADR map",1985,7,7,1.0
+"foreign filer, in this run's ADR map",1986,9,9,1.0
+"foreign filer, in this run's ADR map",1987,10,10,1.0
+"foreign filer, in this run's ADR map",1988,10,10,1.0
+"foreign filer, in this run's ADR map",1989,12,12,1.0
+"foreign filer, in this run's ADR map",1990,12,11,0.9166666666666666
+"foreign filer, in this run's ADR map",1991,12,11,0.9166666666666666
+"foreign filer, in this run's ADR map",1992,11,11,1.0
+"foreign filer, in this run's ADR map",1993,10,10,1.0
+"foreign filer, in this run's ADR map",1994,10,10,1.0
+"foreign filer, in this run's ADR map",1995,14,14,1.0
+"foreign filer, in this run's ADR map",1996,53,51,0.9622641509433962
+"foreign filer, in this run's ADR map",1997,212,206,0.9716981132075472
+"foreign filer, in this run's ADR map",1998,225,216,0.96
+"foreign filer, in this run's ADR map",1999,251,240,0.9561752988047809
+"foreign filer, in this run's ADR map",2000,286,271,0.9475524475524476
+"foreign filer, in this run's ADR map",2001,299,252,0.842809364548495
+"foreign filer, in this run's ADR map",2002,312,227,0.7275641025641025
+"foreign filer, in this run's ADR map",2003,319,215,0.6739811912225705
+"foreign filer, in this run's ADR map",2004,318,217,0.6823899371069182
+"foreign filer, in this run's ADR map",2005,333,240,0.7207207207207207
+"foreign filer, in this run's ADR map",2006,337,232,0.6884272997032641
+"foreign filer, in this run's ADR map",2007,350,245,0.7
+"foreign filer, in this run's ADR map",2008,370,258,0.6972972972972973
+"foreign filer, in this run's ADR map",2009,389,257,0.6606683804627249
+"foreign filer, in this run's ADR map",2010,403,275,0.6823821339950372
+"foreign filer, in this run's ADR map",2011,406,268,0.6600985221674877
+"foreign filer, in this run's ADR map",2012,410,269,0.6560975609756098
+"foreign filer, in this run's ADR map",2013,428,271,0.633177570093458
+"foreign filer, in this run's ADR map",2014,439,277,0.6309794988610479
+"foreign filer, in this run's ADR map",2015,440,266,0.6045454545454545
+"foreign filer, in this run's ADR map",2016,441,273,0.6190476190476191
+"foreign filer, in this run's ADR map",2017,449,291,0.6481069042316259
+"foreign filer, in this run's ADR map",2018,452,287,0.6349557522123894
+"foreign filer, in this run's ADR map",2019,454,277,0.6101321585903083
+"foreign filer, in this run's ADR map",2020,454,268,0.5903083700440529
+"foreign filer, in this run's ADR map",2021,460,288,0.6260869565217392
+"foreign filer, in this run's ADR map",2022,461,287,0.6225596529284165
+"foreign filer, in this run's ADR map",2023,464,264,0.5689655172413793
+"foreign filer, in this run's ADR map",2024,467,238,0.5096359743040685
+"foreign filer, in this run's ADR map",2025,469,131,0.279317697228145
+"foreign filer, in this run's ADR map",2026,347,76,0.21902017291066284
+"foreign filer, outside the map",1985,18,18,1.0
+"foreign filer, outside the map",1986,26,26,1.0
+"foreign filer, outside the map",1987,24,24,1.0
+"foreign filer, outside the map",1988,28,28,1.0
+"foreign filer, outside the map",1989,38,38,1.0
+"foreign filer, outside the map",1990,39,39,1.0
+"foreign filer, outside the map",1991,38,38,1.0
+"foreign filer, outside the map",1992,39,39,1.0
+"foreign filer, outside the map",1993,46,46,1.0
+"foreign filer, outside the map",1994,49,49,1.0
+"foreign filer, outside the map",1995,60,60,1.0
+"foreign filer, outside the map",1996,110,101,0.9181818181818182
+"foreign filer, outside the map",1997,255,219,0.8588235294117647
+"foreign filer, outside the map",1998,302,266,0.8807947019867549
+"foreign filer, outside the map",1999,348,311,0.8936781609195402
+"foreign filer, outside the map",2000,414,374,0.9033816425120773
+"foreign filer, outside the map",2001,495,437,0.8828282828282829
+"foreign filer, outside the map",2002,577,500,0.8665511265164645
+"foreign filer, outside the map",2003,623,542,0.869983948635634
+"foreign filer, outside the map",2004,655,568,0.867175572519084
+"foreign filer, outside the map",2005,679,590,0.8689248895434463
+"foreign filer, outside the map",2006,712,619,0.8693820224719101
+"foreign filer, outside the map",2007,757,663,0.8758256274768824
+"foreign filer, outside the map",2008,975,883,0.9056410256410257
+"foreign filer, outside the map",2009,1606,1508,0.9389788293897883
+"foreign filer, outside the map",2010,1694,1589,0.9380165289256198
+"foreign filer, outside the map",2011,1761,1663,0.9443498012492901
+"foreign filer, outside the map",2012,1848,1742,0.9426406926406926
+"foreign filer, outside the map",2013,1999,1884,0.9424712356178089
+"foreign filer, outside the map",2014,2023,1904,0.9411764705882353
+"foreign filer, outside the map",2015,2047,1929,0.9423546653639472
+"foreign filer, outside the map",2016,2085,1966,0.942925659472422
+"foreign filer, outside the map",2017,2116,1986,0.9385633270321361
+"foreign filer, outside the map",2018,2139,2001,0.9354838709677419
+"foreign filer, outside the map",2019,2165,2022,0.9339491916859123
+"foreign filer, outside the map",2020,2192,2038,0.9297445255474452
+"foreign filer, outside the map",2021,2205,2060,0.9342403628117913
+"foreign filer, outside the map",2022,2213,2064,0.9326705829191143
+"foreign filer, outside the map",2023,2219,2063,0.9296980621901757
+"foreign filer, outside the map",2024,2218,2041,0.9201983769161407
+"foreign filer, outside the map",2025,2217,1982,0.894000902119982
+"foreign filer, outside the map",2026,1586,1405,0.8858764186633039

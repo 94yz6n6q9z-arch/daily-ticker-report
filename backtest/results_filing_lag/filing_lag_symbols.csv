@@ -1,851 +1,851 @@
 symbol,kind,quarters,bad,share_bad,first,last
-ASMXF,US filer,120,120,1.0,1996-12-31,2026-09-30
-BOMBF,US filer,120,120,1.0,1996-10-31,2026-09-30
-CCDBF,US filer,120,120,1.0,1996-12-31,2026-09-30
-CDNTF,US filer,120,120,1.0,1996-12-31,2026-10-03
-DASTF,US filer,120,120,1.0,1996-12-31,2026-09-30
-FUJIF,US filer,120,120,1.0,1996-12-31,2026-09-30
-KNBWY,US filer,120,120,1.0,1994-12-31,2026-09-30
-KUBTF,US filer,120,120,1.0,1996-12-31,2026-09-30
-MKTAY,US filer,120,120,1.0,1996-12-31,2026-09-30
-NHYKF,US filer,120,120,1.0,1996-12-31,2026-09-30
-NTIOF,US filer,120,120,1.0,1997-01-31,2026-10-31
-PWCDF,US filer,120,120,1.0,1995-09-30,2026-09-30
-TMTNF,US filer,120,120,1.0,1996-12-31,2026-09-30
-TTDKF,US filer,120,120,1.0,1996-12-31,2026-09-30
-VLVLY,US filer,120,120,1.0,1996-12-31,2026-09-30
-WNGRF,US filer,120,120,1.0,1996-12-31,2026-10-31
-IGIFF,US filer,119,119,1.0,1996-12-31,2026-09-30
-LBLCF,US filer,119,119,1.0,1997-03-31,2026-10-31
-BDNNY,US filer,118,118,1.0,1997-06-30,2026-09-30
-FQVLF,US filer,118,118,1.0,1997-02-28,2026-09-30
-SAPIF,US filer,118,118,1.0,1997-06-30,2026-09-30
-GPAGF,US filer,115,115,1.0,1998-03-31,2026-09-30
-ORKLF,US filer,115,115,1.0,1997-03-31,2026-09-30
-HLTOF,US filer,112,112,1.0,1998-09-30,2026-09-30
-BESIY,US filer,111,111,1.0,1997-03-31,2026-09-30
-SCMWY,US filer,111,111,1.0,1999-03-31,2026-09-30
-REPYY,US filer,109,109,1.0,1996-12-31,2026-09-30
-YZCHF,US filer,108,108,1.0,1999-03-31,2026-09-30
-SEOAY,US filer,107,107,1.0,2000-03-31,2026-09-30
-TELNY,US filer,107,107,1.0,2000-03-31,2026-09-30
-BEP,ADR / foreign filer,106,106,1.0,2000-03-31,2026-09-30
-SMAWF,US filer,104,104,1.0,2000-12-31,2026-09-30
-BAYRY,US filer,103,103,1.0,2001-03-31,2026-09-30
-CGMBF,US filer,103,103,1.0,2001-03-31,2026-09-30
-EDVMF,US filer,101,101,1.0,2001-03-31,2026-09-30
-HSHCY,US filer,101,101,1.0,2001-09-30,2026-09-30
-AHCHY,US filer,99,99,1.0,2002-03-31,2026-09-30
-CIHHF,US filer,99,99,1.0,2002-03-31,2026-09-30
-EADSY,US filer,99,99,1.0,2002-03-31,2026-09-30
-FYGGY,US filer,99,99,1.0,2002-03-31,2026-09-30
-ISMAF,US filer,99,99,1.0,2002-03-31,2026-09-30
-JIAXF,US filer,99,99,1.0,2002-03-31,2026-09-30
-TSGTF,US filer,99,99,1.0,2002-03-31,2026-09-30
-CIIHF,US filer,97,97,1.0,2002-09-30,2026-09-30
-CSDXF,US filer,97,97,1.0,2002-09-30,2026-09-30
-KONMY,US filer,96,96,1.0,2002-12-31,2026-09-30
-KEYUF,US filer,94,94,1.0,2003-06-30,2026-09-30
-TMXXF,US filer,93,93,1.0,2003-03-31,2026-09-30
-BMBRF,US filer,91,91,1.0,2004-03-31,2026-09-30
-CNSWF,US filer,91,91,1.0,2004-03-31,2026-09-30
-LUNMF,US filer,90,90,1.0,2004-06-30,2026-09-30
-LNVGF,US filer,89,89,1.0,1999-09-30,2026-09-30
-FANUY,ADR / foreign filer,88,88,1.0,2004-12-31,2026-09-30
-ERELY,US filer,87,87,1.0,2005-03-31,2026-09-30
-NBGIF,US filer,87,87,1.0,2005-03-31,2026-09-30
-OTPBF,US filer,87,87,1.0,2005-03-31,2026-09-30
-CTTAF,US filer,85,85,1.0,2005-03-31,2026-09-30
-SGGEF,US filer,84,84,1.0,1985-03-31,2026-09-30
-ALIZY,US filer,83,83,1.0,2000-03-31,2026-09-30
-ANFGF,US filer,83,83,1.0,1985-06-30,2026-06-30
-BACHY,US filer,83,83,1.0,2006-03-31,2026-09-30
-BKFCF,US filer,83,83,1.0,2006-03-31,2026-09-30
-HNHAF,US filer,83,83,1.0,1996-06-30,2026-09-30
-KGFHF,US filer,83,83,1.0,1985-07-31,2026-07-31
-MAKSF,US filer,83,83,1.0,1985-09-30,2026-09-26
-RELX,ADR / foreign filer,83,83,1.0,1985-09-30,2026-06-30
-RYCEY,US filer,83,83,1.0,1985-06-30,2026-06-30
-TKGBF,US filer,83,83,1.0,2006-03-31,2026-09-30
-TSCDF,US filer,83,83,1.0,1985-08-28,2026-08-29
-ASBFF,US filer,82,82,1.0,1985-09-30,2026-09-30
-WSPOF,US filer,82,82,1.0,2006-06-30,2026-09-25
-CHOLF,US filer,81,81,1.0,2006-09-30,2026-09-30
-IDCBF,US filer,81,81,1.0,2006-09-30,2026-09-30
-NXGPY,US filer,81,81,1.0,1985-02-28,2026-08-01
-PNGAY,US filer,81,81,1.0,2006-09-30,2026-09-30
-CCOZY,US filer,79,79,1.0,2007-03-31,2026-09-30
-CHPXF,US filer,79,79,1.0,2007-03-31,2026-09-30
-CUAEF,US filer,79,79,1.0,2007-03-31,2026-09-30
-KPCPF,US filer,79,79,1.0,2007-03-31,2026-09-30
-SSNLF,ADR / foreign filer,79,79,1.0,2007-03-31,2026-09-30
-HOCPF,US filer,78,78,1.0,2007-06-30,2026-09-30
-MRAAF,US filer,78,78,1.0,2007-06-30,2026-09-30
-CHBJF,US filer,77,77,1.0,2007-09-30,2026-09-30
-CICHF,US filer,77,77,1.0,2007-09-30,2026-09-30
-CICOY,US filer,77,77,1.0,2007-09-30,2026-09-30
-CRWOF,US filer,77,77,1.0,2007-03-31,2026-09-30
-DBSDF,US filer,77,77,1.0,2001-12-31,2026-09-30
-KGSPY,US filer,77,77,1.0,1988-06-30,2026-06-30
-SKHYV,ADR / foreign filer,77,77,1.0,2007-03-31,2026-03-31
-ZIJMF,US filer,77,77,1.0,2007-09-30,2026-09-30
-CLPXF,US filer,76,76,1.0,2008-01-31,2026-09-30
-NABZY,US filer,76,76,1.0,1989-03-30,2026-09-30
-NTDOY,ADR / foreign filer,75,75,1.0,2007-06-30,2026-09-30
-OEZVY,US filer,75,75,1.0,2008-03-31,2026-09-30
-OMVKY,US filer,75,75,1.0,2008-03-31,2026-09-30
-PSZKY,US filer,75,75,1.0,2008-03-31,2026-09-30
-WMMVY,US filer,75,75,1.0,2008-03-31,2026-09-30
-BOUYY,US filer,74,74,1.0,2008-03-31,2026-09-30
-ITOCY,ADR / foreign filer,74,74,1.0,2008-06-30,2026-09-30
-JPXGY,US filer,74,74,1.0,2008-06-30,2026-09-30
-KMTUY,US filer,74,74,1.0,2008-06-30,2026-09-30
-MARUF,US filer,74,74,1.0,2008-06-30,2026-09-30
-MIELF,US filer,74,74,1.0,2008-06-30,2026-09-30
-MITEY,US filer,74,74,1.0,2008-06-30,2026-09-30
-NURAF,US filer,74,74,1.0,2008-06-30,2026-09-30
-SMTOY,US filer,74,74,1.0,2008-06-30,2026-09-30
-SSUMY,US filer,74,74,1.0,2008-06-30,2026-09-30
-TISCY,US filer,74,74,1.0,2008-06-30,2026-09-30
-WLMIY,US filer,74,74,1.0,2005-06-30,2026-06-30
-ALPMF,US filer,73,73,1.0,2008-09-30,2026-09-30
-ASEKF,US filer,73,73,1.0,2008-09-30,2026-09-30
-CCOEY,US filer,73,73,1.0,2008-09-30,2026-09-30
-CHUEF,US filer,73,73,1.0,2008-09-30,2026-09-30
-CJPRF,US filer,73,73,1.0,2008-09-30,2026-09-30
-DAIUF,US filer,73,73,1.0,2008-09-30,2026-09-30
-DINRF,US filer,73,73,1.0,2008-09-30,2026-09-30
-DLMAF,US filer,73,73,1.0,2008-10-31,2026-10-31
-DNPCF,US filer,73,73,1.0,2008-09-30,2026-09-30
-DNZOY,US filer,73,73,1.0,2008-09-30,2026-09-30
-DQJCY,US filer,73,73,1.0,2008-09-30,2026-09-30
-DSCSY,US filer,73,73,1.0,2008-09-30,2026-09-30
-DSNKY,US filer,73,73,1.0,2008-09-30,2026-09-30
-DWAHF,US filer,73,73,1.0,2008-09-30,2026-09-30
-EJPRY,US filer,73,73,1.0,2008-09-30,2026-09-30
-FELTF,US filer,73,73,1.0,2008-09-30,2026-09-30
-FUJHY,US filer,73,73,1.0,2008-09-30,2026-09-30
-FUWAF,US filer,73,73,1.0,2008-09-30,2026-09-30
-HKTGF,US filer,73,73,1.0,2008-09-30,2026-09-30
-IBIDF,US filer,73,73,1.0,2008-09-30,2026-09-30
-IDKOF,US filer,73,73,1.0,2008-09-30,2026-09-30
-IHICF,US filer,73,73,1.0,2008-09-30,2026-09-30
-ISUZY,US filer,73,73,1.0,2008-09-30,2026-09-30
-JAPAY,US filer,73,73,1.0,2008-06-30,2026-09-30
-KAEPF,US filer,73,73,1.0,2008-09-30,2026-09-30
-KAJMF,US filer,73,73,1.0,2008-09-30,2026-09-30
-KAKKF,US filer,73,73,1.0,2008-09-30,2026-09-30
-KIKOY,US filer,73,73,1.0,2008-09-30,2026-09-30
-KWHIF,US filer,73,73,1.0,2008-09-30,2026-09-30
-LGRDY,US filer,73,73,1.0,2008-09-30,2026-09-30
-LSRCF,US filer,73,73,1.0,2008-09-30,2026-09-30
-MHVYF,US filer,73,73,1.0,2008-09-30,2026-09-30
-MIUFY,US filer,73,73,1.0,2008-09-30,2026-09-30
-MTLHY,US filer,73,73,1.0,2008-09-30,2026-09-30
-MTSFF,US filer,73,73,1.0,2008-09-30,2026-09-30
-NCBDF,US filer,73,73,1.0,2008-09-30,2026-09-30
-NDEKF,US filer,73,73,1.0,2008-09-30,2026-09-30
-NPCPF,US filer,73,73,1.0,2008-09-30,2026-09-30
-OBIIF,US filer,73,73,1.0,2008-09-30,2026-09-30
-OBYCF,US filer,73,73,1.0,2008-09-30,2026-09-30
-OLCLY,US filer,73,73,1.0,2008-09-30,2026-09-30
-OSGSY,US filer,73,73,1.0,2008-09-30,2026-09-30
-PRYMF,US filer,73,73,1.0,2008-09-30,2026-09-30
-SFTBY,ADR / foreign filer,73,73,1.0,2008-09-30,2026-09-30
-SGIOY,US filer,73,73,1.0,2008-09-30,2026-09-30
-SHECY,ADR / foreign filer,73,73,1.0,2008-09-30,2026-09-30
-SHMUF,US filer,73,73,1.0,2008-09-30,2026-09-30
-SMMYY,US filer,73,73,1.0,2008-09-30,2026-09-30
-SNROF,US filer,73,73,1.0,2008-09-30,2026-09-30
-SOMLF,US filer,73,73,1.0,2008-09-30,2026-09-30
-SURDF,US filer,73,73,1.0,2008-09-30,2026-09-30
-SZKMY,US filer,73,73,1.0,2008-09-30,2026-09-30
-TKGSY,US filer,73,73,1.0,2008-09-30,2026-09-30
-TONPF,US filer,73,73,1.0,2008-09-30,2026-09-30
-TRUMY,US filer,73,73,1.0,2008-09-30,2026-09-30
-TRYIY,US filer,73,73,1.0,2008-09-30,2026-09-30
-TYHOF,US filer,73,73,1.0,2008-09-30,2026-09-30
-TYNPF,US filer,73,73,1.0,2008-09-30,2026-09-30
-UNCHF,US filer,73,73,1.0,2008-09-30,2026-09-30
-WJRYF,US filer,73,73,1.0,2008-09-30,2026-09-30
-XZJCF,US filer,73,73,1.0,2008-09-30,2026-09-30
-YAHOF,US filer,73,73,1.0,2008-09-30,2026-09-30
-YOKEY,US filer,73,73,1.0,2008-09-30,2026-09-30
-AIPUY,US filer,72,72,1.0,2008-12-31,2026-09-30
-ALFVY,US filer,72,72,1.0,2008-06-30,2026-09-30
-ASCCF,US filer,72,72,1.0,2008-09-30,2026-09-30
-ATLKY,US filer,72,72,1.0,2008-06-30,2026-09-30
-BMBLF,US filer,72,72,1.0,1989-01-31,2026-06-30
-CHBAY,US filer,72,72,1.0,2008-12-31,2026-09-30
-CLPBY,US filer,72,72,1.0,2008-12-31,2026-09-30
-EBCOY,US filer,72,72,1.0,2008-09-30,2026-09-30
-FRCOF,US filer,72,72,1.0,2008-11-30,2026-08-31
-IPXHY,US filer,72,72,1.0,2008-09-30,2026-09-30
-KAOCF,US filer,72,72,1.0,2008-09-30,2026-09-30
-KDDIY,ADR / foreign filer,72,72,1.0,2008-12-31,2026-09-30
-RNECY,US filer,72,72,1.0,2008-12-31,2026-09-30
-RSNHF,US filer,72,72,1.0,2008-12-31,2026-09-30
-SINGY,US filer,72,72,1.0,2001-09-30,2026-09-30
-SSDOF,US filer,72,72,1.0,2008-09-30,2026-09-30
-TDHOY,US filer,72,72,1.0,2008-12-31,2026-09-30
-TLSNY,US filer,72,72,1.0,2008-06-30,2026-09-30
-UNCRY,US filer,72,72,1.0,2008-03-31,2026-09-30
-ADDYY,US filer,71,71,1.0,2009-03-31,2026-09-30
-AMADY,US filer,71,71,1.0,2009-03-31,2026-09-30
-ASAZY,US filer,71,71,1.0,2009-03-31,2026-09-30
-ASBRF,US filer,71,71,1.0,2009-03-31,2026-09-30
-ASOZY,US filer,71,71,1.0,2009-03-31,2026-09-30
-AVIFY,US filer,71,71,1.0,2009-03-31,2026-09-30
-BDORY,US filer,71,71,1.0,2009-03-31,2026-09-30
-BDULF,US filer,71,71,1.0,2009-03-31,2026-09-30
-BIOVF,US filer,71,71,1.0,2009-03-31,2026-09-30
-BKNIY,US filer,71,71,1.0,2009-03-31,2026-09-30
-BKZHF,US filer,71,71,1.0,2009-03-31,2026-09-30
-BMBOY,US filer,71,71,1.0,2009-03-31,2026-09-30
-BNDSF,US filer,71,71,1.0,2009-03-31,2026-09-30
-BNMDF,US filer,71,71,1.0,2009-03-31,2026-09-30
-BNTGY,US filer,71,71,1.0,2009-03-31,2026-09-30
-BRDCY,US filer,71,71,1.0,2009-03-31,2026-09-30
-CHGCY,ADR / foreign filer,71,71,1.0,2009-03-31,2026-09-30
-CPOUF,US filer,71,71,1.0,2009-03-31,2026-09-30
-CRZBF,US filer,71,71,1.0,2009-03-31,2026-09-30
-DHLGY,US filer,71,71,1.0,2009-03-31,2026-09-30
-DNBBF,US filer,71,71,1.0,2009-03-31,2026-09-30
-DNKEY,US filer,71,71,1.0,2009-03-31,2026-09-30
-DSDVF,US filer,71,71,1.0,2009-03-31,2026-09-30
-EBKOF,US filer,71,71,1.0,2009-03-31,2026-09-30
-EGIEY,US filer,71,71,1.0,2009-03-31,2026-09-30
-EMBVF,US filer,71,71,1.0,2009-03-31,2026-09-30
-EQUEY,US filer,71,71,1.0,2009-03-31,2026-09-30
-FOJCF,US filer,71,71,1.0,2009-03-31,2026-09-30
-GASNF,US filer,71,71,1.0,2009-03-31,2026-09-30
-GEAGF,US filer,71,71,1.0,2009-03-31,2026-09-30
-GJNSF,US filer,71,71,1.0,2009-03-31,2026-09-30
-GLPEY,US filer,71,71,1.0,2009-03-31,2026-09-30
-GPFOF,US filer,71,71,1.0,2009-03-31,2026-09-30
-HNNMY,US filer,71,71,1.0,2009-02-28,2026-08-31
-HOCFF,US filer,71,71,1.0,2009-03-31,2026-09-30
-HULCF,US filer,71,71,1.0,2009-03-31,2026-09-30
-HVRRY,US filer,71,71,1.0,2009-03-31,2026-09-30
-HXGBY,US filer,71,71,1.0,2009-03-31,2026-09-30
-IBDSF,US filer,71,71,1.0,2009-03-31,2026-09-30
-ISNPY,US filer,71,71,1.0,2009-03-31,2026-09-30
-KGHPF,US filer,71,71,1.0,2009-03-31,2026-09-30
-KGTFF,US filer,71,71,1.0,2009-03-31,2026-09-30
-KKOYF,US filer,71,71,1.0,2009-03-31,2026-09-30
-KLBAY,US filer,71,71,1.0,2009-03-31,2026-09-30
-KYKOF,US filer,71,71,1.0,2008-06-30,2026-09-30
-LZRFY,US filer,71,71,1.0,2009-03-31,2026-09-30
-MHGVY,US filer,71,71,1.0,2009-03-31,2026-09-30
-MINOF,US filer,71,71,1.0,2009-03-31,2026-09-30
-NBNKF,US filer,71,71,1.0,2009-03-31,2026-09-30
-NDRBF,US filer,71,71,1.0,2009-03-31,2026-09-30
-NEMKY,US filer,71,71,1.0,2009-03-31,2026-09-30
-NSKFF,US filer,71,71,1.0,2009-03-31,2026-09-30
-NVZMY,US filer,71,71,1.0,2009-03-31,2026-09-30
-OSUKF,US filer,71,71,1.0,2009-03-31,2026-09-30
-OUKPY,US filer,71,71,1.0,2009-03-31,2026-09-30
-PGPKY,US filer,71,71,1.0,2009-03-31,2026-09-30
-PTXLF,US filer,71,71,1.0,2009-03-31,2026-09-30
-PUODY,US filer,71,71,1.0,2009-03-31,2026-09-30
-RADLY,US filer,71,71,1.0,2009-03-31,2026-09-30
-RAIFY,US filer,71,71,1.0,2009-03-31,2026-09-30
-RATIY,US filer,71,71,1.0,2009-03-31,2026-09-30
-RDEIY,US filer,71,71,1.0,2009-03-31,2026-09-30
-RKUNF,US filer,71,71,1.0,2009-03-31,2026-09-30
-RNMBF,US filer,71,71,1.0,2009-03-31,2026-09-30
-RWNFF,US filer,71,71,1.0,2009-03-31,2026-09-30
-SAABY,US filer,71,71,1.0,2009-03-31,2026-09-30
-SALRY,US filer,71,71,1.0,2009-03-31,2026-09-30
-SARTF,US filer,71,71,1.0,2009-03-31,2026-09-30
-SAXPF,US filer,71,71,1.0,2009-03-31,2026-09-30
-SCTBY,US filer,71,71,1.0,2009-03-31,2026-09-30
-SDVKF,US filer,71,71,1.0,2009-03-31,2026-09-30
-SHMDF,US filer,71,71,1.0,2009-03-31,2026-09-30
-SHWDY,US filer,71,71,1.0,2009-03-31,2026-09-30
-SKBSY,US filer,71,71,1.0,2009-03-31,2026-09-30
-SKFRY,US filer,71,71,1.0,2009-03-31,2026-09-30
-SKHSY,US filer,71,71,1.0,2009-04-30,2026-10-31
-SVKEF,US filer,71,71,1.0,2009-03-31,2026-09-30
-SWDBY,US filer,71,71,1.0,2009-03-31,2026-09-30
-TBABF,US filer,71,71,1.0,2009-03-31,2026-09-30
-TGVSF,US filer,71,71,1.0,2009-03-31,2026-09-30
-VWDRY,US filer,71,71,1.0,2009-03-31,2026-09-30
-WRTBY,US filer,71,71,1.0,2009-03-31,2026-09-30
-YARIY,US filer,71,71,1.0,2009-03-31,2026-09-30
-AKBTY,US filer,70,70,1.0,2009-06-30,2026-09-30
-DLAKY,US filer,70,70,1.0,2009-06-30,2026-09-30
-HCMLF,US filer,70,70,1.0,2009-03-31,2026-06-30
-HDLMY,US filer,70,70,1.0,2009-03-31,2026-06-30
-PNAGF,US filer,70,70,1.0,2008-06-30,2026-09-30
-PNDZF,US filer,70,70,1.0,2009-06-30,2026-09-30
-RYKKY,US filer,70,70,1.0,2009-05-31,2026-08-31
-SNMYF,US filer,70,70,1.0,1988-12-30,2026-06-30
-SVNDY,US filer,70,70,1.0,2009-05-31,2026-08-31
-SYIEF,US filer,70,70,1.0,2009-03-31,2026-06-30
-TCYMF,US filer,70,70,1.0,2009-03-31,2026-06-30
-WFAFF,US filer,70,70,1.0,1989-01-31,2026-06-30
-ACGBF,US filer,69,69,1.0,2009-09-30,2026-09-30
-ACXIF,US filer,69,69,1.0,2008-12-31,2026-06-30
-BNCZF,US filer,69,69,1.0,2009-06-30,2026-09-30
-BPXXY,US filer,69,69,1.0,2009-03-31,2026-09-30
-HKXCY,US filer,69,69,1.0,2009-03-31,2026-09-30
-HUATF,US filer,69,69,1.0,2009-03-31,2026-09-30
-KYCCF,US filer,69,69,1.0,2009-06-30,2026-09-20
-OTSKF,US filer,69,69,1.0,2009-06-30,2026-09-30
-ZFSVF,US filer,69,69,1.0,2008-06-30,2026-06-30
-AHODF,US filer,68,68,1.0,2009-06-30,2026-09-27
-BMDPF,US filer,68,68,1.0,2009-03-31,2026-09-30
-CIXPF,US filer,68,68,1.0,2009-03-31,2026-09-30
-GGDVF,US filer,68,68,1.0,1993-01-31,2026-06-30
-JUMSY,US filer,68,68,1.0,2008-12-31,2026-06-30
-SBKFF,US filer,68,68,1.0,2009-09-30,2026-09-30
-ALBKY,US filer,67,67,1.0,2010-03-31,2026-09-30
-BYDDY,US filer,67,67,1.0,2010-03-31,2026-09-30
-CISXF,US filer,67,67,1.0,2010-03-31,2026-09-30
-EVKIY,US filer,67,67,1.0,2010-03-31,2026-09-30
-KPELF,US filer,67,67,1.0,2001-12-31,2026-06-30
-MPFRY,US filer,67,67,1.0,2009-03-31,2026-03-31
-TRMLF,US filer,67,67,1.0,2010-03-31,2026-09-30
-FCBBF,US filer,66,66,1.0,2010-03-31,2026-09-30
-JXHLY,US filer,66,66,1.0,2010-06-30,2026-09-30
-SMPNY,US filer,66,66,1.0,2010-06-30,2026-09-30
-TTRAF,US filer,66,66,1.0,1993-12-30,2026-06-30
-AMMHF,US filer,65,65,1.0,2010-09-30,2026-09-30
-BKRKY,US filer,65,65,1.0,2010-03-31,2026-09-30
-GWLLF,US filer,65,65,1.0,2010-09-30,2026-09-30
-PTAIF,US filer,65,65,1.0,2010-09-30,2026-09-30
-PUTKY,US filer,65,65,1.0,2009-12-31,2026-09-30
-TCEHY,ADR / foreign filer,65,65,1.0,2009-06-30,2026-09-30
-CMSQY,US filer,64,64,1.0,1994-12-30,2026-06-30
-KHNGY,US filer,64,64,1.0,2009-06-30,2026-09-30
-TLLXY,US filer,64,64,1.0,2010-09-30,2026-09-30
-UFGSY,US filer,64,64,1.0,2010-03-31,2026-09-30
-CMCLF,US filer,63,63,1.0,2011-03-31,2026-09-30
-KUNUF,US filer,63,63,1.0,1995-06-30,2026-06-30
-NWWCF,US filer,63,63,1.0,2011-03-31,2026-09-30
-PECGF,US filer,63,63,1.0,2011-03-31,2026-09-30
-PTBRY,US filer,63,63,1.0,2011-03-31,2026-09-30
-CIMDF,US filer,62,62,1.0,2010-03-31,2026-09-30
-CMGGF,US filer,62,62,1.0,2011-06-30,2026-09-30
-CSLLY,US filer,62,62,1.0,1992-12-30,2026-06-30
-SBMFF,US filer,62,62,1.0,2010-03-31,2026-06-30
-SNLAF,US filer,62,62,1.0,1996-01-31,2026-06-30
-SVNLF,US filer,62,62,1.0,2011-03-31,2026-09-30
-AIBGY,US filer,61,61,1.0,1992-12-31,2026-06-30
-CAPMF,US filer,61,61,1.0,1996-06-30,2026-06-30
-CPYYY,US filer,61,61,1.0,1996-06-30,2026-06-30
-CRERF,US filer,61,61,1.0,1996-06-30,2026-06-30
-ELEZY,US filer,61,61,1.0,2011-09-30,2026-09-30
-ISDAF,US filer,61,61,1.0,2005-12-31,2026-09-30
-PBCRF,US filer,61,61,1.0,2011-09-30,2026-09-30
-ARLUF,US filer,60,60,1.0,1995-12-30,2026-09-30
-DSECF,US filer,60,60,1.0,2011-12-31,2026-09-30
-GRSXY,US filer,60,60,1.0,2011-09-30,2026-09-30
-MLYNF,US filer,60,60,1.0,2011-09-30,2026-09-30
-MTSUY,US filer,60,60,1.0,2011-12-31,2026-09-30
-QUBSF,US filer,60,60,1.0,1993-12-30,2026-06-30
-AZRGF,US filer,59,59,1.0,2012-03-31,2026-09-30
-BLMIF,US filer,59,59,1.0,2012-03-31,2026-09-30
-HENKY,US filer,59,59,1.0,1997-06-30,2026-06-30
-IHHHF,US filer,59,59,1.0,2012-03-31,2026-09-30
-MYTEF,US filer,59,59,1.0,2012-03-31,2026-09-30
-SWGAF,US filer,59,59,1.0,1997-06-30,2026-06-30
-TNABF,US filer,59,59,1.0,2012-02-29,2026-09-30
-VNNVF,US filer,59,59,1.0,2012-03-31,2026-09-30
-CRBJY,US filer,58,58,1.0,1998-01-31,2026-06-30
-IOIOF,US filer,58,58,1.0,2011-12-31,2026-03-31
-RHHBY,US filer,58,58,1.0,1998-01-31,2026-06-30
-SUHJF,US filer,58,58,1.0,1997-12-30,2026-06-30
-AAUKF,US filer,57,57,1.0,1998-06-30,2026-06-30
-DNNGY,US filer,57,57,1.0,2012-09-30,2026-09-30
-EFGSY,US filer,57,57,1.0,1998-06-30,2026-06-30
-GUOSF,US filer,57,57,1.0,2012-09-30,2026-09-30
-JPPTY,US filer,57,57,1.0,2012-09-30,2026-09-30
-OROVY,US filer,57,57,1.0,1998-06-30,2026-06-30
-RUMOF,US filer,57,57,1.0,2012-09-30,2026-09-30
-SCBFY,US filer,57,57,1.0,2012-09-30,2026-09-30
-SDMHF,US filer,57,57,1.0,2010-06-30,2026-09-30
-TTNDY,US filer,57,57,1.0,1998-06-30,2026-06-30
-UOVEY,US filer,57,57,1.0,1998-06-30,2026-06-30
-ASUUY,US filer,56,56,1.0,2012-12-31,2026-09-30
-LTOUF,US filer,56,56,1.0,2011-06-30,2026-09-30
-TOELY,ADR / foreign filer,56,56,1.0,2012-09-30,2026-06-30
-ABMRF,US filer,55,55,1.0,2013-03-31,2026-09-30
-AHKSF,US filer,55,55,1.0,2013-03-31,2026-09-30
-CGXYY,US filer,55,55,1.0,2012-12-31,2026-09-30
-CRCBY,US filer,55,55,1.0,2013-03-31,2026-09-30
-ERNXY,US filer,55,55,1.0,2013-03-31,2026-09-30
-HEINY,US filer,55,55,1.0,1999-06-30,2026-06-30
-HOKCF,US filer,55,55,1.0,1999-06-30,2026-06-30
-IFUUF,US filer,55,55,1.0,1998-09-30,2026-09-30
-PITAF,US filer,55,55,1.0,2013-03-31,2026-09-30
-PUBGY,US filer,55,55,1.0,1998-06-30,2026-06-30
-STBFF,US filer,55,55,1.0,2013-03-31,2026-09-30
-TKOMF,US filer,55,55,1.0,2013-03-31,2026-09-30
-YZOFF,US filer,55,55,1.0,2013-03-31,2026-09-30
-AONNF,US filer,54,54,1.0,2013-05-31,2026-08-31
-CMHHY,US filer,54,54,1.0,2000-01-31,2026-06-30
-CMPGF,US filer,54,54,1.0,2000-03-30,2026-09-30
-FSUMF,US filer,54,54,1.0,1989-01-31,2026-06-30
-GBLBY,US filer,54,54,1.0,2011-09-30,2026-09-30
-IMPUY,US filer,54,54,1.0,1999-12-30,2026-06-30
-OGFGY,US filer,54,54,1.0,1996-12-30,2026-06-30
-BWAGF,US filer,53,53,1.0,2013-03-31,2026-03-31
-CGASY,US filer,53,53,1.0,2000-06-30,2026-06-30
-CGNWF,US filer,53,53,1.0,2013-03-31,2026-09-30
-CLPHF,US filer,53,53,1.0,2000-06-30,2026-06-30
-FSPKF,US filer,53,53,1.0,2000-09-30,2026-09-30
-IKTSF,US filer,53,53,1.0,1999-06-30,2026-06-30
-NAPRF,US filer,53,53,1.0,2000-09-30,2026-09-30
-SGSOY,US filer,53,53,1.0,2000-06-30,2026-06-30
-VEOEF,US filer,53,53,1.0,1999-06-30,2026-06-30
-ACKDF,US filer,52,52,1.0,2000-12-30,2026-06-30
-BHKLY,US filer,52,52,1.0,2001-01-31,2026-06-30
-HESAY,US filer,52,52,1.0,2001-01-31,2026-06-30
-IAUGY,US filer,52,52,1.0,2000-12-30,2026-06-30
-PMCUF,US filer,52,52,1.0,2000-12-30,2026-06-30
-SDXAY,US filer,52,52,1.0,2001-03-31,2026-08-31
-WWNTY,US filer,52,52,1.0,2013-03-31,2026-09-30
-ACRFF,US filer,51,51,1.0,2001-06-30,2026-06-30
-CKHGY,US filer,51,51,1.0,2001-08-28,2026-08-31
-CLNXF,US filer,51,51,1.0,2014-03-31,2026-09-30
-ESLOF,US filer,51,51,1.0,2001-06-30,2026-06-30
-FBBPF,US filer,51,51,1.0,2013-06-30,2026-09-30
-GEDSF,US filer,51,51,1.0,2013-09-30,2026-03-31
-OVCHY,US filer,51,51,1.0,2001-06-30,2026-06-30
-QBIEY,US filer,51,51,1.0,2001-06-30,2026-06-30
-SBGSF,US filer,51,51,1.0,2001-06-30,2026-06-30
-SNGNF,US filer,51,51,1.0,2001-09-30,2026-09-30
-THLEF,US filer,51,51,1.0,2001-06-30,2026-06-30
-DUAVF,US filer,50,50,1.0,2002-01-31,2026-06-30
-ELIAF,US filer,50,50,1.0,2002-01-31,2026-06-30
-GVDNY,US filer,50,50,1.0,2002-01-31,2026-06-30
-JPPIF,US filer,50,50,1.0,2014-06-30,2026-09-30
-RCRUY,US filer,50,50,1.0,2014-06-30,2026-09-30
-SPXCY,US filer,50,50,1.0,2001-12-31,2026-06-30
-SRGHY,US filer,50,50,1.0,2001-12-30,2026-06-28
-BDRFF,US filer,49,49,1.0,2002-06-30,2026-06-30
-BLHWF,US filer,49,49,1.0,2002-06-30,2026-06-30
+ASMXF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+BOMBF,"foreign filer, outside the map",120,120,1.0,1996-10-31,2026-09-30
+CCDBF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+CDNTF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-10-03
+DASTF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+FUJIF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+KNBWY,"foreign filer, outside the map",120,120,1.0,1994-12-31,2026-09-30
+KUBTF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+MKTAY,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+NHYKF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+NTIOF,"foreign filer, outside the map",120,120,1.0,1997-01-31,2026-10-31
+PWCDF,"foreign filer, outside the map",120,120,1.0,1995-09-30,2026-09-30
+TMTNF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+TTDKF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+VLVLY,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-09-30
+WNGRF,"foreign filer, outside the map",120,120,1.0,1996-12-31,2026-10-31
+IGIFF,"foreign filer, outside the map",119,119,1.0,1996-12-31,2026-09-30
+LBLCF,"foreign filer, outside the map",119,119,1.0,1997-03-31,2026-10-31
+BDNNY,"foreign filer, outside the map",118,118,1.0,1997-06-30,2026-09-30
+FQVLF,"foreign filer, outside the map",118,118,1.0,1997-02-28,2026-09-30
+SAPIF,"foreign filer, outside the map",118,118,1.0,1997-06-30,2026-09-30
+GPAGF,"foreign filer, outside the map",115,115,1.0,1998-03-31,2026-09-30
+ORKLF,"foreign filer, outside the map",115,115,1.0,1997-03-31,2026-09-30
+HLTOF,"foreign filer, outside the map",112,112,1.0,1998-09-30,2026-09-30
+BESIY,"foreign filer, outside the map",111,111,1.0,1997-03-31,2026-09-30
+SCMWY,"foreign filer, outside the map",111,111,1.0,1999-03-31,2026-09-30
+REPYY,"foreign filer, outside the map",109,109,1.0,1996-12-31,2026-09-30
+YZCHF,"foreign filer, outside the map",108,108,1.0,1999-03-31,2026-09-30
+SEOAY,"foreign filer, outside the map",107,107,1.0,2000-03-31,2026-09-30
+TELNY,"foreign filer, outside the map",107,107,1.0,2000-03-31,2026-09-30
+BEP,"foreign filer, in this run's ADR map",106,106,1.0,2000-03-31,2026-09-30
+SMAWF,"foreign filer, outside the map",104,104,1.0,2000-12-31,2026-09-30
+BAYRY,"foreign filer, outside the map",103,103,1.0,2001-03-31,2026-09-30
+CGMBF,"foreign filer, outside the map",103,103,1.0,2001-03-31,2026-09-30
+EDVMF,"foreign filer, outside the map",101,101,1.0,2001-03-31,2026-09-30
+HSHCY,"foreign filer, outside the map",101,101,1.0,2001-09-30,2026-09-30
+AHCHY,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+CIHHF,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+EADSY,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+FYGGY,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+ISMAF,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+JIAXF,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+TSGTF,"foreign filer, outside the map",99,99,1.0,2002-03-31,2026-09-30
+CIIHF,"foreign filer, outside the map",97,97,1.0,2002-09-30,2026-09-30
+CSDXF,"foreign filer, outside the map",97,97,1.0,2002-09-30,2026-09-30
+KONMY,"foreign filer, outside the map",96,96,1.0,2002-12-31,2026-09-30
+KEYUF,"foreign filer, outside the map",94,94,1.0,2003-06-30,2026-09-30
+TMXXF,"foreign filer, outside the map",93,93,1.0,2003-03-31,2026-09-30
+BMBRF,"foreign filer, outside the map",91,91,1.0,2004-03-31,2026-09-30
+CNSWF,"foreign filer, outside the map",91,91,1.0,2004-03-31,2026-09-30
+LUNMF,"foreign filer, outside the map",90,90,1.0,2004-06-30,2026-09-30
+LNVGF,"foreign filer, outside the map",89,89,1.0,1999-09-30,2026-09-30
+FANUY,"foreign filer, in this run's ADR map",88,88,1.0,2004-12-31,2026-09-30
+ERELY,"foreign filer, outside the map",87,87,1.0,2005-03-31,2026-09-30
+NBGIF,"foreign filer, outside the map",87,87,1.0,2005-03-31,2026-09-30
+OTPBF,"foreign filer, outside the map",87,87,1.0,2005-03-31,2026-09-30
+CTTAF,"foreign filer, outside the map",85,85,1.0,2005-03-31,2026-09-30
+SGGEF,"foreign filer, outside the map",84,84,1.0,1985-03-31,2026-09-30
+ALIZY,"foreign filer, outside the map",83,83,1.0,2000-03-31,2026-09-30
+ANFGF,"foreign filer, outside the map",83,83,1.0,1985-06-30,2026-06-30
+BACHY,"foreign filer, outside the map",83,83,1.0,2006-03-31,2026-09-30
+BKFCF,"foreign filer, outside the map",83,83,1.0,2006-03-31,2026-09-30
+HNHAF,"foreign filer, outside the map",83,83,1.0,1996-06-30,2026-09-30
+KGFHF,"foreign filer, outside the map",83,83,1.0,1985-07-31,2026-07-31
+MAKSF,"foreign filer, outside the map",83,83,1.0,1985-09-30,2026-09-26
+RELX,"foreign filer, in this run's ADR map",83,83,1.0,1985-09-30,2026-06-30
+RYCEY,"foreign filer, outside the map",83,83,1.0,1985-06-30,2026-06-30
+TKGBF,"foreign filer, outside the map",83,83,1.0,2006-03-31,2026-09-30
+TSCDF,"foreign filer, outside the map",83,83,1.0,1985-08-28,2026-08-29
+ASBFF,"foreign filer, outside the map",82,82,1.0,1985-09-30,2026-09-30
+WSPOF,"foreign filer, outside the map",82,82,1.0,2006-06-30,2026-09-25
+CHOLF,"foreign filer, outside the map",81,81,1.0,2006-09-30,2026-09-30
+IDCBF,"foreign filer, outside the map",81,81,1.0,2006-09-30,2026-09-30
+NXGPY,"foreign filer, outside the map",81,81,1.0,1985-02-28,2026-08-01
+PNGAY,"foreign filer, outside the map",81,81,1.0,2006-09-30,2026-09-30
+CCOZY,"foreign filer, outside the map",79,79,1.0,2007-03-31,2026-09-30
+CHPXF,"foreign filer, outside the map",79,79,1.0,2007-03-31,2026-09-30
+CUAEF,"foreign filer, outside the map",79,79,1.0,2007-03-31,2026-09-30
+KPCPF,"foreign filer, outside the map",79,79,1.0,2007-03-31,2026-09-30
+SSNLF,"foreign filer, in this run's ADR map",79,79,1.0,2007-03-31,2026-09-30
+HOCPF,"foreign filer, outside the map",78,78,1.0,2007-06-30,2026-09-30
+MRAAF,"foreign filer, outside the map",78,78,1.0,2007-06-30,2026-09-30
+CHBJF,"foreign filer, outside the map",77,77,1.0,2007-09-30,2026-09-30
+CICHF,"foreign filer, outside the map",77,77,1.0,2007-09-30,2026-09-30
+CICOY,"foreign filer, outside the map",77,77,1.0,2007-09-30,2026-09-30
+CRWOF,"foreign filer, outside the map",77,77,1.0,2007-03-31,2026-09-30
+DBSDF,"foreign filer, outside the map",77,77,1.0,2001-12-31,2026-09-30
+KGSPY,"foreign filer, outside the map",77,77,1.0,1988-06-30,2026-06-30
+SKHYV,"foreign filer, in this run's ADR map",77,77,1.0,2007-03-31,2026-03-31
+ZIJMF,"foreign filer, outside the map",77,77,1.0,2007-09-30,2026-09-30
+CLPXF,"foreign filer, outside the map",76,76,1.0,2008-01-31,2026-09-30
+NABZY,"foreign filer, outside the map",76,76,1.0,1989-03-30,2026-09-30
+NTDOY,"foreign filer, in this run's ADR map",75,75,1.0,2007-06-30,2026-09-30
+OEZVY,"foreign filer, outside the map",75,75,1.0,2008-03-31,2026-09-30
+OMVKY,"foreign filer, outside the map",75,75,1.0,2008-03-31,2026-09-30
+PSZKY,"foreign filer, outside the map",75,75,1.0,2008-03-31,2026-09-30
+WMMVY,"foreign filer, outside the map",75,75,1.0,2008-03-31,2026-09-30
+BOUYY,"foreign filer, outside the map",74,74,1.0,2008-03-31,2026-09-30
+ITOCY,"foreign filer, in this run's ADR map",74,74,1.0,2008-06-30,2026-09-30
+JPXGY,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+KMTUY,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+MARUF,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+MIELF,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+MITEY,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+NURAF,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+SMTOY,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+SSUMY,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+TISCY,"foreign filer, outside the map",74,74,1.0,2008-06-30,2026-09-30
+WLMIY,"foreign filer, outside the map",74,74,1.0,2005-06-30,2026-06-30
+ALPMF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+ASEKF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+CCOEY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+CHUEF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+CJPRF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DAIUF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DINRF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DLMAF,"foreign filer, outside the map",73,73,1.0,2008-10-31,2026-10-31
+DNPCF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DNZOY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DQJCY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DSCSY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DSNKY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+DWAHF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+EJPRY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+FELTF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+FUJHY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+FUWAF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+HKTGF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+IBIDF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+IDKOF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+IHICF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+ISUZY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+JAPAY,"foreign filer, outside the map",73,73,1.0,2008-06-30,2026-09-30
+KAEPF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+KAJMF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+KAKKF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+KIKOY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+KWHIF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+LGRDY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+LSRCF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+MHVYF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+MIUFY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+MTLHY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+MTSFF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+NCBDF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+NDEKF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+NPCPF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+OBIIF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+OBYCF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+OLCLY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+OSGSY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+PRYMF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SFTBY,"foreign filer, in this run's ADR map",73,73,1.0,2008-09-30,2026-09-30
+SGIOY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SHECY,"foreign filer, in this run's ADR map",73,73,1.0,2008-09-30,2026-09-30
+SHMUF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SMMYY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SNROF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SOMLF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SURDF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+SZKMY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+TKGSY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+TONPF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+TRUMY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+TRYIY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+TYHOF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+TYNPF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+UNCHF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+WJRYF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+XZJCF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+YAHOF,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+YOKEY,"foreign filer, outside the map",73,73,1.0,2008-09-30,2026-09-30
+AIPUY,"foreign filer, outside the map",72,72,1.0,2008-12-31,2026-09-30
+ALFVY,"foreign filer, outside the map",72,72,1.0,2008-06-30,2026-09-30
+ASCCF,"foreign filer, outside the map",72,72,1.0,2008-09-30,2026-09-30
+ATLKY,"foreign filer, outside the map",72,72,1.0,2008-06-30,2026-09-30
+BMBLF,"foreign filer, outside the map",72,72,1.0,1989-01-31,2026-06-30
+CHBAY,"foreign filer, outside the map",72,72,1.0,2008-12-31,2026-09-30
+CLPBY,"foreign filer, outside the map",72,72,1.0,2008-12-31,2026-09-30
+EBCOY,"foreign filer, outside the map",72,72,1.0,2008-09-30,2026-09-30
+FRCOF,"foreign filer, outside the map",72,72,1.0,2008-11-30,2026-08-31
+IPXHY,"foreign filer, outside the map",72,72,1.0,2008-09-30,2026-09-30
+KAOCF,"foreign filer, outside the map",72,72,1.0,2008-09-30,2026-09-30
+KDDIY,"foreign filer, in this run's ADR map",72,72,1.0,2008-12-31,2026-09-30
+RNECY,"foreign filer, outside the map",72,72,1.0,2008-12-31,2026-09-30
+RSNHF,"foreign filer, outside the map",72,72,1.0,2008-12-31,2026-09-30
+SINGY,"foreign filer, outside the map",72,72,1.0,2001-09-30,2026-09-30
+SSDOF,"foreign filer, outside the map",72,72,1.0,2008-09-30,2026-09-30
+TDHOY,"foreign filer, outside the map",72,72,1.0,2008-12-31,2026-09-30
+TLSNY,"foreign filer, outside the map",72,72,1.0,2008-06-30,2026-09-30
+UNCRY,"foreign filer, outside the map",72,72,1.0,2008-03-31,2026-09-30
+ADDYY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+AMADY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+ASAZY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+ASBRF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+ASOZY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+AVIFY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BDORY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BDULF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BIOVF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BKNIY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BKZHF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BMBOY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BNDSF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BNMDF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BNTGY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+BRDCY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+CHGCY,"foreign filer, in this run's ADR map",71,71,1.0,2009-03-31,2026-09-30
+CPOUF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+CRZBF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+DHLGY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+DNBBF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+DNKEY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+DSDVF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+EBKOF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+EGIEY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+EMBVF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+EQUEY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+FOJCF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+GASNF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+GEAGF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+GJNSF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+GLPEY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+GPFOF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+HNNMY,"foreign filer, outside the map",71,71,1.0,2009-02-28,2026-08-31
+HOCFF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+HULCF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+HVRRY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+HXGBY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+IBDSF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+ISNPY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+KGHPF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+KGTFF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+KKOYF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+KLBAY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+KYKOF,"foreign filer, outside the map",71,71,1.0,2008-06-30,2026-09-30
+LZRFY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+MHGVY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+MINOF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+NBNKF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+NDRBF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+NEMKY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+NSKFF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+NVZMY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+OSUKF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+OUKPY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+PGPKY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+PTXLF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+PUODY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RADLY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RAIFY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RATIY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RDEIY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RKUNF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RNMBF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+RWNFF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SAABY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SALRY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SARTF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SAXPF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SCTBY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SDVKF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SHMDF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SHWDY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SKBSY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SKFRY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SKHSY,"foreign filer, outside the map",71,71,1.0,2009-04-30,2026-10-31
+SVKEF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+SWDBY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+TBABF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+TGVSF,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+VWDRY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+WRTBY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+YARIY,"foreign filer, outside the map",71,71,1.0,2009-03-31,2026-09-30
+AKBTY,"foreign filer, outside the map",70,70,1.0,2009-06-30,2026-09-30
+DLAKY,"foreign filer, outside the map",70,70,1.0,2009-06-30,2026-09-30
+HCMLF,"foreign filer, outside the map",70,70,1.0,2009-03-31,2026-06-30
+HDLMY,"foreign filer, outside the map",70,70,1.0,2009-03-31,2026-06-30
+PNAGF,"foreign filer, outside the map",70,70,1.0,2008-06-30,2026-09-30
+PNDZF,"foreign filer, outside the map",70,70,1.0,2009-06-30,2026-09-30
+RYKKY,"foreign filer, outside the map",70,70,1.0,2009-05-31,2026-08-31
+SNMYF,"foreign filer, outside the map",70,70,1.0,1988-12-30,2026-06-30
+SVNDY,"foreign filer, outside the map",70,70,1.0,2009-05-31,2026-08-31
+SYIEF,"foreign filer, outside the map",70,70,1.0,2009-03-31,2026-06-30
+TCYMF,"foreign filer, outside the map",70,70,1.0,2009-03-31,2026-06-30
+WFAFF,"foreign filer, outside the map",70,70,1.0,1989-01-31,2026-06-30
+ACGBF,"foreign filer, outside the map",69,69,1.0,2009-09-30,2026-09-30
+ACXIF,"foreign filer, outside the map",69,69,1.0,2008-12-31,2026-06-30
+BNCZF,"foreign filer, outside the map",69,69,1.0,2009-06-30,2026-09-30
+BPXXY,"foreign filer, outside the map",69,69,1.0,2009-03-31,2026-09-30
+HKXCY,"foreign filer, outside the map",69,69,1.0,2009-03-31,2026-09-30
+HUATF,"foreign filer, outside the map",69,69,1.0,2009-03-31,2026-09-30
+KYCCF,"foreign filer, outside the map",69,69,1.0,2009-06-30,2026-09-20
+OTSKF,"foreign filer, outside the map",69,69,1.0,2009-06-30,2026-09-30
+ZFSVF,"foreign filer, outside the map",69,69,1.0,2008-06-30,2026-06-30
+AHODF,"foreign filer, outside the map",68,68,1.0,2009-06-30,2026-09-27
+BMDPF,"foreign filer, outside the map",68,68,1.0,2009-03-31,2026-09-30
+CIXPF,"foreign filer, outside the map",68,68,1.0,2009-03-31,2026-09-30
+GGDVF,"foreign filer, outside the map",68,68,1.0,1993-01-31,2026-06-30
+JUMSY,"foreign filer, outside the map",68,68,1.0,2008-12-31,2026-06-30
+SBKFF,"foreign filer, outside the map",68,68,1.0,2009-09-30,2026-09-30
+ALBKY,"foreign filer, outside the map",67,67,1.0,2010-03-31,2026-09-30
+BYDDY,"foreign filer, outside the map",67,67,1.0,2010-03-31,2026-09-30
+CISXF,"foreign filer, outside the map",67,67,1.0,2010-03-31,2026-09-30
+EVKIY,"foreign filer, outside the map",67,67,1.0,2010-03-31,2026-09-30
+KPELF,"foreign filer, outside the map",67,67,1.0,2001-12-31,2026-06-30
+MPFRY,"foreign filer, outside the map",67,67,1.0,2009-03-31,2026-03-31
+TRMLF,"foreign filer, outside the map",67,67,1.0,2010-03-31,2026-09-30
+FCBBF,"foreign filer, outside the map",66,66,1.0,2010-03-31,2026-09-30
+JXHLY,"foreign filer, outside the map",66,66,1.0,2010-06-30,2026-09-30
+SMPNY,"foreign filer, outside the map",66,66,1.0,2010-06-30,2026-09-30
+TTRAF,"foreign filer, outside the map",66,66,1.0,1993-12-30,2026-06-30
+AMMHF,"foreign filer, outside the map",65,65,1.0,2010-09-30,2026-09-30
+BKRKY,"foreign filer, outside the map",65,65,1.0,2010-03-31,2026-09-30
+GWLLF,"foreign filer, outside the map",65,65,1.0,2010-09-30,2026-09-30
+PTAIF,"foreign filer, outside the map",65,65,1.0,2010-09-30,2026-09-30
+PUTKY,"foreign filer, outside the map",65,65,1.0,2009-12-31,2026-09-30
+TCEHY,"foreign filer, in this run's ADR map",65,65,1.0,2009-06-30,2026-09-30
+CMSQY,"foreign filer, outside the map",64,64,1.0,1994-12-30,2026-06-30
+KHNGY,"foreign filer, outside the map",64,64,1.0,2009-06-30,2026-09-30
+TLLXY,"foreign filer, outside the map",64,64,1.0,2010-09-30,2026-09-30
+UFGSY,"foreign filer, outside the map",64,64,1.0,2010-03-31,2026-09-30
+CMCLF,"foreign filer, outside the map",63,63,1.0,2011-03-31,2026-09-30
+KUNUF,"foreign filer, outside the map",63,63,1.0,1995-06-30,2026-06-30
+NWWCF,"foreign filer, outside the map",63,63,1.0,2011-03-31,2026-09-30
+PECGF,"foreign filer, outside the map",63,63,1.0,2011-03-31,2026-09-30
+PTBRY,"foreign filer, outside the map",63,63,1.0,2011-03-31,2026-09-30
+CIMDF,"foreign filer, outside the map",62,62,1.0,2010-03-31,2026-09-30
+CMGGF,"foreign filer, outside the map",62,62,1.0,2011-06-30,2026-09-30
+CSLLY,"foreign filer, outside the map",62,62,1.0,1992-12-30,2026-06-30
+SBMFF,"foreign filer, outside the map",62,62,1.0,2010-03-31,2026-06-30
+SNLAF,"foreign filer, outside the map",62,62,1.0,1996-01-31,2026-06-30
+SVNLF,"foreign filer, outside the map",62,62,1.0,2011-03-31,2026-09-30
+AIBGY,"foreign filer, outside the map",61,61,1.0,1992-12-31,2026-06-30
+CAPMF,"foreign filer, outside the map",61,61,1.0,1996-06-30,2026-06-30
+CPYYY,"foreign filer, outside the map",61,61,1.0,1996-06-30,2026-06-30
+CRERF,"foreign filer, outside the map",61,61,1.0,1996-06-30,2026-06-30
+ELEZY,"foreign filer, outside the map",61,61,1.0,2011-09-30,2026-09-30
+ISDAF,"foreign filer, outside the map",61,61,1.0,2005-12-31,2026-09-30
+PBCRF,"foreign filer, outside the map",61,61,1.0,2011-09-30,2026-09-30
+ARLUF,"foreign filer, outside the map",60,60,1.0,1995-12-30,2026-09-30
+DSECF,"foreign filer, outside the map",60,60,1.0,2011-12-31,2026-09-30
+GRSXY,"foreign filer, outside the map",60,60,1.0,2011-09-30,2026-09-30
+MLYNF,"foreign filer, outside the map",60,60,1.0,2011-09-30,2026-09-30
+MTSUY,"foreign filer, outside the map",60,60,1.0,2011-12-31,2026-09-30
+QUBSF,"foreign filer, outside the map",60,60,1.0,1993-12-30,2026-06-30
+AZRGF,"foreign filer, outside the map",59,59,1.0,2012-03-31,2026-09-30
+BLMIF,"foreign filer, outside the map",59,59,1.0,2012-03-31,2026-09-30
+HENKY,"foreign filer, outside the map",59,59,1.0,1997-06-30,2026-06-30
+IHHHF,"foreign filer, outside the map",59,59,1.0,2012-03-31,2026-09-30
+MYTEF,"foreign filer, outside the map",59,59,1.0,2012-03-31,2026-09-30
+SWGAF,"foreign filer, outside the map",59,59,1.0,1997-06-30,2026-06-30
+TNABF,"foreign filer, outside the map",59,59,1.0,2012-02-29,2026-09-30
+VNNVF,"foreign filer, outside the map",59,59,1.0,2012-03-31,2026-09-30
+CRBJY,"foreign filer, outside the map",58,58,1.0,1998-01-31,2026-06-30
+IOIOF,"foreign filer, outside the map",58,58,1.0,2011-12-31,2026-03-31
+RHHBY,"foreign filer, outside the map",58,58,1.0,1998-01-31,2026-06-30
+SUHJF,"foreign filer, outside the map",58,58,1.0,1997-12-30,2026-06-30
+AAUKF,"foreign filer, outside the map",57,57,1.0,1998-06-30,2026-06-30
+DNNGY,"foreign filer, outside the map",57,57,1.0,2012-09-30,2026-09-30
+EFGSY,"foreign filer, outside the map",57,57,1.0,1998-06-30,2026-06-30
+GUOSF,"foreign filer, outside the map",57,57,1.0,2012-09-30,2026-09-30
+JPPTY,"foreign filer, outside the map",57,57,1.0,2012-09-30,2026-09-30
+OROVY,"foreign filer, outside the map",57,57,1.0,1998-06-30,2026-06-30
+RUMOF,"foreign filer, outside the map",57,57,1.0,2012-09-30,2026-09-30
+SCBFY,"foreign filer, outside the map",57,57,1.0,2012-09-30,2026-09-30
+SDMHF,"foreign filer, outside the map",57,57,1.0,2010-06-30,2026-09-30
+TTNDY,"foreign filer, outside the map",57,57,1.0,1998-06-30,2026-06-30
+UOVEY,"foreign filer, outside the map",57,57,1.0,1998-06-30,2026-06-30
+ASUUY,"foreign filer, outside the map",56,56,1.0,2012-12-31,2026-09-30
+LTOUF,"foreign filer, outside the map",56,56,1.0,2011-06-30,2026-09-30
+TOELY,"foreign filer, in this run's ADR map",56,56,1.0,2012-09-30,2026-06-30
+ABMRF,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+AHKSF,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+CGXYY,"foreign filer, outside the map",55,55,1.0,2012-12-31,2026-09-30
+CRCBY,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+ERNXY,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+HEINY,"foreign filer, outside the map",55,55,1.0,1999-06-30,2026-06-30
+HOKCF,"foreign filer, outside the map",55,55,1.0,1999-06-30,2026-06-30
+IFUUF,"foreign filer, outside the map",55,55,1.0,1998-09-30,2026-09-30
+PITAF,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+PUBGY,"foreign filer, outside the map",55,55,1.0,1998-06-30,2026-06-30
+STBFF,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+TKOMF,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+YZOFF,"foreign filer, outside the map",55,55,1.0,2013-03-31,2026-09-30
+AONNF,"foreign filer, outside the map",54,54,1.0,2013-05-31,2026-08-31
+CMHHY,"foreign filer, outside the map",54,54,1.0,2000-01-31,2026-06-30
+CMPGF,"foreign filer, outside the map",54,54,1.0,2000-03-30,2026-09-30
+FSUMF,"foreign filer, outside the map",54,54,1.0,1989-01-31,2026-06-30
+GBLBY,"foreign filer, outside the map",54,54,1.0,2011-09-30,2026-09-30
+IMPUY,"foreign filer, outside the map",54,54,1.0,1999-12-30,2026-06-30
+OGFGY,"foreign filer, outside the map",54,54,1.0,1996-12-30,2026-06-30
+BWAGF,"foreign filer, outside the map",53,53,1.0,2013-03-31,2026-03-31
+CGASY,"foreign filer, outside the map",53,53,1.0,2000-06-30,2026-06-30
+CGNWF,"foreign filer, outside the map",53,53,1.0,2013-03-31,2026-09-30
+CLPHF,"foreign filer, outside the map",53,53,1.0,2000-06-30,2026-06-30
+FSPKF,"foreign filer, outside the map",53,53,1.0,2000-09-30,2026-09-30
+IKTSF,"foreign filer, outside the map",53,53,1.0,1999-06-30,2026-06-30
+NAPRF,"foreign filer, outside the map",53,53,1.0,2000-09-30,2026-09-30
+SGSOY,"foreign filer, outside the map",53,53,1.0,2000-06-30,2026-06-30
+VEOEF,"foreign filer, outside the map",53,53,1.0,1999-06-30,2026-06-30
+ACKDF,"foreign filer, outside the map",52,52,1.0,2000-12-30,2026-06-30
+BHKLY,"foreign filer, outside the map",52,52,1.0,2001-01-31,2026-06-30
+HESAY,"foreign filer, outside the map",52,52,1.0,2001-01-31,2026-06-30
+IAUGY,"foreign filer, outside the map",52,52,1.0,2000-12-30,2026-06-30
+PMCUF,"foreign filer, outside the map",52,52,1.0,2000-12-30,2026-06-30
+SDXAY,"foreign filer, outside the map",52,52,1.0,2001-03-31,2026-08-31
+WWNTY,"foreign filer, outside the map",52,52,1.0,2013-03-31,2026-09-30
+ACRFF,"foreign filer, outside the map",51,51,1.0,2001-06-30,2026-06-30
+CKHGY,"foreign filer, outside the map",51,51,1.0,2001-08-28,2026-08-31
+CLNXF,"foreign filer, outside the map",51,51,1.0,2014-03-31,2026-09-30
+ESLOF,"foreign filer, outside the map",51,51,1.0,2001-06-30,2026-06-30
+FBBPF,"foreign filer, outside the map",51,51,1.0,2013-06-30,2026-09-30
+GEDSF,"foreign filer, outside the map",51,51,1.0,2013-09-30,2026-03-31
+OVCHY,"foreign filer, outside the map",51,51,1.0,2001-06-30,2026-06-30
+QBIEY,"foreign filer, outside the map",51,51,1.0,2001-06-30,2026-06-30
+SBGSF,"foreign filer, outside the map",51,51,1.0,2001-06-30,2026-06-30
+SNGNF,"foreign filer, outside the map",51,51,1.0,2001-09-30,2026-09-30
+THLEF,"foreign filer, outside the map",51,51,1.0,2001-06-30,2026-06-30
+DUAVF,"foreign filer, outside the map",50,50,1.0,2002-01-31,2026-06-30
+ELIAF,"foreign filer, outside the map",50,50,1.0,2002-01-31,2026-06-30
+GVDNY,"foreign filer, outside the map",50,50,1.0,2002-01-31,2026-06-30
+JPPIF,"foreign filer, outside the map",50,50,1.0,2014-06-30,2026-09-30
+RCRUY,"foreign filer, outside the map",50,50,1.0,2014-06-30,2026-09-30
+SPXCY,"foreign filer, outside the map",50,50,1.0,2001-12-31,2026-06-30
+SRGHY,"foreign filer, outside the map",50,50,1.0,2001-12-30,2026-06-28
+BDRFF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+BLHWF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
 CPAMF,US filer,49,49,1.0,2002-06-30,2026-06-30
-ENGQF,US filer,49,49,1.0,2002-06-30,2026-06-30
-NDBKF,US filer,49,49,1.0,2002-06-30,2026-06-30
-RBGLY,US filer,49,49,1.0,2002-06-30,2026-06-30
-RNSDF,US filer,49,49,1.0,2002-06-30,2026-06-30
-SAUHY,US filer,49,49,1.0,2002-06-30,2026-06-30
-SBGOF,US filer,49,49,1.0,2002-06-30,2026-06-30
-SHLRF,US filer,49,49,1.0,2002-06-30,2026-06-30
-SWRBY,US filer,49,49,1.0,1998-06-30,2026-06-30
-UCBJY,US filer,49,49,1.0,2002-06-30,2026-06-30
-WILLF,US filer,49,49,1.0,2002-06-30,2026-06-30
-ALBHF,US filer,48,48,1.0,2003-09-30,2026-09-30
-CHJTF,US filer,48,48,1.0,2003-01-31,2026-06-30
-FANDF,US filer,48,48,1.0,2002-12-30,2026-06-30
-HLDCY,US filer,48,48,1.0,2002-12-30,2026-06-30
-LOTBY,US filer,48,48,1.0,2003-01-31,2026-06-30
-SKFOF,US filer,48,48,1.0,2002-06-30,2026-06-30
-TERRF,US filer,48,48,1.0,2003-06-30,2026-09-30
-CIADY,US filer,47,47,1.0,2003-06-30,2026-06-30
-DVCMY,US filer,47,47,1.0,2003-06-30,2026-06-30
-KBDCY,US filer,47,47,1.0,2003-06-30,2026-06-30
-LUGDF,US filer,47,47,1.0,1997-11-30,2026-09-30
-PPRUY,US filer,47,47,1.0,2003-06-30,2026-06-30
-PSTVY,US filer,47,47,1.0,2015-03-31,2026-09-30
-UUGRY,US filer,47,47,1.0,2003-09-30,2026-09-30
-AACAF,US filer,46,46,1.0,2004-01-31,2026-06-30
-BKRIY,US filer,46,46,1.0,2001-06-30,2026-06-30
-BNPQY,US filer,46,46,1.0,2003-06-30,2026-06-30
-JPPHY,US filer,46,46,1.0,2015-06-30,2026-09-30
-AEOXF,US filer,45,45,1.0,2004-06-30,2026-06-30
-EXPGY,US filer,45,45,1.0,2004-09-30,2026-09-30
-IPSEY,US filer,45,45,1.0,2004-06-30,2026-06-30
-LZAGF,US filer,45,45,1.0,2004-06-30,2026-06-30
-PPCCY,US filer,45,45,1.0,2004-06-30,2026-06-30
-SAFRY,US filer,45,45,1.0,2004-06-30,2026-06-30
-UNBLF,US filer,45,45,1.0,2004-06-30,2026-06-30
-GMGSF,US filer,44,44,1.0,2004-12-30,2026-06-30
-JBARF,US filer,44,44,1.0,2005-01-31,2026-06-30
-ALSMY,US filer,43,43,1.0,1998-09-30,2026-09-30
-BVRDF,US filer,43,43,1.0,2005-06-30,2026-06-30
-DNOPY,US filer,43,43,1.0,2016-03-31,2026-09-30
-GRPTY,US filer,43,43,1.0,2005-06-30,2026-06-30
-LKREF,US filer,43,43,1.0,2005-09-30,2026-09-30
-SFNXF,US filer,43,43,1.0,2005-06-30,2026-06-30
-SSLZY,US filer,43,43,1.0,2001-12-31,2026-06-30
-SSREY,US filer,43,43,1.0,2005-01-31,2026-06-30
-CRDIY,US filer,42,42,1.0,2016-06-30,2026-09-30
-MAHMF,US filer,42,42,1.0,2011-06-30,2026-09-30
-SHKLY,US filer,42,42,1.0,2006-01-31,2026-06-30
-SHTDY,US filer,42,42,1.0,2006-01-31,2026-06-30
-ANPDY,US filer,41,41,1.0,2006-06-30,2026-06-30
-BSDGF,US filer,40,40,1.0,2006-09-30,2026-09-30
-HLMAF,US filer,40,40,1.0,2000-03-31,2026-09-30
-SMMNY,US filer,40,40,1.0,2016-12-31,2026-09-30
-SSEZY,US filer,40,40,1.0,2000-03-31,2026-09-30
-CHWRF,US filer,39,39,1.0,2017-03-31,2026-09-30
-KNRRY,US filer,39,39,1.0,2017-03-31,2026-09-30
-MPNGF,ADR / foreign filer,39,39,1.0,2017-03-31,2026-09-30
-POAHF,US filer,39,39,1.0,2016-09-30,2026-09-30
-WUXAY,US filer,39,39,1.0,2017-03-31,2026-09-30
-XIACF,US filer,39,39,1.0,2017-03-31,2026-09-30
-HGKGY,US filer,38,38,1.0,2008-01-31,2026-06-30
-PGPHF,US filer,38,38,1.0,2008-01-31,2026-06-30
-SGGKY,US filer,38,38,1.0,2000-06-30,2026-06-30
-AVVIY,US filer,37,37,1.0,2002-12-31,2026-06-30
-LGGNF,US filer,37,37,1.0,2001-06-30,2026-06-30
-SDPNF,US filer,37,37,1.0,2017-03-31,2026-09-30
-SFBQF,US filer,37,37,1.0,2017-09-30,2026-09-30
-PIRBF,US filer,36,36,1.0,2017-12-31,2026-09-30
-BZZUF,US filer,35,35,1.0,2009-06-30,2026-06-30
-CABGY,US filer,35,35,1.0,2009-06-30,2026-06-30
-DFRYF,US filer,35,35,1.0,2009-06-30,2026-06-30
-GBERY,US filer,35,35,1.0,2009-06-30,2026-06-30
-MTUAF,US filer,35,35,1.0,2009-06-30,2026-06-30
-CAHPF,US filer,34,34,1.0,2009-12-30,2026-06-30
-GAILF,US filer,34,34,1.0,2018-06-30,2026-09-30
-MDDNF,US filer,34,34,1.0,2009-12-30,2026-06-30
-SMGZY,US filer,34,34,1.0,2000-01-31,2026-07-31
-ARZGY,US filer,33,33,1.0,2009-06-30,2026-06-30
-CJEWY,US filer,33,33,1.0,2010-09-30,2026-09-30
-IMBBF,US filer,33,33,1.0,1991-03-31,2026-09-30
-SVTRF,US filer,33,33,1.0,1999-09-30,2026-09-30
-ANGPY,US filer,31,31,1.0,2009-06-30,2026-06-30
-JMHLY,US filer,31,31,1.0,2009-06-30,2026-06-30
-STGPF,US filer,31,31,1.0,2011-06-30,2026-06-30
-CRHKF,US filer,30,30,1.0,2010-12-31,2026-06-30
-GXYEF,US filer,30,30,1.0,2010-12-31,2026-06-30
-HKHGF,US filer,30,30,1.0,2009-06-30,2026-06-30
-MTCPY,US filer,30,30,1.0,2010-12-31,2026-06-30
-SONVY,US filer,30,30,1.0,2011-03-31,2026-09-30
-SOUHY,US filer,30,30,1.0,2012-01-31,2026-06-30
-SWPRF,US filer,30,30,1.0,2010-12-31,2026-06-30
-SWSDF,US filer,30,30,1.0,2009-06-30,2026-06-30
-WIGBY,US filer,30,30,1.0,2011-12-30,2026-06-30
-WOLTF,US filer,30,30,1.0,2009-06-30,2026-06-30
-AAIGF,US filer,29,29,1.0,2012-05-31,2026-06-30
-CHKGF,US filer,29,29,1.0,2012-06-30,2026-06-30
-GLNCY,US filer,29,29,1.0,2011-12-31,2026-06-30
-MONRY,US filer,29,29,1.0,2012-06-30,2026-06-30
-NSRGY,US filer,29,29,1.0,2012-06-30,2026-06-30
-PNXGF,US filer,29,29,1.0,2009-06-30,2026-06-30
-SMERY,US filer,29,29,1.0,2019-09-30,2026-09-30
-TRSBF,US filer,29,29,1.0,2012-06-30,2026-06-30
-VDMCY,US filer,29,29,1.0,2012-09-30,2026-09-30
-XNGSY,US filer,29,29,1.0,2012-06-30,2026-06-30
-ZHAOF,US filer,29,29,1.0,2012-06-30,2026-06-30
-AGRPF,US filer,28,28,1.0,2009-06-30,2026-06-30
-AMIGY,US filer,28,28,1.0,2012-06-30,2026-06-30
-ASXFY,US filer,28,28,1.0,2012-12-30,2026-06-30
-CAOVF,US filer,28,28,1.0,2012-06-30,2026-06-30
-CBAUF,US filer,28,28,1.0,2012-12-30,2026-06-30
-CINSF,US filer,28,28,1.0,2009-06-30,2026-06-30
-COENF,US filer,28,28,1.0,2012-12-30,2026-06-30
-EXXRF,US filer,28,28,1.0,2012-12-31,2026-06-30
-HAGHY,US filer,28,28,1.0,2019-12-31,2026-09-30
-KGBLY,US filer,28,28,1.0,2008-06-30,2026-06-30
-KRYAY,US filer,28,28,1.0,2012-06-30,2026-06-30
-KUASF,US filer,28,28,1.0,2019-12-31,2026-09-30
-NESRF,US filer,28,28,1.0,2012-12-31,2026-06-30
-WOLWF,US filer,28,28,1.0,2012-12-30,2026-06-28
-CHHQF,US filer,27,27,1.0,2013-06-30,2026-06-30
-CKHUY,US filer,27,27,1.0,2009-06-30,2026-06-30
-GNNSF,US filer,27,27,1.0,2013-06-30,2026-06-30
-IFPJF,US filer,27,27,1.0,2013-06-30,2026-06-30
-ITGGF,US filer,27,27,1.0,2013-06-30,2026-06-30
-JDLGF,US filer,27,27,1.0,2020-03-31,2026-09-30
-LNNGY,US filer,27,27,1.0,2009-06-30,2026-06-30
-LYSDY,US filer,27,27,1.0,2013-06-30,2026-06-30
-WHGLY,US filer,27,27,1.0,2013-06-30,2026-06-30
-GSISF,US filer,26,26,1.0,2012-12-31,2026-06-30
-MDBPF,US filer,26,26,1.0,2013-12-30,2026-06-30
-ADYYF,US filer,25,25,1.0,2014-06-30,2026-06-30
-AMDUF,US filer,25,25,1.0,2014-06-30,2026-06-30
-SMORF,US filer,25,25,1.0,2013-06-30,2026-06-30
-WRFRF,US filer,25,25,1.0,2014-06-30,2026-06-30
-WXXWY,US filer,25,25,1.0,2014-06-30,2026-06-30
-DTGHF,US filer,24,24,1.0,2020-12-31,2026-09-30
-CLILF,US filer,23,23,1.0,2020-03-31,2026-06-30
-HDALF,US filer,23,23,1.0,2015-06-30,2026-06-30
-REGMF,US filer,23,23,1.0,2021-03-31,2026-09-30
-VTTGF,US filer,23,23,1.0,2015-06-30,2026-06-30
-DLVHF,US filer,21,21,1.0,2016-06-30,2026-06-30
-IVBXF,US filer,21,21,1.0,2016-06-30,2026-06-30
-MGPUF,US filer,21,21,1.0,2016-06-30,2026-06-30
-NNFSF,US filer,20,20,1.0,2017-01-31,2026-06-30
-BJINF,US filer,19,19,1.0,2017-06-30,2026-06-30
-JDHIF,US filer,19,19,1.0,2017-06-30,2026-06-30
-ZLDSF,US filer,19,19,1.0,2022-03-31,2026-09-30
-CLEGF,US filer,18,18,1.0,2017-12-31,2026-06-28
-MZTFF,US filer,18,18,1.0,2022-06-30,2026-09-30
-UMGNF,US filer,17,17,1.0,2018-06-30,2026-06-30
-PROSY,US filer,16,16,1.0,2018-09-30,2026-03-31
-ANZGY,US filer,15,15,1.0,2019-09-30,2026-09-30
-CYATY,US filer,10,10,1.0,2024-06-30,2026-09-30
-IVPAF,US filer,9,9,1.0,2016-06-30,2026-09-30
-SDZNY,US filer,9,9,1.0,2022-06-30,2026-06-30
-SITIF,US filer,9,9,1.0,2022-06-30,2026-06-30
-KXIAY,ADR / foreign filer,5,5,1.0,2025-06-30,2026-06-30
-LTM,US filer,115,114,0.991304347826087,1998-03-31,2026-09-30
-NIPNF,US filer,72,71,0.9861111111111112,2008-12-31,2026-09-30
-MSADY,US filer,71,70,0.9859154929577465,2009-03-31,2026-09-30
-RYAAY,ADR / foreign filer,118,116,0.9830508474576272,1997-06-30,2026-09-30
-ANYYY,US filer,53,52,0.9811320754716981,2013-09-30,2026-09-30
-AEG,ADR / foreign filer,120,117,0.975,1995-09-30,2026-06-30
-FMX,US filer,115,112,0.9739130434782609,1998-03-31,2026-09-30
-SAP,ADR / foreign filer,111,108,0.972972972972973,1999-03-31,2026-09-30
-TU,ADR / foreign filer,111,108,0.972972972972973,1999-03-31,2026-09-30
-NWG,ADR / foreign filer,74,72,0.972972972972973,2008-03-31,2026-09-30
-WIT,US filer,106,103,0.9716981132075472,2000-06-30,2026-09-30
-CP,ADR / foreign filer,101,98,0.9702970297029703,2001-09-30,2026-09-30
-LVMUY,US filer,52,50,0.9615384615384616,2001-01-31,2026-06-30
-MTNOF,US filer,51,49,0.9607843137254902,2001-09-30,2026-06-30
-NPNYY,US filer,73,70,0.958904109589041,2008-09-30,2026-09-30
-NPSCY,US filer,73,70,0.958904109589041,2008-09-30,2026-09-30
-BZLFY,US filer,83,79,0.9518072289156626,1985-06-30,2026-06-30
-VODPF,US filer,83,79,0.9518072289156626,1985-09-30,2026-09-30
-AKZOY,US filer,120,114,0.95,1996-12-31,2026-09-30
-AZN,ADR / foreign filer,120,114,0.95,1996-12-31,2026-09-30
-EMA,ADR / foreign filer,120,114,0.95,1996-12-31,2026-09-30
-SU,ADR / foreign filer,120,114,0.95,1996-12-31,2026-09-30
-DTEGF,US filer,119,113,0.9495798319327731,1997-03-31,2026-09-30
-DANOY,US filer,59,56,0.9491525423728814,1997-06-30,2026-06-30
-PBA,ADR / foreign filer,111,105,0.9459459459459459,1999-03-31,2026-09-30
-BNS,ADR / foreign filer,120,113,0.9416666666666667,1997-01-31,2026-10-31
-WSE,ADR / foreign filer,15,14,0.9333333333333333,2020-09-30,2026-09-30
-TLTZF,US filer,103,96,0.9320388349514563,1997-03-31,2026-09-30
-CX,US filer,111,103,0.9279279279279279,1999-03-31,2026-09-30
-RTO,ADR / foreign filer,83,77,0.927710843373494,1985-06-30,2026-06-30
-JSNSF,US filer,82,76,0.926829268292683,1985-09-30,2026-09-30
-AMX,US filer,107,99,0.9252336448598131,2000-03-31,2026-09-30
-BTI,ADR / foreign filer,79,73,0.9240506329113924,1995-06-30,2026-06-30
-BRRLY,US filer,50,46,0.92,2002-03-31,2026-08-31
-HTHIY,ADR / foreign filer,120,110,0.9166666666666666,1996-12-31,2026-09-30
-STN,ADR / foreign filer,119,109,0.9159663865546218,1997-03-31,2026-09-30
-VOD,US filer,82,75,0.9146341463414634,1985-09-30,2026-09-30
-SNN,US filer,55,50,0.9090909090909091,1999-06-30,2026-06-27
-SNY,ADR / foreign filer,98,89,0.9081632653061225,2002-06-30,2026-09-30
-SLF,ADR / foreign filer,107,97,0.9065420560747663,2000-03-31,2026-09-30
-TFII,ADR / foreign filer,117,106,0.905982905982906,1997-07-31,2026-09-30
-IHG,ADR / foreign filer,53,48,0.9056603773584906,2000-03-30,2026-06-30
-PSO,ADR / foreign filer,83,75,0.9036144578313253,1985-06-30,2026-06-30
-RACE,ADR / foreign filer,51,46,0.9019607843137255,2014-03-31,2026-09-30
-KKPNF,US filer,61,55,0.9016393442622951,1996-06-30,2026-06-30
+ENGQF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+NDBKF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+RBGLY,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+RNSDF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+SAUHY,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+SBGOF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+SHLRF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+SWRBY,"foreign filer, outside the map",49,49,1.0,1998-06-30,2026-06-30
+UCBJY,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+WILLF,"foreign filer, outside the map",49,49,1.0,2002-06-30,2026-06-30
+ALBHF,"foreign filer, outside the map",48,48,1.0,2003-09-30,2026-09-30
+CHJTF,"foreign filer, outside the map",48,48,1.0,2003-01-31,2026-06-30
+FANDF,"foreign filer, outside the map",48,48,1.0,2002-12-30,2026-06-30
+HLDCY,"foreign filer, outside the map",48,48,1.0,2002-12-30,2026-06-30
+LOTBY,"foreign filer, outside the map",48,48,1.0,2003-01-31,2026-06-30
+SKFOF,"foreign filer, outside the map",48,48,1.0,2002-06-30,2026-06-30
+TERRF,"foreign filer, outside the map",48,48,1.0,2003-06-30,2026-09-30
+CIADY,"foreign filer, outside the map",47,47,1.0,2003-06-30,2026-06-30
+DVCMY,"foreign filer, outside the map",47,47,1.0,2003-06-30,2026-06-30
+KBDCY,"foreign filer, outside the map",47,47,1.0,2003-06-30,2026-06-30
+LUGDF,"foreign filer, outside the map",47,47,1.0,1997-11-30,2026-09-30
+PPRUY,"foreign filer, outside the map",47,47,1.0,2003-06-30,2026-06-30
+PSTVY,"foreign filer, outside the map",47,47,1.0,2015-03-31,2026-09-30
+UUGRY,"foreign filer, outside the map",47,47,1.0,2003-09-30,2026-09-30
+AACAF,"foreign filer, outside the map",46,46,1.0,2004-01-31,2026-06-30
+BKRIY,"foreign filer, outside the map",46,46,1.0,2001-06-30,2026-06-30
+BNPQY,"foreign filer, outside the map",46,46,1.0,2003-06-30,2026-06-30
+JPPHY,"foreign filer, outside the map",46,46,1.0,2015-06-30,2026-09-30
+AEOXF,"foreign filer, outside the map",45,45,1.0,2004-06-30,2026-06-30
+EXPGY,"foreign filer, outside the map",45,45,1.0,2004-09-30,2026-09-30
+IPSEY,"foreign filer, outside the map",45,45,1.0,2004-06-30,2026-06-30
+LZAGF,"foreign filer, outside the map",45,45,1.0,2004-06-30,2026-06-30
+PPCCY,"foreign filer, outside the map",45,45,1.0,2004-06-30,2026-06-30
+SAFRY,"foreign filer, outside the map",45,45,1.0,2004-06-30,2026-06-30
+UNBLF,"foreign filer, outside the map",45,45,1.0,2004-06-30,2026-06-30
+GMGSF,"foreign filer, outside the map",44,44,1.0,2004-12-30,2026-06-30
+JBARF,"foreign filer, outside the map",44,44,1.0,2005-01-31,2026-06-30
+ALSMY,"foreign filer, outside the map",43,43,1.0,1998-09-30,2026-09-30
+BVRDF,"foreign filer, outside the map",43,43,1.0,2005-06-30,2026-06-30
+DNOPY,"foreign filer, outside the map",43,43,1.0,2016-03-31,2026-09-30
+GRPTY,"foreign filer, outside the map",43,43,1.0,2005-06-30,2026-06-30
+LKREF,"foreign filer, outside the map",43,43,1.0,2005-09-30,2026-09-30
+SFNXF,"foreign filer, outside the map",43,43,1.0,2005-06-30,2026-06-30
+SSLZY,"foreign filer, outside the map",43,43,1.0,2001-12-31,2026-06-30
+SSREY,"foreign filer, outside the map",43,43,1.0,2005-01-31,2026-06-30
+CRDIY,"foreign filer, outside the map",42,42,1.0,2016-06-30,2026-09-30
+MAHMF,"foreign filer, outside the map",42,42,1.0,2011-06-30,2026-09-30
+SHKLY,"foreign filer, outside the map",42,42,1.0,2006-01-31,2026-06-30
+SHTDY,"foreign filer, outside the map",42,42,1.0,2006-01-31,2026-06-30
+ANPDY,"foreign filer, outside the map",41,41,1.0,2006-06-30,2026-06-30
+BSDGF,"foreign filer, outside the map",40,40,1.0,2006-09-30,2026-09-30
+HLMAF,"foreign filer, outside the map",40,40,1.0,2000-03-31,2026-09-30
+SMMNY,"foreign filer, outside the map",40,40,1.0,2016-12-31,2026-09-30
+SSEZY,"foreign filer, outside the map",40,40,1.0,2000-03-31,2026-09-30
+CHWRF,"foreign filer, outside the map",39,39,1.0,2017-03-31,2026-09-30
+KNRRY,"foreign filer, outside the map",39,39,1.0,2017-03-31,2026-09-30
+MPNGF,"foreign filer, in this run's ADR map",39,39,1.0,2017-03-31,2026-09-30
+POAHF,"foreign filer, outside the map",39,39,1.0,2016-09-30,2026-09-30
+WUXAY,"foreign filer, outside the map",39,39,1.0,2017-03-31,2026-09-30
+XIACF,"foreign filer, outside the map",39,39,1.0,2017-03-31,2026-09-30
+HGKGY,"foreign filer, outside the map",38,38,1.0,2008-01-31,2026-06-30
+PGPHF,"foreign filer, outside the map",38,38,1.0,2008-01-31,2026-06-30
+SGGKY,"foreign filer, outside the map",38,38,1.0,2000-06-30,2026-06-30
+AVVIY,"foreign filer, outside the map",37,37,1.0,2002-12-31,2026-06-30
+LGGNF,"foreign filer, outside the map",37,37,1.0,2001-06-30,2026-06-30
+SDPNF,"foreign filer, outside the map",37,37,1.0,2017-03-31,2026-09-30
+SFBQF,"foreign filer, outside the map",37,37,1.0,2017-09-30,2026-09-30
+PIRBF,"foreign filer, outside the map",36,36,1.0,2017-12-31,2026-09-30
+BZZUF,"foreign filer, outside the map",35,35,1.0,2009-06-30,2026-06-30
+CABGY,"foreign filer, outside the map",35,35,1.0,2009-06-30,2026-06-30
+DFRYF,"foreign filer, outside the map",35,35,1.0,2009-06-30,2026-06-30
+GBERY,"foreign filer, outside the map",35,35,1.0,2009-06-30,2026-06-30
+MTUAF,"foreign filer, outside the map",35,35,1.0,2009-06-30,2026-06-30
+CAHPF,"foreign filer, outside the map",34,34,1.0,2009-12-30,2026-06-30
+GAILF,"foreign filer, outside the map",34,34,1.0,2018-06-30,2026-09-30
+MDDNF,"foreign filer, outside the map",34,34,1.0,2009-12-30,2026-06-30
+SMGZY,"foreign filer, outside the map",34,34,1.0,2000-01-31,2026-07-31
+ARZGY,"foreign filer, outside the map",33,33,1.0,2009-06-30,2026-06-30
+CJEWY,"foreign filer, outside the map",33,33,1.0,2010-09-30,2026-09-30
+IMBBF,"foreign filer, outside the map",33,33,1.0,1991-03-31,2026-09-30
+SVTRF,"foreign filer, outside the map",33,33,1.0,1999-09-30,2026-09-30
+ANGPY,"foreign filer, outside the map",31,31,1.0,2009-06-30,2026-06-30
+JMHLY,"foreign filer, outside the map",31,31,1.0,2009-06-30,2026-06-30
+STGPF,"foreign filer, outside the map",31,31,1.0,2011-06-30,2026-06-30
+CRHKF,"foreign filer, outside the map",30,30,1.0,2010-12-31,2026-06-30
+GXYEF,"foreign filer, outside the map",30,30,1.0,2010-12-31,2026-06-30
+HKHGF,"foreign filer, outside the map",30,30,1.0,2009-06-30,2026-06-30
+MTCPY,"foreign filer, outside the map",30,30,1.0,2010-12-31,2026-06-30
+SONVY,"foreign filer, outside the map",30,30,1.0,2011-03-31,2026-09-30
+SOUHY,"foreign filer, outside the map",30,30,1.0,2012-01-31,2026-06-30
+SWPRF,"foreign filer, outside the map",30,30,1.0,2010-12-31,2026-06-30
+SWSDF,"foreign filer, outside the map",30,30,1.0,2009-06-30,2026-06-30
+WIGBY,"foreign filer, outside the map",30,30,1.0,2011-12-30,2026-06-30
+WOLTF,"foreign filer, outside the map",30,30,1.0,2009-06-30,2026-06-30
+AAIGF,"foreign filer, outside the map",29,29,1.0,2012-05-31,2026-06-30
+CHKGF,"foreign filer, outside the map",29,29,1.0,2012-06-30,2026-06-30
+GLNCY,"foreign filer, outside the map",29,29,1.0,2011-12-31,2026-06-30
+MONRY,"foreign filer, outside the map",29,29,1.0,2012-06-30,2026-06-30
+NSRGY,"foreign filer, outside the map",29,29,1.0,2012-06-30,2026-06-30
+PNXGF,"foreign filer, outside the map",29,29,1.0,2009-06-30,2026-06-30
+SMERY,"foreign filer, outside the map",29,29,1.0,2019-09-30,2026-09-30
+TRSBF,"foreign filer, outside the map",29,29,1.0,2012-06-30,2026-06-30
+VDMCY,"foreign filer, outside the map",29,29,1.0,2012-09-30,2026-09-30
+XNGSY,"foreign filer, outside the map",29,29,1.0,2012-06-30,2026-06-30
+ZHAOF,"foreign filer, outside the map",29,29,1.0,2012-06-30,2026-06-30
+AGRPF,"foreign filer, outside the map",28,28,1.0,2009-06-30,2026-06-30
+AMIGY,"foreign filer, outside the map",28,28,1.0,2012-06-30,2026-06-30
+ASXFY,"foreign filer, outside the map",28,28,1.0,2012-12-30,2026-06-30
+CAOVF,"foreign filer, outside the map",28,28,1.0,2012-06-30,2026-06-30
+CBAUF,"foreign filer, outside the map",28,28,1.0,2012-12-30,2026-06-30
+CINSF,"foreign filer, outside the map",28,28,1.0,2009-06-30,2026-06-30
+COENF,"foreign filer, outside the map",28,28,1.0,2012-12-30,2026-06-30
+EXXRF,"foreign filer, outside the map",28,28,1.0,2012-12-31,2026-06-30
+HAGHY,"foreign filer, outside the map",28,28,1.0,2019-12-31,2026-09-30
+KGBLY,"foreign filer, outside the map",28,28,1.0,2008-06-30,2026-06-30
+KRYAY,"foreign filer, outside the map",28,28,1.0,2012-06-30,2026-06-30
+KUASF,"foreign filer, outside the map",28,28,1.0,2019-12-31,2026-09-30
+NESRF,"foreign filer, outside the map",28,28,1.0,2012-12-31,2026-06-30
+WOLWF,"foreign filer, outside the map",28,28,1.0,2012-12-30,2026-06-28
+CHHQF,"foreign filer, outside the map",27,27,1.0,2013-06-30,2026-06-30
+CKHUY,"foreign filer, outside the map",27,27,1.0,2009-06-30,2026-06-30
+GNNSF,"foreign filer, outside the map",27,27,1.0,2013-06-30,2026-06-30
+IFPJF,"foreign filer, outside the map",27,27,1.0,2013-06-30,2026-06-30
+ITGGF,"foreign filer, outside the map",27,27,1.0,2013-06-30,2026-06-30
+JDLGF,"foreign filer, outside the map",27,27,1.0,2020-03-31,2026-09-30
+LNNGY,"foreign filer, outside the map",27,27,1.0,2009-06-30,2026-06-30
+LYSDY,"foreign filer, outside the map",27,27,1.0,2013-06-30,2026-06-30
+WHGLY,"foreign filer, outside the map",27,27,1.0,2013-06-30,2026-06-30
+GSISF,"foreign filer, outside the map",26,26,1.0,2012-12-31,2026-06-30
+MDBPF,"foreign filer, outside the map",26,26,1.0,2013-12-30,2026-06-30
+ADYYF,"foreign filer, outside the map",25,25,1.0,2014-06-30,2026-06-30
+AMDUF,"foreign filer, outside the map",25,25,1.0,2014-06-30,2026-06-30
+SMORF,"foreign filer, outside the map",25,25,1.0,2013-06-30,2026-06-30
+WRFRF,"foreign filer, outside the map",25,25,1.0,2014-06-30,2026-06-30
+WXXWY,"foreign filer, outside the map",25,25,1.0,2014-06-30,2026-06-30
+DTGHF,"foreign filer, outside the map",24,24,1.0,2020-12-31,2026-09-30
+CLILF,"foreign filer, outside the map",23,23,1.0,2020-03-31,2026-06-30
+HDALF,"foreign filer, outside the map",23,23,1.0,2015-06-30,2026-06-30
+REGMF,"foreign filer, outside the map",23,23,1.0,2021-03-31,2026-09-30
+VTTGF,"foreign filer, outside the map",23,23,1.0,2015-06-30,2026-06-30
+DLVHF,"foreign filer, outside the map",21,21,1.0,2016-06-30,2026-06-30
+IVBXF,"foreign filer, outside the map",21,21,1.0,2016-06-30,2026-06-30
+MGPUF,"foreign filer, outside the map",21,21,1.0,2016-06-30,2026-06-30
+NNFSF,"foreign filer, outside the map",20,20,1.0,2017-01-31,2026-06-30
+BJINF,"foreign filer, outside the map",19,19,1.0,2017-06-30,2026-06-30
+JDHIF,"foreign filer, outside the map",19,19,1.0,2017-06-30,2026-06-30
+ZLDSF,"foreign filer, outside the map",19,19,1.0,2022-03-31,2026-09-30
+CLEGF,"foreign filer, outside the map",18,18,1.0,2017-12-31,2026-06-28
+MZTFF,"foreign filer, outside the map",18,18,1.0,2022-06-30,2026-09-30
+UMGNF,"foreign filer, outside the map",17,17,1.0,2018-06-30,2026-06-30
+PROSY,"foreign filer, outside the map",16,16,1.0,2018-09-30,2026-03-31
+ANZGY,"foreign filer, outside the map",15,15,1.0,2019-09-30,2026-09-30
+CYATY,"foreign filer, outside the map",10,10,1.0,2024-06-30,2026-09-30
+IVPAF,"foreign filer, outside the map",9,9,1.0,2016-06-30,2026-09-30
+SDZNY,"foreign filer, outside the map",9,9,1.0,2022-06-30,2026-06-30
+SITIF,"foreign filer, outside the map",9,9,1.0,2022-06-30,2026-06-30
+KXIAY,"foreign filer, in this run's ADR map",5,5,1.0,2025-06-30,2026-06-30
+LTM,"foreign filer, outside the map",115,114,0.991304347826087,1998-03-31,2026-09-30
+NIPNF,"foreign filer, outside the map",72,71,0.9861111111111112,2008-12-31,2026-09-30
+MSADY,"foreign filer, outside the map",71,70,0.9859154929577465,2009-03-31,2026-09-30
+RYAAY,"foreign filer, in this run's ADR map",118,116,0.9830508474576272,1997-06-30,2026-09-30
+ANYYY,"foreign filer, outside the map",53,52,0.9811320754716981,2013-09-30,2026-09-30
+AEG,"foreign filer, in this run's ADR map",120,117,0.975,1995-09-30,2026-06-30
+FMX,"foreign filer, outside the map",115,112,0.9739130434782609,1998-03-31,2026-09-30
+SAP,"foreign filer, in this run's ADR map",111,108,0.972972972972973,1999-03-31,2026-09-30
+TU,"foreign filer, in this run's ADR map",111,108,0.972972972972973,1999-03-31,2026-09-30
+NWG,"foreign filer, in this run's ADR map",74,72,0.972972972972973,2008-03-31,2026-09-30
+WIT,"foreign filer, outside the map",106,103,0.9716981132075472,2000-06-30,2026-09-30
+CP,"foreign filer, in this run's ADR map",101,98,0.9702970297029703,2001-09-30,2026-09-30
+LVMUY,"foreign filer, outside the map",52,50,0.9615384615384616,2001-01-31,2026-06-30
+MTNOF,"foreign filer, outside the map",51,49,0.9607843137254902,2001-09-30,2026-06-30
+NPNYY,"foreign filer, outside the map",73,70,0.958904109589041,2008-09-30,2026-09-30
+NPSCY,"foreign filer, outside the map",73,70,0.958904109589041,2008-09-30,2026-09-30
+BZLFY,"foreign filer, outside the map",83,79,0.9518072289156626,1985-06-30,2026-06-30
+VODPF,"foreign filer, outside the map",83,79,0.9518072289156626,1985-09-30,2026-09-30
+AKZOY,"foreign filer, outside the map",120,114,0.95,1996-12-31,2026-09-30
+AZN,"foreign filer, in this run's ADR map",120,114,0.95,1996-12-31,2026-09-30
+EMA,"foreign filer, in this run's ADR map",120,114,0.95,1996-12-31,2026-09-30
+SU,"foreign filer, in this run's ADR map",120,114,0.95,1996-12-31,2026-09-30
+DTEGF,"foreign filer, outside the map",119,113,0.9495798319327731,1997-03-31,2026-09-30
+DANOY,"foreign filer, outside the map",59,56,0.9491525423728814,1997-06-30,2026-06-30
+PBA,"foreign filer, in this run's ADR map",111,105,0.9459459459459459,1999-03-31,2026-09-30
+BNS,"foreign filer, in this run's ADR map",120,113,0.9416666666666667,1997-01-31,2026-10-31
+WSE,"foreign filer, in this run's ADR map",15,14,0.9333333333333333,2020-09-30,2026-09-30
+TLTZF,"foreign filer, outside the map",103,96,0.9320388349514563,1997-03-31,2026-09-30
+CX,"foreign filer, outside the map",111,103,0.9279279279279279,1999-03-31,2026-09-30
+RTO,"foreign filer, in this run's ADR map",83,77,0.927710843373494,1985-06-30,2026-06-30
+JSNSF,"foreign filer, outside the map",82,76,0.926829268292683,1985-09-30,2026-09-30
+AMX,"foreign filer, outside the map",107,99,0.9252336448598131,2000-03-31,2026-09-30
+BTI,"foreign filer, in this run's ADR map",79,73,0.9240506329113924,1995-06-30,2026-06-30
+BRRLY,"foreign filer, outside the map",50,46,0.92,2002-03-31,2026-08-31
+HTHIY,"foreign filer, in this run's ADR map",120,110,0.9166666666666666,1996-12-31,2026-09-30
+STN,"foreign filer, in this run's ADR map",119,109,0.9159663865546218,1997-03-31,2026-09-30
+VOD,"foreign filer, outside the map",82,75,0.9146341463414634,1985-09-30,2026-09-30
+SNN,"foreign filer, outside the map",55,50,0.9090909090909091,1999-06-30,2026-06-27
+SNY,"foreign filer, in this run's ADR map",98,89,0.9081632653061225,2002-06-30,2026-09-30
+SLF,"foreign filer, in this run's ADR map",107,97,0.9065420560747663,2000-03-31,2026-09-30
+TFII,"foreign filer, in this run's ADR map",117,106,0.905982905982906,1997-07-31,2026-09-30
+IHG,"foreign filer, in this run's ADR map",53,48,0.9056603773584906,2000-03-30,2026-06-30
+PSO,"foreign filer, in this run's ADR map",83,75,0.9036144578313253,1985-06-30,2026-06-30
+RACE,"foreign filer, in this run's ADR map",51,46,0.9019607843137255,2014-03-31,2026-09-30
+KKPNF,"foreign filer, outside the map",61,55,0.9016393442622951,1996-06-30,2026-06-30
 EG,US filer,120,108,0.9,1996-12-31,2026-09-30
-IFNNY,US filer,108,97,0.8981481481481481,1999-12-31,2026-09-30
-LRLCY,US filer,58,52,0.896551724137931,1998-01-31,2026-06-30
-TS,ADR / foreign filer,95,85,0.8947368421052632,2003-03-31,2026-09-30
-WF,US filer,35,31,0.8857142857142857,2018-03-31,2026-09-30
-DB,ADR / foreign filer,103,91,0.883495145631068,2001-03-31,2026-09-30
-TIMB,US filer,110,97,0.8818181818181818,1999-03-31,2026-09-30
-SMFG,ADR / foreign filer,76,67,0.881578947368421,2007-06-30,2026-09-30
-BIDU,US filer,93,81,0.8709677419354839,2003-03-31,2026-09-30
-KYOCF,US filer,120,104,0.8666666666666667,1996-12-31,2026-09-30
-WDS,ADR / foreign filer,67,58,0.8656716417910447,1989-06-30,2026-06-30
-ITUB,US filer,103,89,0.8640776699029126,2001-03-31,2026-09-30
-HLN,ADR / foreign filer,14,12,0.8571428571428571,2021-06-30,2026-06-30
-PKX,US filer,115,98,0.8521739130434782,1998-03-31,2026-09-30
+IFNNY,"foreign filer, outside the map",108,97,0.8981481481481481,1999-12-31,2026-09-30
+LRLCY,"foreign filer, outside the map",58,52,0.896551724137931,1998-01-31,2026-06-30
+TS,"foreign filer, in this run's ADR map",95,85,0.8947368421052632,2003-03-31,2026-09-30
+WF,"foreign filer, outside the map",35,31,0.8857142857142857,2018-03-31,2026-09-30
+DB,"foreign filer, in this run's ADR map",103,91,0.883495145631068,2001-03-31,2026-09-30
+TIMB,"foreign filer, outside the map",110,97,0.8818181818181818,1999-03-31,2026-09-30
+SMFG,"foreign filer, in this run's ADR map",76,67,0.881578947368421,2007-06-30,2026-09-30
+BIDU,"foreign filer, outside the map",93,81,0.8709677419354839,2003-03-31,2026-09-30
+KYOCF,"foreign filer, outside the map",120,104,0.8666666666666667,1996-12-31,2026-09-30
+WDS,"foreign filer, in this run's ADR map",67,58,0.8656716417910447,1989-06-30,2026-06-30
+ITUB,"foreign filer, outside the map",103,89,0.8640776699029126,2001-03-31,2026-09-30
+HLN,"foreign filer, in this run's ADR map",14,12,0.8571428571428571,2021-06-30,2026-06-30
+PKX,"foreign filer, outside the map",115,98,0.8521739130434782,1998-03-31,2026-09-30
 CCEP,US filer,81,69,0.8518518518518519,1986-06-30,2026-07-03
-TAK,ADR / foreign filer,73,62,0.8493150684931506,2008-09-30,2026-09-30
-FTS,ADR / foreign filer,119,101,0.8487394957983193,1997-03-31,2026-09-30
-IX,ADR / foreign filer,99,84,0.8484848484848485,2000-09-30,2026-09-30
+TAK,"foreign filer, in this run's ADR map",73,62,0.8493150684931506,2008-09-30,2026-09-30
+FTS,"foreign filer, in this run's ADR map",119,101,0.8487394957983193,1997-03-31,2026-09-30
+IX,"foreign filer, in this run's ADR map",99,84,0.8484848484848485,2000-09-30,2026-09-30
 SW,US filer,71,60,0.8450704225352113,2009-03-31,2026-09-30
-BCS,ADR / foreign filer,70,59,0.8428571428571429,1998-06-30,2026-09-30
-NTTYY,ADR / foreign filer,120,101,0.8416666666666667,1996-12-31,2026-09-30
-HRNNF,US filer,71,59,0.8309859154929577,2009-03-31,2026-09-30
-TLK,US filer,120,99,0.825,1996-12-31,2026-09-30
-UBS,ADR / foreign filer,107,88,0.822429906542056,2000-03-31,2026-09-30
-SONY,ADR / foreign filer,120,97,0.8083333333333333,1996-12-31,2026-09-30
-NJDCY,US filer,102,82,0.803921568627451,2001-06-30,2026-09-30
+BCS,"foreign filer, in this run's ADR map",70,59,0.8428571428571429,1998-06-30,2026-09-30
+NTTYY,"foreign filer, in this run's ADR map",120,101,0.8416666666666667,1996-12-31,2026-09-30
+HRNNF,"foreign filer, outside the map",71,59,0.8309859154929577,2009-03-31,2026-09-30
+TLK,"foreign filer, outside the map",120,99,0.825,1996-12-31,2026-09-30
+UBS,"foreign filer, in this run's ADR map",107,88,0.822429906542056,2000-03-31,2026-09-30
+SONY,"foreign filer, in this run's ADR map",120,97,0.8083333333333333,1996-12-31,2026-09-30
+NJDCY,"foreign filer, outside the map",102,82,0.803921568627451,2001-06-30,2026-09-30
 MRVL,US filer,107,84,0.7850467289719626,2000-04-30,2026-10-31
-BABA,ADR / foreign filer,55,43,0.7818181818181819,2013-03-31,2026-09-30
-ING,ADR / foreign filer,117,91,0.7777777777777778,1997-03-31,2026-09-30
-ASX,ADR / foreign filer,107,83,0.7757009345794392,2000-03-31,2026-09-30
-KOF,US filer,120,93,0.775,1996-12-31,2026-09-30
-CHT,US filer,95,73,0.7684210526315789,2003-03-31,2026-09-30
-NVO,ADR / foreign filer,120,92,0.7666666666666667,1996-12-31,2026-09-30
-EQNR,ADR / foreign filer,103,78,0.7572815533980582,2001-03-31,2026-09-30
-ERIC,ADR / foreign filer,120,90,0.75,1996-12-31,2026-09-30
-BBDO,US filer,84,63,0.75,2001-03-31,2026-09-30
+BABA,"foreign filer, in this run's ADR map",55,43,0.7818181818181819,2013-03-31,2026-09-30
+ING,"foreign filer, in this run's ADR map",117,91,0.7777777777777778,1997-03-31,2026-09-30
+ASX,"foreign filer, in this run's ADR map",107,83,0.7757009345794392,2000-03-31,2026-09-30
+KOF,"foreign filer, outside the map",120,93,0.775,1996-12-31,2026-09-30
+CHT,"foreign filer, outside the map",95,73,0.7684210526315789,2003-03-31,2026-09-30
+NVO,"foreign filer, in this run's ADR map",120,92,0.7666666666666667,1996-12-31,2026-09-30
+EQNR,"foreign filer, in this run's ADR map",103,78,0.7572815533980582,2001-03-31,2026-09-30
+ERIC,"foreign filer, in this run's ADR map",120,90,0.75,1996-12-31,2026-09-30
+BBDO,"foreign filer, outside the map",84,63,0.75,2001-03-31,2026-09-30
 VYLR,US filer,4,3,0.75,2025-03-31,2026-09-30
-CIB,US filer,113,84,0.7433628318584071,1998-09-30,2026-09-30
-ASML,ADR / foreign filer,120,89,0.7416666666666667,1996-12-31,2026-09-30
-TKC,US filer,107,79,0.7383177570093458,2000-03-31,2026-09-30
-ABEV,US filer,118,87,0.7372881355932204,1997-06-30,2026-09-30
+CIB,"foreign filer, outside the map",113,84,0.7433628318584071,1998-09-30,2026-09-30
+ASML,"foreign filer, in this run's ADR map",120,89,0.7416666666666667,1996-12-31,2026-09-30
+TKC,"foreign filer, outside the map",107,79,0.7383177570093458,2000-03-31,2026-09-30
+ABEV,"foreign filer, outside the map",118,87,0.7372881355932204,1997-06-30,2026-09-30
 CI,US filer,120,88,0.7333333333333333,1996-12-31,2026-09-30
-NOK,ADR / foreign filer,120,88,0.7333333333333333,1996-12-31,2026-09-30
-ASR,US filer,105,77,0.7333333333333333,2000-09-30,2026-09-30
-UGP,US filer,107,78,0.7289719626168224,2000-03-31,2026-09-30
-ENLT,ADR / foreign filer,55,40,0.7272727272727273,2013-03-31,2026-09-30
+NOK,"foreign filer, in this run's ADR map",120,88,0.7333333333333333,1996-12-31,2026-09-30
+ASR,"foreign filer, outside the map",105,77,0.7333333333333333,2000-09-30,2026-09-30
+UGP,"foreign filer, outside the map",107,78,0.7289719626168224,2000-03-31,2026-09-30
+ENLT,"foreign filer, in this run's ADR map",55,40,0.7272727272727273,2013-03-31,2026-09-30
 COHR,US filer,120,87,0.725,1996-12-31,2026-09-30
 EVRG,US filer,120,86,0.7166666666666667,1996-12-31,2026-09-30
-OMAB,US filer,67,48,0.7164179104477612,2009-03-31,2026-09-30
-BBVA,ADR / foreign filer,119,85,0.7142857142857143,1997-03-31,2026-09-30
-ICL,ADR / foreign filer,101,72,0.7128712871287128,2001-09-30,2026-09-30
-XPEV,US filer,31,22,0.7096774193548387,2019-03-31,2026-09-30
+OMAB,"foreign filer, outside the map",67,48,0.7164179104477612,2009-03-31,2026-09-30
+BBVA,"foreign filer, in this run's ADR map",119,85,0.7142857142857143,1997-03-31,2026-09-30
+ICL,"foreign filer, in this run's ADR map",101,72,0.7128712871287128,2001-09-30,2026-09-30
+XPEV,"foreign filer, outside the map",31,22,0.7096774193548387,2019-03-31,2026-09-30
 LIN,US filer,120,85,0.7083333333333334,1996-12-31,2026-09-30
-NTR,ADR / foreign filer,120,85,0.7083333333333334,1996-12-31,2026-09-30
-SBS,US filer,99,70,0.7070707070707071,2002-03-31,2026-09-30
-BUD,ADR / foreign filer,34,24,0.7058823529411765,2010-06-30,2026-09-30
+NTR,"foreign filer, in this run's ADR map",120,85,0.7083333333333334,1996-12-31,2026-09-30
+SBS,"foreign filer, outside the map",99,70,0.7070707070707071,2002-03-31,2026-09-30
+BUD,"foreign filer, in this run's ADR map",34,24,0.7058823529411765,2010-06-30,2026-09-30
 NBIS,US filer,67,47,0.7014925373134329,2010-03-31,2026-09-30
-NVS,ADR / foreign filer,107,75,0.7009345794392523,2000-03-31,2026-09-30
-MICC,ADR / foreign filer,10,7,0.7,2024-03-31,2026-06-30
-IBN,US filer,46,32,0.6956521739130435,1999-12-31,2026-09-30
-BN,ADR / foreign filer,120,83,0.6916666666666667,1996-12-31,2026-09-30
+NVS,"foreign filer, in this run's ADR map",107,75,0.7009345794392523,2000-03-31,2026-09-30
+MICC,"foreign filer, in this run's ADR map",10,7,0.7,2024-03-31,2026-06-30
+IBN,"foreign filer, outside the map",46,32,0.6956521739130435,1999-12-31,2026-09-30
+BN,"foreign filer, in this run's ADR map",120,83,0.6916666666666667,1996-12-31,2026-09-30
 DD,US filer,120,83,0.6916666666666667,1996-12-31,2026-09-30
-SQM,US filer,120,83,0.6916666666666667,1996-12-31,2026-09-30
-TTE,ADR / foreign filer,120,81,0.675,1996-12-31,2026-09-30
-SSL,US filer,66,44,0.6666666666666666,1993-12-30,2026-06-30
-HMY,US filer,54,36,0.6666666666666666,1997-12-31,2026-06-30
-SHEL,ADR / foreign filer,89,59,0.6629213483146067,2004-09-30,2026-09-30
-PHG,ADR / foreign filer,120,79,0.6583333333333333,1996-12-31,2026-09-30
-PBR,US filer,107,70,0.6542056074766355,2000-03-31,2026-09-30
-ARGX,ADR / foreign filer,26,17,0.6538461538461539,2014-06-30,2026-09-30
+SQM,"foreign filer, outside the map",120,83,0.6916666666666667,1996-12-31,2026-09-30
+TTE,"foreign filer, in this run's ADR map",120,81,0.675,1996-12-31,2026-09-30
+SSL,"foreign filer, outside the map",66,44,0.6666666666666666,1993-12-30,2026-06-30
+HMY,"foreign filer, outside the map",54,36,0.6666666666666666,1997-12-31,2026-06-30
+SHEL,"foreign filer, in this run's ADR map",89,59,0.6629213483146067,2004-09-30,2026-09-30
+PHG,"foreign filer, in this run's ADR map",120,79,0.6583333333333333,1996-12-31,2026-09-30
+PBR,"foreign filer, outside the map",107,70,0.6542056074766355,2000-03-31,2026-09-30
+ARGX,"foreign filer, in this run's ADR map",26,17,0.6538461538461539,2014-06-30,2026-09-30
 CEG,US filer,57,37,0.6491228070175439,2012-09-30,2026-09-30
-CM,ADR / foreign filer,120,77,0.6416666666666667,1997-01-31,2026-10-31
-ALC,ADR / foreign filer,36,23,0.6388888888888888,2017-12-31,2026-09-30
-GFI,US filer,82,52,0.6341463414634146,1985-12-31,2026-06-30
-SBSW,US filer,35,22,0.6285714285714286,2009-06-30,2026-06-30
+CM,"foreign filer, in this run's ADR map",120,77,0.6416666666666667,1997-01-31,2026-10-31
+ALC,"foreign filer, in this run's ADR map",36,23,0.6388888888888888,2017-12-31,2026-09-30
+GFI,"foreign filer, outside the map",82,52,0.6341463414634146,1985-12-31,2026-06-30
+SBSW,"foreign filer, outside the map",35,22,0.6285714285714286,2009-06-30,2026-06-30
 BVN,US filer,119,74,0.6218487394957983,1997-03-31,2026-09-30
-EMBJ,US filer,107,66,0.616822429906542,2000-03-31,2026-09-30
-FMS,ADR / foreign filer,119,73,0.6134453781512605,1997-03-31,2026-09-30
-RY,ADR / foreign filer,120,73,0.6083333333333333,1997-01-31,2026-10-31
-KEP,US filer,114,69,0.6052631578947368,1998-03-31,2026-09-30
+EMBJ,"foreign filer, outside the map",107,66,0.616822429906542,2000-03-31,2026-09-30
+FMS,"foreign filer, in this run's ADR map",119,73,0.6134453781512605,1997-03-31,2026-09-30
+RY,"foreign filer, in this run's ADR map",120,73,0.6083333333333333,1997-01-31,2026-10-31
+KEP,"foreign filer, outside the map",114,69,0.6052631578947368,1998-03-31,2026-09-30
 MDT,US filer,120,72,0.6,1997-01-31,2026-10-30
-BHP,ADR / foreign filer,80,48,0.6,1986-11-30,2026-06-30
-VALE,US filer,99,59,0.5959595959595959,2002-03-31,2026-09-30
-SUZ,US filer,70,41,0.5857142857142857,2009-06-30,2026-09-30
+BHP,"foreign filer, in this run's ADR map",80,48,0.6,1986-11-30,2026-06-30
+VALE,"foreign filer, outside the map",99,59,0.5959595959595959,2002-03-31,2026-09-30
+SUZ,"foreign filer, outside the map",70,41,0.5857142857142857,2009-06-30,2026-09-30
 FTI,US filer,101,59,0.5841584158415841,2001-09-30,2026-09-30
-BCE,ADR / foreign filer,120,70,0.5833333333333334,1996-12-31,2026-09-30
-TECK,US filer,120,70,0.5833333333333334,1996-12-31,2026-09-30
+BCE,"foreign filer, in this run's ADR map",120,70,0.5833333333333334,1996-12-31,2026-09-30
+TECK,"foreign filer, outside the map",120,70,0.5833333333333334,1996-12-31,2026-09-30
 AUGO,US filer,12,7,0.5833333333333334,2023-12-31,2026-09-30
 FERG,US filer,55,32,0.5818181818181818,2012-10-31,2026-09-30
 ALAB,US filer,19,11,0.5789473684210527,2022-03-31,2026-09-30
-GMAB,ADR / foreign filer,71,41,0.5774647887323944,2009-03-31,2026-09-30
-SAN,ADR / foreign filer,111,63,0.5675675675675675,1999-03-31,2026-09-30
-STM,ADR / foreign filer,120,68,0.5666666666666667,1996-12-31,2026-09-26
-BTGOF,US filer,120,67,0.5583333333333333,1996-06-30,2026-09-30
-CCJ,ADR / foreign filer,120,67,0.5583333333333333,1996-12-31,2026-09-30
-ENB,ADR / foreign filer,120,67,0.5583333333333333,1996-12-31,2026-09-30
-GSK,US filer,120,67,0.5583333333333333,1996-12-31,2026-09-30
+GMAB,"foreign filer, in this run's ADR map",71,41,0.5774647887323944,2009-03-31,2026-09-30
+SAN,"foreign filer, in this run's ADR map",111,63,0.5675675675675675,1999-03-31,2026-09-30
+STM,"foreign filer, in this run's ADR map",120,68,0.5666666666666667,1996-12-31,2026-09-26
+BTGOF,"foreign filer, outside the map",120,67,0.5583333333333333,1996-06-30,2026-09-30
+CCJ,"foreign filer, in this run's ADR map",120,67,0.5583333333333333,1996-12-31,2026-09-30
+ENB,"foreign filer, in this run's ADR map",120,67,0.5583333333333333,1996-12-31,2026-09-30
+GSK,"foreign filer, outside the map",120,67,0.5583333333333333,1996-12-31,2026-09-30
 STE,US filer,120,67,0.5583333333333333,1996-12-31,2026-09-30
-ENIC,US filer,45,25,0.5555555555555556,2014-12-31,2026-09-30
+ENIC,"foreign filer, outside the map",45,25,0.5555555555555556,2014-12-31,2026-09-30
 NU,US filer,27,15,0.5555555555555556,2020-03-31,2026-09-30
 FDXF,US filer,9,5,0.5555555555555556,2024-08-31,2026-09-30
 SUNB,US filer,9,5,0.5555555555555556,2024-10-31,2026-10-31
-BCH,US filer,102,56,0.5490196078431373,2001-06-30,2026-09-30
+BCH,"foreign filer, outside the map",102,56,0.5490196078431373,2001-06-30,2026-09-30
 GOOG,US filer,99,54,0.5454545454545454,2002-03-31,2026-09-30
 GOOGL,US filer,99,54,0.5454545454545454,2002-03-31,2026-09-30
-NVMI,ADR / foreign filer,107,58,0.5420560747663551,2000-03-31,2026-09-30
+NVMI,"foreign filer, in this run's ADR map",107,58,0.5420560747663551,2000-03-31,2026-09-30
 RDDT,US filer,24,13,0.5416666666666666,2020-12-31,2026-09-30
-NCLTY,US filer,69,37,0.5362318840579711,2009-05-31,2026-09-30
-CAE,ADR / foreign filer,120,64,0.5333333333333333,1996-12-31,2026-09-30
-WPM,ADR / foreign filer,106,56,0.5283018867924528,1998-11-30,2026-09-30
+NCLTY,"foreign filer, outside the map",69,37,0.5362318840579711,2009-05-31,2026-09-30
+CAE,"foreign filer, in this run's ADR map",120,64,0.5333333333333333,1996-12-31,2026-09-30
+WPM,"foreign filer, in this run's ADR map",106,56,0.5283018867924528,1998-11-30,2026-09-30
 AVGO,US filer,74,39,0.527027027027027,2008-07-31,2026-11-01
 ETN,US filer,120,63,0.525,1996-12-31,2026-09-30
-TRP,ADR / foreign filer,120,61,0.5083333333333333,1996-12-31,2026-09-30
-ESLT,ADR / foreign filer,120,60,0.5,1996-12-31,2026-09-30
-TM,ADR / foreign filer,120,60,0.5,1996-12-31,2026-09-30
-UL,ADR / foreign filer,83,41,0.4939759036144578,1985-06-30,2026-06-30
-FNV,ADR / foreign filer,75,37,0.49333333333333335,2008-03-31,2026-09-30
-TSM,ADR / foreign filer,119,58,0.48739495798319327,1997-03-31,2026-09-30
+TRP,"foreign filer, in this run's ADR map",120,61,0.5083333333333333,1996-12-31,2026-09-30
+ESLT,"foreign filer, in this run's ADR map",120,60,0.5,1996-12-31,2026-09-30
+TM,"foreign filer, in this run's ADR map",120,60,0.5,1996-12-31,2026-09-30
+UL,"foreign filer, in this run's ADR map",83,41,0.4939759036144578,1985-06-30,2026-06-30
+FNV,"foreign filer, in this run's ADR map",75,37,0.49333333333333335,2008-03-31,2026-09-30
+TSM,"foreign filer, in this run's ADR map",119,58,0.48739495798319327,1997-03-31,2026-09-30
 CRH,US filer,79,38,0.4810126582278481,1989-03-31,2026-09-30
-MT,ADR / foreign filer,115,55,0.4782608695652174,1998-03-31,2026-09-30
-MGA,ADR / foreign filer,120,57,0.475,1996-10-31,2026-09-30
+MT,"foreign filer, in this run's ADR map",115,55,0.4782608695652174,1998-03-31,2026-09-30
+MGA,"foreign filer, in this run's ADR map",120,57,0.475,1996-10-31,2026-09-30
 VLTO,US filer,19,9,0.47368421052631576,2022-04-30,2026-10-02
 WCN,US filer,115,54,0.46956521739130436,1998-03-31,2026-09-30
-AGI,ADR / foreign filer,86,40,0.46511627906976744,2002-09-30,2026-09-30
-MFG,ADR / foreign filer,82,38,0.4634146341463415,2006-06-30,2026-09-30
-HDB,US filer,80,37,0.4625,2002-09-30,2026-09-30
+AGI,"foreign filer, in this run's ADR map",86,40,0.46511627906976744,2002-09-30,2026-09-30
+MFG,"foreign filer, in this run's ADR map",82,38,0.4634146341463415,2006-06-30,2026-09-30
+HDB,"foreign filer, outside the map",80,37,0.4625,2002-09-30,2026-09-30
 FUTU,US filer,39,18,0.46153846153846156,2017-03-31,2026-09-30
-SKM,US filer,115,53,0.4608695652173913,1998-03-31,2026-09-30
+SKM,"foreign filer, outside the map",115,53,0.4608695652173913,1998-03-31,2026-09-30
 CDW,US filer,120,55,0.4583333333333333,1994-12-31,2026-09-30
-DEO,ADR / foreign filer,48,22,0.4583333333333333,1998-12-31,2026-06-30
+DEO,"foreign filer, in this run's ADR map",48,22,0.4583333333333333,1998-12-31,2026-06-30
 CRCL,US filer,11,5,0.45454545454545453,2024-03-31,2026-09-30
-RBA,ADR / foreign filer,115,52,0.45217391304347826,1998-03-31,2026-09-30
-RCI,US filer,120,54,0.45,1996-12-31,2026-09-30
+RBA,"foreign filer, in this run's ADR map",115,52,0.45217391304347826,1998-03-31,2026-09-30
+RCI,"foreign filer, outside the map",120,54,0.45,1996-12-31,2026-09-30
 MDLN,US filer,9,4,0.4444444444444444,2024-06-29,2026-09-26
-CNQ,ADR / foreign filer,120,53,0.44166666666666665,1996-12-31,2026-09-30
-PAAS,ADR / foreign filer,120,53,0.44166666666666665,1996-06-30,2026-09-30
-HSBC,ADR / foreign filer,70,30,0.42857142857142855,1999-06-30,2026-09-30
+CNQ,"foreign filer, in this run's ADR map",120,53,0.44166666666666665,1996-12-31,2026-09-30
+PAAS,"foreign filer, in this run's ADR map",120,53,0.44166666666666665,1996-06-30,2026-09-30
+HSBC,"foreign filer, in this run's ADR map",70,30,0.42857142857142855,1999-06-30,2026-09-30
 HONA,US filer,7,3,0.42857142857142855,2025-03-29,2026-09-26
 BAP,US filer,115,49,0.4260869565217391,1998-03-31,2026-09-30
-GDS,US filer,47,20,0.425531914893617,2015-03-31,2026-09-30
-EQX,ADR / foreign filer,38,16,0.42105263157894735,2016-12-31,2026-09-30
-BEKE,US filer,31,13,0.41935483870967744,2019-03-31,2026-09-30
+GDS,"foreign filer, outside the map",47,20,0.425531914893617,2015-03-31,2026-09-30
+EQX,"foreign filer, in this run's ADR map",38,16,0.42105263157894735,2016-12-31,2026-09-30
+BEKE,"foreign filer, outside the map",31,13,0.41935483870967744,2019-03-31,2026-09-30
 SE,US filer,43,18,0.4186046511627907,2016-03-31,2026-09-30
 SPOT,US filer,43,18,0.4186046511627907,2016-03-31,2026-09-30
 TT,US filer,120,50,0.4166666666666667,1996-12-31,2026-09-30
 AMRZ,US filer,12,5,0.4166666666666667,2023-12-31,2026-09-30
 CRWV,US filer,12,5,0.4166666666666667,2023-12-31,2026-09-30
 GRAB,US filer,27,11,0.4074074074074074,2020-03-31,2026-09-30
-B,ADR / foreign filer,120,48,0.4,1996-12-31,2026-09-30
-LPPSY,US filer,70,28,0.4,2009-03-31,2026-10-31
-JD,ADR / foreign filer,56,22,0.39285714285714285,2012-12-31,2026-09-30
+B,"foreign filer, in this run's ADR map",120,48,0.4,1996-12-31,2026-09-30
+LPPSY,"foreign filer, outside the map",70,28,0.4,2009-03-31,2026-10-31
+JD,"foreign filer, in this run's ADR map",56,22,0.39285714285714285,2012-12-31,2026-09-30
 CHKP,US filer,120,47,0.39166666666666666,1996-12-31,2026-09-30
-BILI,US filer,41,16,0.3902439024390244,2016-09-30,2026-09-30
+BILI,"foreign filer, outside the map",41,16,0.3902439024390244,2016-09-30,2026-09-30
 SNDK,US filer,13,5,0.38461538461538464,2023-09-29,2026-10-02
-CNI,ADR / foreign filer,120,46,0.38333333333333336,1996-12-31,2026-09-30
-BAM,ADR / foreign filer,21,8,0.38095238095238093,2021-03-31,2026-09-30
+CNI,"foreign filer, in this run's ADR map",120,46,0.38333333333333336,1996-12-31,2026-09-30
+BAM,"foreign filer, in this run's ADR map",21,8,0.38095238095238093,2021-03-31,2026-09-30
 AMCR,US filer,50,19,0.38,2012-09-30,2026-09-30
 AWK,US filer,120,45,0.375,1993-09-30,2026-09-30
 TAL,US filer,68,25,0.36764705882352944,2009-11-30,2026-08-31
 VMC,US filer,120,44,0.36666666666666664,1996-12-31,2026-09-30
-INFY,US filer,110,40,0.36363636363636365,1999-06-30,2026-09-30
+INFY,"foreign filer, outside the map",110,40,0.36363636363636365,1999-06-30,2026-09-30
 BNY,US filer,120,43,0.35833333333333334,1996-12-31,2026-09-30
-GIL,ADR / foreign filer,120,43,0.35833333333333334,1996-12-31,2026-09-27
-HMC,ADR / foreign filer,120,43,0.35833333333333334,1996-12-31,2026-09-30
+GIL,"foreign filer, in this run's ADR map",120,43,0.35833333333333334,1996-12-31,2026-09-27
+HMC,"foreign filer, in this run's ADR map",120,43,0.35833333333333334,1996-12-31,2026-09-30
 YMM,US filer,28,10,0.35714285714285715,2019-12-31,2026-09-30
-MUFG,ADR / foreign filer,68,24,0.35294117647058826,1997-09-30,2026-09-30
-AEM,ADR / foreign filer,120,42,0.35,1996-12-31,2026-09-30
+MUFG,"foreign filer, in this run's ADR map",68,24,0.35294117647058826,1997-09-30,2026-09-30
+AEM,"foreign filer, in this run's ADR map",120,42,0.35,1996-12-31,2026-09-30
 PSA,US filer,120,42,0.35,1996-12-31,2026-09-30
 ICE,US filer,83,29,0.3493975903614458,2006-03-31,2026-09-30
-TME,US filer,43,15,0.3488372093023256,2016-04-12,2026-09-30
-CVE,ADR / foreign filer,71,24,0.3380281690140845,2009-03-31,2026-09-30
+TME,"foreign filer, outside the map",43,15,0.3488372093023256,2016-04-12,2026-09-30
+CVE,"foreign filer, in this run's ADR map",71,24,0.3380281690140845,2009-03-31,2026-09-30
 BZ,US filer,27,9,0.3333333333333333,2020-03-31,2026-09-30
-TRI,ADR / foreign filer,120,39,0.325,1996-12-31,2026-09-30
-GGB,US filer,110,35,0.3181818181818182,1999-03-31,2026-09-30
-TCOM,US filer,95,30,0.3157894736842105,2003-03-31,2026-09-30
+TRI,"foreign filer, in this run's ADR map",120,39,0.325,1996-12-31,2026-09-30
+GGB,"foreign filer, outside the map",110,35,0.3181818181818182,1999-03-31,2026-09-30
+TCOM,"foreign filer, outside the map",95,30,0.3157894736842105,2003-03-31,2026-09-30
 VST,US filer,57,18,0.3157894736842105,2012-09-30,2026-09-30
 DUK,US filer,120,37,0.30833333333333335,1996-12-31,2026-09-30
 ACN,US filer,101,31,0.3069306930693069,2001-11-30,2026-11-30
 GEHC,US filer,23,7,0.30434782608695654,2021-03-31,2026-09-30
-GIB,US filer,120,36,0.3,1996-12-31,2026-09-30
-ORCL,US filer,120,36,0.3,1997-02-28,2026-11-30
-UMC,ADR / foreign filer,107,32,0.29906542056074764,2000-03-31,2026-09-30
+GIB,"foreign filer, outside the map",120,36,0.3,1996-12-31,2026-09-30
+ORCL,"foreign filer, outside the map",120,36,0.3,1997-02-28,2026-11-30
+UMC,"foreign filer, in this run's ADR map",107,32,0.29906542056074764,2000-03-31,2026-09-30
 EXE,US filer,119,35,0.29411764705882354,1996-09-30,2026-09-30
 TEVA,US filer,120,35,0.2916666666666667,1996-12-31,2026-09-30
 HOOD,US filer,31,9,0.2903225806451613,2019-03-31,2026-09-30
-KC,US filer,32,9,0.28125,2018-12-31,2026-09-30
+KC,"foreign filer, outside the map",32,9,0.28125,2018-12-31,2026-09-30
 BLK,US filer,111,31,0.27927927927927926,1999-03-31,2026-09-30
 BE,US filer,47,13,0.2765957446808511,2015-03-31,2026-09-30
 KHC,US filer,63,17,0.2698412698412698,2011-03-31,2026-09-26
-KGC,ADR / foreign filer,120,32,0.26666666666666666,1996-12-31,2026-09-30
-LYG,ADR / foreign filer,64,17,0.265625,2010-03-31,2026-09-30
+KGC,"foreign filer, in this run's ADR map",120,32,0.26666666666666666,1996-12-31,2026-09-30
+LYG,"foreign filer, in this run's ADR map",64,17,0.265625,2010-03-31,2026-09-30
 SN,US filer,19,5,0.2631578947368421,2022-03-31,2026-09-30
-TSEM,ADR / foreign filer,120,31,0.25833333333333336,1996-12-31,2026-09-30
+TSEM,"foreign filer, in this run's ADR map",120,31,0.25833333333333336,1996-12-31,2026-09-30
 APP,US filer,31,8,0.25806451612903225,2019-03-31,2026-09-30
 COIN,US filer,31,8,0.25806451612903225,2019-03-31,2026-09-30
 RBLX,US filer,31,8,0.25806451612903225,2019-03-31,2026-09-30
 PDD,US filer,39,10,0.2564102564102564,2017-03-31,2026-09-30
-CLS,ADR / foreign filer,119,30,0.25210084033613445,1997-03-31,2026-09-30
+CLS,"foreign filer, in this run's ADR map",119,30,0.25210084033613445,1997-03-31,2026-09-30
 RF,US filer,120,30,0.25,1996-12-31,2026-09-30
 APO,US filer,74,18,0.24324324324324326,2007-03-31,2026-09-30
 TPL,US filer,120,29,0.24166666666666667,1996-12-31,2026-09-30
 VIPS,US filer,63,15,0.23809523809523808,2011-03-31,2026-09-30
-SHOP,ADR / foreign filer,51,12,0.23529411764705882,2014-03-31,2026-09-30
+SHOP,"foreign filer, in this run's ADR map",51,12,0.23529411764705882,2014-03-31,2026-09-30
 CRDO,US filer,26,6,0.23076923076923078,2020-07-31,2026-10-31
 CRBG,US filer,22,5,0.22727272727272727,2020-12-31,2026-09-30
 DASH,US filer,31,7,0.22580645161290322,2019-03-31,2026-09-30
-TD,ADR / foreign filer,120,27,0.225,1997-01-31,2026-10-31
+TD,"foreign filer, in this run's ADR map",120,27,0.225,1997-01-31,2026-10-31
 TOST,US filer,27,6,0.2222222222222222,2020-03-31,2026-09-30
 XP,US filer,32,7,0.21875,2018-12-31,2026-09-30
 RCL,US filer,120,26,0.21666666666666667,1996-12-31,2026-09-30
-MFC,ADR / foreign filer,111,24,0.21621621621621623,1999-03-31,2026-09-30
-LI,US filer,28,6,0.21428571428571427,2019-12-31,2026-09-30
+MFC,"foreign filer, in this run's ADR map",111,24,0.21621621621621623,1999-03-31,2026-09-30
+LI,"foreign filer, outside the map",28,6,0.21428571428571427,2019-12-31,2026-09-30
 IR,US filer,48,10,0.20833333333333334,2012-09-30,2026-09-30
-NIO,US filer,34,7,0.20588235294117646,2018-06-30,2026-09-30
+NIO,"foreign filer, outside the map",34,7,0.20588235294117646,2018-06-30,2026-09-30
 UBER,US filer,39,8,0.20512820512820512,2017-03-31,2026-09-30
-BMO,ADR / foreign filer,120,24,0.2,1997-01-31,2026-10-31
+BMO,"foreign filer, in this run's ADR map",120,24,0.2,1997-01-31,2026-10-31
 CMCSA,US filer,120,24,0.2,1996-12-31,2026-09-30
 GEV,US filer,15,3,0.2,2023-03-31,2026-09-30
 PLTR,US filer,31,6,0.1935483870967742,2019-03-31,2026-09-30
@@ -853,8 +853,8 @@ SNOW,US filer,31,6,0.1935483870967742,2019-04-30,2026-10-31
 COP,US filer,120,23,0.19166666666666668,1996-12-31,2026-09-30
 RVMD,US filer,21,4,0.19047619047619047,2018-12-31,2026-09-30
 ZS,US filer,43,8,0.18604651162790697,2016-04-30,2026-10-31
-NMR,ADR / foreign filer,98,18,0.1836734693877551,2002-06-30,2026-09-30
-IMO,ADR / foreign filer,120,22,0.18333333333333332,1996-12-31,2026-09-30
+NMR,"foreign filer, in this run's ADR map",98,18,0.1836734693877551,2002-06-30,2026-09-30
+IMO,"foreign filer, in this run's ADR map",120,22,0.18333333333333332,1996-12-31,2026-09-30
 Q,US filer,11,2,0.18181818181818182,2024-03-31,2026-09-30
 MRNA,US filer,39,7,0.1794871794871795,2017-03-31,2026-09-30
 TWLO,US filer,51,9,0.17647058823529413,2014-03-31,2026-09-30
@@ -869,13 +869,13 @@ IOT,US filer,24,4,0.16666666666666666,2021-01-30,2026-10-31
 RKT,US filer,31,5,0.16129032258064516,2019-03-31,2026-09-30
 RPRX,US filer,31,5,0.16129032258064516,2019-03-31,2026-09-30
 FTAI,US filer,56,9,0.16071428571428573,2012-12-31,2026-09-30
-NTES,ADR / foreign filer,107,17,0.1588785046728972,2000-03-31,2026-09-30
+NTES,"foreign filer, in this run's ADR map",107,17,0.1588785046728972,2000-03-31,2026-09-30
 COR,US filer,120,19,0.15833333333333333,1996-12-31,2026-09-30
 SMCI,US filer,89,14,0.15730337078651685,2004-09-30,2026-09-30
 DELL,US filer,51,8,0.1568627450980392,2014-05-01,2026-10-30
 HTHT,US filer,71,11,0.15492957746478872,2009-03-31,2026-09-30
 INVH,US filer,47,7,0.14893617021276595,2015-03-31,2026-09-30
-ONC,US filer,47,7,0.14893617021276595,2014-03-31,2026-09-30
+ONC,"foreign filer, outside the map",47,7,0.14893617021276595,2014-03-31,2026-09-30
 NTRA,US filer,54,8,0.14814814814814814,2013-03-31,2026-09-30
 FSLR,US filer,91,13,0.14285714285714285,2004-03-31,2026-09-30
 SPCX,US filer,7,1,0.14285714285714285,2025-03-31,2026-09-30
@@ -893,7 +893,7 @@ DIS,US filer,120,16,0.13333333333333333,1996-12-31,2026-10-03
 NI,US filer,120,16,0.13333333333333333,1996-12-31,2026-09-30
 TROW,US filer,120,16,0.13333333333333333,1996-12-31,2026-09-30
 OKTA,US filer,45,6,0.13333333333333333,2015-10-31,2026-10-31
-YUMC,US filer,46,6,0.13043478260869565,2015-02-28,2026-09-30
+YUMC,"foreign filer, outside the map",46,6,0.13043478260869565,2015-02-28,2026-09-30
 CARR,US filer,31,4,0.12903225806451613,2019-03-31,2026-09-30
 OTIS,US filer,31,4,0.12903225806451613,2019-03-31,2026-09-30
 AME,US filer,120,15,0.125,1996-12-31,2026-09-30
@@ -930,19 +930,19 @@ PYPL,US filer,51,5,0.09803921568627451,2014-03-31,2026-09-30
 KDP,US filer,83,8,0.0963855421686747,2006-03-31,2026-09-30
 BKR,US filer,43,4,0.09302325581395349,2016-03-31,2026-09-30
 DVN,US filer,120,11,0.09166666666666666,1996-12-31,2026-09-30
-LOGI,ADR / foreign filer,120,11,0.09166666666666666,1996-12-31,2026-09-30
+LOGI,"foreign filer, in this run's ADR map",120,11,0.09166666666666666,1996-12-31,2026-09-30
 SYF,US filer,55,5,0.09090909090909091,2013-03-31,2026-09-30
-SHG,US filer,68,6,0.08823529411764706,2003-06-30,2026-09-30
+SHG,"foreign filer, outside the map",68,6,0.08823529411764706,2003-06-30,2026-09-30
 HLT,US filer,57,5,0.08771929824561403,2012-09-30,2026-09-30
 CBOE,US filer,71,6,0.08450704225352113,2009-03-31,2026-09-30
-KB,US filer,73,6,0.0821917808219178,2001-06-30,2026-09-30
+KB,"foreign filer, outside the map",73,6,0.0821917808219178,2001-06-30,2026-09-30
 VRSK,US filer,75,6,0.08,2008-03-31,2026-09-30
 META,US filer,63,5,0.07936507936507936,2011-03-31,2026-09-30
 PANW,US filer,63,5,0.07936507936507936,2011-04-30,2026-10-31
 PSX,US filer,64,5,0.078125,2010-12-31,2026-09-30
 XYL,US filer,66,5,0.07575757575757576,2010-03-31,2026-09-30
 T,US filer,120,9,0.075,1996-12-31,2026-09-30
-NGG,US filer,27,2,0.07407407407407407,2001-09-30,2026-09-30
+NGG,"foreign filer, outside the map",27,2,0.07407407407407407,2001-09-30,2026-09-30
 RKLB,US filer,27,2,0.07407407407407407,2020-03-31,2026-09-30
 KMI,US filer,68,5,0.07352941176470588,2009-12-31,2026-09-30
 TRGP,US filer,69,5,0.07246376811594203,2009-09-30,2026-09-30
@@ -967,7 +967,7 @@ WTW,US filer,103,6,0.05825242718446602,2001-03-31,2026-09-30
 TMUS,US filer,87,5,0.05747126436781609,2005-03-31,2026-09-30
 DOW,US filer,35,2,0.05714285714285714,2018-03-31,2026-09-30
 FWONK,US filer,58,3,0.05172413793103448,2012-03-31,2026-09-30
-KMB,US filer,120,6,0.05,1996-12-31,2026-09-30
+KMB,"foreign filer, outside the map",120,6,0.05,1996-12-31,2026-09-30
 SPG,US filer,120,6,0.05,1996-12-31,2026-09-30
 SRE,US filer,120,6,0.05,1996-12-31,2026-09-30
 PM,US filer,80,4,0.05,2001-09-30,2026-09-30
@@ -977,27 +977,27 @@ TEL,US filer,82,4,0.04878048780487805,2006-06-30,2026-09-25
 BG,US filer,103,5,0.04854368932038835,2001-03-31,2026-09-30
 BR,US filer,84,4,0.047619047619047616,2001-12-31,2026-09-30
 ZBH,US filer,107,5,0.04672897196261682,2000-03-31,2026-09-30
-CF,US filer,88,4,0.045454545454545456,2004-09-30,2026-09-30
+CF,"foreign filer, outside the map",88,4,0.045454545454545456,2004-09-30,2026-09-30
 NVDA,US filer,111,5,0.04504504504504504,1999-05-02,2026-10-25
 MET,US filer,112,5,0.044642857142857144,1998-12-31,2026-09-30
 LYB,US filer,69,3,0.043478260869565216,2009-09-30,2026-09-30
-PUK,ADR / foreign filer,46,2,0.043478260869565216,2000-12-31,2026-06-30
+PUK,"foreign filer, in this run's ADR map",46,2,0.043478260869565216,2000-12-31,2026-06-30
 DLR,US filer,93,4,0.043010752688172046,2003-09-30,2026-09-30
 EXR,US filer,94,4,0.0425531914893617,2003-06-30,2026-09-30
 ADM,US filer,120,5,0.041666666666666664,1996-09-30,2026-09-30
 FDX,US filer,120,5,0.041666666666666664,1996-11-30,2026-09-30
 NKE,US filer,120,5,0.041666666666666664,1997-02-28,2026-11-30
-BIPF-PB,ADR / foreign filer,75,3,0.04,2008-03-31,2026-09-30
+BIPF-PB,"foreign filer, in this run's ADR map",75,3,0.04,2008-03-31,2026-09-30
 NDAQ,US filer,107,4,0.037383177570093455,2000-03-31,2026-09-30
-EDU,US filer,81,3,0.037037037037037035,2006-08-31,2026-08-31
-RIO,ADR / foreign filer,27,1,0.037037037037037035,2013-06-30,2026-06-30
+EDU,"foreign filer, outside the map",81,3,0.037037037037037035,2006-08-31,2026-08-31
+RIO,"foreign filer, in this run's ADR map",27,1,0.037037037037037035,2013-06-30,2026-06-30
 LYV,US filer,87,3,0.034482758620689655,2005-03-31,2026-09-30
 YUM,US filer,117,4,0.03418803418803419,1997-09-06,2026-09-30
 EXPE,US filer,89,3,0.033707865168539325,2004-09-30,2026-09-30
 AEE,US filer,119,4,0.03361344537815126,1997-03-31,2026-09-30
 CCI,US filer,119,4,0.03361344537815126,1997-03-31,2026-09-30
 ADP,US filer,120,4,0.03333333333333333,1996-12-31,2026-09-30
-DAL,US filer,120,4,0.03333333333333333,1996-09-30,2026-09-30
+DAL,"foreign filer, outside the map",120,4,0.03333333333333333,1996-09-30,2026-09-30
 DG,US filer,120,4,0.03333333333333333,1997-01-31,2026-10-30
 ED,US filer,120,4,0.03333333333333333,1996-12-31,2026-09-30
 GE,US filer,120,4,0.03333333333333333,1996-12-31,2026-09-30
@@ -1026,7 +1026,7 @@ URI,US filer,116,2,0.017241379310344827,1997-12-31,2026-09-30
 FIX,US filer,119,2,0.01680672268907563,1997-03-31,2026-09-30
 AMZN,US filer,120,2,0.016666666666666666,1996-12-31,2026-09-30
 BALL,US filer,120,2,0.016666666666666666,1996-12-31,2026-09-30
-CMI,US filer,120,2,0.016666666666666666,1996-12-31,2026-09-30
+CMI,"foreign filer, outside the map",120,2,0.016666666666666666,1996-12-31,2026-09-30
 EL,US filer,120,2,0.016666666666666666,1996-12-31,2026-09-30
 EMR,US filer,120,2,0.016666666666666666,1996-12-31,2026-09-30
 HCA,US filer,120,2,0.016666666666666666,1996-12-31,2026-09-30
@@ -1052,7 +1052,7 @@ TTWO,US filer,119,1,0.008403361344537815,1997-01-31,2026-09-30
 ADBE,US filer,120,1,0.008333333333333333,1997-02-28,2026-11-27
 BA,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
 BSX,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
-CL,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
+CL,"foreign filer, outside the map",120,1,0.008333333333333333,1996-12-31,2026-09-30
 DE,US filer,120,1,0.008333333333333333,1997-01-31,2026-11-01
 DLTR,US filer,120,1,0.008333333333333333,1996-12-31,2026-10-31
 EFX,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
@@ -1076,7 +1076,7 @@ STZ,US filer,120,1,0.008333333333333333,1996-11-30,2026-08-31
 TMO,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-26
 UNH,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
 VLO,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
-WMT,US filer,120,1,0.008333333333333333,1997-01-31,2026-10-31
+WMT,"foreign filer, outside the map",120,1,0.008333333333333333,1997-01-31,2026-10-31
 XOM,US filer,120,1,0.008333333333333333,1996-12-31,2026-09-30
 AAPL,US filer,120,0,0.0,1996-12-27,2026-09-26
 ABT,US filer,120,0,0.0,1996-12-31,2026-09-30
@@ -1137,7 +1137,7 @@ ECL,US filer,120,0,0.0,1996-12-31,2026-09-30
 EIX,US filer,120,0,0.0,1996-12-31,2026-09-30
 EME,US filer,120,0,0.0,1996-12-31,2026-09-30
 EOG,US filer,120,0,0.0,1996-12-31,2026-09-30
-EQT,US filer,120,0,0.0,1996-12-31,2026-09-30
+EQT,"foreign filer, outside the map",120,0,0.0,1996-12-31,2026-09-30
 ES,US filer,120,0,0.0,1996-12-31,2026-09-30
 ETR,US filer,120,0,0.0,1996-12-31,2026-09-30
 EXPD,US filer,120,0,0.0,1996-12-31,2026-09-30
@@ -1176,7 +1176,7 @@ JNJ,US filer,120,0,0.0,1996-12-31,2026-09-27
 JPM,US filer,120,0,0.0,1996-12-31,2026-09-30
 KEY,US filer,120,0,0.0,1996-12-31,2026-09-30
 KLAC,US filer,120,0,0.0,1996-12-31,2026-09-30
-KO,US filer,120,0,0.0,1996-12-31,2026-10-02
+KO,"foreign filer, outside the map",120,0,0.0,1996-12-31,2026-10-02
 LHX,US filer,120,0,0.0,1996-12-31,2026-10-02
 LLY,US filer,120,0,0.0,1996-12-31,2026-09-30
 LMT,US filer,120,0,0.0,1996-12-31,2026-09-27
@@ -1189,7 +1189,7 @@ MCK,US filer,120,0,0.0,1996-12-31,2026-09-30
 MLM,US filer,120,0,0.0,1996-12-31,2026-09-30
 MMM,US filer,120,0,0.0,1996-12-31,2026-09-30
 MNST,US filer,120,0,0.0,1996-12-31,2026-09-30
-MRK,US filer,120,0,0.0,1996-12-31,2026-09-30
+MRK,"foreign filer, outside the map",120,0,0.0,1996-12-31,2026-09-30
 MSFT,US filer,120,0,0.0,1996-12-31,2026-09-30
 MTB,US filer,120,0,0.0,1996-12-31,2026-09-30
 NDSN,US filer,120,0,0.0,1997-02-02,2026-10-31
@@ -1223,7 +1223,7 @@ REGN,US filer,120,0,0.0,1996-12-31,2026-09-30
 RMD,US filer,120,0,0.0,1996-12-31,2026-09-30
 ROL,US filer,120,0,0.0,1996-12-31,2026-09-30
 ROST,US filer,120,0,0.0,1997-01-31,2026-10-31
-RS,US filer,120,0,0.0,1996-12-31,2026-09-30
+RS,"foreign filer, outside the map",120,0,0.0,1996-12-31,2026-09-30
 RTX,US filer,120,0,0.0,1996-12-31,2026-09-30
 SBUX,US filer,120,0,0.0,1996-12-29,2026-09-27
 SCCO,US filer,120,0,0.0,1996-12-31,2026-09-30
