@@ -106,6 +106,89 @@ def paired_trades(book: Dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def lever_check(out: Path, book_on: Dict[str, Any], ec, meta, ohlcv, spx, last_close, name_of) -> None:
+    """The leverage rules in the live book, checked day by day: the same replay without them must differ only where a window
+    says so — twice the unlevered return inside a V-shape window, the same return outside every window, and inside an armed
+    bear-recovery window exactly the names bought on or after its first day at 2x."""
+    gb.LEVERAGE_ON = False
+    gb.BOOK_PATH = out / "gc_book_nolev.json"
+    if gb.BOOK_PATH.exists():
+        gb.BOOK_PATH.unlink()
+    book_off = gb.build_sections(ec, meta, ohlcv, spx, last_close, name_of)["book"]
+    gb.LEVERAGE_ON = True
+    gb.BOOK_PATH = out / "gc_book.json"
+    on = pd.DataFrame(book_on["curve"]).set_index("date")
+    off = pd.DataFrame(book_off["curve"]).set_index("date")
+    df = on.join(off[["value", "exposure", "n"]], rsuffix="_off", how="inner")
+    df["r_on"] = df["value"].pct_change()
+    df["r_off"] = df["value_off"].pct_change()
+    storm = gb.load_storm_full()
+    lever, err = gb.make_lever(storm, ohlcv)
+    lines = ["# Leverage check — the live book with and without the leverage rules\n"]
+    if lever is None:
+        lines.append(f"lever not built: {err}")
+        (out / "leverage_check.md").write_text("\n".join(lines), encoding="utf-8")
+        print("\n".join(lines)); return
+    w = lever.w.copy()
+    w.index = [d.date().isoformat() for d in w.index]
+    w = w.reindex(df.index, method="ffill")
+    df["v_prev"] = w["v_day"].shift(1).fillna(False).astype(bool)
+    df["bear_prev"] = w["bear_on"].shift(1).fillna(False).astype(bool)
+    df["bear_start"] = w["bear_start"]
+    # open positions per day from the levered book's log: entry date per name
+    opened: Dict[str, Any] = {}                                    # name -> (entry date, bought by the initial fill)
+    fresh_by_day: Dict[str, int] = {}
+    log_by_day: Dict[str, List[Dict[str, Any]]] = {}
+    for e in book_on["log"]:
+        log_by_day.setdefault(e["date"], []).append(e)
+    idx_dates = [d.date().isoformat() for d in lever.w.index]
+    for d in df.index:
+        for e in log_by_day.get(d, []):
+            if e["action"] == "SELL":
+                opened.pop(e["ticker"], None)
+        for e in log_by_day.get(d, []):
+            if e["action"] == "BUY":
+                opened[e["ticker"]] = (d, e["detail"].startswith("initial fill"))
+        bs = int(w.loc[d, "bear_start"]) if bool(w.loc[d, "bear_on"]) else -1
+        fresh_by_day[d] = sum(1 for t, (ent, init_) in opened.items() if not init_ and ent >= idx_dates[bs]) if bs >= 0 else 0
+    df["fresh_expected"] = pd.Series(fresh_by_day)
+    tol = 2e-6
+    v = df[df["v_prev"] & df["r_off"].notna()]
+    quiet = df[~df["v_prev"] & ~df["bear_prev"] & df["r_off"].notna()]
+    bear = df[df["bear_prev"] & df["r_off"].notna()]
+    v_err = float((v["r_on"] - 2.0 * v["r_off"]).abs().max()) if len(v) else 0.0
+    q_err = float((quiet["r_on"] - quiet["r_off"]).abs().max()) if len(quiet) else 0.0
+    armed = df[w["bear_on"].astype(bool).values]
+    n_mis = int((armed["n2x"] != armed["fresh_expected"]).sum()) if len(armed) else 0
+    g_bad = int(((df["gross"] > 2.0 * df["exposure"].clip(lower=0) + 1e-6) | (df["gross"] > 2.0 + 1e-6)).sum())
+    lines.append(f"Replay {df.index[0]} → {df.index[-1]}: {len(df)} sessions; final value with the rules {on['value'].iloc[-1] - 1:+.1%}, without {off['value'].iloc[-1] - 1:+.1%}.\n")
+    lines.append(f"- V-shape window sessions: {len(v)} — largest gap between the levered return and twice the unlevered one: {v_err:.2e} ({'PASS' if v_err <= tol else 'FAIL'})")
+    lines.append(f"- sessions outside every window: {len(quiet)} — largest gap between the two returns: {q_err:.2e} ({'PASS' if q_err <= tol else 'FAIL'})")
+    lines.append(f"- armed bear-recovery sessions: {len(armed)} — days on which the names at 2x differ from the names bought on or after the window's first day: {n_mis} ({'PASS' if n_mis == 0 else 'FAIL'})")
+    lines.append(f"- days with a gross exposure above 2x, or above twice the book exposure: {g_bad} ({'PASS' if g_bad == 0 else 'FAIL'})")
+    if len(bear):
+        extra = float((1 + bear["r_on"]).prod() / (1 + bear["r_off"]).prod() - 1)
+        lines.append(f"- inside armed bear-recovery windows the rules added {extra:+.1%} ({len(bear)} sessions; gross exposure {bear['gross'].min():.2f}–{bear['gross'].max():.2f}, "
+                     f"names at 2x {int(bear['n2x'].min())}–{int(bear['n2x'].max())})")
+    if len(v):
+        lines.append(f"- inside V-shape windows: book {float((1 + v['r_on']).prod() - 1):+.1%} with the rules, {float((1 + v['r_off']).prod() - 1):+.1%} without")
+    lines.append("\n## Windows in the replay\n")
+    for col, lab in (("v_day", "V-shape"), ("bear_on", "bear recovery, armed")):
+        for a_, b_ in gv_spells(lever.w, col):
+            if b_.date().isoformat() >= df.index[0] and a_.date().isoformat() <= df.index[-1]:
+                lines.append(f"- {lab}: {a_.date()} → {b_.date()}")
+    lines.append("\n## Leverage and exposure lines in the log\n")
+    lines += [f"- {e['date']} **{e['action']}** — {e['detail']}" for e in book_on["log"] if e["action"] in ("LEVERAGE", "EXPOSURE")][:80]
+    df.to_csv(out / "leverage_check.csv")
+    (out / "leverage_check.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines)[:8000])
+
+
+def gv_spells(w: pd.DataFrame, col: str):
+    import gc_leverage as gv  # noqa: PLC0415
+    return gv.spells(w, col)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -114,8 +197,13 @@ def main() -> None:
     ap.add_argument("--prices", choices=["yahoo", "cache"], default="yahoo")
     ap.add_argument("--feed", action="store_true")
     ap.add_argument("--compare", default=None)
-    ap.add_argument("--variant", default="Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt")
+    ap.add_argument("--variant", default="Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt")
+    ap.add_argument("--no-leverage", action="store_true", help="run the book without the leverage rules (GC_LEVERAGE=0)")
+    ap.add_argument("--lever-check", action="store_true", help="run the book twice, with and without the leverage rules, and check the "
+                    "levered curve day by day against the windows (leverage_check.md)")
     a = ap.parse_args()
+    if a.no_leverage:
+        gb.LEVERAGE_ON = False
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -165,7 +253,8 @@ def main() -> None:
           f"{sum(1 for e in book['log'] if e['action'] == 'BUY')} buys, {sum(1 for e in book['log'] if e['action'] == 'SELL')} sells; lane on: {blocks.get('lane_on')}")
 
     md = ["# Live book — dry run\n", f"_as of {book['as_of']}, replay from {start}; prices: {a.prices}_\n", "## 1) Action & state\n",
-          blocks["action_line"] + "\n", blocks["storm_line"] + "\n", (blocks.get("lane_line") or "") + "\n", blocks["book_line"] + "\n"]
+          blocks["action_line"] + "\n", blocks["storm_line"] + "\n", (blocks.get("lever_line") or "") + "\n", (blocks.get("lane_line") or "") + "\n",
+          blocks["book_line"] + "\n"]
     if blocks.get("warnings"):
         md.append("**Watch:**\n")
         md += [f"- {w}" for w in blocks["warnings"][:16]] + [""]
@@ -176,6 +265,10 @@ def main() -> None:
 
     tr = paired_trades(book)
     tr.to_csv(out / "lane_trades.csv", index=False)
+    pd.DataFrame(book.get("curve") or []).to_csv(out / "book_curve.csv", index=False)
+
+    if a.lever_check and not a.no_leverage:
+        lever_check(out, book, ec, meta, ohlcv, spx, last_close, name_of)
 
     # the lane's tape readings: breaker spells and the brands it made
     lane, err = gb.make_lane(ec, ohlcv, spx)
@@ -190,14 +283,16 @@ def main() -> None:
         sp.to_csv(out / "breaker_spells.csv", index=False)
         lines.append(f"complex index: {int(lane.cx['n'].iloc[-1])} names today (of {len(lane.cyc_all)} cyclical names in the cache; left out for bad prints: {lane.glitch}); "
                      f"lane universe {len(lane.universe)} names; statements for {len(lane.feed)} ({lane.feed_meta})\n")
-        lines.append("## Breaker spells (shock days excused) since 2024\n")
+        lines.append("## Breaker spells (exogenous market falls excused) since 2024\n")
         lines.append(sp[sp["to"].astype(str) >= "2024-01-01"].to_string(index=False) + "\n")
         sh = lane.shock[lane.shock]
-        lines.append(f"Days the S&P 500 was itself in a drawdown (the PCB's market test) since 2025: {len([d for d in sh.index if d.year >= 2025])}; "
-                     f"since 2008: {len([d for d in sh.index if d.year >= 2008])}\n")
+        mf = lane.market_fall[lane.market_fall]
+        lines.append(f"Market-fall days by the PCB's S&P test since 2025: {len([d for d in mf.index if d.year >= 2025])}, of which excused (no storm bear) "
+                     f"{len([d for d in sh.index if d.year >= 2025])}; since 2008: {len([d for d in mf.index if d.year >= 2008])}, excused {len([d for d in sh.index if d.year >= 2008])}; "
+                     f"storm-bear sessions in the window: {int(lane.bear_prev.sum())} (regime on file: {lane.bear_known})\n")
         lines.append("## Brands, excuses and PCB exits in the log\n")
         for e in book["log"]:
-            if e["action"] in ("BRAND", "EXCUSED", "LAPSE", "BREAKER", "RULE") or (e["action"] == "SELL" and ("PCB" in e["detail"] or "breaker" in e["detail"])) \
+            if e["action"] in ("BRAND", "EXCUSED", "LAPSE", "BREAKER", "RULE", "LEVERAGE") or (e["action"] == "SELL" and ("PCB" in e["detail"] or "breaker" in e["detail"])) \
                     or (e["action"] == "BUY" and ("re-buy" in e["detail"] or "gate" in e["detail"])):
                 lines.append(f"- {e['date']} {e['action']} {e['ticker']} — {e['detail']}")
         lines.append("\n## Lane state per name\n")

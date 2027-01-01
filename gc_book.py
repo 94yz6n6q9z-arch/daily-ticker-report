@@ -16,14 +16,21 @@ The backtested rule (branch compounder-v2, 31 Dec 2026), run every day on the li
   month-end reset to equal weight.
   exposure  the NDX storm-warning position (1 / 0.5 / 0) scales the whole book; the value curve applies the
             exposure known at the previous close, as the backtest did.
+  leverage  (gc_leverage.py, rulebook section 11; live since 1 Jan 2027) never above 2x, and only when the storm strategy
+            itself is in a recovery trade: the whole book at 2x inside a storm V-shape window (an exogenous crash and its
+            rebound); names bought inside a bear-recovery window at 2x until the NASDAQ-100 regains its pre-bear peak,
+            dropped on a close under its 150-day and re-armed above a rising one. Needs a storm position at most
+            3 sessions old: on stale data no position runs above 1x. GC_LEVERAGE=0 runs the book without it.
 
   cyclicals the lane (gc_lane.py, the canon since 1 Jan 2027): cyclical names — chips, chip equipment, memory, storage —
             are also bought through the up-cycle gate (reported growth accelerating) without being on the list; every
             industry is capped at max(4, 25% of the book) names; a cyclical that brands (4x in 126 sessions at its 3-year
             high) is handed to the Parabola Circuit Breaker's stop on its own tape; after a PCB exit the name is re-bought
-            only on a new high or a reclaim after a market shock; and while the complex breaker is on (the equal-weight
-            cyclical index 10%+ under its 250-session high) no cyclical is bought and unbranded ones are sold on the first
-            close under their 50-day. GC_LANE=0 runs the book without it (the canon of 31 Dec 2026).
+            only on a new high or a reclaim after an excused market fall; and while the complex breaker is on (the
+            equal-weight cyclical index 10%+ under its 250-session high) no cyclical is bought and unbranded ones are sold
+            on the first close under their 50-day. A market-wide fall excuses a cyclical only when it is exogenous: not
+            while the storm strategy is in its structural-bear posture (cash or short). GC_LANE=0 runs the book without
+            the lane (the canon of 31 Dec 2026).
 
 The book is a deterministic replay from its start date: every run re-plays the days since the last close it saw,
 so a missed day is caught up and a revised close changes the record (logged). The actions logged at the latest close
@@ -54,8 +61,18 @@ except Exception as _lane_err:  # noqa: BLE001
     gl = None
     print(f"[gc_book] gc_lane not importable: {_lane_err}")
 
-GC_BOOK_VERSION = "1.1.0"          # 1.1.0 (1 Jan 2027): the cyclicals lane — gate entries, industry cap, PCB, re-buys, complex breaker
+try:
+    import gc_leverage as gv
+except Exception as _lev_err:  # noqa: BLE001
+    gv = None
+    print(f"[gc_book] gc_leverage not importable: {_lev_err}")
+
+# 1.1.0 (1 Jan 2027): the cyclicals lane — gate entries, industry cap, PCB, re-buys, complex breaker
+# 1.2.0 (1 Jan 2027): the leverage rules live; the lane's market excuse for exogenous falls only (not in a storm bear)
+GC_BOOK_VERSION = "1.2.0"
 LANE_ON = os.environ.get("GC_LANE", "1") not in ("0", "false", "no")
+LEVERAGE_ON = os.environ.get("GC_LEVERAGE", "1") not in ("0", "false", "no")
+STORM_STALE_SESSIONS = 3           # leverage needs a storm position at most this many sessions old; older: nothing above 1x
 RULE = os.environ.get("GC_RULE", "G15.Q75.G67")
 FINTECH_ADDON = os.environ.get("GC_FINTECH_ADDON", "1") not in ("0", "false", "no")   # backtest 1 Jan 2027: +0.2–0.3 pp, −1 pt DD
 # The universe the rule was backtested on: US listings (no exchange suffix, ADRs included) plus the ADR-mapped names —
@@ -283,15 +300,23 @@ def waiting_for(row: pd.Series) -> List[str]:
 # ──────────────────────────────────────────────────────────────────────────────
 # storm exposure
 # ──────────────────────────────────────────────────────────────────────────────
-def load_storm() -> Tuple[pd.Series, Optional[Dict[str, Any]], str]:
-    """Daily exposure (index = date), today's position dict (the ndx repo's `today`, if the live file is there), source note."""
+def load_storm_full() -> Dict[str, Any]:
+    """The NDX storm-warning strategy per date, from the regime export and (newer days) the live position file:
+    expo (its exposure, -1 … 3), regime (LONG / CASH / SHORT / LEV / OVL), ndx (NASDAQ-100 close), plus today's position
+    dict (the ndx repo's `today`, if the live file is there) and a source note."""
     expo = pd.Series(dtype=float)
+    regime = pd.Series(dtype=object)
+    ndx = pd.Series(dtype=float)
     today: Optional[Dict[str, Any]] = None
     notes = []
     if STORM_EXPORT.exists():
         try:
             r = pd.read_csv(STORM_EXPORT, parse_dates=["date"]).set_index("date").sort_index()
             expo = pd.to_numeric(r["lev"], errors="coerce").dropna()
+            if "state" in r.columns:
+                regime = r["state"].dropna().astype(str)
+            if "ndx" in r.columns:
+                ndx = pd.to_numeric(r["ndx"], errors="coerce").dropna()
             notes.append(f"regime export to {expo.index[-1]:%d %b %Y}")
         except Exception as ex:  # noqa: BLE001
             notes.append(f"regime export unreadable ({ex})")
@@ -301,17 +326,76 @@ def load_storm() -> Tuple[pd.Series, Optional[Dict[str, Any]], str]:
             today = j.get("today")
             hist = j.get("history") or {}
             add = {pd.Timestamp(k): float(v.get("exposure")) for k, v in hist.items() if v.get("exposure") is not None}
+            add_r = {pd.Timestamp(k): str(v.get("regime")) for k, v in hist.items() if v.get("regime")}
             if today and today.get("as_of") and today.get("exposure") is not None:
                 add[pd.Timestamp(today["as_of"])] = float(today["exposure"])
+                if today.get("regime"):
+                    add_r[pd.Timestamp(today["as_of"])] = str(today["regime"])
+                try:
+                    if today.get("close") is not None and math.isfinite(float(today["close"])):
+                        ndx = pd.concat([ndx[ndx.index != pd.Timestamp(today["as_of"])], pd.Series({pd.Timestamp(today["as_of"]): float(today["close"])})]).sort_index()
+                except Exception:  # noqa: BLE001
+                    pass
             if add:
-                s = pd.Series(add).sort_index()
-                expo = pd.concat([expo[~expo.index.isin(s.index)], s]).sort_index()
+                s_ = pd.Series(add).sort_index()
+                expo = pd.concat([expo[~expo.index.isin(s_.index)], s_]).sort_index()
+            if add_r:
+                s_ = pd.Series(add_r).sort_index()
+                regime = pd.concat([regime[~regime.index.isin(s_.index)], s_]).sort_index()
             notes.append(f"live position file as of {today.get('as_of') if today else '?'}")
         except Exception as ex:  # noqa: BLE001
             notes.append(f"live position file unreadable ({ex})")
     if expo.empty:
         notes.append("no storm data — exposure 1")
-    return expo, today, "; ".join(notes)
+    return {"expo": expo, "regime": regime, "ndx": ndx, "today": today, "note": "; ".join(notes)}
+
+
+def load_storm() -> Tuple[pd.Series, Optional[Dict[str, Any]], str]:
+    """Daily exposure (index = date), today's position dict, source note."""
+    st = load_storm_full()
+    return st["expo"], st["today"], st["note"]
+
+
+def storm_bear(storm: Dict[str, Any]) -> Optional[pd.Series]:
+    """Per date, True when that close left the storm strategy in its structural-bear posture (CASH or SHORT). None when the
+    regime is not on file."""
+    reg = storm.get("regime")
+    if reg is None or not len(reg):
+        return None
+    return reg.isin(list(gl.BEAR_REGIMES) if gl is not None else ["CASH", "SHORT"])
+
+
+def storm_age(expo: pd.Series, d: dt.date) -> int:
+    """Sessions between the newest storm position on file and the close of d (0 = the storm run has reported this close)."""
+    if expo.empty:
+        return 10 ** 6
+    last = expo.index[-1].date()
+    return 0 if last >= d else len(trading_days(last + dt.timedelta(days=1), d))
+
+
+def make_lever(storm: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame]) -> Tuple[Optional[Any], Optional[str]]:
+    """The leverage windows for this run (gc_leverage.Lever), or (None, why not)."""
+    if not LEVERAGE_ON:
+        return None, "switched off (GC_LEVERAGE=0)"
+    if gv is None:
+        return None, "gc_leverage not importable"
+    expo = storm.get("expo")
+    if expo is None or expo.empty:
+        return None, "no storm data"
+    ndx = storm.get("ndx")
+    ndx = ndx.copy() if ndx is not None else pd.Series(dtype=float)
+    d_ = ohlcv.get("^NDX")
+    if d_ is not None and not getattr(d_, "empty", True) and "Close" in d_.columns:
+        c = d_["Close"].astype("float64").dropna()
+        c.index = pd.to_datetime(c.index).tz_localize(None) if getattr(c.index, "tz", None) is not None else pd.to_datetime(c.index)
+        c = c[~c.index.duplicated()].sort_index()
+        ndx = pd.concat([ndx, c[~c.index.isin(ndx.index)]]).sort_index()       # the export's closes where it has them, the price layer's after
+    if len(ndx) < gv.PEAK_MIN:
+        return None, "no NASDAQ-100 history for the leverage windows"
+    try:
+        return gv.Lever(expo, ndx), None
+    except Exception as ex:  # noqa: BLE001
+        return None, str(ex)
 
 
 def exposure_at(expo: pd.Series, d: dt.date) -> float:
@@ -339,24 +423,26 @@ def save_book(book: Dict[str, Any]) -> None:
     BOOK_PATH.write_text(json.dumps(book, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
 
 
-def new_book(start: dt.date, lane_on: bool = False) -> Dict[str, Any]:
+def new_book(start: dt.date, lane_on: bool = False, leverage_on: bool = False) -> Dict[str, Any]:
     return {"version": GC_BOOK_VERSION, "rule": RULE, "confirm_days": CONFIRM, "start": start.isoformat(), "as_of": start.isoformat(),
-            "lane_on": bool(lane_on), "value": 1.0, "positions": {}, "list": {"locked_on": None, "names": []}, "curve": [], "log": [],
-            "today": {}, "lane": {}}
+            "lane_on": bool(lane_on), "leverage_on": bool(leverage_on), "value": 1.0, "positions": {}, "list": {"locked_on": None, "names": []},
+            "curve": [], "log": [], "today": {}, "lane": {}, "leverage": {}}
 
 
 def _log(book: Dict[str, Any], d: dt.date, action: str, ticker: str = "", detail: str = "") -> None:
     book["log"].append({"date": d.isoformat(), "action": action, "ticker": ticker, "detail": detail})
 
 
-def make_lane(ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[pd.Series]) -> Tuple[Optional[Any], Optional[str]]:
-    """The cyclicals lane for this run, or (None, why not)."""
+def make_lane(ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[pd.Series],
+              storm: Optional[Dict[str, Any]] = None) -> Tuple[Optional[Any], Optional[str]]:
+    """The cyclicals lane for this run, or (None, why not). The storm regime tells the lane which market falls are bears."""
     if not LANE_ON:
         return None, "switched off (GC_LANE=0)"
     if gl is None:
         return None, "gc_lane not importable"
     try:
-        return gl.Lane(ec, ohlcv, spx, in_universe, is_month_end, trading_days), None
+        bear = storm_bear(storm if storm is not None else load_storm_full())
+        return gl.Lane(ec, ohlcv, spx, in_universe, is_month_end, trading_days, bear=bear), None
     except Exception as ex:  # noqa: BLE001
         return None, str(ex)
 
@@ -370,12 +456,37 @@ def _asof_close(fr: Optional[pd.DataFrame], ts: pd.Timestamp) -> Optional[float]
 
 
 def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: Dict[str, pd.DataFrame],
-           spx: Optional[pd.Series], expo: pd.Series, last_close: dt.date, init_fill: bool = True, lane: Optional[Any] = None) -> Dict[str, Any]:
+           spx: Optional[pd.Series], expo: pd.Series, last_close: dt.date, init_fill: bool = True, lane: Optional[Any] = None,
+           lever: Optional[Any] = None) -> Dict[str, Any]:
     """Replay the rule from the book's as_of to `last_close`. Returns the book; book['today'] holds the actions at the last close.
-    `lane` (gc_lane.Lane) adds the cyclicals lane; without it the book runs the list rule alone."""
+    `lane` (gc_lane.Lane) adds the cyclicals lane; without it the book runs the list rule alone.
+    `lever` (gc_leverage.Lever) adds the leverage rules; without it no position runs above the storm exposure (0 … 1)."""
     as_of = dt.date.fromisoformat(book["as_of"])
     if lane is not None:
         lane.bind(book)
+
+    def lever_live(d_: dt.date) -> bool:
+        """leverage needs a storm position that is not stale"""
+        return lever is not None and storm_age(expo, d_) <= STORM_STALE_SESSIONS
+
+    def book_expo(d_: dt.date) -> float:
+        """exposure of the whole book known at the close of d_: the storm position 0 … 1, and 2 inside a storm V-shape window"""
+        return float(lever.book_expo(d_)) if lever_live(d_) else exposure_at(expo, d_)
+
+    def pos_scale(d_: dt.date, p_: Dict[str, Any]) -> float:
+        """what multiplies one position's return on the session after d_: the book exposure, doubled (cap 2x) for a name bought
+        inside an armed bear-recovery window. Initial-fill names were confirmed before the book started: never 'fresh'."""
+        if not lever_live(d_):
+            return exposure_at(expo, d_)
+        return float(lever.scale(d_, "" if p_.get("init") else str(p_.get("entry") or "")))
+
+    def lever_key(d_: dt.date) -> Tuple[str, Dict[str, Any]]:
+        if lever is None:
+            return "off", {}
+        if not lever_live(d_):
+            return "stale", {}
+        ls_ = lever.state(d_)
+        return ("bear" if ls_["bear"] else ("waiting" if ls_["bear_waiting"] else "none")), ls_
     lane_names: List[str] = list(lane.universe) if lane is not None else []
     if not book["list"]["names"]:
         # first run: lock the list at the start close; optionally fill with the names already confirmed (≥ 5 days)
@@ -411,21 +522,26 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                     _log(book, as_of, "SKIP", t, f"initial fill skipped — {why}")
             for t in order:
                 px, via = fill[t]
-                book["positions"][t] = {"entry": as_of.isoformat(), "entry_close": px, "weight": 1.0 / len(order), "via": via}
+                book["positions"][t] = {"entry": as_of.isoformat(), "entry_close": px, "weight": 1.0 / len(order), "via": via, "init": True}
                 _log(book, as_of, "BUY", t, f"initial fill ({'the list' if via == 'list' else 'up-cycle gate'}): in a buy state for {CONFIRM}+ sessions at the start")
         if lane is not None:
             b0 = lane.record_breaker(as_of)
             if b0["on"]:
                 _log(book, as_of, "BREAKER", "", f"complex breaker on at the start (since {b0['since']}; cyclical index {b0['dd']:+.0%} from its 250-session high)")
-        book["curve"].append({"date": as_of.isoformat(), "value": 1.0, "n": len(book["positions"]), "exposure": exposure_at(expo, as_of)})
+        k0, _ = lever_key(as_of)
+        book["leverage"] = {"state": k0, "two_x": []}
+        book["curve"].append({"date": as_of.isoformat(), "value": 1.0, "n": len(book["positions"]), "exposure": book_expo(as_of),
+                              "gross": book_expo(as_of)})
     days = [d for d in trading_days(as_of + dt.timedelta(days=1), last_close)]
     if not days:
         return book
     universe = sorted(set(book["list"]["names"]) | set(book["positions"]) | set(lane_names))
     runs = runs_for(ohlcv, universe, spx)
     todays: List[Dict[str, str]] = []
-    prev_expo = exposure_at(expo, as_of)
+    prev_expo = book_expo(as_of)
     prev_d = as_of
+    book.setdefault("leverage", {})
+    prev_key = str(book["leverage"].get("state") or lever_key(as_of)[0])
     prev_breaker = bool(lane.breaker_on(as_of)) if lane is not None else False
     for d in days:
         ts = pd.Timestamp(d)
@@ -444,7 +560,8 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 c0 = c[c.index <= pd.Timestamp(prev_d)]
                 if len(c1) and len(c0) and c1.index[-1] == ts and c0.iloc[-1] > 0:
                     r[k] = float(c1.iloc[-1] / c0.iloc[-1] - 1.0)
-            book["value"] = float(book["value"] * (1.0 + prev_expo * float((w * r).sum())))
+            sc = np.array([pos_scale(prev_d, pos[t]) for t in pos])        # per name: the exposure known at the previous close (2x where the leverage rules say so)
+            book["value"] = float(book["value"] * (1.0 + float((w * r * sc).sum())))
             w = w * (1.0 + r)
             if w.sum() > 0:
                 w = w / w.sum()
@@ -483,7 +600,8 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 todays.append({"action": "BRAND", "ticker": t, "detail": det})
             for t in lres["excused"]:
                 st_ = lane.st.get(t, {})
-                det = f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) with the S&P 500 itself in a drawdown — excused, position kept"
+                det = (f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) in an exogenous market fall (the S&P 500 itself in a drawdown, "
+                       f"no storm bear) — excused, position kept")
                 _log(book, d, "EXCUSED", t, det)
                 todays.append({"action": "EXCUSED", "ticker": t, "detail": det})
             for t in lres["lapsed"]:
@@ -560,7 +678,9 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 elif "new high" in via:
                     det = f"re-buy: close above the high it was sold from by 2%+; 1/{n_old + n_new} of the book"
                 else:
-                    det = f"re-buy: three closes above the shock-day exit price; 1/{n_old + n_new} of the book"
+                    det = f"re-buy: three closes above the excused-day exit price; 1/{n_old + n_new} of the book"
+                if lever_live(d) and pos_scale(d, pos[t]) > book_expo(d) + 1e-9:
+                    det += " — runs at 2x: bought inside the bear-recovery window"
                 _log(book, d, "BUY", t, det)
                 todays.append({"action": "BUY", "ticker": t, "detail": det})
         # 4. month-end: equal weight + a new list
@@ -582,14 +702,42 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 for t in adds:
                     if t not in runs:
                         runs.update(runs_for(ohlcv, [t], spx))
-        # 5. the storm exposure
-        e_now = exposure_at(expo, d)
+        # 5. the storm exposure, and the leverage windows (both apply from the next session)
+        e_now = book_expo(d)
         if abs(e_now - prev_expo) > 1e-9:
-            det = f"storm exposure {prev_expo:g} → {e_now:g}"
+            if e_now > 1.0:
+                det = (f"book exposure {prev_expo:g} → {e_now:g} — the storm strategy is in a V-shape trade (an exogenous fall and its rebound): "
+                       f"the whole book runs at {e_now:g}x until that trade ends")
+            elif prev_expo > 1.0:
+                det = f"book exposure {prev_expo:g} → {e_now:g} — the storm V-shape window is over" + (" (storm position stale)" if (lever is not None and not lever_live(d)) else "")
+            else:
+                det = f"storm exposure {prev_expo:g} → {e_now:g}"
             _log(book, d, "EXPOSURE", "", det)
             todays.append({"action": "EXPOSURE", "ticker": "", "detail": det})
-        book["curve"].append({"date": d.isoformat(), "value": round(book["value"], 6), "n": len(pos), "exposure": e_now})
-        prev_expo, prev_d = e_now, d
+        key, ls = lever_key(d)
+        two_x = sorted(t for t, p_ in pos.items() if pos_scale(d, p_) > e_now + 1e-9) if key == "bear" else []
+        if key != prev_key and "off" not in (key, prev_key):
+            det = ""
+            if key == "bear":
+                det = (f"bear-recovery window {'re-armed' if prev_key == 'waiting' else 'open'} (since {ls.get('bear_start')}): names bought from that day on run at 2x "
+                       f"until the NASDAQ-100 regains {float(ls.get('peak') or 0):,.0f} (its high before the bear) or closes under its 150-day"
+                       + (f" — at 2x now: {', '.join(two_x)}" if two_x else " — none held yet"))
+            elif key == "waiting":
+                det = (f"bear-recovery leverage dropped: the NASDAQ-100 closed under its 150-day ({float(ls.get('ma150') or 0):,.0f}) — every position back to 1x; "
+                       f"re-arms on a close above a rising 150-day while the storm strategy is at 1x or more")
+            elif key == "none" and prev_key in ("bear", "waiting"):
+                det = "bear-recovery window over: the NASDAQ-100 is back at its high from before the bear — every position at 1x"
+            elif key == "stale" and (prev_key == "bear" or prev_expo > 1.0):
+                det = f"storm position {storm_age(expo, d)} sessions old — leverage off until it updates: every position at 1x or less"
+            if det:
+                _log(book, d, "LEVERAGE", "", det)
+                todays.append({"action": "LEVERAGE", "ticker": "", "detail": det})
+        gross = float(sum(p_["weight"] * pos_scale(d, p_) for p_ in pos.values())) if pos else e_now
+        book["leverage"] = {"state": key, "two_x": two_x, "v": bool(ls.get("v")) if ls else False,
+                            "bear_start": str(ls.get("bear_start")) if ls and ls.get("bear_start") else None}
+        book["curve"].append({"date": d.isoformat(), "value": round(book["value"], 8), "n": len(pos), "exposure": e_now, "gross": round(gross, 4),
+                              "n2x": len(two_x)})
+        prev_expo, prev_d, prev_key = e_now, d, key
         book["as_of"] = d.isoformat()
     book["today"] = {"date": book["as_of"], "actions": todays}
     return book
@@ -622,24 +770,28 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                    html_table: Optional[Callable] = None) -> Dict[str, Any]:
     """Runs the book to `last_close` and returns the email blocks: action_line, so_what (md), book_table, list_table,
     candidates, warnings (list of str), context (dict for the LLM summary)."""
-    expo, storm_today, storm_note = load_storm()
-    lane, lane_err = make_lane(ec, ohlcv, spx)
+    storm = load_storm_full()
+    expo, storm_today, storm_note = storm["expo"], storm["today"], storm["note"]
+    lane, lane_err = make_lane(ec, ohlcv, spx, storm)
+    lever, lever_err = make_lever(storm, ohlcv)
     stalled = LANE_ON and lane is None            # the lane is part of the rule: without it the book is not advanced (the next run catches up)
     book = load_book()
     restarted = None
     if not stalled:
-        if book is not None and (book.get("version") != GC_BOOK_VERSION or bool(book.get("lane_on")) != LANE_ON):
+        if book is not None and (book.get("version") != GC_BOOK_VERSION or bool(book.get("lane_on")) != LANE_ON
+                                 or bool(book.get("leverage_on")) != LEVERAGE_ON):
             restarted = (f"the rule changed (book {book.get('version')} → {GC_BOOK_VERSION}"
-                         f"{', cyclicals lane on' if LANE_ON else ', cyclicals lane off'}): the paper book is replayed from {START_DEFAULT} under the current rule")
+                         f"{', cyclicals lane on' if LANE_ON else ', cyclicals lane off'}{', leverage rules on' if LEVERAGE_ON else ', leverage rules off'}): "
+                         f"the paper book is replayed from {START_DEFAULT} under the current rule")
             book = None
         if book is None:
-            book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON)
+            book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON, leverage_on=LEVERAGE_ON)
             if restarted:
                 _log(book, dt.date.fromisoformat(START_DEFAULT), "RULE", "", restarted)
-        book = replay(book, ec, meta, ohlcv, spx, expo, last_close, lane=lane)
+        book = replay(book, ec, meta, ohlcv, spx, expo, last_close, lane=lane, lever=lever)
         save_book(book)
     elif book is None:
-        book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON)
+        book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON, leverage_on=LEVERAGE_ON)
     pos = book["positions"]
     listed = book["list"]["names"]
     live = scored_table(ec, meta, last_close)                        # today's list (not locked until month-end)
@@ -647,7 +799,10 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     lane_names = list(lane.universe) if lane is not None else []
     runs = runs_for(ohlcv, sorted(set(listed) | set(pos) | set(live_names) | set(lane_names)), spx)
     ts = pd.Timestamp(last_close)
-    e_book = exposure_at(expo, last_close)
+    _last_pt = (book.get("curve") or [{}])[-1]
+    e_book = float(_last_pt["exposure"]) if _last_pt.get("exposure") is not None else exposure_at(expo, last_close)   # 0 … 1, 2 in a V-shape window
+    gross = float(_last_pt.get("gross", e_book)) if pos else e_book                    # with the names that run at 2x in a bear-recovery window
+    two_x = set((book.get("leverage") or {}).get("two_x") or [])
     warnings: List[str] = []
     rows_pos, rows_cand = [], []
     brk = lane.breaker(last_close) if lane is not None else None
@@ -681,6 +836,8 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
             if np.isfinite(r["dd252"]) and r["dd252"] <= -0.20:
                 flags.append(f"{r['dd252']:+.0%} from its 52-week high")
         via = str(p.get("via") or "list")
+        if t in two_x:
+            flags.append("**2x** — bought inside the bear-recovery window")
         if lane is not None and lane.is_cyclical(t):
             st_l = lane.st.get(t) or {}
             br = lane.brand_reading(t, last_close)
@@ -690,7 +847,7 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                 flags.append(f"branded {st_l.get('brand_date')}: PCB stop {stop:,.2f} ({stop / c_l - 1.0:+.0%} from the close), "
                              f"highest close {float(st_l.get('peak') or 0):,.2f}")
                 warnings.append(f"**{t}** — on the PCB stop: {stop:,.2f}, {c_l / stop - 1.0:.0%} under the close ({c_l:,.2f}); a close below sells it"
-                                + (" unless the S&P 500 is itself in a drawdown that day and the close holds above the floor" if (brk or {}).get("shock") else ""))
+                                + (" unless that day is an excused market fall (as today) and the close holds above the floor" if (brk or {}).get("shock") else ""))
             elif (brk or {}).get("on") and c_l and br.get("sma50"):
                 gap = c_l / br["sma50"] - 1.0
                 flags.append(f"complex breaker on: sells on a close under the 50-day ({br['sma50']:,.2f}, {gap:+.1%})")
@@ -778,7 +935,12 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     if reb:
         parts.append("**REBALANCE** " + reb[0]["detail"].split(": ", 1)[-1])
     if expo_chg:
-        parts.append("**EXPOSURE** " + expo_chg[0]["detail"] + (" — halve every position" if e_book < 1 and e_book > 0 else (" — sell everything to cash" if e_book == 0 else " — back to full size")))
+        _how_e = (" — sell everything to cash" if e_book == 0 else (f" — every position at {e_book:.0%} of its weight" if e_book < 1 else
+                  (" — every position at twice its weight" if e_book > 1 else " — every position at its full weight")))
+        parts.append("**EXPOSURE** " + expo_chg[0]["detail"] + _how_e)
+    lev_chg = [a for a in acts if a["action"] == "LEVERAGE"]
+    if lev_chg:
+        parts.append("**LEVERAGE** " + lev_chg[0]["detail"])
     action_line = " · ".join(parts) if parts else "**No action today** — hold."
     if stalled:
         action_line = f"**Book not advanced today** — the cyclicals lane could not be computed; nothing to act on from this email (book as of {book.get('as_of')})."
@@ -786,7 +948,7 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     if storm_today and storm_today.get("as_of"):
         try:
             storm_as_of = dt.date.fromisoformat(str(storm_today["as_of"])[:10])
-            if storm_as_of < last_close:
+            if storm_as_of < last_close and storm_age(expo, last_close) <= 1:
                 warnings.insert(0, f"Storm position is from {storm_as_of:%d %b}, one close behind this report — exposure assumed unchanged until the storm run reports {last_close:%d %b}.")
         except Exception:
             pass
@@ -796,6 +958,35 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                       f"{(storm_today.get('nearest') or {}).get('text', '')}")
     else:
         storm_line = f"NASDAQ storm-warning exposure {e_book:g} ({storm_note})."
+    # leverage line: what the rules are doing today (the rules themselves: rulebook section 11)
+    age = storm_age(expo, last_close)
+    if not LEVERAGE_ON:
+        lever_line = "Leverage: rules switched off (GC_LEVERAGE=0) — no position above 1x."
+    elif lever is None:
+        lever_line = f"Leverage: not available today ({lever_err}) — no position above 1x."
+        warnings.append(f"Leverage rules could not be computed ({lever_err}) — the book ran without them today.")
+    elif age > STORM_STALE_SESSIONS:
+        lever_line = (f"Leverage: off — the storm position on file is {age} sessions old (the rules need it at most {STORM_STALE_SESSIONS} sessions old); "
+                      f"no position above 1x until it updates.")
+    else:
+        ls = lever.state(last_close)
+        if ls["v"]:
+            lever_line = (f"Leverage: **storm V-shape window open since {ls['since']:%d %b %Y}** — the whole book runs at {ls['book_expo']:g}x "
+                          f"until the storm strategy closes that trade.")
+        elif ls["bear"]:
+            lever_line = (f"Leverage: **bear-recovery window armed** (opened {ls['bear_start']:%d %b %Y}) — names bought since then run at 2x"
+                          + (f": {', '.join(sorted(two_x))}" if two_x else " (none held yet)") + "; the rest at 1x. "
+                          f"Dropped on a NASDAQ-100 close under its 150-day ({(ls['ma150'] or 0):,.0f}); over once the index is back at {(ls['peak'] or 0):,.0f}, "
+                          f"its high before the bear (now {(ls['close'] or 0):,.0f}).")
+        elif ls["bear_waiting"]:
+            lever_line = (f"Leverage: none — the bear-recovery window opened {ls['bear_start']:%d %b %Y} is dropped (NASDAQ-100 under its 150-day). "
+                          f"It re-arms on a close above a rising 150-day ({(ls['ma150'] or 0):,.0f}; now {(ls['close'] or 0):,.0f}) while the storm strategy is at 1x or more.")
+        else:
+            lever_line = ("Leverage: none — the storm strategy is not in a recovery trade. (2x needs one: the whole book inside a storm V-shape trade; "
+                          "names bought inside a bear-recovery window.)")
+    if storm_today and age > 1:
+        warnings.insert(0, f"Storm position is {age} sessions old ({storm_today.get('as_of', '?')}) — exposure frozen at {exposure_at(expo, last_close):g} until the storm run reports"
+                           + ("; leverage rules off" if (LEVERAGE_ON and age > STORM_STALE_SESSIONS) else "") + ".")
     # book line
     start = dt.date.fromisoformat(book["start"])
     v = float(book["value"])
@@ -807,7 +998,8 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     if spx_ret is not None:
         bench.append(f"S&P {spx_ret:+.1%}")
     book_line = (f"The rule's book since {start:%d %b %Y}: **{v - 1:+.1%}**" + (f" (vs {', '.join(bench)})" if bench else "") +
-                 f"; {len(pos)} positions at {e_book:.0%} exposure" + (f", {1 - e_book:.0%} cash" if e_book < 1 else "") +
+                 f"; {len(pos)} positions at {e_book:.0%} exposure" + (f", {1 - e_book:.0%} cash" if e_book < 1 else (" (storm V-shape window: the whole book at 2x)" if e_book > 1 else "")) +
+                 (f"; gross {gross:.0%} with {len(two_x)} name{'s' if len(two_x) != 1 else ''} at 2x (bear-recovery window)" if (two_x and gross > e_book + 1e-6) else "") +
                  f"; list locked {book['list']['locked_on']} with {len(listed)} names" + (f" ({len(joining)} would join, {len(leaving)} would leave on today's ranks)" if (joining or leaving) else "") + ".")
     if storm_note and "live position file" not in storm_note:
         warnings.append(f"Storm data: {storm_note} — configure NDXSW_TOKEN for the live position.")
@@ -840,12 +1032,16 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         else:
             first_day = lane.us_days[0].date().isoformat()
             lane_line = (f"Cyclicals: complex breaker off{'' if brk.get('since') == first_day else ' since ' + since_txt} — the cyclical index ({brk['n']} names) is "
-                         f"{abs(brk['dd']):.0%} under its 250-session high (it switches on at 10% on a day the S&P 500 is not in shock). ")
+                         f"{abs(brk['dd']):.0%} under its 250-session high (it switches on at 10%, on a day that is not an excused market fall). ")
         lane_line += (f"Up-cycle gate (statements to {asof_g:%d %b}): open on {len(open_names)} of {len(lane_names)} lane names"
                       + (": " + ", ".join(open_names[:14]) + ("…" if len(open_names) > 14 else "") if open_names else "") + ".")
         if brk.get("shock"):
-            lane_line += (" The S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its 250-session high, or a -2 sigma day): "
-                          "a close under a PCB stop is excused while it holds above the floor.")
+            lane_line += (" Today is an excused market fall — the S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its "
+                          "250-session high, or a -2 sigma day) and the storm strategy is not in a bear posture: a close under a PCB stop is excused while "
+                          "it holds above the floor, and the complex breaker cannot switch on today.")
+        elif brk.get("market_fall") and brk.get("bear"):
+            lane_line += (" The S&P 500 is falling and the storm strategy is in its bear posture (cash or short): a bear, not an exogenous fall — "
+                          "nothing is excused; a close under a PCB stop sells.")
         rows_lane = []
         for t in sorted(set(lane_names) | {x for x in pos if lane.is_cyclical(x)}):
             st_l = lane.st.get(t) or {}
@@ -890,10 +1086,11 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         rows_lane = [x for _, x in sorted(rows_lane, key=lambda z: (z[0], z[1][0]))]
         lane_table = (tbl(["Ticker", "Name", "Up-cycle gate", "Tape", "6-month multiple · vs 3-year high", "Status"], rows_lane)
                       if rows_lane else "_No lane name with an open gate, a position or a pending re-buy._")
-    context = {"action_line": action_line, "book": book_line, "storm": storm_line, "cyclicals": lane_line, "warnings": warnings[:8],
+    context = {"action_line": action_line, "book": book_line, "storm": storm_line, "leverage": lever_line, "cyclicals": lane_line, "warnings": warnings[:8],
                "positions": {t: {"since": p["entry"], "weight": round(p["weight"], 3), "via": p.get("via", "list")} for t, p in pos.items()}}
     scope = set(listed) | set(pos) | set(live_names) | (set(open_names) if (brk is not None and not brk["on"]) else set())
     return {"action_line": action_line, "storm_line": storm_line, "book_line": book_line, "warnings": warnings, "book_table": book_table,
             "list_table": list_table, "cand_table": cand_table, "book": book, "context": context, "listed": listed, "live_names": live_names,
             "lane_line": lane_line, "lane_table": lane_table, "lane_on": lane is not None, "breaker": brk, "gate_open": open_names,
+            "lever_line": lever_line, "lever_on": lever is not None, "leverage": book.get("leverage") or {}, "exposure": e_book, "gross": gross,
             "holdings": list(pos), "universe": sorted(scope)}

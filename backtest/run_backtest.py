@@ -49,6 +49,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import gc_score as gs                                   # noqa: E402
+import gc_leverage as gv                                # noqa: E402  (the leverage windows, shared with the live book)
 from universe import (load_universe, is_ghost_ticker, KNOWN_DEAD_TICKERS,   # noqa: E402
                       DEAD_MARKET_SUFFIXES, ADR_MAP, DOCS_DIR)
 
@@ -75,6 +76,14 @@ def load_regimes() -> Dict[str, pd.Series]:
         out["ndxsw"] = lev.clip(0.0, 1.0)
         out["ndxsw_bin"] = (lev > 0).astype(float)
         out["ndxsw_lev"] = lev                                   # the strategy's own exposure, −1x … 3x (V-shape leverage tests)
+        if "state" in r.columns:
+            # the structural-bear posture (the pre-peak warning latch opened the shield / the short): CASH or SHORT.
+            # LONG includes the drawdown ladder of an exogenous crash; OVL is the V-shape trade; LEV the recovery after a bear.
+            out["ndxsw_bear"] = r["state"].isin(["CASH", "SHORT"]).astype(float)
+        if "latch" in r.columns:
+            # the wider definition, a sensitivity check only: the pre-peak warning latch itself (armed before the fall, cleared
+            # back within 5% of the high) — the live position file does not carry it
+            out["ndxsw_latch"] = pd.to_numeric(r["latch"], errors="coerce").fillna(0.0).clip(0.0, 1.0)
     return out
 
 
@@ -340,15 +349,26 @@ def fetch_fundamentals(symbols: List[str], api_key: str, skip_download: bool = F
     out: Dict[str, Dict[str, Any]] = {}
     todo = []
     suffix = "" if FMP_LIMIT == 80 else f"_L{FMP_LIMIT}"
+    # on the full-tier test key (GC_FMP_KEY_CLASS=full, set by the workflow) a cached record without income statements is
+    # fetched again: the standing key may have been refused for that symbol (http 402), and the refusal is what was cached
+    refetch_empty = os.environ.get("GC_FMP_KEY_CLASS", "") == "full" and not skip_download and bool(api_key)
+    n_again = 0
     for s in symbols:
         p = FMP_DIR / f"{s}{suffix}.json"
         if p.exists():
             try:
-                out[s] = json.loads(p.read_text())
+                rec_ = json.loads(p.read_text())
+                if refetch_empty and not (isinstance(rec_.get("income"), list) and rec_["income"]):
+                    n_again += 1
+                    todo.append(s)
+                    continue
+                out[s] = rec_
                 continue
             except Exception:
                 pass
         todo.append(s)
+    if n_again:
+        print(f"[fmp] full-tier key: {n_again} cached records without income statements will be fetched again")
     if skip_download or not api_key:
         print(f"[fmp] {len(out)} cached; {'no API key — ' if not api_key else ''}skipping {len(todo)}")
         return out
@@ -826,12 +846,17 @@ PCB_CONFIG = dict(first_stop=0.30, start_speed=0.015, step=0.001, max_speed=0.07
 
 # the canon since 1 Jan 2027 (Raul, 15:05 MTY: "go ahead... this will be the new canon"): the cyclicals lane with the PCB on the stock's own
 # tape, the two re-buys, the industry cap max(4, 25%) and the complex breaker (shock days excused; entry block + 50-day leash for unbranded names)
-CANON_LANE = "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt"
+# and since 17:13 MTY the same day: the market excuse (in the breaker and in the PCB) holds for exogenous falls only — not while the storm
+# strategy is in its structural-bear posture (CASH / SHORT)
+CANON_LANE = "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt"
+PREV_CANON_LANE = "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt"      # the excuse on every market fall (until 17:13 MTY)
 CANON_LEVER = "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed"
 # lane variants that also run under the leverage rules (the decided one and the V windows alone)
-LEVERED_LANES = (CANON_LANE,
+LEVERED_LANES = (CANON_LANE, PREV_CANON_LANE,
                  "Caution/Exit; lane; no cyclical entries while the complex is 10% under its high",
                  "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)")
+# the unlevered configurations that also get an execution-delay curve (every trade one close later): a sanity check on timing
+DELAY_CHECK = (CANON_LANE, "Caution/Exit")
 LANE_LEVERS = ("storm, 2x in V windows", CANON_LEVER)
 # cyclicals lane variants (exit-name keyed; all with the 5-day confirmation, monthly EW, storm breaker)
 CYC_VARIANTS = {
@@ -993,6 +1018,14 @@ CYC_VARIANTS = {
     "Caution/Exit; lane; breaker 10%: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "leash": {"rule": "dd10", "mode": "sma50"}},
     "Caution/Exit; lane; breaker 10% ex shocks: block only": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "attrib": "lane cx10x block"},
     "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50"}, "attrib": "lane cx10x leash"},
+    # Raul, 1 Jan 2027 17:13 MTY: the excuse is for exogenous (V-shape) cases, not bear cases — the market test counts only outside storm bears
+    "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse": "exo"}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10e"}, "leash": {"rule": "dd10e", "mode": "sma50"}, "attrib": "lane cx10e leash"},
+    "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse on every market fall": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10e"}, "leash": {"rule": "dd10e", "mode": "sma50"}},
+    "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB without excuse": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse_market_shock": False}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10e"}, "leash": {"rule": "dd10e", "mode": "sma50"}},
+    "Caution/Exit; lane; breaker 10% ex falls outside the storm latch: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse": "latch"}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10l"}, "leash": {"rule": "dd10l", "mode": "sma50"}},
+    "Caution/Exit; lane; breaker 8% ex exogenous falls: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse": "exo"}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd8e"}, "leash": {"rule": "dd8e", "mode": "sma50"}},
+    "Caution/Exit; lane; breaker 12% ex exogenous falls: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse": "exo"}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd12e"}, "leash": {"rule": "dd12e", "mode": "sma50"}},
+    "Caution/Exit; lane; breaker 10% ex exogenous falls: block only": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse": "exo"}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10e"}},
     "Caution/Exit; lane; breaker 10%: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "leash": {"rule": "dd10", "mode": "sma50", "after": 10}},
     "Caution/Exit; lane; breaker 10% ex shocks: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50", "after": 10}, "attrib": "lane cx10x leash10"},
     "Caution/Exit; lane; breaker 10% ex shocks: block + leash after 5 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50", "after": 5}},
@@ -1144,6 +1177,17 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     _spx_dd250 = _spx_lvl / _spx_lvl.rolling(250, min_periods=20).max() - 1.0
     _worst = lambda s: pd.concat([s, s.shift(1)], axis=1).min(axis=1)     # noqa: E731
     spx_shock = ((_worst(_spx_dd250 / _spx_vol) <= -4.0) | (_worst(_spx_ret / _spx_vol) <= -2.0)).fillna(False).values
+    # Raul, 1 Jan 2027 (17:13 MTY): "the excuse is for the ramp-up phase on cyclicals only, for exogenous (V-shape) cases, not bear
+    # cases". A market-wide fall excuses a cyclical only while the storm strategy has NOT called a structural bear: its regime at
+    # the previous close is not CASH / SHORT. In a bear (2008-09, 2022) nothing is excused.
+    _bear_s = regimes.get("ndxsw_bear")
+    bear_prev = (_bear_s.reindex(cal).ffill().fillna(0.0).shift(1).fillna(0.0).values > 0.5) if _bear_s is not None else np.zeros(len(cal), dtype=bool)
+    excuse_exo = spx_shock & ~bear_prev
+    _latch_s = regimes.get("ndxsw_latch")
+    latch_prev = (_latch_s.reindex(cal).ffill().fillna(0.0).shift(1).fillna(0.0).values > 0.5) if _latch_s is not None else bear_prev
+    excuse_latch = spx_shock & ~latch_prev                  # sensitivity: "bear" = the storm latch armed (wider than the posture)
+    print(f"[excuse] market-fall days (the PCB's S&P test) {int(spx_shock.sum()):,} of {len(cal):,}; in a storm bear {int((spx_shock & bear_prev).sum()):,}; "
+          f"exogenous (excused) {int(excuse_exo.sum()):,}")
     atr_d = pd.DataFrame({t: tech[t]["atr"].reindex(cal).ffill() if "atr" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     print(f"[daily] cyclicals lane: {int(cyc.sum())} cyclical names; turn-gate open on {int(cyc_enter_m.any(axis=0).sum())} of them at some point; "
           f"peak signature seen on {int(cyc_peak_m.any(axis=0).sum())}")
@@ -1172,13 +1216,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_ok_by = {"dd8": (cx_dd > -0.08).values, "dd12": (cx_dd > -0.12).values, "dd10": (cx_dd > -0.10).values, "dd15": (cx_dd > -0.15).values, "dd20": (cx_dd > -0.20).values, "dd25": (cx_dd > -0.25).values,
                 "ma150": (cx_idx >= cx_ma150.fillna(0.0)).values,
                 "dd15_or_ma150": ((cx_dd > -0.15) | (cx_idx >= cx_ma150.fillna(0.0))).values}
-    def _cx_latch(thr: float) -> np.ndarray:
-        """the breaker as a latch that ignores market-wide shock days (the PCB's own S&P test): it switches on when the complex is
-        thr under its high on a day the S&P is not in shock, and off when the complex is back within thr of its high"""
+    def _cx_latch(thr: float, excuse: Optional[np.ndarray] = None) -> np.ndarray:
+        """the breaker as a latch that ignores excused market-fall days: it switches on when the complex is thr under its high on
+        a day that is not excused, and off when the complex is back within thr of its high. excuse = the PCB's own S&P test
+        (rules dd..x, every market fall) or the same test outside storm bears (rules dd..e, exogenous falls only)"""
+        exc = spx_shock if excuse is None else excuse
         below = (cx_dd <= -thr).values
         out = np.zeros(len(below), dtype=bool); on = False
         for i_ in range(len(below)):
-            if not on and below[i_] and not spx_shock[i_]:
+            if not on and below[i_] and not exc[i_]:
                 on = True
             elif on and not below[i_]:
                 on = False
@@ -1186,6 +1232,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         return out
     for _thr, _lab in ((0.08, "dd8x"), (0.10, "dd10x"), (0.12, "dd12x"), (0.15, "dd15x")):
         cx_ok_by[_lab] = ~_cx_latch(_thr)
+    for _thr, _lab in ((0.08, "dd8e"), (0.10, "dd10e"), (0.12, "dd12e")):
+        cx_ok_by[_lab] = ~_cx_latch(_thr, excuse_exo)
+    cx_ok_by["dd10l"] = ~_cx_latch(0.10, excuse_latch)
     def _runlen1(b: np.ndarray) -> np.ndarray:
         out = np.zeros(len(b), dtype=int); n_ = 0
         for i_ in range(len(b)):
@@ -1195,11 +1244,18 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_run_by = {k: _runlen1(~v) for k, v in cx_ok_by.items()}          # consecutive sessions the breaker has been on
     rets = rets.where(np.isfinite(rets), 0.0)
     try:
-        _cxo = pd.DataFrame({"index": cx_idx, "dd250": cx_dd, "ma150": cx_ma150, "names": _cx_n, "spx_shock": spx_shock, "on_ex_shocks": ~cx_ok_by["dd10x"]})
+        _cxo = pd.DataFrame({"index": cx_idx, "dd250": cx_dd, "ma150": cx_ma150, "names": _cx_n, "spx_shock": spx_shock, "storm_bear_prev": bear_prev,
+                             "excused": excuse_exo, "on_ex_shocks": ~cx_ok_by["dd10x"], "on_ex_exogenous": ~cx_ok_by["dd10e"]})
         _cxo.to_csv(RESULTS / "complex_index.csv")
+        _one = (~pd.Series(cx_ok_by["dd10e"], index=cal)).astype(int); _ge = (_one != _one.shift()).cumsum()
+        pd.DataFrame([(g.index[0].date(), g.index[-1].date(), len(g), float(cx_dd.loc[g.index].min())) for _, g in _one.groupby(_ge) if g.iloc[0] == 1],
+                     columns=["from", "to", "sessions", "deepest"]).to_csv(RESULTS / "complex_breaker_spells_canon.csv", index=False)
         _onx = (~pd.Series(cx_ok_by["dd10x"], index=cal)).astype(int); _gx = (_onx != _onx.shift()).cumsum()
         pd.DataFrame([(g.index[0].date(), g.index[-1].date(), len(g), float(cx_dd.loc[g.index].min())) for _, g in _onx.groupby(_gx) if g.iloc[0] == 1],
                      columns=["from", "to", "sessions", "deepest"]).to_csv(RESULTS / "complex_breaker_spells_ex_shocks.csv", index=False)
+        _ex = pd.DataFrame({"sessions": 1, "market_fall_days": spx_shock.astype(int), "of_which_in_a_storm_bear": (spx_shock & bear_prev).astype(int),
+                            "excused_exogenous": excuse_exo.astype(int), "storm_bear_days": bear_prev.astype(int), "storm_latch_days": latch_prev.astype(int)}, index=cal)
+        _ex.groupby(_ex.index.year).sum().to_csv(RESULTS / "excuse_days_by_year.csv")
         # the spells in which the complex breaker (10% under the 250-session high) was on
         _on = (cx_dd <= -0.10).astype(int); _g = (_on != _on.shift()).cumsum()
         _sp = [(g.index[0].date(), g.index[-1].date(), len(g), float(cx_dd.loc[g.index].min())) for _, g in _on.groupby(_g) if g.iloc[0] == 1 and len(g) >= 5]
@@ -1305,6 +1361,21 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         bear_alt[label] = (day, np.concatenate([[-1], start_arr[:-1]]))
         breakers[f"storm, 2x in bear recoveries {label}"] = pd.Series(np.where(day, 2.0 * lev01, lev01), index=cal)
     bear_start_by = {"storm window": bear_win_start_prev, **{k: v[1] for k, v in bear_alt.items()}}
+    # parity: gc_leverage.windows (what the live book reads) against the arrays above — a difference must never be silent
+    _gw = gv.windows(lev_d, ndx_cal)
+    _canon_day, _canon_start = bear_alt["until peak or 150-day break, re-armed"]
+    _chk = {"V days": bool((_gw["v_day"].values == v_day).all()),
+            "bear-recovery days": bool((_gw["bear_on"].values == _canon_day).all()),
+            "bear window start": bool((np.concatenate([[-1], _gw["bear_start"].values[:-1]]) == _canon_start).all()),
+            "book exposure": bool(np.allclose(_gw["book_expo"].values, breakers["storm, 2x in V windows"].values))}
+    print(f"[lever] gc_leverage.windows against the engine: {_chk}")
+    if not all(_chk.values()):
+        raise RuntimeError(f"gc_leverage.windows differs from the backtest's leverage windows: {_chk}")
+    try:
+        pd.DataFrame([{"kind": "V-shape window", "from": a.date(), "to": b.date()} for a, b in gv.spells(_gw, "v_day")]
+                     + [{"kind": "bear recovery, armed", "from": a.date(), "to": b.date()} for a, b in gv.spells(_gw, "bear_on")]).to_csv(RESULTS / "leverage_windows.csv", index=False)
+    except Exception as _e:
+        print(f"[lever] window file not written: {_e}")
     expo_prev_by = {k: v.shift(1).fillna(1.0).values for k, v in breakers.items()}
     lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
@@ -1443,10 +1514,14 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None, cyc_rule=None):
+        R_next = np.vstack([R[1:], np.zeros((1, R.shape[1]), dtype=R.dtype)])      # the next session's returns (execution-delay check)
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None, cyc_rule=None, delay=0):
             """cap = (group codes per ticker, max positions per group): a new entry is refused while its group is full.
             cyc_rule = {"stop_k": 1.8, "stop_pct": 0.12}: for cyclical names, once the close is stop_k x its 150-day average the
             position is handed to a trailing stop stop_pct below its highest close since then (the parabolic circuit breaker)."""
+            # delay=1: every trade (and every exposure change) is executed one close later than decided — the positions decided at
+            # close i earn the return from close i+1 to close i+2. A sanity check on same-close execution, not a rule.
+            Rm = R_next if delay else R
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
             cyc_k = float(cyc_rule["stop_k"]) if cyc_rule and cyc_rule.get("stop_k") else None
             cyc_pct = float(cyc_rule.get("stop_pct", 0.12)) if cyc_rule else None
@@ -1501,10 +1576,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             for i in range(start_i, n_d):
                 pos = wts > 0
                 if pos.any():
-                    r_day = R[i, pos] * (lever[i, pos] if lever is not None else 1.0)
+                    r_day = Rm[i, pos] * (lever[i, pos] if lever is not None else 1.0)
                     scale = np.where(vm[pos] > 0, vm[pos], expo_prev[i])        # V positions: own multiplier, no storm scaling
                     if bstart is not None and bstart[i] >= 0:                    # bear recovery: positions confirmed inside the window run at 2x
-                        scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bstart[i]), 2.0 * expo_prev[i], scale)
+                        scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bstart[i]), min(2.0 * expo_prev[i], gv.CAP), scale)
                     port[i] = float((wts[pos] * r_day * scale).sum())
                     npos[i] = pos.sum()
                     if attrib is not None:
@@ -1540,7 +1615,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             if not keep:
                                 sell[j] = True
                                 e = entry_day[j]
-                                seg = R[e + 1:i + 1, j]
+                                seg = Rm[e + 1:i + 1, j]
                                 trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
                                                "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1), "channel": "V"})
                         vm[vx] = 0.0
@@ -1609,7 +1684,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             pcb_stop[arm] = pcb_stop[arm] + pcb_speed[arm] * (cyc_peak_px[arm] - pcb_stop[arm])
                             pcb_stop[arm] = np.minimum(pcb_stop[arm], np.nan_to_num(prev2[arm], nan=np.inf))
                             below = arm & (pxt[i] < pcb_stop)
-                            shock_day = bool(spx_shock[i])
+                            shock_day = bool(excuse_exo[i]) if pcb.get("excuse") == "exo" else (bool(excuse_latch[i]) if pcb.get("excuse") == "latch" else bool(spx_shock[i]))
                             if pcb.get("excuse_market_shock", True) and shock_day:
                                 floor_ = np.maximum(pcb_first, cyc_peak_px * (1.0 - pcb.get("floor_from_high", 0.35)))
                                 below = below & ~(pxt[i] > floor_)
@@ -1690,7 +1765,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 if xo.any():
                     for j in np.flatnonzero(xo):
                         e = entry_day[j]
-                        seg = R[e + 1:i + 1, j]
+                        seg = Rm[e + 1:i + 1, j]
                         trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
                                        "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1),
                                        "channel": "parabolic" if para_hit[j] else ("armed" if (cyc_k is not None and cyc_armed[j]) else None),
@@ -1720,7 +1795,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     elif isinstance(gmax, float) and gmax < 1.0:           # a share of the book: the book after today's entries, at least 2 names
                         gmax = max(2, int(np.floor(gmax * (int((wts > 0).sum()) + int(eo.sum())) + 1e-9)))
                     held_g = np.bincount(gcodes[wts > 0], minlength=gcodes.max() + 1) if (wts > 0).any() else np.zeros(gcodes.max() + 1, dtype=int)
-                    for j in np.flatnonzero(eo):
+                    for j in sorted(np.flatnonzero(eo), key=tickers.__getitem__):
                         if held_g[gcodes[j]] >= gmax:
                             eo[j] = False
                         else:
@@ -1765,7 +1840,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         wts[pos] = 1.0 / pos.sum()                 # month-end reset to equal weight
             for j in np.flatnonzero(wts > 0):
                 e = entry_day[j]
-                seg = R[e + 1:, j]
+                seg = Rm[e + 1:, j]
                 trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": (cal[-1] - cal[e]).days, "ret": float(np.prod(1 + seg) - 1),
                                "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1), "channel": "V" if vm[j] > 0 else "normal",
                                "entry_channel": entry_channel[j]})
@@ -1804,7 +1879,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         fh.write("\n| ticker | industry | cyclical | contribution | days held |\n|---|---|---|---:|---:|\n")
                         for _, r_ in out.iterrows():
                             fh.write(f"| {r_.ticker} | {r_.industry} | {'yes' if r_.cyclical else ''} | {r_.contribution:+.1%} | {r_.days_held} |\n")
-            return pd.Series(port, index=cal).iloc[start_i:], pd.DataFrame(trades), npos
+            return (pd.Series(port, index=cal).shift(1).fillna(0.0) if delay else pd.Series(port, index=cal)).iloc[start_i:], pd.DataFrame(trades), npos
 
         start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
         for cadence, (ent, ex_base) in cadences.items():
@@ -1960,6 +2035,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 results[key] = st
                 curves[key] = r
                 trade_logs[key] = tr
+                if (cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and exit_name in DELAY_CHECK
+                        and (brk == "storm" or (brk == CANON_LEVER and exit_name == CANON_LANE))):
+                    # sanity check: the same rule with every trade one close later than decided
+                    r_d, tr_d, npos_d = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, delay=1)
+                    st_d = _dstats(r_d)
+                    st_d.update({"Trades": len(tr_d), "Win rate": (tr_d["ret"] > 0).mean() if len(tr_d) else np.nan, "Avg trade": tr_d["ret"].mean() if len(tr_d) else np.nan,
+                                 "Median trade": tr_d["ret"].median() if len(tr_d) else np.nan, "P(trade +50%)": (tr_d["ret"] >= 0.5).mean() if len(tr_d) else np.nan,
+                                 "P(trade -30%)": (tr_d["ret"] <= -0.3).mean() if len(tr_d) else np.nan,
+                                 "Avg days held": tr_d["days"].mean() if len(tr_d) else np.nan, "Median days held": tr_d["days"].median() if len(tr_d) else np.nan,
+                                 "Avg positions": npos_d[start_i:][npos_d[start_i:] > 0].mean() if (npos_d[start_i:] > 0).any() else 0.0,
+                                 "List size": n_members})
+                    key_d = (spec, cadence, exit_name, rebal, brk + " [executed one close later]")
+                    results[key_d] = st_d; curves[key_d] = r_d; trade_logs[key_d] = tr_d
         print(f"[daily] {spec} done {time.time() - t0:.0f}s")
     spx_d = spx_ret.iloc[int(np.searchsorted(cal.values, np.datetime64(sim_start))):]
     sts = _dstats(spx_d)
@@ -2314,7 +2402,7 @@ def run(args) -> None:
     spx_reg: Dict[str, pd.Series] = {}
     reg_expo: Dict[str, pd.Series] = {}
     for rname, expo in regimes.items():
-        if rname == "ndxsw_lev":                      # raw leverage: used by the daily engine only
+        if rname in ("ndxsw_lev", "ndxsw_bear", "ndxsw_latch"):      # raw leverage and the bear flags: used by the daily engine only
             continue
         t_r = time.time()
         fwd_reg[rname] = regime_forward_returns(closes_ff, look, expo)

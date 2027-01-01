@@ -16,16 +16,21 @@ early, and a parabola that only price shows — and the whole complex tops toget
   parabola    the memory project's Parabola Circuit Breaker. Brand: the close at 4x its level 126 sessions earlier,
               within 5% of the 3-year high. First stop 30% under the brand close; the stop moves toward the highest
               close at speed 0.015 (+0.001 per new closing high, cap 0.075; 0.10 once the high has doubled the brand
-              close), never above the lower of the two previous closes. Exit on a close below it. Days the S&P 500 is
-              in shock are excused unless the close is at or below the first stop, or 35% under the high. The brand
-              lapses after 126 sessions without a new high. All of it on the stock's own tape (local currency).
-  re-buys     after a stop-out on a shock day: three consecutive closes above the exit price within 45 sessions.
+              close), never above the lower of the two previous closes. Exit on a close below it. An excused day (see
+              "excuse") keeps the position unless the close is at or below the first stop, or 35% under the high. The
+              brand lapses after 126 sessions without a new high. All of it on the stock's own tape (local currency).
+  re-buys     after a stop-out on an excused day: three consecutive closes above the exit price within 45 sessions.
               After any PCB stop-out: the day the close clears the pre-exit high by 2%. Otherwise the name stays out
               until the run has ended (50% under its high, or 126 sessions without a new one).
   breaker     the complex breaker: an equal-weight index of every cyclical name. On when it closes 10%+ under its
-              250-session high on a day the S&P 500 is not in shock; off when it is back within 10%. While on: no new
+              250-session high on a day that is not excused; off when it is back within 10%. While on: no new
               cyclical buys (lane or list), and cyclicals that never branded are sold on the first close under their
               50-day average. Branded names answer to the PCB alone.
+  excuse      Raul, 1 Jan 2027: the excuse is for cyclicals in an exogenous (V-shape) market fall, not in a bear. A day is
+              excused when the S&P 500 itself is falling by the PCB's market test (4 daily sigmas under its 250-session
+              high, or a -2 sigma day; the worse of today and yesterday) AND the NDX storm-warning strategy is not in
+              its structural-bear posture (regime CASH or SHORT at the previous close). In a bear nothing is excused:
+              the breaker switches on at the first close 10% under the high, and a close under a PCB stop sells.
 
 Everything here is computed on US trading days with each close carried forward (the backtest's calendar), so a Seoul
 or Tokyo listing is read on the same days as the S&P 500 shock test.
@@ -47,7 +52,7 @@ import pandas as pd
 
 import gc_score as gs
 
-LANE_VERSION = "1.0.0"
+LANE_VERSION = "1.1.0"            # 1.1.0 (1 Jan 2027): the market excuse holds for exogenous falls only, not in a storm bear
 ROOT = Path(__file__).resolve().parent
 FEED_PATH = ROOT / "data" / "cyclical_quarters.json"
 FEED_MAX_AGE_DAYS = 10            # older than this the gate is not trusted: no new lane entries (exits and the breaker still run)
@@ -59,6 +64,7 @@ PCB = dict(brand_multiple=4.0, brand_window=126, high_window=756, high_min=252, 
            floor_from_high=0.35, lapse_sessions=126, run_end_fall=0.50)
 BREAKER = dict(threshold=0.10, high_window=250, high_min=60, leash_ma=50, leash_min=30)
 SHOCK = dict(vol_window=60, dd_window=250, dd_min=20, dd_sigmas=-4.0, day_sigmas=-2.0)
+BEAR_REGIMES = ("CASH", "SHORT")        # the storm strategy's structural-bear posture: no excuse while the previous close left it there
 REBUY = dict(shock_closes=3, shock_window=45, new_high=1.02)
 CAP_MIN, CAP_SHARE = 4, 0.25
 GATE_PROVEN = 0.15
@@ -221,7 +227,7 @@ def spx_shock(lvl: pd.Series) -> pd.Series:
 
 
 def latch(below: np.ndarray, shock: np.ndarray) -> np.ndarray:
-    """The breaker as a latch: on at the first `below` day that is not a market-shock day, off at the first day not below."""
+    """The breaker as a latch: on at the first `below` day that is not an excused day, off at the first day not below."""
     out = np.zeros(len(below), dtype=bool)
     on = False
     for i in range(len(below)):
@@ -239,7 +245,9 @@ class Lane:
 
     def __init__(self, ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[pd.Series], in_universe: Callable[[str], bool],
                  is_month_end: Callable[[dt.date], bool], trading_days: Callable[[dt.date, dt.date], List[dt.date]],
-                 feed_path: Path = FEED_PATH):
+                 feed_path: Path = FEED_PATH, bear: Optional[pd.Series] = None):
+        """bear: per date, True when that close left the NDX storm-warning strategy in its structural-bear posture (regime
+        CASH or SHORT). None or empty = never a bear (every market fall is excused, as before 1 Jan 2027 17:13 MTY)."""
         self.is_month_end, self.trading_days = is_month_end, trading_days
         self.industry: Dict[str, Optional[str]] = {t: (e.get("info") or {}).get("industry") for t, e in ec.items() if isinstance(e, dict)}
         self.cyc_all: List[str] = sorted(t for t in self.industry if gs.is_cyclical(self.industry.get(t), t))
@@ -254,7 +262,19 @@ class Lane:
         s = s[~s.index.duplicated()].sort_index()
         self.us_days: pd.DatetimeIndex = s.index
         self.pos_of: Dict[pd.Timestamp, int] = {d: i for i, d in enumerate(self.us_days)}
-        self.shock: pd.Series = spx_shock(s)
+        self.market_fall: pd.Series = spx_shock(s)                   # the PCB's S&P test, every market-wide fall
+        if bear is not None and len(bear):
+            b = bear.copy()
+            b.index = _naive(b.index)
+            b = b[~b.index.duplicated()].sort_index().astype(bool)
+            b = b.reindex(self.us_days, method="ffill").fillna(False).astype(bool)
+            self.bear_prev: pd.Series = b.shift(1).fillna(False).astype(bool)         # the regime known at the previous close
+            self.bear_known = True
+        else:
+            self.bear_prev = pd.Series(False, index=self.us_days)
+            self.bear_known = False
+            self.notes.append("Cyclicals lane: no storm regime on file — every market-wide fall is treated as exogenous (excused).")
+        self.shock: pd.Series = self.market_fall & ~self.bear_prev    # the excused days: exogenous falls only, never in a storm bear
         # frames for every cyclical name with prices
         self.frames: Dict[str, pd.DataFrame] = {}
         self.glitch: List[str] = []                                   # names with a bad print somewhere in the window (for the record)
@@ -338,13 +358,13 @@ class Lane:
         if i is None:
             i = int(np.searchsorted(self.us_days.values, np.datetime64(pd.Timestamp(d)), side="right")) - 1
         if i < 0:
-            return {"on": False, "dd": 0.0, "since": None, "n": 0, "shock": False}
+            return {"on": False, "dd": 0.0, "since": None, "n": 0, "shock": False, "market_fall": False, "bear": False}
         on = bool(self.cx["on"].iat[i])
         j = i
         while j > 0 and bool(self.cx["on"].iat[j - 1]) == on:
             j -= 1
         return {"on": on, "dd": float(self.cx["dd"].iat[i]), "since": self.us_days[j].date().isoformat(), "n": int(self.cx["n"].iat[i]),
-                "shock": bool(self.shock.iat[i])}
+                "shock": bool(self.shock.iat[i]), "market_fall": bool(self.market_fall.iat[i]), "bear": bool(self.bear_prev.iat[i])}
 
     def breaker_on(self, d: dt.date) -> bool:
         return bool(self.breaker(d)["on"])

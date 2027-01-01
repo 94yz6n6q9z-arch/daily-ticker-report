@@ -54,6 +54,10 @@ on:
         description: 'optional tag appended to the cache key (e.g. intl) so a run with a different universe keeps its own panel'
         required: false
         default: ''
+      fmp_key:
+        description: 'FMP key: default = FMP_API_KEY (the standing plan; every canon run); full = FMP_API_KEY_II (the one-month full-tier test key). A full run keeps its own data cache, so the canon never reads full-tier data. If FMP_API_KEY_II is not set the run stops.'
+        required: false
+        default: 'default'
       n_sweep:
         description: 'Random weight vectors in the sweep'
         required: false
@@ -93,22 +97,39 @@ jobs:
         uses: actions/cache@v4
         with:
           path: backtest/cache
-          key: gc-backtest-cache-v1-${{ inputs.start_year }}${{ inputs.cache_tag }}-${{ github.run_id }}
+          # a run on the full-tier test key saves under its own prefix (gc-backtest-cachefull-…): no restore key of a canon run
+          # can match it, so the canon never reads full-tier data. A full run may start from the standing cache (prices, US statements).
+          key: ${{ inputs.fmp_key == 'full' && 'gc-backtest-cachefull-v1' || 'gc-backtest-cache-v1' }}-${{ inputs.start_year }}${{ inputs.cache_tag }}-${{ github.run_id }}
           restore-keys: |
-            gc-backtest-cache-v1-${{ inputs.start_year }}${{ inputs.cache_tag }}-
+            ${{ inputs.fmp_key == 'full' && 'gc-backtest-cachefull-v1' || 'gc-backtest-cache-v1' }}-${{ inputs.start_year }}${{ inputs.cache_tag }}-
             gc-backtest-cache-v1-${{ inputs.start_year }}-
             gc-backtest-cache-v1-
+
+      - name: Which FMP key (never prints a key)
+        env:
+          HAS_FULL: ${{ secrets.FMP_API_KEY_II != '' }}
+          HAS_DEFAULT: ${{ secrets.FMP_API_KEY != '' }}
+        run: |
+          echo "fmp_key input: '${{ inputs.fmp_key }}'; FMP_API_KEY set: $HAS_DEFAULT; FMP_API_KEY_II set: $HAS_FULL"
+          if [ "${{ inputs.fmp_key }}" = "full" ]; then
+            if [ "$HAS_FULL" != "true" ]; then echo "::error::fmp_key=full but the secret FMP_API_KEY_II is not set — stopping (no silent fall-back to the standing key)"; exit 1; fi
+            echo "This run uses the full-tier TEST key (FMP_API_KEY_II) and its own data cache."
+          else
+            echo "This run uses the standing key (FMP_API_KEY)."
+          fi
 
       - name: Probe FMP endpoints (mode = probe)
         if: ${{ inputs.mode == 'probe' }}
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_API_KEY: ${{ inputs.fmp_key == 'full' && secrets.FMP_API_KEY_II || secrets.FMP_API_KEY }}
+          GC_FMP_KEY_CLASS: ${{ inputs.fmp_key == 'full' && 'full' || 'default' }}
         run: python backtest/fmp_probe.py
 
       - name: Discover US listings of non-US names (mode = adr; writes config/adr_map_auto.csv)
         if: ${{ inputs.mode == 'adr' }}
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_API_KEY: ${{ inputs.fmp_key == 'full' && secrets.FMP_API_KEY_II || secrets.FMP_API_KEY }}
+          GC_FMP_KEY_CLASS: ${{ inputs.fmp_key == 'full' && 'full' || 'default' }}
         run: |
           mkdir -p "${{ inputs.results_dir }}"
           python tools/discover_adrs.py ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/adr_discovery.log"
@@ -116,7 +137,8 @@ jobs:
       - name: Run an analysis script on the cache (mode = tool; the command line after "python" in extra_args)
         if: ${{ inputs.mode == 'tool' }}
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_API_KEY: ${{ inputs.fmp_key == 'full' && secrets.FMP_API_KEY_II || secrets.FMP_API_KEY }}
+          GC_FMP_KEY_CLASS: ${{ inputs.fmp_key == 'full' && 'full' || 'default' }}
           GC_ADR_AUTO: ${{ inputs.adr_auto }}
         run: |
           mkdir -p "${{ inputs.results_dir }}"
@@ -138,7 +160,8 @@ jobs:
       - name: Run backtest
         if: ${{ inputs.mode == 'full' || inputs.mode == 'simulate' }}
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_API_KEY: ${{ inputs.fmp_key == 'full' && secrets.FMP_API_KEY_II || secrets.FMP_API_KEY }}
+          GC_FMP_KEY_CLASS: ${{ inputs.fmp_key == 'full' && 'full' || 'default' }}
         run: |
           set -o pipefail
           mkdir -p "${{ inputs.results_dir }}"

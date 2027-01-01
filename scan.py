@@ -104,7 +104,8 @@ from universe import (
     FMP_ALPHA_BATCH_SUFFIXES,
 )
 
-SCAN_VERSION: str = "v105"   # v105 (1 Jan 2027): the cyclicals lane in the book — breaker line, lane table, PCB stops (gc_lane.py)
+SCAN_VERSION: str = "v106"   # v106 (1 Jan 2027): the leverage rules live in the book (gc_leverage.py) — leverage line; the lane's excuse for exogenous falls only
+# v105 (1 Jan 2027): the cyclicals lane in the book — breaker line, lane table, PCB stops (gc_lane.py)
 # ----------------------------
 # Public asset URLs (email-safe) + cache busting
 # ----------------------------
@@ -1780,8 +1781,9 @@ E) Mention watchlist movers ≥4% on BOTH sides if present (up to 2 gainers + 2 
 F) Use provided mover labels verbatim (e.g., "SK Hynix", not raw ticker codes) when available.
 G) Only mention oil/FX when justified by headlines or clear linkage; otherwise omit.
 H) If OUR_BOOK is present in the payload, end with ONE more sentence about our own book: what the rule says to do today
-   (its action_line, verbatim in substance), the storm-warning stance, the cyclicals line when its complex breaker is on or has
-   just switched, and the held names among the movers or warnings.
+   (its action_line, verbatim in substance), the storm-warning stance, the leverage line only when a leverage window is open
+   or has just changed, the cyclicals line when its complex breaker is on or has just switched, and the held names among the
+   movers or warnings.
    Never invent a position or an action that is not in OUR_BOOK.
 Style: crisp, specific, FT-like. No filler (“markets moved”), no hype, no jargon like “risk-on”.
 """
@@ -7680,6 +7682,8 @@ def main():
     if _book:
         md.append(_book["action_line"] + "\n")
         md.append(_book["storm_line"] + "\n")
+        if _book.get("lever_line"):
+            md.append(_book["lever_line"] + "\n")
         if _book.get("lane_line"):
             md.append(_book["lane_line"] + "\n")
         md.append(_book["book_line"] + "\n")
