@@ -146,6 +146,77 @@ def main() -> None:
         ep_rows.append({"symbol": params.get("symbol", ""), "endpoint": path, **sh})
         md.append(f"| {path} | {', '.join(f'{k}={v}' for k, v in params.items())} | {'ok' if sh['ok'] else 'refused / empty: ' + str(sh.get('note', ''))} | "
                   f"{sh['rows']} | {sh.get('first', '')} → {sh.get('last', '')} | {str(sh.get('keys', ''))[:160]} |")
+    # 4. revisions: which estimate / rating / price-target data exists, how deep, and is any of it point in time?
+    #    (Raul, 1 Jan 2027 17:53 MTY). A backtest of estimate revisions needs the consensus AS IT STOOD on past dates. Two kinds
+    #    of data can give that: (a) a dated event stream (each analyst action with its own date: a grade change, a new price
+    #    target) and (b) snapshots of the consensus stored through time. Today's consensus for a past quarter is neither.
+    md.append("\n## 4. Revisions — estimates, ratings, price targets\n")
+    md.append("| Symbol | Endpoint | Parameters | Result | Rows | First → last | Fields |\n|---|---|---|---|---:|---|---|")
+    rev_syms = ["NVDA", "CRWD", "MU", "6857.T", "ASML.AS", "000660.KS", "SAP.DE", "0700.HK", "NOVO-B.CO", "RELIANCE.NS"]
+    rev_eps = [
+        ("/analyst-estimates", {"period": "quarter", "limit": 200, "page": 0}),
+        ("/analyst-estimates", {"period": "annual", "limit": 40, "page": 0}),
+        ("/earnings", {"limit": 200}),
+        ("/grades", {"limit": 1000}),
+        ("/grades-historical", {"limit": 1000}),
+        ("/grades-consensus", {}),
+        ("/price-target-news", {"limit": 100, "page": 0}),
+        ("/price-target-summary", {}),
+        ("/price-target-consensus", {}),
+        ("/ratings-historical", {"limit": 2000}),
+        ("/ratings-snapshot", {}),
+        ("/historical-analyst-estimates", {"period": "quarter", "limit": 200}),
+        ("/analyst-estimates-historical", {"period": "quarter", "limit": 200}),
+        ("/estimates-revisions", {"limit": 200}),
+        ("/earnings-surprises", {}),
+        ("/financial-scores", {}),
+    ]
+    rev_rows = []
+    samples: List[str] = []
+    for sym in rev_syms:
+        for path, params in rev_eps:
+            if sym not in ("NVDA", "6857.T", "ASML.AS") and path in ("/historical-analyst-estimates", "/analyst-estimates-historical", "/estimates-revisions",
+                                                                     "/earnings-surprises", "/financial-scores", "/ratings-snapshot", "/grades-consensus"):
+                continue                                           # the speculative and the snapshot endpoints: three symbols are enough
+            body = fmp.get(path, {"symbol": sym, **params})
+            sh = shape(body)
+            rev_rows.append({"symbol": sym, "endpoint": path, "params": str(params), **sh})
+            md.append(f"| {sym} | {path} | {', '.join(f'{k}={v}' for k, v in params.items())} | {'ok' if sh['ok'] else 'refused / empty: ' + str(sh.get('note', ''))} | "
+                      f"{sh['rows']} | {sh.get('first', '')} → {sh.get('last', '')} | {str(sh.get('keys', ''))[:220]} |")
+            if sh["ok"] and sym in ("NVDA", "6857.T") and isinstance(body, list) and body:
+                import json as _json
+                samples.append(f"- `{sym} {path}` newest: `{_json.dumps(body[0])[:420]}`")
+                samples.append(f"- `{sym} {path}` oldest: `{_json.dumps(body[-1])[:420]}`")
+    # depth of the dated event streams: page through price-target-news and grades for one US and one non-US name
+    md.append("\n**Depth of the dated event streams** (each row is an analyst action with its own date — usable point in time):\n")
+    for sym in ("NVDA", "MU", "6857.T", "ASML.AS"):
+        n_pt, first_pt, last_pt = 0, "", ""
+        for page in range(0, 40):
+            body = fmp.get("/price-target-news", {"symbol": sym, "limit": 100, "page": page})
+            rows_ = [r for r in body if isinstance(r, dict)] if isinstance(body, list) else []
+            if not rows_:
+                break
+            ds = sorted(str(r.get("publishedDate") or r.get("date") or "")[:10] for r in rows_)
+            n_pt += len(rows_); first_pt = min([first_pt, ds[0]]) if first_pt else ds[0]; last_pt = max(last_pt, ds[-1])
+            if len(rows_) < 100:
+                break
+        g = fmp.get("/grades", {"symbol": sym, "limit": 5000})
+        g_rows = [r for r in g if isinstance(r, dict)] if isinstance(g, list) else []
+        gd = sorted(str(r.get("date") or "")[:10] for r in g_rows)
+        md.append(f"- {sym}: price-target changes {n_pt} ({first_pt} → {last_pt}); grade actions {len(g_rows)} ({gd[0] if gd else '-'} → {gd[-1] if gd else '-'})")
+    # is the consensus for a past quarter frozen at the report, or does the feed only hold one row per period (today's view)?
+    md.append("\n**Is there more than one consensus reading per fiscal period?** (several rows for the same period with different dates = snapshots; one row = today's view only)\n")
+    for sym in ("NVDA", "6857.T"):
+        body = fmp.get("/analyst-estimates", {"symbol": sym, "period": "quarter", "limit": 200, "page": 0})
+        rows_ = [r for r in body if isinstance(r, dict)] if isinstance(body, list) else []
+        per = pd.Series([str(r.get("date"))[:10] for r in rows_])
+        md.append(f"- {sym} /analyst-estimates quarter: {len(rows_)} rows, {per.nunique()} distinct periods, "
+                  f"{'ONE row per period — no history of the consensus' if len(rows_) == per.nunique() else 'several rows per period'}; "
+                  f"periods {per.min() if len(per) else '-'} → {per.max() if len(per) else '-'}")
+    if samples:
+        md.append("\n**Sample rows**\n")
+        md += samples
+    pd.DataFrame(rev_rows).to_csv(out / "revisions_endpoints.csv", index=False)
     pd.DataFrame(ep_rows).to_csv(out / "endpoints.csv", index=False)
     md.append(f"\n_{fmp.calls} calls, {fmp.errors} transport errors._")
     (out / "probe.md").write_text("\n".join(md), encoding="utf-8")
