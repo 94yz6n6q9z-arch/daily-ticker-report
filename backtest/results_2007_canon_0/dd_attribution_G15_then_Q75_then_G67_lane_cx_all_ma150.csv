@@ -1,35 +1,35 @@
 ticker,industry,complex,cyclical,contribution,days_held
 MRVL,Semiconductors,True,True,-0.03210122138261795,20
-CRDO,Semiconductors,True,True,-0.02758241444826126,18
-BE,Electrical Equipment & Parts,False,False,-0.025485845282673836,18
-TER,Semiconductor Equipment & Materials,True,True,-0.02402796410024166,58
+CRDO,Semiconductors,True,True,-0.027276592329144478,18
+BE,Electrical Equipment & Parts,False,False,-0.024980491027235985,18
+TER,Semiconductor Equipment & Materials,True,True,-0.024592895060777664,58
 PLTR,Software - Infrastructure,False,False,-0.023640602827072144,18
-VRT,Electrical Equipment & Parts,False,False,-0.022797144949436188,28
-WDC,Computer Hardware,True,True,-0.0199052132666111,11
-LRCX,Semiconductor Equipment & Materials,True,True,-0.018817219883203506,41
-ADI,Semiconductors,True,True,-0.01861095055937767,63
-DDOG,Software - Application,False,False,-0.017566293478012085,85
-MCHP,Semiconductors,True,True,-0.01667921617627144,28
-ENTG,Semiconductor Equipment & Materials,True,True,-0.01653485931456089,36
-ON,Semiconductors,True,True,-0.016233038157224655,19
-SNOW,Software - Application,False,False,-0.014199657365679741,76
-KLAC,Semiconductor Equipment & Materials,True,True,-0.013715879060328007,28
-APH,Electronic Components,True,False,-0.011993376538157463,77
+VRT,Electrical Equipment & Parts,False,False,-0.020694125443696976,28
+DDOG,Software - Application,False,False,-0.019005395472049713,85
+WDC,Computer Hardware,True,True,-0.018743308261036873,11
+ADI,Semiconductors,True,True,-0.018383745104074478,63
+LRCX,Semiconductor Equipment & Materials,True,True,-0.018105559051036835,41
+MCHP,Semiconductors,True,True,-0.015327678062021732,28
+SNOW,Software - Application,False,False,-0.013897759839892387,76
+8035.T,Semiconductor Equipment & Materials,True,True,-0.013704314827919006,54
+KLAC,Semiconductor Equipment & Materials,True,True,-0.012853985652327538,28
+APH,Electronic Components,True,False,-0.011688631027936935,77
 NVDA,Semiconductors,True,True,-0.011653549037873745,41
-AFRM,Credit Services,False,False,-0.01063045859336853,61
-SNDK,Computer Hardware,True,True,-0.010453268885612488,9
-ALAB,Semiconductors,True,True,-0.009694214910268784,13
-AVGO,Semiconductors,True,True,-0.009171019308269024,8
-STX,Computer Hardware,True,True,-0.008865712210536003,63
-RKLB,Aerospace & Defense,False,False,-0.00855413731187582,5
-FIX,Engineering & Construction,False,False,-0.006520677357912064,34
+AFRM,Credit Services,False,False,-0.010462064296007156,61
+SNDK,Computer Hardware,True,True,-0.010027269832789898,9
+ALAB,Semiconductors,True,True,-0.009440448135137558,13
+STX,Computer Hardware,True,True,-0.009183749556541443,63
+AVGO,Semiconductors,True,True,-0.008707952685654163,8
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0081718098372221,24
+RKLB,Aerospace & Defense,False,False,-0.007945485413074493,5
+FIX,Engineering & Construction,False,False,-0.006452389061450958,34
+AMAT,Semiconductor Equipment & Materials,True,True,-0.006262253969907761,46
 LITE,Communication Equipment,False,False,-0.006091716233640909,20
-AMAT,Semiconductor Equipment & Materials,True,True,-0.005502518266439438,46
-TEAM,Software - Application,False,False,-0.004921809770166874,63
-MU,Semiconductors,True,True,-0.004173635505139828,8
+TEAM,Software - Application,False,False,-0.0044075800105929375,63
+MU,Semiconductors,True,True,-0.004015433136373758,8
 IOT,Software - Infrastructure,False,False,-0.0022162050008773804,38
-AMD,Semiconductors,True,True,0.0036203181371092796,76
-LLY,Drug Manufacturers - General,False,False,0.007014967501163483,101
-NTAP,Software - Infrastructure,True,True,0.010524474084377289,108
-ANET,Computer Hardware,True,False,0.01090171653777361,108
-CRWD,Software - Infrastructure,False,False,0.02894962951540947,87
+AMD,Semiconductors,True,True,-0.0016246363520622253,108
+LLY,Drug Manufacturers - General,False,False,0.007094254717230797,101
+NTAP,Software - Infrastructure,True,True,0.008030762895941734,108
+ANET,Computer Hardware,True,False,0.008467071689665318,108
+CRWD,Software - Infrastructure,False,False,0.027214843779802322,87
