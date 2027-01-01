@@ -102,20 +102,24 @@ def main() -> None:
               f"6-month multiple at the peak {pk / tf['close'].shift(126).loc[pk_d]:.2f}x")
         print()
 
-    lab, tf = rows[0]
-    start = pd.Timestamp(a.from_) if a.from_ else tf.loc[e0:e1, "close"].idxmax() - pd.tseries.offsets.BDay(40)
-    w = tf.loc[start:e1 + pd.tseries.offsets.BDay(3)]
-    pk = tf.loc[e0:e1, "close"].max()
-    out = pd.DataFrame({
-        "close": w["close"].round(2),
-        "from_peak": (w["close"] / pk - 1).round(3),
-        "ema20": w["ema20"].round(2), "sma50": w["sma50"].round(2), "sma150": w["sma150"].round(2),
-        "rs63": w["rs63"].round(3), "dd252": w["dd252"].round(3),
-        "state": w["state"], "tcb": w["tcb"],
-        "shock": w["tcb_shock"].astype(int), "dd20": w["tcb_drawdown"].astype(int), "dist": w["tcb_distribution"].astype(int), "tbrk": w["tcb_trend_break"].astype(int),
-    })
-    print(f"## day by day ({lab} tape)")
-    print(out.to_string())
+    for lab, tf in rows:
+        start = pd.Timestamp(a.from_) if a.from_ else tf.loc[e0:e1, "close"].idxmax() - pd.tseries.offsets.BDay(40)
+        w = tf.loc[start:e1 + pd.tseries.offsets.BDay(3)]
+        pk = tf.loc[e0:e1, "close"].max()
+        out = pd.DataFrame({
+            "close": w["close"].round(2),
+            "d1": (w["close"].pct_change()).round(3),
+            "from_peak": (w["close"] / pk - 1).round(3),
+            "ema20": w["ema20"].round(2), "sma50": w["sma50"].round(2), "sma150": w["sma150"].round(2),
+            "rs63": w["rs63"].round(3), "dd252": w["dd252"].round(3),
+            "state": w["state"], "tcb": w["tcb"],
+            "shock": w["tcb_shock"].astype(int), "dd20": w["tcb_drawdown"].astype(int), "dist": w["tcb_distribution"].astype(int), "tbrk": w["tcb_trend_break"].astype(int),
+        })
+        if lab == "USD" and len(rows) > 1:
+            out["fx"] = (rows[0][1]["close"] / rows[1][1]["close"]).reindex(w.index).round(6)
+        print(f"## day by day ({lab} tape)")
+        print(out.to_string())
+        print()
 
 
 if __name__ == "__main__":
