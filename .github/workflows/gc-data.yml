@@ -29,6 +29,11 @@ on:
         required: false
         default: '0'
         type: string
+      estimates_only:
+        description: 'Only record the point-in-time consensus snapshot (estimates_snapshot.py), skip the data layer'
+        required: false
+        default: false
+        type: boolean
   schedule:
     # 23:00 CET = 22:00 UTC Sun–Fri (after US market close + after-hours earnings)
     # Sunday run added so Monday's 04:00 CET report uses fresh data (not Friday's).
@@ -75,6 +80,7 @@ jobs:
             --meta-em docs/msci_em_classification_meta.json
 
       - name: Run GC data layer
+        if: ${{ inputs.estimates_only != true }}
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: |
@@ -89,6 +95,17 @@ jobs:
           fi
           python gc_engine.py --mode data $FORCE_FLAG $LIMIT_FLAG
 
+      - name: Record the point-in-time consensus snapshot (estimates_snapshot.py)
+        continue-on-error: true
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          cd ${{ github.workspace }}
+          LIMIT_FLAG=""
+          if [ "${{ inputs.limit }}" != "0" ] && [ -n "${{ inputs.limit }}" ]; then LIMIT_FLAG="--limit ${{ inputs.limit }}"; fi
+          python estimates_snapshot.py --record $LIMIT_FLAG
+          python estimates_snapshot.py --summarize
+
       - name: Commit and push changes (if any)
         run: |
           git config user.name "github-actions[bot]"
@@ -98,6 +115,7 @@ jobs:
                   config/msci_em_classification.csv \
                   docs/msci_world_classification_meta.json \
                   docs/msci_em_classification_meta.json
+          git add data/estimates docs/revisions_latest.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "GC data + MSCI refresh $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push
