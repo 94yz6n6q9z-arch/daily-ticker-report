@@ -810,6 +810,27 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
     return trades
 
 
+def _slugify(x: str) -> str:
+    return "".join(ch if ch.isalnum() else "_" for ch in x).strip("_")[:80]
+
+
+# cyclicals lane variants (exit-name keyed; all with the 5-day confirmation, monthly EW, storm breaker)
+CYC_VARIANTS = {
+    "Caution/Exit; cyclicals excluded": {"entry": "excluded"},
+    "Caution/Exit; cyclicals: turn add-on": {"entry": "turn add-on"},
+    "Caution/Exit; cyclicals: turn only": {"entry": "turn only"},
+    "Caution/Exit; cyclicals: peak exit": {"peak_exit": True},
+    "Caution/Exit; cyclicals: parabolic stop 1.8x/-12%": {"stop_k": 1.8, "stop_pct": 0.12},
+    "Caution/Exit; cyclicals: parabolic stop 1.5x/-12%": {"stop_k": 1.5, "stop_pct": 0.12},
+    "Caution/Exit; cyclicals: parabolic stop 1.8x/-15%": {"stop_k": 1.8, "stop_pct": 0.15},
+    "Caution/Exit; cyclicals: turn add-on + peak exit": {"entry": "turn add-on", "peak_exit": True},
+    "Caution/Exit; cyclicals: turn add-on + parabolic stop 1.8x/-12%": {"entry": "turn add-on", "stop_k": 1.8, "stop_pct": 0.12},
+    "Caution/Exit; cyclicals: turn add-on + peak exit + parabolic stop 1.8x/-12%": {"entry": "turn add-on", "peak_exit": True, "stop_k": 1.8, "stop_pct": 0.12},
+    "Caution/Exit; cyclicals: turn only + peak exit + parabolic stop 1.8x/-12%": {"entry": "turn only", "peak_exit": True, "stop_k": 1.8, "stop_pct": 0.12},
+    "Caution/Exit; cyclicals: peak exit + parabolic stop 1.8x/-12%": {"peak_exit": True, "stop_k": 1.8, "stop_pct": 0.12},
+}
+
+
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
@@ -857,6 +878,20 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             labels.append(v if v and v.lower() not in ("none", "nan") else f"__{t}")
         return pd.factorize(pd.Series(labels))[0]
     ind_codes, sec_codes = _group_codes("industry"), _group_codes("sector")
+    # cyclicals lane (Raul, 1 Jan 2027): which names are cyclical, and their month-end turn / late / peak signals carried by day
+    cyc = np.array([bool(gs.is_cyclical(ind_of["industry"].get(t) if "industry" in ind_of.columns else None, t)) for t in tickers])
+    px_d = closes_ff[tickers].reindex(cal).ffill().astype("float64").values
+
+    def _cyc_mat(col: str) -> np.ndarray:
+        if col not in panel.columns:
+            return np.zeros((len(cal), len(tickers)), dtype=bool)
+        sub = panel[panel["cyclical"] == True][["date", "ticker", col]] if "cyclical" in panel.columns else panel[["date", "ticker", col]]
+        m = sub.assign(_v=sub[col].fillna(False).astype(float)).pivot_table(index="date", columns="ticker", values="_v", aggfunc="max")
+        return m.reindex(index=cal, columns=tickers).ffill().fillna(0.0).values.astype(bool)
+    cyc_turn_m, cyc_late_m, cyc_peak_m, cyc_proven_m = _cyc_mat("cyc_turn"), _cyc_mat("cyc_late"), _cyc_mat("cyc_peak"), _cyc_mat("cyc_proven")
+    cyc_enter_m = cyc_turn_m & cyc_proven_m & ~cyc_late_m & cyc[None, :]          # the turn gate: early cycle, proven franchise, not late
+    print(f"[daily] cyclicals lane: {int(cyc.sum())} cyclical names; turn-gate open on {int(cyc_enter_m.any(axis=0).sum())} of them at some point; "
+          f"peak signature seen on {int(cyc_peak_m.any(axis=0).sum())}")
     dd252_d = pd.DataFrame({t: tech[t]["dd252"].reindex(cal).ffill() for t in tickers}).astype("float32").values if all("dd252" in tech[t].columns for t in tickers) else None
     buy = code.isin([1, 2, 3, 4])
     exitm = code.isin([5, 6])
@@ -1100,9 +1135,16 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None):
-            """cap = (group codes per ticker, max positions per group): a new entry is refused while its group is full."""
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None, cyc_rule=None):
+            """cap = (group codes per ticker, max positions per group): a new entry is refused while its group is full.
+            cyc_rule = {"stop_k": 1.8, "stop_pct": 0.12}: for cyclical names, once the close is stop_k x its 150-day average the
+            position is handed to a trailing stop stop_pct below its highest close since then (the parabolic circuit breaker)."""
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
+            cyc_k = float(cyc_rule["stop_k"]) if cyc_rule and cyc_rule.get("stop_k") else None
+            cyc_pct = float(cyc_rule["stop_pct"]) if cyc_rule and cyc_rule.get("stop_pct") else None
+            cyc_armed = np.zeros(n_t, dtype=bool)
+            cyc_peak_px = np.zeros(n_t)
+            cyc_exits = 0
             wide = mem_wide.get(sticky) if sticky else None
             frm = fr_daily.get(core) if core else None
             core_stop = -0.40 if (core and "stop -40%" in core) else None
@@ -1155,6 +1197,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             if tot > 0:
                                 wts /= tot
                 xo = pos & ex[i] & (vm <= 0)
+                if cyc_k is not None:                                   # parabolic circuit breaker for cyclical names
+                    held_c = pos & cyc
+                    if held_c.any():
+                        st_i = stretch.values[i]
+                        newly = held_c & ~cyc_armed & (st_i >= cyc_k)
+                        cyc_armed[newly] = True
+                        cyc_peak_px[newly] = px_d[i, newly]
+                        arm = held_c & cyc_armed
+                        cyc_peak_px[arm] = np.maximum(cyc_peak_px[arm], px_d[i, arm])
+                        hit = arm & (px_d[i] <= (1.0 - cyc_pct) * cyc_peak_px)
+                        if hit.any():
+                            cyc_exits += int((hit & ~xo).sum())
+                            xo = xo | hit
                 if frm is not None:
                     keep_core = frm[i].copy()
                     if core_stop is not None and dd252_d is not None:
@@ -1168,6 +1223,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                        "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1)})
                     wts[xo] = 0.0
                     last_exit[xo] = i
+                    cyc_armed[xo] = False
                     tot = wts.sum()
                     if tot > 0:
                         wts /= tot                             # proceeds re-spread over the remaining names
@@ -1246,6 +1302,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 configs += [(x, "monthly EW", "storm") for x in ("Caution/Exit or parabolic 1.5x150d", "Caution/Exit or parabolic 1.8x150d",
                                                                  "Caution/Exit; no entry while extended", "Caution/Exit; no entry while parabolic 1.5x150d",
                                                                  "Caution/Exit; max 3 per industry", "Caution/Exit; max 2 per industry", "Caution/Exit; max 5 per sector")]
+                # cyclicals lane (Raul, 1 Jan 2027): cyclical names excluded / let in by the turn gate (added to the list, or instead of it) /
+                # taken out by the fundamental peak signature and by the parabolic stop
+                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
@@ -1257,8 +1316,24 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                          "storm, 2x in bear recoveries until peak or 150-day break",
                                                                          "storm, 2x in bear recoveries until peak or 150-day break, re-armed") + tuple(BEAR_FRESH)]
             for exit_name, rebal, brk in configs:
-                ent_use, cap_use = ent, None
-                if exit_name == "Caution/Exit or TCB L3":
+                ent_use, cap_use, cyc_use = ent, None, None
+                if exit_name in CYC_VARIANTS:
+                    cv = CYC_VARIANTS[exit_name]
+                    ex = ex_base.copy()
+                    entm = ent.copy()
+                    if cv.get("entry") == "excluded":
+                        entm = entm & ~cyc[None, :]
+                    elif cv.get("entry") == "turn add-on":
+                        entm = entm | (ent_raw & cyc_enter_m)
+                    elif cv.get("entry") == "turn only":
+                        entm = (entm & ~cyc[None, :]) | (ent_raw & cyc_enter_m)
+                    if cv.get("peak_exit"):
+                        ex = ex | (cyc_peak_m & cyc[None, :])
+                        entm = entm & ~(cyc_peak_m & cyc[None, :])
+                    ent_use = entm
+                    if cv.get("stop_k"):
+                        cyc_use = {"stop_k": cv["stop_k"], "stop_pct": cv["stop_pct"]}
+                elif exit_name == "Caution/Exit or TCB L3":
                     ex = ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True))
                 elif exit_name.startswith("Caution/Exit or parabolic"):
                     k = float(exit_name.split("parabolic ")[1].split("x")[0])
@@ -1293,7 +1368,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 else:
                     expo_prev = expo_prev_by[brk]
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
-                r, tr, npos = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use)
+                r, tr, npos = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -1464,6 +1539,32 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                               f"{'open' if pd.isna(x['exit']) else pd.Timestamp(x['exit']).date()}, {x['exit_px']:.2f} | {x['reason']} | {x['ret'] * 100:+.1f}% | {'yes' if x['top_quartile'] else ''} | {x['mult']:.0f}x |")
     # persist
     pd.DataFrame({f"{spec} | {cad} | {exn} | {reb} | {brk}": r for (spec, cad, exn, reb, brk), r in curves.items()}).to_csv(RESULTS / "daily_curves.csv")
+    for (spec, cad, exn, reb, brk), tr in trade_logs.items():
+        if exn in CYC_VARIANTS and brk == "storm" and len(tr) and spec in HEADLINE_SPECS:
+            tr2 = tr.copy()
+            tr2["cyclical"] = tr2["ticker"].map(dict(zip(tickers, cyc)))
+            tr2.to_csv(RESULTS / f"cyc_trades_{selection.slug(spec)}_{_slugify(exn)}.csv", index=False)
+    # when did the turn gate open and the peak signature fire, name by name (the check against what Raul knows from the memory cycle)
+    try:
+        rows_c = []
+        for j, t in enumerate(tickers):
+            if not cyc[j]:
+                continue
+            for label, M in (("turn", cyc_enter_m), ("peak", cyc_peak_m), ("late", cyc_late_m)):
+                v = M[:, j]
+                if not v.any():
+                    continue
+                on = np.flatnonzero(v & ~np.concatenate([[False], v[:-1]]))
+                off = np.flatnonzero(~v & np.concatenate([[False], v[:-1]]))
+                for k, a in enumerate(on):
+                    b = off[off > a]
+                    rows_c.append({"ticker": t, "signal": label, "from": cal[a].date(), "to": (cal[b[0]].date() if len(b) else None),
+                                   "close_from": float(px_d[a, j]) if np.isfinite(px_d[a, j]) else np.nan,
+                                   "close_to": float(px_d[b[0], j]) if len(b) and np.isfinite(px_d[b[0], j]) else np.nan})
+        if rows_c:
+            pd.DataFrame(rows_c).sort_values(["ticker", "from"]).to_csv(RESULTS / "cyclical_signals.csv", index=False)
+    except Exception as ex_c:
+        print(f"[daily] cyclical signal table failed: {ex_c}")
     for (spec, cad, exn, reb, brk), tr in trade_logs.items():
         if exn == "Caution/Exit" and reb == "drift" and brk == "storm" and len(tr):      # trades do not depend on how weights are held
             slug = {"daily": "daily", "daily, 3-day confirmation": "conf3", "daily, 5-day confirmation": "conf5", "daily, 5-day confirmation, list join": "conf5join",
@@ -1720,6 +1821,9 @@ def run(args) -> None:
             else:
                 rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "lane": None, "coverage": np.nan,
                             "current_gates": False})
+            rec["cyclical"] = gs.is_cyclical(industry_map.get(t), t)
+            if rec["cyclical"] and t in quarters:
+                rec.update(gs.cyclical_features(quarters[t], asof))
             panel_rows.append(rec)
         if (di + 1) % 12 == 0:
             print(f"[sim] {di + 1}/{len(dates)} dates | scored names at {asof}: {int((scored['status'] == 'scored').sum()) if len(scored) else 0} | {time.time() - t0:.0f}s")

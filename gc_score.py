@@ -371,6 +371,67 @@ def _yoy_series(vals: List[Optional[float]]) -> List[Optional[float]]:
     return out
 
 
+# ──────────────────────────────────────────────────────────────────────────────
+# Cyclicals lane (Raul, 1 Jan 2027): "sectors known to be cyclical need a different way to detect them earlier,
+# and once they are bound to go parabolic, a proper exit".  Which names count as cyclical is decided by industry
+# (CYCLICAL_INDUSTRIES / CYCLICAL_TICKERS); the signals below are computed from the quarterly statements visible
+# on the day.  Nothing here changes the ordinary scoring.
+# ──────────────────────────────────────────────────────────────────────────────
+CYCLICAL_INDUSTRIES = {"semiconductors", "semiconductor equipment & materials"}
+CYCLICAL_TICKERS = {"MU", "WDC", "STX", "SNDK", "NTAP", "PSTG", "SMCI"}       # memory / storage / servers listed under other industries
+
+
+def is_cyclical(industry: Optional[str], ticker: Optional[str] = None) -> bool:
+    i = (industry if isinstance(industry, str) else "").strip().lower()
+    return i in CYCLICAL_INDUSTRIES or (ticker or "").upper() in CYCLICAL_TICKERS
+
+
+def cyclical_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str, Any]:
+    """Cycle-position signals from the quarters visible on `asof` (point in time):
+      cyc_turn   — coming off a slowdown (YoY growth <= +5% somewhere in the last 6 quarters), YoY growth has now
+                   improved two quarters in a row, and the TTM operating margin is still below its 5-year median:
+                   early in an up-cycle.
+      cyc_late   — TTM operating margin at 90%+ of its 10-year high: late cycle (no new entry).
+      cyc_peak   — late AND YoY growth decelerating: the peak signature (exit).
+      cyc_proven — the business earned a 20%+ TTM operating margin at some point in the last 10 years.
+      cyc_amp_hi / cyc_amp_lo — highest / lowest quarterly YoY growth in the last 10 years (an empirical cyclicality
+                   measure: boom and bust both seen)."""
+    f: Dict[str, Any] = {"cyc_turn": False, "cyc_late": False, "cyc_peak": False, "cyc_proven": False,
+                         "cyc_amp_hi": None, "cyc_amp_lo": None, "cyc_om_ttm": None, "cyc_om_med5y": None, "cyc_om_max10y": None}
+    vis = _visible(quarters, asof)
+    revq = [q for q in vis if q.get("revenue") not in (None, 0) and q["revenue"] > 0]
+    if len(revq) < 12:
+        return f
+    rev = [q["revenue"] for q in revq]
+    oi = [q.get("operating_income") for q in revq]
+    yoy = _yoy_series(rev)
+    om_ttm: List[Optional[float]] = []
+    for k in range(len(rev)):
+        if k < 3 or any(v is None for v in oi[k - 3:k + 1]):
+            om_ttm.append(None)
+        else:
+            om_ttm.append(sum(oi[k - 3:k + 1]) / sum(rev[k - 3:k + 1]))
+    y10 = [y for y in yoy[-40:] if y is not None]
+    m10 = [m for m in om_ttm[-40:] if m is not None]
+    m5 = [m for m in om_ttm[-20:] if m is not None]
+    if y10:
+        f["cyc_amp_hi"], f["cyc_amp_lo"] = max(y10), min(y10)
+    if m10:
+        f["cyc_om_max10y"] = max(m10)
+        f["cyc_proven"] = max(m10) >= 0.20
+    if m5:
+        f["cyc_om_med5y"] = float(np.median(m5))
+    f["cyc_om_ttm"] = om_ttm[-1]
+    y1, y2, y3 = yoy[-1], yoy[-2], yoy[-3]
+    last6 = [y for y in yoy[-6:] if y is not None]
+    if None not in (y1, y2, y3) and om_ttm[-1] is not None and m5 and last6:
+        f["cyc_turn"] = bool(y1 > y2 > y3 and min(last6) <= 0.05 and om_ttm[-1] < f["cyc_om_med5y"])
+    if om_ttm[-1] is not None and m10 and f["cyc_om_max10y"] > 0:
+        f["cyc_late"] = bool(om_ttm[-1] >= 0.90 * f["cyc_om_max10y"])
+        f["cyc_peak"] = bool(f["cyc_late"] and y1 is not None and y2 is not None and y1 < y2)
+    return f
+
+
 def fundamental_features(quarters: List[Dict[str, Any]], asof: dt.date,
                          annual: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Raw (un-ranked) features for one ticker as of `asof`.  None = not computable.
