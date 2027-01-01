@@ -1,0 +1,36 @@
+[universe] ADR_MAP: +745 mappings from config/adr_map_auto.csv (785 total)
+[cyc] /home/runner/work/daily-ticker-report/daily-ticker-report/backtest/results_2007_adrdmmem2/cyc_trades_G15_then_Q75_then_G67_Caution_Exit__all_names__parabolic_SAR_1_8x.csv: 53 cyclical trades, 23 names
+# Cyclicals, episode by episode (cyc_trades_G15_then_Q75_then_G67_Caution_Exit__all_names__parabolic_SAR_1_8x.csv; parabolic = the PCB brand: 4x in 126 sessions within 5% of the 3-year high)
+
+9 episodes on 7 names since 2008; 6 with a leg of +50% or more from the arming day (median leg +208%, median 120 days from arming to peak, median fall from the peak within a year -65%).
+
+**Were we in before the parabola?** In before: 1 (17%), entered during: 1, missed: 4 (up-cycle gate open at the start in 0 of the missed).
+
+**For the episodes we were in before:** median 48 days in before the arming day, build-up gain to that day +120% (median), share of the parabolic leg kept -10% (median), exit -29% from the peak (median; worst -29%), capture of the whole move from entry to peak 57% (median), median trade +112%.
+
+**Entered during the parabola:** 1 episodes, median entry -67% below the peak, median trade +108%.
+
+| Ticker | Armed | Peak (date) | Leg | Days to peak | Fall 1y | Gate open | Status | Entry (date, px) | Days in before | Build-up | Exit (date, px) | Exit vs peak | Leg kept | Trade | Exit via |
+|---|---|---|---:|---:|---:|---|---|---|---:|---:|---|---:|---:|---:|---|
+| WDC | 2025-10-06 | 745.59 (2026-06-18) | +497% | 255 | -65% | no | missed |  |  |  |  |  |  |  | nan |
+| 6857.T | 2025-10-31 | 28534.59 (2026-02-25) | +24% | 117 | -29% | no | missed |  |  |  |  |  |  |  | nan |
+| 285A.T | 2026-01-07 | 36172.20 (2026-06-22) | +757% | 166 | -81% | no | missed |  |  |  |  |  |  |  | nan |
+| SNDK | 2026-02-23 | 291.88 (2026-06-25) | +250% | 122 | -75% | no | missed |  |  |  |  |  |  |  | nan |
+| 000660.KS | 2026-02-26 | 2862937.50 (2026-06-22) | +166% | 116 | -65% | yes | entered during | 2026-03-16, 955133.56 | -18 | +13% | 2026-06-05, 2030243.50 | -29% | 53% | +108% | parabolic |
+| MU | 2026-05-26 | 1212.94 (2026-06-25) | +35% | 30 | -51% | yes | in before | 2026-04-08, 406.52 | 48 | +120% | 2026-06-05, 863.57 | -29% | -10% | +112% | parabolic |
+
+**Early detection, name by name:** when the up-cycle gate opened, when the lane bought, when the price went parabolic (1.8× the 150-day) and when it met the PCB brand (4× in 6 months near the 3-year high).
+
+| Ticker | Gate opened | Lane entry (px) | Parabolic (1.8×150d) | PCB brand (4×/6m) | Months entry → parabolic | Peak (date) | Exit (px) | Exit vs peak | Trade |
+|---|---|---|---|---|---:|---|---|---:|---:|
+| 000660.KS | 2023-10-31 | 2026-03-16 (955133.56) | 2026-02-26 | 2026-02-26 | -0.6 | 2862937.50 (2026-06-22) | 2026-06-05 (2030243.50) | -29% | +108% |
+| 285A.T | — | — (missed) | 2026-01-07 | 2026-01-07 |  | 36172.20 (2026-06-22) |  |  |  |
+| 6857.T | — | — (missed) | 2025-10-31 | 2025-10-31 |  | 28534.59 (2026-02-25) |  |  |  |
+| MU | 2024-01-31 | 2026-04-08 (406.52) | 2026-05-26 | 2026-05-26 | 1.6 | 1212.94 (2026-06-25) | 2026-06-05 (863.57) | -29% | +112% |
+| SNDK | — | — (missed) | 2026-02-23 | 2026-02-23 |  | 291.88 (2026-06-25) |  |  |  |
+| WDC | — | — (missed) | 2025-10-06 | 2025-10-06 |  | 745.59 (2026-06-18) |  |  |  |
+
+**Build-up trades (cyclical trades that never reached a parabola):** 51, win rate 45%, average +10%, median -3%, median 108 days.
+
+**Re-entries on a new high (the name had been sold by the parabolic stop, then closed above its pre-exit high):** 0 trades, win rate nan%, average +nan%, median +nan%, 0 made +30% or more, 0 lost 15% or more.
+
