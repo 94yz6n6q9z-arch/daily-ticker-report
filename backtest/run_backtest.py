@@ -931,6 +931,12 @@ CYC_VARIANTS = {
     # and the canon itself under the complex cap (no lane), for the attribution
     "Caution/Exit; complex cap 40% (no lane)": {"entry": "none", "cap_complex": 0.40, "cap_complex_min": 4},
     "Caution/Exit; trim any name at 2x its share (no lane)": {"entry": "none", "stop_k": None, "trim_mult": 2.0},
+    # round 13: who made the worst drawdown — per name and industry (dd_attribution_*.md)
+    "Caution/Exit [attributed]": {"entry": "none", "attrib": "canon"},
+    "Caution/Exit; complex cap 40% (no lane) [attributed]": {"entry": "none", "cap_complex": 0.40, "cap_complex_min": 4, "attrib": "canon complex cap 40"},
+    "Caution/Exit; lane PCB local + re-entries + cap max(4, 25%) [attributed]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "attrib": "lane"},
+    "Caution/Exit; lane PCB local + re-entries; complex cap 40% [attributed]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.40, "cap_complex_min": 4, "attrib": "lane complex cap 40"},
+    "Caution/Exit; lane PCB local + re-entries; complex cap 30% [attributed]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.30, "cap_complex_min": 4, "attrib": "lane complex cap 30"},
 }
 
 
@@ -1350,6 +1356,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
+            attrib = np.zeros((n_d, n_t), dtype="float32") if (cyc_rule and cyc_rule.get("attrib")) else None   # per-name contribution by day
             trim_mult = float(cyc_rule["trim_mult"]) if (cyc_rule and cyc_rule.get("trim_mult")) else None
             trim_scope = (cyc if (cyc_rule and cyc_rule.get("trim_scope") == "cyclicals") else None) if trim_mult is not None else None
             n_trims = 0
@@ -1370,6 +1377,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bstart[i]), 2.0 * expo_prev[i], scale)
                     port[i] = float((wts[pos] * r_day * scale).sum())
                     npos[i] = pos.sum()
+                    if attrib is not None:
+                        attrib[i, pos] = wts[pos] * r_day * scale
                     wts[pos] = wts[pos] * (1.0 + r_day * np.where(vm[pos] > 0, vm[pos], 1.0))        # drift
                     tot = wts.sum()
                     if tot > 0:
@@ -1620,6 +1629,37 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 vlog.append({**tr, "mult": vm[j], "spec": spec})
             if vmult is not None:
                 v_log[f"{spec} | {cadence} | {brk}"] = pd.DataFrame(vlog)
+            if attrib is not None:
+                # the worst drawdown episode (equity peak → trough), attributed by name and by industry: who made it
+                pr = pd.Series(port, index=cal).iloc[start_i:]
+                eq = (1 + pr).cumprod(); dd = eq / eq.cummax() - 1
+                t_i = int(dd.values.argmin()); p_i = int(eq.values[:t_i + 1].argmax())
+                a = pd.DataFrame(attrib[start_i:], index=cal[start_i:], columns=tickers).iloc[p_i:t_i + 1]
+                byname = a.sum().sort_values()
+                rows = []
+                for t_, v in byname.items():
+                    if abs(v) < 1e-6: continue
+                    ind_ = ind_of["industry"].get(t_) if "industry" in ind_of.columns else None
+                    rows.append({"ticker": t_, "industry": ind_, "complex": bool(str(ind_).strip().lower() in COMPLEX or t_ in gs.CYCLICAL_TICKERS),
+                                 "cyclical": bool(cyc[tix[t_]]), "contribution": float(v),
+                                 "days_held": int((a[t_] != 0).sum())})
+                out = pd.DataFrame(rows)
+                out.attrs = {}
+                fn = RESULTS / f"dd_attribution_{selection.slug(spec)}_{_slugify(str(cyc_rule.get('attrib')))}.csv"
+                out.to_csv(fn, index=False)
+                with open(RESULTS / f"dd_attribution_{selection.slug(spec)}_{_slugify(str(cyc_rule.get('attrib')))}.md", "w") as fh:
+                    fh.write(f"# worst drawdown {dd.min():+.1%}: {cal[start_i + p_i].date()} → {cal[start_i + t_i].date()}\n\n")
+                    fh.write(f"sum of daily contributions over the episode {a.values.sum():+.1%} (arithmetic; the compounded fall is {dd.min():+.1%})\n\n")
+                    if len(out):
+                        g = out.groupby("complex")["contribution"].sum()
+                        fh.write(f"semis complex {g.get(True, 0.0):+.1%} ({int((out.complex).sum())} names), everything else {g.get(False, 0.0):+.1%} ({int((~out.complex).sum())} names)\n\n")
+                        gi = out.groupby("industry")["contribution"].sum().sort_values()
+                        fh.write("| industry | contribution | names |\n|---|---:|---:|\n")
+                        for k_, v_ in gi.items():
+                            fh.write(f"| {k_} | {v_:+.1%} | {int((out.industry == k_).sum())} |\n")
+                        fh.write("\n| ticker | industry | cyclical | contribution | days held |\n|---|---|---|---:|---:|\n")
+                        for _, r_ in out.iterrows():
+                            fh.write(f"| {r_.ticker} | {r_.industry} | {'yes' if r_.cyclical else ''} | {r_.contribution:+.1%} | {r_.days_held} |\n")
             return pd.Series(port, index=cal).iloc[start_i:], pd.DataFrame(trades), npos
 
         start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
@@ -1689,8 +1729,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit")}
                         if cv.get("mode") in ("trail_idio", "p5c") and "stop_pct" not in cv:
                             cyc_use["stop_pct"] = 0.20
-                    elif cv.get("trim_mult"):
-                        cyc_use = {"trim_mult": cv["trim_mult"], "trim_scope": cv.get("trim_scope")}
+                    elif cv.get("trim_mult") or cv.get("attrib"):
+                        cyc_use = {"trim_mult": cv.get("trim_mult"), "trim_scope": cv.get("trim_scope"), "attrib": cv.get("attrib")}
                     if cv.get("cap_complex"):
                         cap_use = (cx_codes, (float(cv["cap_complex"]), int(cv.get("cap_complex_min", 4))))
                     elif cv.get("cap_industry") and cv.get("cap_share"):
