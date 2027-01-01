@@ -1,26 +1,30 @@
 ticker,industry,complex,cyclical,contribution,days_held
-GRAB,Software - Application,False,False,-0.029247457161545753,39
-AFRM,Credit Services,False,False,-0.027502328157424927,20
-NET,Software - Infrastructure,False,False,-0.02152393013238907,24
-TEAM,Software - Application,False,False,-0.02084818296134472,24
-MELI,Internet Retail,False,False,-0.020373033359646797,8
-CRWD,Software - Infrastructure,False,False,-0.018147330731153488,40
-CCL,Travel Services,False,False,-0.016937563195824623,22
-RBLX,Electronic Gaming & Multimedia,False,False,-0.016805963590741158,40
-YMM,Software - Application,False,False,-0.01670616865158081,40
-RKLB,Aerospace & Defense,False,False,-0.01608382537961006,15
-DASH,Internet Retail,False,False,-0.01568664237856865,40
-AVGO,Semiconductors,True,True,-0.01480543240904808,31
-ZS,Software - Infrastructure,False,False,-0.013185551390051842,40
-IOT,Software - Infrastructure,False,False,-0.01194244995713234,17
-AXP,Credit Services,False,False,-0.011227168142795563,22
-RCL,Travel Services,False,False,-0.011049911379814148,24
-ANET,Computer Hardware,True,False,-0.010723522864282131,13
-SN,"Furnishings, Fixtures & Appliances",False,False,-0.010685740038752556,18
-AXON,Aerospace & Defense,False,False,-0.009149456396698952,17
-DDOG,Software - Application,False,False,-0.008940894156694412,11
-3690.HK,Internet Retail,False,False,-0.008841145783662796,17
-NTRA,Diagnostics & Research,False,False,-0.007982328534126282,22
-FIX,Engineering & Construction,False,False,-0.006411476526409388,7
-NOW,Software - Application,False,False,-0.003995790146291256,13
-UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0002597609127406031,1
+MRVL,Semiconductors,True,True,-0.039520878344774246,20
+PLTR,Software - Infrastructure,False,False,-0.03028417006134987,18
+BE,Electrical Equipment & Parts,False,False,-0.028983913362026215,18
+DDOG,Software - Application,False,False,-0.028272466734051704,85
+TER,Semiconductor Equipment & Materials,True,True,-0.02662060409784317,27
+VRT,Electrical Equipment & Parts,False,False,-0.02271651290357113,28
+WDC,Computer Hardware,True,True,-0.019918931648135185,11
+SNOW,Software - Application,False,False,-0.017676325514912605,76
+MCHP,Semiconductors,True,True,-0.01660553365945816,28
+ON,Semiconductors,True,True,-0.016365094110369682,19
+APH,Electronic Components,True,False,-0.016143493354320526,77
+KLAC,Semiconductor Equipment & Materials,True,True,-0.013946827501058578,28
+AFRM,Credit Services,False,False,-0.012826468795537949,61
+LRCX,Semiconductor Equipment & Materials,True,True,-0.012237925082445145,29
+ENTG,Semiconductor Equipment & Materials,True,True,-0.010513908229768276,24
+SNDK,Computer Hardware,True,True,-0.010453268885612488,9
+AMAT,Semiconductor Equipment & Materials,True,True,-0.00871993787586689,46
+RKLB,Aerospace & Defense,False,False,-0.00855413731187582,5
+STX,Computer Hardware,True,True,-0.008223503828048706,63
+LITE,Communication Equipment,False,False,-0.007683400996029377,20
+FIX,Engineering & Construction,False,False,-0.0066666509956121445,34
+ADI,Semiconductors,True,True,-0.0064701116643846035,33
+MU,Semiconductors,True,True,-0.004173635505139828,8
+IOT,Software - Infrastructure,False,False,-0.003436148166656494,38
+TEAM,Software - Application,False,False,-0.00231365580111742,63
+LLY,Drug Manufacturers - General,False,False,0.007582863327115774,101
+NTAP,Software - Infrastructure,True,True,0.007780056446790695,108
+ANET,Computer Hardware,True,False,0.008391095325350761,108
+CRWD,Software - Infrastructure,False,False,0.034050095826387405,87
