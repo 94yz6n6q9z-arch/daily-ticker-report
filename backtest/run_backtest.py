@@ -868,6 +868,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             reset = cs.where(~B).ffill().fillna(0)
             return (cs - reset).where(B, 0).astype(np.int32)
         n_members = float(mem.loc[mem.index.isin(me_days)].sum(axis=1).mean())   # average list size at month-ends
+        # sticky eligibility (Raul's mega-winner question, 1 Jan 2027): a name held in the last 12 months may be re-entered while it is
+        # still in a wider screen (growth top 30% / 40%, quality cut kept), even if it has dropped out of the list itself
+        mem_wide = {}
+        if spec in HEADLINE_SPECS:
+            for wlabel, wspec in (("G30.Q75", "G30.Q75"), ("G40.Q75", "G40.Q75")):
+                mw = selection.member_mask(S, dcodes, wspec, extra_cols)
+                mem_wide[wlabel] = core.assign(_m=mw.astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max").reindex(index=cal, columns=tickers).ffill().fillna(0).astype(bool).values
         # quality top quartile within the list (per month-end), forward-filled by day — the names that get the higher V leverage
         qin = pd.Series(np.where(mm, qcomp, np.nan)).groupby(dcodes).rank(pct=True).values * 100.0
         tq = core.assign(_t=np.where(mm, (qin >= 75.0).astype(float), np.nan)).pivot_table(index="date", columns="ticker", values="_t", aggfunc="max")
@@ -882,11 +889,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             "daily, Breakout/Pullback/Ignition events only": ((event_only & mem).values, (ex_run >= 3).values),
             "month-end": ((buy & mem & is_me.values[:, None]).values, (exitm & is_me.values[:, None]).values),
         }
+        ent_raw_by = {"daily": new_buy.values, "daily, 3-day confirmation": (buy_run == 3).values, "daily, 5-day confirmation": (buy_run == 5).values,
+                      "daily, Breakout/Pullback/Ignition events only": event_only.values, "month-end": (buy & is_me.values[:, None]).values}
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None):
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
+            wide = mem_wide.get(sticky) if sticky else None
+            last_exit = np.full(n_t, -10**6)
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
@@ -942,10 +953,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
                                        "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1)})
                     wts[xo] = 0.0
+                    last_exit[xo] = i
                     tot = wts.sum()
                     if tot > 0:
                         wts /= tot                             # proceeds re-spread over the remaining names
                 eo = ent[i] & (wts <= 0) & ~ex[i]
+                if wide is not None:                           # ent was built on the list; add re-entries of recent holdings still in the wide screen
+                    eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & wide[i] & (i - last_exit <= 252))
                 if eo.any():
                     n_old = int((wts > 0).sum())
                     n_new = int(eo.sum())
@@ -994,7 +1008,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
 
         start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
         for cadence, (ent, ex_base) in cadences.items():
+            ent_raw = ent_raw_by[cadence]
             configs = [("Caution/Exit", "drift", "storm"), ("Caution/Exit", "monthly EW", "storm"), ("Caution/Exit or TCB L3", "monthly EW", "storm")]
+            if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
+                configs += [("Caution/Exit", "monthly EW", b) for b in ("storm, sticky re-entry G30.Q75", "storm, sticky re-entry G40.Q75")]
             if cadence in ("daily, 5-day confirmation", "month-end"):
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + trend half", "storm + trend out", "trend half", "none")]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
@@ -1012,6 +1029,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
+                sticky = brk.split("sticky re-entry ")[1] if "sticky re-entry" in brk else None
                 if brk == "storm + book ladder -15/-20":
                     ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
                     if ref is None:
@@ -1021,12 +1039,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     expo_prev = expo_prev_by["storm"] * mult
                 elif brk.startswith("storm 2x V windows"):
                     expo_prev = expo_prev_by["storm, 2x in V windows"]             # market-level 2x in the V windows, plus the bear rule
-                elif lever is not None or vmult is not None or fresh2x is not None:
+                elif lever is not None or vmult is not None or fresh2x is not None or sticky is not None:
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x)
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -1099,8 +1117,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         vals.append((1 + seg).prod() - 1 if (spx_d.index[-1] - c["trough"]).days >= 300 else np.nan)
     md.append("| S&P 500 | | | | " + " | ".join("" if np.isnan(v) else f"{v * 100:+.1f}%" for v in vals) + f" | {np.nanmean(vals) * 100:+.1f}% |")
     # Mega-winner capture (Raul, 31 Dec 20:51 MTY): do the exit / re-entry rules lose the +1,000% names?
-    cap_key = (V_SPECS[0], "daily, 5-day confirmation", "Caution/Exit", "monthly EW", "storm")
-    if cap_key in trade_logs and len(trade_logs[cap_key]):
+    for cap_brk in ("storm", "storm, sticky re-entry G30.Q75"):
+      cap_key = (V_SPECS[0], "daily, 5-day confirmation", "Caution/Exit", "monthly EW", cap_brk)
+      if cap_key in trade_logs and len(trade_logs[cap_key]):
         tr = trade_logs[cap_key].copy()
         tr["exit_f"] = pd.to_datetime(tr["exit"]).fillna(pd.Timestamp(cal[-1]))
         px_all = closes_ff[tickers].reindex(cal)
@@ -1129,9 +1148,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                          "median_rebuy_vs_exit": float(np.median(reb)) if reb else np.nan, "rebuys_higher": float(np.mean(np.array(reb) > 0)) if reb else np.nan})
         cap = pd.DataFrame(rows).sort_values("buy_and_hold", ascending=False)
         if len(cap):
-            cap.to_csv(RESULTS / f"capture_{selection.slug(V_SPECS[0])}.csv", index=False)
+            cap.to_csv(RESULTS / f"capture_{selection.slug(V_SPECS[0])}{'' if cap_brk == 'storm' else '_sticky'}.csv", index=False)
             big = cap[cap["buy_and_hold"] >= 5.0]
-            md.append(f"\n**Mega-winner capture — {V_SPECS[0]}, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions.** "
+            md.append(f"\n**Mega-winner capture — {V_SPECS[0]}, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions; breaker/eligibility: {cap_brk}.** "
                       f"Buy-and-hold = the stock from the rule's first entry to its last exit; strategy = the rule's trades in that name compounded; capture = "
                       f"log-return share. Names with buy-and-hold ≥ +500% over their span: {len(big)}; median capture {big['capture'].median() * 100:.0f}%, "
                       f"median share of time held {big['share_of_time_held'].median() * 100:.0f}%, median round trips {big['trades'].median():.0f}, "
