@@ -909,6 +909,11 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB, fast speed 0.15 once doubled + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": {**PCB_CONFIG, "doubled_speed": 0.15}, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB armed at 3x/6m near 3y high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 3.0, "arm": "pcb", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR 1.8x150d, re-entry + cap max(4, 25%) [ref]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    # round 10 (Raul, 12:27 MTY): the PCB read on the stock's own tape (local currency), March 2026 excused as exogenous, buy back once it climbs again
+    "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local"}, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read) + PCB (USD tape), shock re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": {**PCB_CONFIG, "reenter_after_shock": True}, "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -916,6 +921,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
                      franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core", min_adv_usd: float = 0.0,
+                     closes_local_ff: Optional[pd.DataFrame] = None,
                      adv_exception_growth_pct: float = 0.0) -> List[str]:
     """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
     entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
@@ -1013,6 +1019,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     # 60-session daily sigmas, or one S&P day <= -2 sigmas, worst of today and yesterday)
     hi756_d = _px.rolling(756, min_periods=252).max().values
     arm_ratios["pcb"] = np.where(np.isfinite(hi756_d) & (px_d >= 0.95 * hi756_d), arm_ratios["m126"], np.nan)
+    # the same on the stock's own tape (local currency where the listing is not in USD)
+    _pxl = _px.copy()
+    if closes_local_ff is not None:
+        for t in tickers:
+            if t in closes_local_ff.columns:
+                _pxl[t] = closes_local_ff[t].reindex(cal).ffill().values
+    pxl_d = _pxl.astype("float64").values
+    _hi756l = _pxl.rolling(756, min_periods=252).max().values
+    arm_ratios["pcb_local"] = np.where(np.isfinite(_hi756l) & (pxl_d >= 0.95 * _hi756l), (_pxl / _pxl.shift(126)).values, np.nan)
     _spx_ret = _spx_lvl.pct_change()
     _spx_vol = _spx_ret.rolling(60).std()
     _spx_dd250 = _spx_lvl / _spx_lvl.rolling(250, min_periods=20).max() - 1.0
@@ -1282,6 +1297,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             pcb_first = np.zeros(n_t); pcb_stop = np.zeros(n_t); pcb_speed = np.zeros(n_t); pcb_high_i = np.zeros(n_t, dtype=int)
             pcb_entry = np.zeros(n_t); pcb_doubled = np.zeros(n_t, dtype=bool)
             pcb_run_high = np.zeros(n_t); pcb_run_high_i = np.zeros(n_t, dtype=int)
+            pxt = pxl_d if (pcb is not None and pcb.get("tape") == "local") else px_d     # the tape the stop reads
+            shock_reenter = bool(pcb.get("reenter_after_shock")) if pcb else False
+            shock_exit_px = np.full(n_t, np.nan); shock_exit_day = np.full(n_t, -10**6); shock_above = np.zeros(n_t, dtype=int)
+            reclaim_now = np.zeros(n_t, dtype=bool)
             cyc_high_day = np.full(n_t, -10**6)                     # day the new-high rule lifted the spent flag
             entry_channel = np.full(n_t, None, dtype=object)
             cyc_scope = cyc if not (cyc_rule and cyc_rule.get("all_names")) else np.ones(n_t, dtype=bool)
@@ -1347,13 +1366,22 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 para_hit = np.zeros(n_t, dtype=bool)
                 if cyc_k is not None:                                   # parabolic circuit breaker for cyclical names
                     st_i = stretch.values[i]
+                    reclaim_now[:] = False
                     if pcb is not None:
                         # a new brand only after the old run has ended: the close 50% under the run's high, or 126 sessions without a new high
                         sp_ = cyc_spent
-                        nh = sp_ & (px_d[i] > pcb_run_high)
-                        pcb_run_high[nh] = px_d[i, nh]; pcb_run_high_i[nh] = i
-                        ended = sp_ & ((px_d[i] <= (1.0 - pcb.get("run_end_fall", 0.50)) * pcb_run_high) | ((i - pcb_run_high_i) >= pcb.get("lapse_sessions", 126)))
+                        nh = sp_ & (pxt[i] > pcb_run_high)
+                        pcb_run_high[nh] = pxt[i, nh]; pcb_run_high_i[nh] = i
+                        ended = sp_ & ((pxt[i] <= (1.0 - pcb.get("run_end_fall", 0.50)) * pcb_run_high) | ((i - pcb_run_high_i) >= pcb.get("lapse_sessions", 126)))
                         cyc_spent &= ~ended
+                        if shock_reenter:
+                            # Raul, 1 Jan 2027: a stop-out in a market-wide shock is exogenous — buy back once it starts climbing again:
+                            # three consecutive closes above the exit price within 45 sessions (the Growth Engine's fast re-entry)
+                            cand = cyc_spent & np.isfinite(shock_exit_px) & ((i - shock_exit_day) <= 45)
+                            shock_above = np.where(cand & (pxt[i] > shock_exit_px), shock_above + 1, 0)
+                            reclaim_now = cand & (shock_above >= 3)
+                            cyc_spent &= ~reclaim_now
+                            shock_exit_px[reclaim_now] = np.nan
                     else:
                         cyc_spent &= ~(st_i <= 1.2)                      # the episode is over once the close is back within 20% of the 150-day
                     if cyc_reenter_high:
@@ -1370,26 +1398,30 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         cyc_sar[newly] = np.where(np.isfinite(ema20_d[i, newly]), ema20_d[i, newly], px_d[i, newly] * 0.9)
                         cyc_af[newly] = 0.02
                         if pcb is not None and newly.any():
-                            pcb_entry[newly] = px_d[i, newly]
-                            pcb_first[newly] = px_d[i, newly] * (1.0 - pcb.get("first_stop", 0.30))
+                            pcb_entry[newly] = pxt[i, newly]
+                            pcb_first[newly] = pxt[i, newly] * (1.0 - pcb.get("first_stop", 0.30))
                             pcb_stop[newly] = pcb_first[newly]
                             pcb_speed[newly] = pcb.get("start_speed", 0.015)
                             pcb_high_i[newly] = i
                             pcb_doubled[newly] = False
+                            cyc_peak_px[newly] = pxt[i, newly]
                         arm = held_c & cyc_armed
                         if pcb is not None and arm.any():
                             # the memory project's stop: toward the highest close at `speed`, never above the lower of the two previous closes
-                            prev2 = np.minimum(px_d[i - 1], px_d[i - 2]) if i >= 2 else px_d[i - 1]
-                            was_new = arm & (px_d[i] > cyc_peak_px)
+                            prev2 = np.minimum(pxt[i - 1], pxt[i - 2]) if i >= 2 else pxt[i - 1]
+                            was_new = arm & (pxt[i] > cyc_peak_px)
                             pcb_stop[arm] = pcb_stop[arm] + pcb_speed[arm] * (cyc_peak_px[arm] - pcb_stop[arm])
                             pcb_stop[arm] = np.minimum(pcb_stop[arm], np.nan_to_num(prev2[arm], nan=np.inf))
-                            below = arm & (px_d[i] < pcb_stop)
-                            if pcb.get("excuse_market_shock", True) and spx_shock[i]:
+                            below = arm & (pxt[i] < pcb_stop)
+                            shock_day = bool(spx_shock[i])
+                            if pcb.get("excuse_market_shock", True) and shock_day:
                                 floor_ = np.maximum(pcb_first, cyc_peak_px * (1.0 - pcb.get("floor_from_high", 0.35)))
-                                below = below & ~(px_d[i] > floor_)
+                                below = below & ~(pxt[i] > floor_)
                             hit = below
+                            if shock_reenter and hit.any() and shock_day:
+                                shock_exit_px[hit] = pxt[i, hit]; shock_exit_day[hit] = i; shock_above[hit] = 0
                             # new closing high: faster stop; doubled the brand close: the fast speed
-                            cyc_peak_px[was_new] = px_d[i, was_new]
+                            cyc_peak_px[was_new] = pxt[i, was_new]
                             pcb_high_i[was_new] = i
                             step_up = was_new & ~pcb_doubled
                             pcb_speed[step_up] = np.minimum(pcb_speed[step_up] + pcb.get("step", 0.001), pcb.get("max_speed", 0.075))
@@ -1471,6 +1503,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 eo = ent[i] & (wts <= 0) & ~ex[i]
                 if cyc_k is not None:
                     eo = eo & ~cyc_spent
+                    if pcb is not None and shock_reenter:
+                        eo = eo | (reclaim_now & (wts <= 0) & cyc_scope)
                 if wide is not None:                           # ent was built on the list; add re-entries of recent holdings still in the wide screen
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & wide[i] & (i - last_exit <= 252))
                 if frm is not None:                            # franchise names are eligible whether or not they are on the list
@@ -1497,7 +1531,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     entry_day[eo] = i
                     if cyc_k is not None:
                         for j in np.flatnonzero(eo):
-                            entry_channel[j] = "re-entry (new high)" if (i - cyc_high_day[j]) <= 126 else None
+                            entry_channel[j] = "re-entry (shock reclaim)" if (pcb is not None and shock_reenter and reclaim_now[j]) else ("re-entry (new high)" if (i - cyc_high_day[j]) <= 126 else None)
                 # V-shape entries at today's close: list names whose own confirmation printed today under the credit gate
                 if vmult is not None and i in v_by_day:
                     new_v = []
@@ -1852,9 +1886,12 @@ def run(args) -> None:
     if intl:
         # local listings get their FMP statement symbol
         uni["fmp_symbol"] = [fs if isinstance(fs, str) and fs else backtest_fmp_symbol(t) for t, fs in zip(uni["Ticker"], uni["fmp_symbol"])]
+    closes_local: Optional[pd.DataFrame] = None
     if fxon:
         fx = load_fx(sorted({ticker_ccy(t) for t in tickers}), skip_download=args.skip_download)
         print(f"[fx] {len(fx)} currencies; converting {sum(1 for t in prices if ticker_ccy(t) != 'USD')} local listings to USD")
+        # the stock's own tape (local currency) is kept for the parabolic stops: a currency move during a shock is not the stock's doing
+        closes_local = pd.DataFrame({t: d["Close"].astype("float64") for t, d in prices.items() if ticker_ccy(t) != "USD"}).sort_index()
         prices = prices_to_usd(prices, fx)
     bench = {}
     for b in BENCH:
@@ -1953,6 +1990,7 @@ def run(args) -> None:
             tech.pop(t, None)
     calendar = closes.index
     closes_ff = closes.ffill()
+    closes_local_ff = closes_local.reindex(calendar).ffill() if closes_local is not None and len(closes_local) else None
     spx_al = spx.reindex(calendar).ffill()
     # market regime: TCB-lite on the index itself and the plain 200-DMA test
     spx_tcb = pd.Series(0, index=calendar, dtype="int8")
@@ -2141,7 +2179,7 @@ def run(args) -> None:
                      "RS + 2 of 3, top 8, stop -40%": franchise_flags(panel, 3, 9, 12, mode="relative", cap=8)}
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
-        md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
+        md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series, closes_local_ff=closes_local_ff,
                                us_days=spx.dropna().index, franchise=franchise, universe=args.universe, min_adv_usd=args.min_adv_usd,
                                adv_exception_growth_pct=args.adv_exception_growth_pct)
     except Exception as ex:
