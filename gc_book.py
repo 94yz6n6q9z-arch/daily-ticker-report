@@ -17,9 +17,18 @@ The backtested rule (branch compounder-v2, 31 Dec 2026), run every day on the li
   exposure  the NDX storm-warning position (1 / 0.5 / 0) scales the whole book; the value curve applies the
             exposure known at the previous close, as the backtest did.
 
+  cyclicals the lane (gc_lane.py, the canon since 1 Jan 2027): cyclical names — chips, chip equipment, memory, storage —
+            are also bought through the up-cycle gate (reported growth accelerating) without being on the list; every
+            industry is capped at max(4, 25% of the book) names; a cyclical that brands (4x in 126 sessions at its 3-year
+            high) is handed to the Parabola Circuit Breaker's stop on its own tape; after a PCB exit the name is re-bought
+            only on a new high or a reclaim after a market shock; and while the complex breaker is on (the equal-weight
+            cyclical index 10%+ under its 250-session high) no cyclical is bought and unbranded ones are sold on the first
+            close under their 50-day. GC_LANE=0 runs the book without it (the canon of 31 Dec 2026).
+
 The book is a deterministic replay from its start date: every run re-plays the days since the last close it saw,
 so a missed day is caught up and a revised close changes the record (logged). The actions logged at the latest close
-are what the email tells Raul to do at today's open.
+are what the email tells Raul to do at today's open. A change of the rule (GC_BOOK_VERSION) restarts the replay from
+the start date under the new rule.
 
 State: docs/gc_book.json. Storm position: data/ndxsw_position.json (fetched by the workflow from the ndx-stormwarning
 repo when a token is configured), else the regime export in backtest/regimes/, else exposure 1 with a warning.
@@ -39,12 +48,21 @@ import pandas as pd
 import gc_score as gs
 import gc_selection as sel
 
-GC_BOOK_VERSION = "1.0.0"
+try:
+    import gc_lane as gl
+except Exception as _lane_err:  # noqa: BLE001
+    gl = None
+    print(f"[gc_book] gc_lane not importable: {_lane_err}")
+
+GC_BOOK_VERSION = "1.1.0"          # 1.1.0 (1 Jan 2027): the cyclicals lane — gate entries, industry cap, PCB, re-buys, complex breaker
+LANE_ON = os.environ.get("GC_LANE", "1") not in ("0", "false", "no")
 RULE = os.environ.get("GC_RULE", "G15.Q75.G67")
 FINTECH_ADDON = os.environ.get("GC_FINTECH_ADDON", "1") not in ("0", "false", "no")   # backtest 1 Jan 2027: +0.2–0.3 pp, −1 pt DD
-# The universe the rule was backtested on: US listings (no exchange suffix, ADRs included) plus the ADR-mapped APAC names.
-# The live data layer also scores ~700 local non-US names (India, HK, Korea, Japan…) from Yahoo fundamentals — untested, so
-# they are out until the non-US backtest says otherwise (GC_UNIVERSE=all lets them in).
+# The universe the rule was backtested on: US listings (no exchange suffix, ADRs included) plus the ADR-mapped names —
+# since 1 Jan 2027 the developed-market names with a NYSE / NASDAQ / AMEX listing and SK Hynix, Samsung and Kioxia
+# (universe.py, GC_ADR_AUTO=dmmem; =0 keeps the 24 hand-written mappings). The live data layer also scores ~700 other
+# local names (India, HK, emerging markets, OTC-only ADRs) from Yahoo fundamentals — untested or diluting in the backtest,
+# so they stay out (GC_UNIVERSE=all lets them in).
 UNIVERSE = os.environ.get("GC_UNIVERSE", "us")
 try:
     from universe import ADR_MAP as _ADR_MAP
@@ -305,48 +323,94 @@ def save_book(book: Dict[str, Any]) -> None:
     BOOK_PATH.write_text(json.dumps(book, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
 
 
-def new_book(start: dt.date) -> Dict[str, Any]:
+def new_book(start: dt.date, lane_on: bool = False) -> Dict[str, Any]:
     return {"version": GC_BOOK_VERSION, "rule": RULE, "confirm_days": CONFIRM, "start": start.isoformat(), "as_of": start.isoformat(),
-            "value": 1.0, "positions": {}, "list": {"locked_on": None, "names": []}, "curve": [], "log": [], "today": {}}
+            "lane_on": bool(lane_on), "value": 1.0, "positions": {}, "list": {"locked_on": None, "names": []}, "curve": [], "log": [],
+            "today": {}, "lane": {}}
 
 
 def _log(book: Dict[str, Any], d: dt.date, action: str, ticker: str = "", detail: str = "") -> None:
     book["log"].append({"date": d.isoformat(), "action": action, "ticker": ticker, "detail": detail})
 
 
+def make_lane(ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[pd.Series]) -> Tuple[Optional[Any], Optional[str]]:
+    """The cyclicals lane for this run, or (None, why not)."""
+    if not LANE_ON:
+        return None, "switched off (GC_LANE=0)"
+    if gl is None:
+        return None, "gc_lane not importable"
+    try:
+        return gl.Lane(ec, ohlcv, spx, in_universe, is_month_end, trading_days), None
+    except Exception as ex:  # noqa: BLE001
+        return None, str(ex)
+
+
+def _asof_close(fr: Optional[pd.DataFrame], ts: pd.Timestamp) -> Optional[float]:
+    if fr is None or fr.empty:
+        return None
+    c = fr["close"]
+    c = c[c.index <= ts]
+    return float(c.iloc[-1]) if len(c) and np.isfinite(c.iloc[-1]) else None
+
+
 def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: Dict[str, pd.DataFrame],
-           spx: Optional[pd.Series], expo: pd.Series, last_close: dt.date, init_fill: bool = True) -> Dict[str, Any]:
-    """Replay the rule from the book's as_of to `last_close`. Returns the book; book['today'] holds the actions at the last close."""
+           spx: Optional[pd.Series], expo: pd.Series, last_close: dt.date, init_fill: bool = True, lane: Optional[Any] = None) -> Dict[str, Any]:
+    """Replay the rule from the book's as_of to `last_close`. Returns the book; book['today'] holds the actions at the last close.
+    `lane` (gc_lane.Lane) adds the cyclicals lane; without it the book runs the list rule alone."""
     as_of = dt.date.fromisoformat(book["as_of"])
+    if lane is not None:
+        lane.bind(book)
+    lane_names: List[str] = list(lane.universe) if lane is not None else []
     if not book["list"]["names"]:
-        # first run: lock the list at the start close; optionally fill with the listed names already confirmed (≥ 5 days)
+        # first run: lock the list at the start close; optionally fill with the names already confirmed (≥ 5 days)
         tbl = scored_table(ec, meta, as_of)
         names = list(tbl.index[tbl["on_list"]]) if len(tbl) else []
         book["list"] = {"locked_on": as_of.isoformat(), "names": names}
         _log(book, as_of, "LIST", "", f"first list locked: {len(names)} names")
-        runs0 = runs_for(ohlcv, names, spx)
+        runs0 = runs_for(ohlcv, sorted(set(names) | set(lane_names)), spx)
         if init_fill:
-            fill = []
-            for t in names:
+            def _confirmed(t: str) -> Optional[float]:
                 fr = runs0.get(t)
                 if fr is None or fr.empty:
-                    continue
+                    return None
                 r = fr[fr.index <= pd.Timestamp(as_of)]
-                if len(r) and int(r["buy_run"].iloc[-1]) >= CONFIRM:
-                    fill.append((t, float(r["close"].iloc[-1])))
-            if fill:
-                for t, px in fill:
-                    book["positions"][t] = {"entry": as_of.isoformat(), "entry_close": px, "weight": 1.0 / len(fill)}
-                    _log(book, as_of, "BUY", t, f"initial fill: in a buy state for {CONFIRM}+ sessions at the start")
+                return float(r["close"].iloc[-1]) if (len(r) and int(r["buy_run"].iloc[-1]) >= CONFIRM) else None
+            fill: Dict[str, Tuple[float, str]] = {}
+            for t in names:
+                px = _confirmed(t)
+                if px is None or (lane is not None and lane.blocked(t, as_of)):
+                    continue
+                fill[t] = (px, "list")
+            if lane is not None and not lane.breaker_on(as_of):
+                for t in lane_names:
+                    if t in fill or lane.spent(t) or not lane.gate_open(t, as_of):
+                        continue
+                    px = _confirmed(t)
+                    if px is not None:
+                        fill[t] = (px, "lane")
+            order = sorted(fill)
+            if lane is not None and order:
+                order, dropped = gl.cap_filter(order, [], lane.industry)
+                for t, why in dropped:
+                    _log(book, as_of, "SKIP", t, f"initial fill skipped — {why}")
+            for t in order:
+                px, via = fill[t]
+                book["positions"][t] = {"entry": as_of.isoformat(), "entry_close": px, "weight": 1.0 / len(order), "via": via}
+                _log(book, as_of, "BUY", t, f"initial fill ({'the list' if via == 'list' else 'up-cycle gate'}): in a buy state for {CONFIRM}+ sessions at the start")
+        if lane is not None:
+            b0 = lane.record_breaker(as_of)
+            if b0["on"]:
+                _log(book, as_of, "BREAKER", "", f"complex breaker on at the start (since {b0['since']}; cyclical index {b0['dd']:+.0%} from its 250-session high)")
         book["curve"].append({"date": as_of.isoformat(), "value": 1.0, "n": len(book["positions"]), "exposure": exposure_at(expo, as_of)})
     days = [d for d in trading_days(as_of + dt.timedelta(days=1), last_close)]
     if not days:
         return book
-    universe = sorted(set(book["list"]["names"]) | set(book["positions"]))
+    universe = sorted(set(book["list"]["names"]) | set(book["positions"]) | set(lane_names))
     runs = runs_for(ohlcv, universe, spx)
     todays: List[Dict[str, str]] = []
     prev_expo = exposure_at(expo, as_of)
     prev_d = as_of
+    prev_breaker = bool(lane.breaker_on(as_of)) if lane is not None else False
     for d in days:
         ts = pd.Timestamp(d)
         todays = []
@@ -370,26 +434,61 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 w = w / w.sum()
             for k, t in enumerate(pos):
                 pos[t]["weight"] = float(w[k])
-        # 2. exits at this close
-        for t in list(pos):
+        # 2. exits at this close: the 5th session in Caution / Exit; for cyclicals also the complex breaker's leash and the PCB stop
+        if lane is not None:
+            b = lane.record_breaker(d)
+            if b["on"] != prev_breaker:
+                det = (f"complex breaker ON — the cyclical index is {b['dd']:+.0%} from its 250-session high: no new cyclical buys, "
+                       f"unbranded cyclicals sell on the first close under their 50-day") if b["on"] else \
+                      "complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again"
+                _log(book, d, "BREAKER", "", det)
+                todays.append({"action": "BREAKER", "ticker": "", "detail": det})
+                prev_breaker = b["on"]
+        held0 = list(pos)
+        sells: Dict[str, str] = {}
+        for t in held0:
             fr = runs.get(t)
             if fr is None or ts not in fr.index:
                 continue
             row = fr.loc[ts]
             if int(row["exit_run"]) >= CONFIRM:
-                px = float(row["close"])
-                ret = px / pos[t]["entry_close"] - 1.0 if pos[t].get("entry_close") else float("nan")
-                det = f"{CONFIRM}th session in {row['state']}; {ret:+.1%} since {pos[t]['entry']}"
-                _log(book, d, "SELL", t, det)
-                todays.append({"action": "SELL", "ticker": t, "detail": det})
-                del pos[t]
+                sells[t] = f"{CONFIRM}th session in {row['state']}"
+        lres = lane.step(d, held0) if lane is not None else None
+        if lres is not None:
+            for t, why in lres["leash"].items():
+                sells.setdefault(t, why)
+            for t, why in lres["pcb"].items():
+                sells[t] = (sells[t] + " (the PCB stop broke the same day)") if t in sells else why
+            for t in lres["branded"]:
+                st_ = lane.st.get(t, {})
+                det = (f"branded: 4x in 126 sessions at its 3-year high (close {st_.get('brand_close', float('nan')):,.2f}); "
+                       f"now on the PCB stop, first stop {st_.get('first_stop', float('nan')):,.2f}")
+                _log(book, d, "BRAND", t, det)
+                todays.append({"action": "BRAND", "ticker": t, "detail": det})
+            for t in lres["excused"]:
+                st_ = lane.st.get(t, {})
+                det = f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) on a market-shock day — excused, position kept"
+                _log(book, d, "EXCUSED", t, det)
+                todays.append({"action": "EXCUSED", "ticker": t, "detail": det})
+            for t in lres["lapsed"]:
+                _log(book, d, "LAPSE", t, "126 sessions without a new closing high — the brand lapses, back to the ordinary exits")
+        for t, why in sells.items():
+            px = _asof_close(runs.get(t), ts)
+            ret = px / pos[t]["entry_close"] - 1.0 if (px and pos[t].get("entry_close")) else float("nan")
+            det = f"{why}; {ret:+.1%} since {pos[t]['entry']}"
+            _log(book, d, "SELL", t, det)
+            todays.append({"action": "SELL", "ticker": t, "detail": det})
+            del pos[t]
+            if lane is not None:
+                lane.on_exit(t)
         if pos:
             tot = sum(p["weight"] for p in pos.values())
             if tot > 0:
                 for p in pos.values():
                     p["weight"] /= tot
-        # 3. entries at this close: listed, not held, 5th session in a buy state, not in Caution/Exit
-        new = []
+        # 3. entries at this close: listed names on the 5th session in a buy state; cyclicals through the up-cycle gate the same way;
+        #    re-buys of names the PCB sold; then the industry cap
+        cands: Dict[str, Tuple[float, str, str]] = {}
         for t in book["list"]["names"]:
             if t in pos:
                 continue
@@ -398,14 +497,54 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 continue
             row = fr.loc[ts]
             if int(row["buy_run"]) == CONFIRM and int(row["exit_run"]) == 0:
-                new.append((t, float(row["close"]), str(row["state"])))
+                why_not = lane.blocked(t, d) if lane is not None else None
+                if why_not:
+                    det = f"{CONFIRM}th session in a buy state, not bought — {why_not}"
+                    _log(book, d, "SKIP", t, det)
+                    todays.append({"action": "SKIP", "ticker": t, "detail": det})
+                    continue
+                cands[t] = (float(row["close"]), str(row["state"]), "list")
+        if lane is not None:
+            if not lane.breaker_on(d):
+                for t in lane_names:
+                    if t in pos or t in cands or lane.spent(t):
+                        continue
+                    fr = runs.get(t)
+                    if fr is None or ts not in fr.index:
+                        continue
+                    row = fr.loc[ts]
+                    if int(row["buy_run"]) == CONFIRM and int(row["exit_run"]) == 0 and lane.gate_open(t, d):
+                        cands[t] = (float(row["close"]), str(row["state"]), "lane")
+            for t, kind in (lres or {}).get("rebuy", {}).items():
+                if t in pos or t in cands:
+                    continue
+                px = _asof_close(runs.get(t), ts) or lane.close_at(t, d)
+                if px:
+                    cands[t] = (float(px), "re-buy", f"re-buy ({kind})")
+        new: List[Tuple[str, float, str, str]] = []
+        if cands:
+            order = sorted(cands)
+            if lane is not None:
+                order, dropped = gl.cap_filter(order, list(pos), lane.industry)
+                for t, why in dropped:
+                    det = f"buy signal ({cands[t][2]}), not bought — {why}"
+                    _log(book, d, "SKIP", t, det)
+                    todays.append({"action": "SKIP", "ticker": t, "detail": det})
+            new = [(t, cands[t][0], cands[t][1], cands[t][2]) for t in order]
         if new:
             n_old, n_new = len(pos), len(new)
             for p in pos.values():
                 p["weight"] *= n_old / (n_old + n_new)
-            for t, px, st in new:
-                pos[t] = {"entry": d.isoformat(), "entry_close": px, "weight": 1.0 / (n_old + n_new)}
-                det = f"{CONFIRM}th session in a buy state ({st}); 1/{n_old + n_new} of the book"
+            for t, px, st, via in new:
+                pos[t] = {"entry": d.isoformat(), "entry_close": px, "weight": 1.0 / (n_old + n_new), "via": via}
+                if via == "list":
+                    det = f"{CONFIRM}th session in a buy state ({st}); 1/{n_old + n_new} of the book"
+                elif via == "lane":
+                    det = f"up-cycle gate open and {CONFIRM}th session in a buy state ({st}); 1/{n_old + n_new} of the book"
+                elif "new high" in via:
+                    det = f"re-buy: close above the high it was sold from by 2%+; 1/{n_old + n_new} of the book"
+                else:
+                    det = f"re-buy: three closes above the shock-day exit price; 1/{n_old + n_new} of the book"
                 _log(book, d, "BUY", t, det)
                 todays.append({"action": "BUY", "ticker": t, "detail": det})
         # 4. month-end: equal weight + a new list
@@ -427,7 +566,7 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 for t in adds:
                     if t not in runs:
                         runs.update(runs_for(ohlcv, [t], spx))
-        # 5. exposure
+        # 5. the storm exposure
         e_now = exposure_at(expo, d)
         if abs(e_now - prev_expo) > 1e-9:
             det = f"storm exposure {prev_expo:g} → {e_now:g}"
@@ -468,18 +607,36 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     """Runs the book to `last_close` and returns the email blocks: action_line, so_what (md), book_table, list_table,
     candidates, warnings (list of str), context (dict for the LLM summary)."""
     expo, storm_today, storm_note = load_storm()
-    book = load_book() or new_book(dt.date.fromisoformat(START_DEFAULT))
-    book = replay(book, ec, meta, ohlcv, spx, expo, last_close)
+    lane, lane_err = make_lane(ec, ohlcv, spx)
+    book = load_book()
+    restarted = None
+    if book is not None and (book.get("version") != GC_BOOK_VERSION or bool(book.get("lane_on")) != LANE_ON):
+        restarted = (f"the rule changed (book {book.get('version')} → {GC_BOOK_VERSION}"
+                     f"{', cyclicals lane on' if LANE_ON else ', cyclicals lane off'}): the paper book is replayed from {START_DEFAULT} under the current rule")
+        book = None
+    if book is None:
+        book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON)
+        if restarted:
+            _log(book, dt.date.fromisoformat(START_DEFAULT), "RULE", "", restarted)
+    book = replay(book, ec, meta, ohlcv, spx, expo, last_close, lane=lane)
     save_book(book)
     pos = book["positions"]
     listed = book["list"]["names"]
     live = scored_table(ec, meta, last_close)                        # today's list (not locked until month-end)
     live_names = list(live.index[live["on_list"]]) if len(live) else []
-    runs = runs_for(ohlcv, sorted(set(listed) | set(pos) | set(live_names)), spx)
+    lane_names = list(lane.universe) if lane is not None else []
+    runs = runs_for(ohlcv, sorted(set(listed) | set(pos) | set(live_names) | set(lane_names)), spx)
     ts = pd.Timestamp(last_close)
     e_book = exposure_at(expo, last_close)
     warnings: List[str] = []
     rows_pos, rows_cand = [], []
+    brk = lane.breaker(last_close) if lane is not None else None
+    if LANE_ON and lane is None:
+        warnings.append(f"**Cyclicals lane not computed this run** ({lane_err}) — PCB stops, the complex breaker and gate entries were not checked today.")
+    if restarted:
+        warnings.append(restarted[0].upper() + restarted[1:] + ".")
+    if lane is not None:
+        warnings.extend(lane.notes)
 
     def last(t):
         fr = runs.get(t)
@@ -502,13 +659,35 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                 flags.append("extended above trend")
             if np.isfinite(r["dd252"]) and r["dd252"] <= -0.20:
                 flags.append(f"{r['dd252']:+.0%} from its 52-week high")
-        if t not in live_names:
+        via = str(p.get("via") or "list")
+        if lane is not None and lane.is_cyclical(t):
+            st_l = lane.st.get(t) or {}
+            br = lane.brand_reading(t, last_close)
+            c_l = br.get("close")
+            if st_l.get("armed") and c_l:
+                stop = float(st_l.get("stop") or 0.0)
+                flags.append(f"branded {st_l.get('brand_date')}: PCB stop {stop:,.2f} ({stop / c_l - 1.0:+.0%} from the close), "
+                             f"highest close {float(st_l.get('peak') or 0):,.2f}")
+                warnings.append(f"**{t}** — on the PCB stop: {stop:,.2f}, {c_l / stop - 1.0:.0%} under the close ({c_l:,.2f}); a close below sells it"
+                                + (" unless today is a market-shock day and the close holds above the floor" if (brk or {}).get("shock") else ""))
+            elif (brk or {}).get("on") and c_l and br.get("sma50"):
+                gap = c_l / br["sma50"] - 1.0
+                flags.append(f"complex breaker on: sells on a close under the 50-day ({br['sma50']:,.2f}, {gap:+.1%})")
+                if gap <= 0.03:
+                    warnings.append(f"**{t}** — {gap:+.1%} from its 50-day ({br['sma50']:,.2f}); with the complex breaker on, a close below sells it")
+            elif br.get("m126") and br["m126"] >= 3.0:
+                flags.append(f"x{br['m126']:.1f} in 6 months, {br.get('vs_high', 0.0):+.0%} from its 3-year high (brands at x4 within 5%)")
+            if via == "lane":
+                flags.append("bought through the up-cycle gate")
+            elif via.startswith("re-buy"):
+                flags.append(via)
+        if t not in live_names and via == "list":
             flags.append("off today's list (stays until an exit; no re-entry)")
         ed = (earnings_dates or {}).get(t)
         if ed and 0 <= (ed - last_close).days <= 7:
             flags.append(f"earnings {ed:%d %b}")
         for f in flags:
-            if "sells on day" in f or "earnings" in f:
+            if "sells on day" in f or f.startswith("earnings"):
                 warnings.append(f"**{t}** — {f}")
         rows_pos.append([t, name_of(t)[:26], p["entry"], f"{p['weight'] * 100:.1f}%", _pct(pnl), st + (f" (day {int(r['buy_run'])})" if (r is not None and int(r['buy_run']) > 0) else ""),
                          _pct(float(r["dd252"]), 0) if r is not None and np.isfinite(r["dd252"]) else "–", "; ".join(flags) or ""])
@@ -520,7 +699,10 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         if r is None:
             continue
         st = str(r["state"])
-        if int(r["buy_run"]) > 0:
+        why_not = lane.blocked(t, last_close) if lane is not None else None
+        if why_not:
+            status = f"{st}" + (f", day {int(r['buy_run'])}" if int(r["buy_run"]) > 0 else "") + f" — cyclical, not eligible: {why_not}"
+        elif int(r["buy_run"]) > 0:
             status = f"{st}, day {int(r['buy_run'])} of {CONFIRM}" + (" — **buys at today's close if it holds**" if int(r["buy_run"]) == CONFIRM - 1 else "")
         elif int(r["exit_run"]) > 0:
             status = f"{st} — not eligible"
@@ -546,12 +728,28 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     sells = [a for a in acts if a["action"] == "SELL"]
     reb = [a for a in acts if a["action"] == "REBALANCE"]
     expo_chg = [a for a in acts if a["action"] == "EXPOSURE"]
+    brk_chg = [a for a in acts if a["action"] == "BREAKER"]
+    brands = [a for a in acts if a["action"] == "BRAND"]
+    skips = [a for a in acts if a["action"] == "SKIP"]
+    excused = [a for a in acts if a["action"] == "EXCUSED"]
     parts = []
     if sells:
         parts.append("**SELL** " + ", ".join(f"{a['ticker']} ({a['detail'].split(';')[0]})" for a in sells))
     if buys:
         n_after = len(pos)
-        parts.append("**BUY** " + ", ".join(a["ticker"] for a in buys) + f" — {100 / max(n_after, 1):.1f}% of the book each (the others give pro rata)")
+
+        def _how(a):
+            d_ = a["detail"]
+            return " (up-cycle gate)" if d_.startswith("up-cycle gate") else (" (re-buy)" if d_.startswith("re-buy") else "")
+        parts.append("**BUY** " + ", ".join(a["ticker"] + _how(a) for a in buys) + f" — {100 / max(n_after, 1):.1f}% of the book each (the others give pro rata)")
+    if brk_chg:
+        parts.append("**CYCLICALS** " + brk_chg[0]["detail"])
+    for a in brands:
+        warnings.insert(0, f"**{a['ticker']}** — {a['detail']}")
+    for a in excused:
+        warnings.insert(0, f"**{a['ticker']}** — {a['detail']}")
+    for a in skips:
+        warnings.append(f"**{a['ticker']}** — {a['detail']}")
     if reb:
         parts.append("**REBALANCE** " + reb[0]["detail"].split(": ", 1)[-1])
     if expo_chg:
@@ -599,8 +797,72 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                               (str(rr["state"]) + (f" ({int(rr['buy_run'])}d)" if rr is not None and int(rr["buy_run"]) > 0 else "")) if rr is not None else "–", held,
                               _pct(float(rr["dd252"]), 0) if rr is not None and np.isfinite(rr["dd252"]) else "–"])
     list_table = tbl(["Ticker", "Name", "Sector", "Growth pct", "Quality pct", "State", "Book", "vs 52w hi"], rows_list, numeric={"Growth pct", "Quality pct", "vs 52w hi"}) if rows_list else "_No scored names._"
-    context = {"action_line": action_line, "book": book_line, "storm": storm_line, "warnings": warnings[:8],
-               "positions": {t: {"since": p["entry"], "weight": round(p["weight"], 3)} for t, p in pos.items()}}
+    # the cyclicals lane: the breaker's line and the lane table (gate, tape, how close to the brand, what each name is waiting for)
+    lane_line, lane_table, open_names = "", "", []
+    if lane is not None and brk is not None:
+        asof_g = gl.gate_asof(last_close, is_month_end, trading_days)
+        open_names = [t for t in lane_names if lane.gate_open(t, last_close)]
+        try:
+            since_txt = f"{dt.date.fromisoformat(brk['since']):%d %b %Y}"
+        except Exception:
+            since_txt = str(brk.get("since"))
+        if brk["on"]:
+            lane_line = (f"Cyclicals: complex breaker **ON** since {since_txt} — the cyclical index ({brk['n']} names) is {abs(brk['dd']):.0%} under its "
+                         f"250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close "
+                         f"under their 50-day; branded names stay on the PCB stop. ")
+        else:
+            first_day = lane.us_days[0].date().isoformat()
+            lane_line = (f"Cyclicals: complex breaker off{'' if brk.get('since') == first_day else ' since ' + since_txt} — the cyclical index ({brk['n']} names) is "
+                         f"{abs(brk['dd']):.0%} under its 250-session high (it switches on at 10% on a day the S&P 500 is not in shock). ")
+        lane_line += (f"Up-cycle gate (statements to {asof_g:%d %b}): open on {len(open_names)} of {len(lane_names)} lane names"
+                      + (": " + ", ".join(open_names[:14]) + ("…" if len(open_names) > 14 else "") if open_names else "") + ".")
+        if brk.get("shock"):
+            lane_line += " Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor."
+        rows_lane = []
+        for t in sorted(set(lane_names) | {x for x in pos if lane.is_cyclical(x)}):
+            st_l = lane.st.get(t) or {}
+            is_open = lane.gate_open(t, last_close)
+            held_ = t in pos
+            if not (held_ or st_l.get("spent") or is_open or t in listed):
+                continue
+            g = lane.gate(t, last_close)
+            r = last(t)
+            tape = "–" if r is None else (str(r["state"]) + (f" (day {int(r['buy_run'])} of {CONFIRM})" if int(r["buy_run"]) > 0 else ""))
+            br = lane.brand_reading(t, last_close)
+            c_l = br.get("close")
+            brand_txt = f"x{br['m126']:.1f} · {br['vs_high']:+.0%}" if (br.get("m126") is not None and br.get("vs_high") is not None) else "–"
+            if held_ and st_l.get("armed") and c_l:
+                status, rank = f"**held — branded {st_l.get('brand_date')}**: PCB stop {float(st_l['stop']):,.2f} ({float(st_l['stop']) / c_l - 1.0:+.0%})", 0
+            elif held_:
+                status, rank = "**held**" + (f" — sells on a close under the 50-day ({br['sma50']:,.2f})" if (brk["on"] and br.get("sma50")) else ""), 1
+            elif st_l.get("spent"):
+                ex_ = st_l.get("pcb_exit") or {}
+                bits = [f"sold by the PCB {ex_.get('date', '')}".strip(), f"re-buy on a close above {gl.REBUY['new_high'] * float(st_l.get('exit_peak') or 0.0):,.2f}"]
+                if st_l.get("shock_exit_px") is not None:
+                    bits.append(f"or three closes above {float(st_l['shock_exit_px']):,.2f}")
+                status, rank = "; ".join(bits), 2
+            elif brk["on"]:
+                status, rank = "not eligible — complex breaker on", 4
+            elif is_open and r is not None and int(r["buy_run"]) > 0:
+                status, rank = f"gate open — buys on day {CONFIRM}" + (" (**today's close if it holds**)" if int(r["buy_run"]) == CONFIRM - 1 else ""), 3
+            elif is_open:
+                if r is not None and int(r["exit_run"]) > 0:
+                    status = "gate open — in Caution / Exit, not eligible"
+                else:
+                    needs = waiting_for(r) if r is not None else []
+                    status = "gate open — needs " + ("; ".join(needs) if needs else "a buy state")
+                rank = 3
+            else:
+                status, rank = "on the list, gate closed — buys by the list rule", 5
+            gate_txt = ("**open** — " if is_open else "closed — ") + (g["why"] if lane.feed_ok else "statements file missing or stale")
+            rows_lane.append((rank, [t, name_of(t)[:24], gate_txt, tape, brand_txt, status]))
+        rows_lane = [x for _, x in sorted(rows_lane, key=lambda z: (z[0], z[1][0]))]
+        lane_table = (tbl(["Ticker", "Name", "Up-cycle gate", "Tape", "6-month multiple · vs 3-year high", "Status"], rows_lane)
+                      if rows_lane else "_No lane name with an open gate, a position or a pending re-buy._")
+    context = {"action_line": action_line, "book": book_line, "storm": storm_line, "cyclicals": lane_line, "warnings": warnings[:8],
+               "positions": {t: {"since": p["entry"], "weight": round(p["weight"], 3), "via": p.get("via", "list")} for t, p in pos.items()}}
+    scope = set(listed) | set(pos) | set(live_names) | (set(open_names) if (brk is not None and not brk["on"]) else set())
     return {"action_line": action_line, "storm_line": storm_line, "book_line": book_line, "warnings": warnings, "book_table": book_table,
             "list_table": list_table, "cand_table": cand_table, "book": book, "context": context, "listed": listed, "live_names": live_names,
-            "holdings": list(pos), "universe": sorted(set(listed) | set(pos) | set(live_names))}
+            "lane_line": lane_line, "lane_table": lane_table, "lane_on": lane is not None, "breaker": brk, "gate_open": open_names,
+            "holdings": list(pos), "universe": sorted(scope)}

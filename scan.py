@@ -104,7 +104,7 @@ from universe import (
     FMP_ALPHA_BATCH_SUFFIXES,
 )
 
-SCAN_VERSION: str = "v104"
+SCAN_VERSION: str = "v105"   # v105 (1 Jan 2027): the cyclicals lane in the book — breaker line, lane table, PCB stops (gc_lane.py)
 # ----------------------------
 # Public asset URLs (email-safe) + cache busting
 # ----------------------------
@@ -1780,7 +1780,8 @@ E) Mention watchlist movers ≥4% on BOTH sides if present (up to 2 gainers + 2 
 F) Use provided mover labels verbatim (e.g., "SK Hynix", not raw ticker codes) when available.
 G) Only mention oil/FX when justified by headlines or clear linkage; otherwise omit.
 H) If OUR_BOOK is present in the payload, end with ONE more sentence about our own book: what the rule says to do today
-   (its action_line, verbatim in substance), the storm-warning stance, and the held names among the movers or warnings.
+   (its action_line, verbatim in substance), the storm-warning stance, the cyclicals line when its complex breaker is on or has
+   just switched, and the held names among the movers or warnings.
    Never invent a position or an action that is not in OUR_BOOK.
 Style: crisp, specific, FT-like. No filler (“markets moved”), no hype, no jargon like “risk-on”.
 """
@@ -7679,6 +7680,8 @@ def main():
     if _book:
         md.append(_book["action_line"] + "\n")
         md.append(_book["storm_line"] + "\n")
+        if _book.get("lane_line"):
+            md.append(_book["lane_line"] + "\n")
         md.append(_book["book_line"] + "\n")
         if _book.get("warnings"):
             md.append("**Watch:**\n")
@@ -7723,11 +7726,20 @@ def main():
     if _book:
         md.append(_book["book_table"] + "\n")
         md.append("_Since = entry close (the 5th session in a buy state). State (day n) = consecutive sessions in that state. "
-                  "A position leaves on the 5th session in Caution / Exit; the rule never sells for any other reason. Weights reset to equal at each month-end._\n")
+                  "A position leaves on the 5th session in Caution / Exit. Cyclicals have two more exits: once branded (4x in 126 sessions at the 3-year high) "
+                  "the Parabola Circuit Breaker's stop, and — while the complex breaker is on — the first close under the 50-day for names that never branded. "
+                  "Weights reset to equal at each month-end; at most max(4, 25% of the book) names per industry._\n")
         md.append("## 6) The list — growth top 15%, worst quality quarter dropped, top two-thirds by growth\n")
         md.append(_book["list_table"] + "\n")
         md.append("**Candidates — listed, not held, and what they are waiting for:**\n")
         md.append(_book["cand_table"] + "\n")
+        if _book.get("lane_table"):
+            md.append("**Cyclicals lane — chips, equipment, memory, storage: the up-cycle gate, the tape and the brand:**\n")
+            md.append(_book["lane_table"] + "\n")
+            md.append("_Up-cycle gate = revenue growth positive and accelerating, or 25%+ (six quarters of statements, read at each month-end); a gated name is "
+                      "bought on the 5th session in a buy state without being on the list. 6-month multiple · vs 3-year high = how close the name is to the brand "
+                      "(x4.0 within 5% of the high). A name sold by the PCB is re-bought only on a close 2% above the high it was sold from, or on three closes "
+                      "above its exit price after a market-shock stop-out._\n")
         md.append("_Growth pct / Quality pct = universe percentiles of the two composites (growth level + durability; profitability, ROIC, earnings quality). "
                   "Book: held / locked = on the month-end list the rule trades from / joins at month-end = on today's ranks only. "
                   "ᶠ = fintech add-on: a financials-lane name in the pooled growth top 5% with quality above the bottom quarter._\n")

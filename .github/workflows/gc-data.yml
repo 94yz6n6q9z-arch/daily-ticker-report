@@ -106,6 +106,14 @@ jobs:
           python estimates_snapshot.py --record $LIMIT_FLAG
           python estimates_snapshot.py --summarize
 
+      - name: Statements for the cyclicals lane (cyclical_feed.py -> data/cyclical_quarters.json)
+        continue-on-error: true
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          cd ${{ github.workspace }}
+          python cyclical_feed.py
+
       - name: Commit and push changes (if any)
         run: |
           git config user.name "github-actions[bot]"
@@ -116,6 +124,7 @@ jobs:
                   docs/msci_world_classification_meta.json \
                   docs/msci_em_classification_meta.json
           git add data/estimates docs/revisions_latest.json 2>/dev/null || true
+          git add data/cyclical_quarters.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "GC data + MSCI refresh $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push

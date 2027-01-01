@@ -361,7 +361,9 @@ def _merge_auto_adr_map() -> None:
     import csv as _csv
     from pathlib import Path as _Path
     auto = _Path(__file__).resolve().parent / "config" / "adr_map_auto.csv"
-    mode = os.environ.get("GC_ADR_AUTO", "1").strip().lower()
+    # default since 1 Jan 2027 = the canon universe: developed-market names with a NYSE / NASDAQ / AMEX listing plus the three
+    # memory names ("dmmem"). Every wider setting diluted the backtest (all ADRs: 22.1% vs 28.0% a year); "0" = the 24 above only.
+    mode = os.environ.get("GC_ADR_AUTO", "dmmem").strip().lower()
     if mode in ("0", "false", "no"):                                  # the original 24 hand-written mappings only
         return
     major_only = mode in ("major", "dmmajor", "dmmem")                 # NYSE / NASDAQ / AMEX listings only (no OTC)

@@ -47,9 +47,9 @@ on:
         default: 'backtest/results'
         type: string
       adr_auto:
-        description: '1 = include the auto-discovered ADR mappings (config/adr_map_auto.csv) in the universe; 0 = the 24 hand-written ones only'
+        description: 'ADR universe: dmmem = developed-market major-exchange ADRs + SK Hynix / Samsung / Kioxia (the canon); 0 = the 24 hand-written ones; 1 = every discovered ADR; major / dm / dmmajor'
         required: false
-        default: '1'
+        default: 'dmmem'
       cache_tag:
         description: 'optional tag appended to the cache key (e.g. intl) so a run with a different universe keeps its own panel'
         required: false
@@ -117,6 +117,7 @@ jobs:
         if: ${{ inputs.mode == 'tool' }}
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          GC_ADR_AUTO: ${{ inputs.adr_auto }}
         run: |
           mkdir -p "${{ inputs.results_dir }}"
           python ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/tool.log"
@@ -168,6 +169,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add "${{ inputs.results_dir }}" config/adr_map_auto.csv || true
+          git add data/cyclical_quarters.json 2>/dev/null || true      # the lane's statements file, when a tool run refreshed it
           if git diff --cached --quiet; then
             echo "No result changes to commit."
           else
