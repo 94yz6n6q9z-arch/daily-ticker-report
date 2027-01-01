@@ -42,6 +42,20 @@ import gc_selection as sel
 GC_BOOK_VERSION = "1.0.0"
 RULE = os.environ.get("GC_RULE", "G15.Q75.G67")
 FINTECH_ADDON = os.environ.get("GC_FINTECH_ADDON", "1") not in ("0", "false", "no")   # backtest 1 Jan 2027: +0.2–0.3 pp, −1 pt DD
+# The universe the rule was backtested on: US listings (no exchange suffix, ADRs included) plus the ADR-mapped APAC names.
+# The live data layer also scores ~700 local non-US names (India, HK, Korea, Japan…) from Yahoo fundamentals — untested, so
+# they are out until the non-US backtest says otherwise (GC_UNIVERSE=all lets them in).
+UNIVERSE = os.environ.get("GC_UNIVERSE", "us")
+try:
+    from universe import ADR_MAP as _ADR_MAP
+except Exception:  # noqa: BLE001
+    _ADR_MAP = {}
+
+
+def in_universe(ticker: str) -> bool:
+    if UNIVERSE == "all":
+        return True
+    return ("." not in ticker) or (ticker in _ADR_MAP)
 ADDON_GROWTH_PCT, ADDON_QUALITY_PCT = 95.0, 25.0
 CONFIRM = int(os.environ.get("GC_CONFIRM_DAYS", "5"))
 START_DEFAULT = os.environ.get("GC_BOOK_START", "2026-10-30")      # a month-end close: the first list is locked there
@@ -126,6 +140,7 @@ def scored_table(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], asof: dt.d
         return table
     if "lane" not in table.columns:
         table["lane"] = "core"
+    table = table[np.array([in_universe(t) for t in table.index], dtype=bool)]
     core = table[(table["status"] == "scored") & (table["lane"].fillna("core") == "core")].copy()
     if core.empty:
         return core
@@ -153,7 +168,7 @@ def scored_table(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], asof: dt.d
         lane = table[(table["status"] == "scored") & (table["lane"].fillna("core") == "financials")]
         if len(lane):
             pooled = gs.score_gc_state(ec, asof=asof, meta=meta, pool_lanes=True)
-            pooled = pooled[pooled["status"] == "scored"]
+            pooled = pooled[(pooled["status"] == "scored") & np.array([in_universe(t) for t in pooled.index], dtype=bool)]
             if len(pooled):
                 Sp = pooled[SUBS6].values.astype(float)
                 Ap = np.isfinite(Sp)
