@@ -1,0 +1,435 @@
+[universe] Loaded  1211 tickers from WORLD CSV
+[universe] Loaded   722 tickers from EM CSV
+[universe] Normalized 69 tickers via _normalize_ticker (Turkey -E, Thailand .R, UAE .AD/.DU→.AE, class-share dots→dashes, double-dots)
+[universe] Dropped 7 tickers on dead-market exchanges (PS)
+[universe] Dropped 2 known-dead tickers (sanctioned / no Yahoo Finance support)
+[universe] Total: 1923 unique tickers (after ghost=0, dead_suffix=7, known_dead=2)
+[adr] 1385 non-US listings without a mapping
+[adr] 50/1385 | accepted 29 | 81s
+[adr] 100/1385 | accepted 64 | 172s
+[adr] 150/1385 | accepted 89 | 253s
+[adr] 200/1385 | accepted 121 | 340s
+[adr] 250/1385 | accepted 149 | 420s
+[adr] 300/1385 | accepted 172 | 496s
+[adr] 350/1385 | accepted 205 | 583s
+[adr] 400/1385 | accepted 239 | 675s
+[adr] 450/1385 | accepted 264 | 755s
+[adr] 500/1385 | accepted 289 | 837s
+[adr] 550/1385 | accepted 316 | 919s
+[adr] 600/1385 | accepted 340 | 995s
+[adr] 650/1385 | accepted 361 | 1067s
+[adr] 700/1385 | accepted 375 | 1128s
+[adr] 750/1385 | accepted 383 | 1183s
+[adr] 800/1385 | accepted 389 | 1231s
+[adr] 850/1385 | accepted 398 | 1283s
+[adr] 900/1385 | accepted 404 | 1331s
+[adr] 950/1385 | accepted 411 | 1380s
+[adr] 1000/1385 | accepted 419 | 1429s
+[adr] 1050/1385 | accepted 424 | 1475s
+[adr] 1100/1385 | accepted 426 | 1517s
+[adr] 1150/1385 | accepted 430 | 1562s
+[adr] 1200/1385 | accepted 435 | 1608s
+[adr] 1250/1385 | accepted 441 | 1654s
+[adr] 1300/1385 | accepted 444 | 1699s
+[adr] 1350/1385 | accepted 453 | 1751s
+[adr] done: 457 accepted (111 on NYSE/NASDAQ/AMEX, 346 OTC), 25 for review, 903 without → /home/runner/work/daily-ticker-report/daily-ticker-report/config/adr_map_auto.csv
+  ASML.AS        -> ASML     NASDAQ   sim 0.80  ASML HOLDING                       | ASML Holding N.V.
+  SHEL.L         -> SHEL     NYSE     sim 1.00  SHELL                              | Shell plc
+  NOVN.SW        -> NVS      NYSE     sim 1.00  NOVARTIS AG                        | Novartis AG
+  HSBA.L         -> HSBC     NYSE     sim 1.00  HSBC HOLDINGS PLC                  | HSBC Holdings plc
+  AZN.L          -> AZN      NYSE     sim 1.00  ASTRAZENECA PLC                    | AstraZeneca PLC
+  RY.TO          -> RY       NYSE     sim 1.00  ROYAL BANK OF CANADA               | Royal Bank of Canada
+  8306.T         -> MUFG     NYSE     sim 1.00  MITSUBISHI UFJ FINANCIAL GROUP     | Mitsubishi UFJ Financial Group, In
+  SAP.DE         -> SAP      NYSE     sim 1.00  SAP                                | SAP SE
+  ALV.DE         -> ALIZY    OTC      sim 1.00  ALLIANZ                            | Allianz SE
+  CBA.AX         -> CBAUF    OTC      sim 1.00  COMMONWEALTH BANK OF AUSTRALIA     | Commonwealth Bank of Australia
+  TTE.PA         -> TTE      NYSE     sim 1.00  TOTALENERGIES                      | TotalEnergies SE
+  SAN.MC         -> SAN      NYSE     sim 0.94  BANCO SANTANDER                    | Banco Santander, S.A.
+  IBE.MC         -> IBDSF    OTC      sim 0.90  IBERDROLA                          | Iberdrola, S.A.
+  ULVR.L         -> UL       NYSE     sim 1.00  UNILEVER PLC                       | Unilever PLC
+  SU.PA          -> SBGSF    OTC      sim 0.90  SCHNEIDER ELECTRIC                 | Schneider Electric S.E.
+  6098.T         -> RCRUY    OTC      sim 1.00  RECRUIT HOLDINGS                   | Recruit Holdings Co., Ltd.
+  UBSG.SW        -> UBS      NYSE     sim 1.00  UBS GROUP AG                       | UBS Group AG
+  8316.T         -> SMFG     NYSE     sim 1.00  SUMITOMO MITSUI FINANCIAL GROUP    | Sumitomo Mitsui Financial Group, I
+  BBVA.MC        -> BBVA     NYSE     sim 0.97  BANCO BILBAO VIZCAYA ARGENTARIA    | Banco Bilbao Vizcaya Argentaria, S
+  BATS.L         -> BTI      NYSE     sim 0.88  BRITISH AMERICAN TOBACCO           | British American Tobacco p.l.c.
+  ZURN.SW        -> ZFSVF    OTC      sim 1.00  ZURICH INSURANCE GROUP AG          | Zurich Insurance Group AG
+  ENB.TO         -> ENB      NYSE     sim 1.00  ENBRIDGE                           | Enbridge Inc.
+  8411.T         -> MFG      NYSE     sim 1.00  MIZUHO FINANCIAL GROUP             | Mizuho Financial Group, Inc.
+  BMO.TO         -> BMO      NYSE     sim 1.00  BANK OF MONTREAL                   | Bank of Montreal
+  8766.T         -> TKOMF    OTC      sim 1.00  TOKIO MARINE HOLDINGS              | Tokio Marine Holdings, Inc.
+  D05.SI         -> DBSDF    OTC      sim 1.00  DBS GROUP HOLDINGS LTD             | DBS Group Holdings Ltd
+  BNS.TO         -> BNS      NYSE     sim 1.00  BANK OF NOVA SCOTIA                | The Bank of Nova Scotia
+  8058.T         -> MTSUY    OTC      sim 1.00  MITSUBISHI                         | Mitsubishi Corporation
+  1299.HK        -> AAIGF    OTC      sim 1.00  AIA GROUP                          | AIA Group Limited
+  CM.TO          -> CM       NYSE     sim 1.00  CANADIAN IMPERIAL BANK OF COMMERCE | Canadian Imperial Bank of Commerce
+  6861.T         -> KYCCF    OTC      sim 1.00  KEYENCE                            | Keyence Corporation
+  9983.T         -> FRCOF    OTC      sim 1.00  FAST RETAILING                     | Fast Retailing Co., Ltd.
+  INGA.AS        -> ING      NYSE     sim 0.90  ING GROEP                          | ING Groep N.V.
+  ISP.MI         -> ISNPY    OTC      sim 0.88  INTESA SANPAOLO                    | Intesa Sanpaolo S.p.A.
+  AEM.TO         -> AEM      NYSE     sim 1.00  AGNICO EAGLE MINES                 | Agnico Eagle Mines Limited
+  CP.TO          -> CP       NYSE     sim 1.00  CANADIAN PACIFIC KANSAS CITY       | Canadian Pacific Kansas City Ltd.
+  BA.L           -> BAESF    OTC      sim 1.00  BAE SYSTEMS PLC                    | BAE Systems plc
+  RIO.L          -> RIO      NYSE     sim 1.00  RIO TINTO                          | Rio Tinto Group
+  SU.TO          -> SU       NYSE     sim 1.00  SUNCOR ENERGY                      | Suncor Energy Inc.
+  NG.L           -> NGG      NYSE     sim 1.00  NATIONAL GRID PLC                  | National Grid plc
+  REL.L          -> RELX     NYSE     sim 1.00  RELX PLC                           | RELX Plc
+  ANZ.AX         -> ANZGY    OTC      sim 1.00  ANZ GROUP HOLDINGS                 | ANZ Group Holdings Limited
+  NAB.AX         -> NABZY    OTC      sim 1.00  NATIONAL AUSTRALIA BANK            | National Australia Bank Limited
+  BARC.L         -> BCS      NYSE     sim 1.00  BARCLAYS PLC                       | Barclays PLC
+  ARGX.BR        -> ARGX     NASDAQ   sim 1.00  ARGENX                             | argenx SE
+  MFC.TO         -> MFC      NYSE     sim 1.00  MANULIFE FINANCIAL                 | Manulife Financial Corporation
+  TRP.TO         -> TRP      NYSE     sim 1.00  TC ENERGY                          | TC Energy Corporation
+  4502.T         -> TAK      NYSE     sim 1.00  TAKEDA PHARMACEUTICAL              | Takeda Pharmaceutical Company Limi
+  7011.T         -> MHVYF    OTC      sim 1.00  MITSUBISHI HEAVY INDUSTRIES        | Mitsubishi Heavy Industries, Ltd.
+  LLOY.L         -> LYG      NYSE     sim 1.00  LLOYDS BANKING GROUP PLC           | Lloyds Banking Group plc
+  IFX.DE         -> IFNNY    OTC      sim 1.00  INFINEON TECHNOLOGIES AG           | Infineon Technologies AG
+  CNR.TO         -> CNI      NYSE     sim 1.00  CANADIAN NATIONAL RAILWAY          | Canadian National Railway Company
+  CSL.AX         -> CSLLY    OTC      sim 1.00  CSL                                | CSL Limited
+  6503.T         -> MIELF    OTC      sim 1.00  MITSUBISHI ELECTRIC                | Mitsubishi Electric Corp.
+  285A.T         -> KXIAY    OTC      sim 1.00  KIOXIA HOLDINGS                    | Kioxia Holdings Corporation
+  CPG.L          -> CMPGF    OTC      sim 1.00  COMPASS GROUP PLC                  | Compass Group PLC
+  LONN.SW        -> LZAGF    OTC      sim 1.00  LONZA GROUP AG                     | Lonza Group AG
+  NWG.L          -> NWG      NYSE     sim 1.00  NATWEST GROUP PLC                  | NatWest Group plc
+  DBK.DE         -> DB       NYSE     sim 1.00  DEUTSCHE BANK AG                   | Deutsche Bank AG
+  WPM.TO         -> WPM      NYSE     sim 1.00  WHEATON PRECIOUS METALS            | Wheaton Precious Metals Corp.
+  GLEN.L         -> GLNCY    OTC      sim 1.00  GLENCORE PLC                       | Glencore plc
+  BAYN.DE        -> BAYRY    OTC      sim 1.00  BAYER AG                           | Bayer AG
+  WES.AX         -> WFAFF    OTC      sim 1.00  WESFARMERS                         | Wesfarmers Limited
+  DHL.DE         -> DHLGY    OTC      sim 1.00  DHL AG                             | Dhl AG
+  ABX.TO         -> B        NYSE     sim 1.00  BARRICK MINING                     | Barrick Mining Corporation
+  NA.TO          -> NTIOF    OTC      sim 1.00  NATIONAL BANK OF CANADA            | National Bank of Canada
+  7741.T         -> HOCPF    OTC      sim 1.00  HOYA                               | HOYA Corporation
+  6981.T         -> MRAAF    OTC      sim 1.00  MURATA MANUFACTURING               | Murata Manufacturing Co., Ltd.
+  DGE.L          -> DEO      NYSE     sim 1.00  DIAGEO PLC                         | Diageo plc
+  RACE.MI        -> RACE     NYSE     sim 0.88  FERRARI                            | Ferrari N.V.
+  SREN.SW        -> SSREY    OTC      sim 1.00  SWISS RE AG                        | Swiss Re AG
+  0388.HK        -> HKXCY    OTC      sim 1.00  HONG KONG EXCHANGES AND CLEARING   | Hong Kong Exchanges and Clearing L
+  6701.T         -> NIPNF    OTC      sim 1.00  NEC                                | NEC Corporation
+  8053.T         -> SSUMY    OTC      sim 1.00  SUMITOMO                           | Sumitomo Corporation
+  7267.T         -> HMC      NYSE     sim 1.00  HONDA MOTOR                        | Honda Motor Co., Ltd.
+  TSCO.L         -> TSCDF    OTC      sim 1.00  TESCO PLC                          | Tesco PLC
+  NOKIA.HE       -> NOK      NYSE     sim 1.00  NOKIA                              | Nokia Oyj
+  9434.T         -> SFBQF    OTC      sim 1.00  SOFTBANK                           | SoftBank Corp.
+  SSE.L          -> SSEZY    OTC      sim 1.00  SSE PLC                            | SSE plc
+  STAN.L         -> SCBFY    OTC      sim 1.00  STANDARD CHARTERED PLC             | Standard Chartered PLC
+  SDZ.SW         -> SDZNY    OTC      sim 1.00  SANDOZ GROUP AG                    | Sandoz Group AG
+  RWE.DE         -> RWNFF    OTC      sim 1.00  RWE AG                             | RWE AG
+  2914.T         -> JAPAY    OTC      sim 1.00  JAPAN TOBACCO                      | Japan Tobacco Inc.
+  RHM.DE         -> RNMBF    OTC      sim 1.00  RHEINMETALL AG                     | Rheinmetall AG
+  AAL.L          -> AAUKF    OTC      sim 1.00  ANGLO AMERICAN PLC                 | Anglo American plc
+  HLN.L          -> HLN      NYSE     sim 1.00  HALEON PLC                         | Haleon plc
+  8630.T         -> SMPNY    OTC      sim 1.00  SOMPO HOLDINGS                     | Sompo Holdings, Inc.
+  RKT.L          -> RBGLY    OTC      sim 1.00  RECKITT BENCKISER GROUP PLC        | Reckitt Benckiser Group plc
+  WDS.AX         -> WDS      NYSE     sim 1.00  WOODSIDE ENERGY GROUP LTD          | Woodside Energy Group Ltd
+  8725.T         -> MSADY    OTC      sim 1.00  MS&AD INSURANCE GROUP HOLDINGS     | MS&AD Insurance Group Holdings, In
+  DOL.TO         -> DLMAF    OTC      sim 1.00  DOLLARAMA                          | Dollarama Inc.
+  8002.T         -> MARUF    OTC      sim 1.00  MARUBENI                           | Marubeni Corporation
+  8591.T         -> IX       NYSE     sim 1.00  ORIX                               | ORIX Corporation
+  CSU.TO         -> CNSWF    OTC      sim 1.00  CONSTELLATION SOFTWARE             | Constellation Software Inc.
+  CVE.TO         -> CVE      NYSE     sim 1.00  CENOVUS ENERGY                     | Cenovus Energy Inc.
+  AD.AS          -> AHODF    OTC      sim 0.96  KONINKLIJKE AHOLD DELHAIZE         | Koninklijke Ahold Delhaize N.V.
+  REP.MC         -> REPYY    OTC      sim 0.86  REPSOL                             | Repsol, S.A.
+  SLF.TO         -> SLF      NYSE     sim 1.00  SUN LIFE FINANCIAL INC             | Sun Life Financial Inc.
+  IMB.L          -> IMBBF    OTC      sim 1.00  IMPERIAL BRANDS PLC                | Imperial Brands PLC
+  G.MI           -> ARZGY    OTC      sim 0.92  ASSICURAZIONI GENERALI             | Assicurazioni Generali S.p.A.
+  EXPN.L         -> EXPGY    OTC      sim 1.00  EXPERIAN PLC                       | Experian plc
+  POW.TO         -> PWCDF    OTC      sim 1.00  POWER CORPORATION OF CANADA        | Power Corporation of Canada
+  GMAB.CO        -> GMAB     NASDAQ   sim 0.86  GENMAB                             | Genmab A/S
+  SAND.ST        -> SDVKF    OTC      sim 1.00  SANDVIK                            | Sandvik AB (publ)
+  SIKA.SW        -> SKFOF    OTC      sim 1.00  SIKA AG                            | Sika AG
+  EBS.VI         -> EBKOF    OTC      sim 1.00  ERSTE GROUP BANK AG                | Erste Group Bank AG
+  6301.T         -> KMTUY    OTC      sim 1.00  KOMATSU                            | Komatsu Ltd.
+  PRU.L          -> PUK      NYSE     sim 1.00  PRUDENTIAL PLC                     | Prudential plc
+  U11.SI         -> UOVEY    OTC      sim 1.00  UNITED OVERSEAS BANK               | United Overseas Bank Limited
+  SWED-A.ST      -> SWDBY    OTC      sim 1.00  SWEDBANK                           | Swedbank AB (publ)
+  DANSKE.CO      -> DNKEY    OTC      sim 0.92  DANSKE BANK                        | Danske Bank A/S
+  NTR.TO         -> NTR      NYSE     sim 1.00  NUTRIEN                            | Nutrien Ltd.
+  SLHN.SW        -> SWSDF    OTC      sim 1.00  SWISS LIFE HOLDING AG              | Swiss Life Holding AG
+  4578.T         -> OTSKF    OTC      sim 1.00  OTSUKA HOLDINGS                    | Otsuka Holdings Co., Ltd.
+  CLS.TO         -> CLS      NYSE     sim 1.00  CELESTICA                          | Celestica Inc.
+  FTS.TO         -> FTS      NYSE     sim 1.00  FORTIS                             | Fortis Inc.
+  6762.T         -> TTDKF    OTC      sim 1.00  TDK                                | TDK Corporation
+  SEB-A.ST       -> SVKEF    OTC      sim 1.00  SKANDINAVISKA ENSKILDA BANKEN      | Skandinaviska Enskilda Banken AB (
+  VOD.L          -> VODPF    OTC      sim 1.00  VODAFONE GROUP PLC                 | Vodafone Group Plc
+  AMS.MC         -> AMADY    OTC      sim 0.91  AMADEUS IT GROUP                   | Amadeus IT Group, S.A.
+  BIP.TO         -> BIPF-PB  NYSE     sim 1.00  BROOKFIELD INFRASTRUCTURE PARTNERS | Brookfield Infrastructure Partners
+  4503.T         -> ALPMF    OTC      sim 1.00  ASTELLAS PHARMA                    | Astellas Pharma Inc.
+  AV.L           -> AVVIY    OTC      sim 1.00  AVIVA PLC                          | Aviva plc
+  PPL.TO         -> PBA      NYSE     sim 1.00  PEMBINA PIPELINE                   | Pembina Pipeline Corporation
+  5108.T         -> BRDCY    OTC      sim 1.00  BRIDGESTONE                        | Bridgestone Corporation
+  QBE.AX         -> QBIEY    OTC      sim 1.00  QBE INSURANCE GROUP                | QBE Insurance Group Limited
+  STMPA.PA       -> STM      NYSE     sim 0.95  STMICROELECTRONICS                 | STMicroelectronics N.V.
+  ALL.AX         -> ARLUF    OTC      sim 1.00  ARISTOCRAT LEISURE                 | Aristocrat Leisure Limited
+  0669.HK        -> TTNDY    OTC      sim 1.00  TECHTRONIC INDUSTRIES              | Techtronic Industries Company Limi
+  6723.T         -> RNECY    OTC      sim 1.00  RENESAS ELECTRONICS CORP           | Renesas Electronics Corporation
+  EQNR.OL        -> EQNR     NYSE     sim 1.00  EQUINOR                            | Equinor ASA
+  CCO.TO         -> CCJ      NYSE     sim 1.00  CAMECO                             | Cameco Corporation
+  5802.T         -> SMTOY    OTC      sim 1.00  SUMITOMO ELECTRIC INDUSTRIES       | Sumitomo Electric Industries, Ltd.
+  4901.T         -> FUJIF    OTC      sim 1.00  FUJIFILM HOLDINGS                  | FUJIFILM Holdings Corporation
+  WOW.AX         -> WOLWF    OTC      sim 1.00  WOOLWORTHS GROUP                   | Woolworths Group Limited
+  8801.T         -> MTSFF    OTC      sim 1.00  MITSUI FUDOSAN                     | Mitsui Fudosan Co., Ltd.
+  8015.T         -> TYHOF    OTC      sim 1.00  TOYOTA TSUSHO                      | Toyota Tsusho Corporation
+  IHG.L          -> IHG      NYSE     sim 1.00  INTERCONTINENTAL HOTELS GROUP PLC  | InterContinental Hotels Group PLC
+  DNB.OL         -> DNBBF    OTC      sim 1.00  DNB BANK                           | DNB Bank ASA
+  PUB.PA         -> PUBGY    OTC      sim 0.94  PUBLICIS GROUPE                    | Publicis Groupe S.A.
+  6146.T         -> DSCSY    OTC      sim 1.00  DISCO CORP                         | Disco Corporation
+  8604.T         -> NMR      NYSE     sim 1.00  NOMURA HOLDINGS                    | Nomura Holdings, Inc.
+  ESLT.TA        -> ESLT     NASDAQ   sim 1.00  ELBIT SYSTEMS                      | Elbit Systems Ltd.
+  3382.T         -> SVNDY    OTC      sim 1.00  SEVEN & I HOLDINGS                 | Seven & i Holdings Co., Ltd.
+  6902.T         -> DNZOY    OTC      sim 1.00  DENSO                              | DENSO Corporation
+  VWS.CO         -> VWDRY    OTC      sim 0.95  VESTAS WIND SYSTEMS                | Vestas Wind Systems A/S
+  HEI.DE         -> HDLMY    OTC      sim 1.00  HEIDELBERG MATERIALS AG            | Heidelberg Materials AG
+  6971.T         -> KYOCF    OTC      sim 1.00  KYOCERA                            | Kyocera Corporation
+  WKL.AS         -> WOLTF    OTC      sim 0.93  WOLTERS KLUWER                     | Wolters Kluwer N.V.
+  9020.T         -> EJPRY    OTC      sim 1.00  EAST JAPAN RAILWAY                 | East Japan Railway Company
+  NXT.L          -> NXGPY    OTC      sim 1.00  NEXT PLC                           | NEXT plc
+  7832.T         -> NCBDF    OTC      sim 1.00  BANDAI NAMCO HOLDINGS INC          | BANDAI NAMCO Holdings Inc.
+  K.TO           -> KGC      NYSE     sim 1.00  KINROSS GOLD                       | Kinross Gold Corporation
+  5401.T         -> NPSCY    OTC      sim 1.00  NIPPON STEEL                       | Nippon Steel Corporation
+  8308.T         -> RSNHF    OTC      sim 1.00  RESONA HOLDINGS                    | Resona Holdings, Inc.
+  5020.T         -> JXHLY    OTC      sim 1.00  ENEOS HOLDINGS                     | ENEOS Holdings, Inc.
+  0001.HK        -> CKHUY    OTC      sim 1.00  CK HUTCHISON HOLDINGS              | CK Hutchison Holdings Limited
+  PHIA.AS        -> PHG      NYSE     sim 0.95  KONINKLIJKE PHILIPS                | Koninklijke Philips N.V.
+  PST.MI         -> PITAF    OTC      sim 0.88  POSTE ITALIANE                     | Poste Italiane S.p.A.
+  4452.T         -> KAOCF    OTC      sim 1.00  KAO                                | Kao Corporation
+  9022.T         -> CJPRF    OTC      sim 1.00  CENTRAL JAPAN RAILWAY              | Central Japan Railway Company
+  4661.T         -> OLCLY    OTC      sim 1.00  ORIENTAL LAND                      | Oriental Land Co., Ltd.
+  4543.T         -> TRUMY    OTC      sim 1.00  TERUMO                             | Terumo Corporation
+  CAP.PA         -> CAPMF    OTC      sim 1.00  CAPGEMINI                          | Capgemini SE
+  UMG.AS         -> UMGNF    OTC      sim 0.94  UNIVERSAL MUSIC GROUP              | Universal Music Group N.V.
+  GEBN.SW        -> GBERY    OTC      sim 1.00  GEBERIT AG                         | Geberit AG
+  7269.T         -> SZKMY    OTC      sim 1.00  SUZUKI MOTOR                       | Suzuki Motor Corporation
+  BXB.AX         -> BMBLF    OTC      sim 1.00  BRAMBLES                           | Brambles Limited
+  A5G.IR         -> AIBGY    OTC      sim 1.00  AIB GROUP PLC                      | AIB Group plc
+  9101.T         -> NPNYY    OTC      sim 1.00  NIPPON YUSEN                       | Nippon Yusen Kabushiki Kaisha
+  BT-A.L         -> BTGOF    OTC      sim 1.00  BT GROUP PLC                       | BT Group plc
+  1605.T         -> IPXHY    OTC      sim 1.00  INPEX                              | Inpex Corporation
+  HLMA.L         -> HLMAF    OTC      sim 1.00  HALMA PLC                          | Halma plc
+  STO.AX         -> SSLZY    OTC      sim 1.00  SANTOS                             | Santos Limited
+  9735.T         -> SOMLF    OTC      sim 1.00  SECOM                              | SECOM Co., Ltd.
+  BIRG.IR        -> BKRIY    OTC      sim 1.00  BANK OF IRELAND GROUP PLC          | Bank of Ireland Group plc
+  SCMN.SW        -> SCMWY    OTC      sim 1.00  SWISSCOM AG                        | Swisscom AG
+  WSP.TO         -> WSPOF    OTC      sim 1.00  WSP GLOBAL                         | WSP Global Inc.
+  SAB.MC         -> BNDSF    OTC      sim 0.93  BANCO DE SABADELL                  | Banco de Sabadell, S.A.
+  INF.L          -> IFPJF    OTC      sim 1.00  INFORMA PLC                        | Informa plc
+  4307.T         -> NURAF    OTC      sim 1.00  NOMURA RESEARCH INSTITUTE          | Nomura Research Institute, Ltd.
+  9503.T         -> KAEPF    OTC      sim 1.00  KANSAI ELECTRIC POWER              | The Kansai Electric Power Company,
+  KRZ.IR         -> KRYAY    OTC      sim 1.00  KERRY GROUP PLC                    | Kerry Group plc
+  6920.T         -> LSRCF    OTC      sim 1.00  LASERTEC                           | Lasertec Corporation
+  SHL.DE         -> SMMNY    OTC      sim 1.00  SIEMENS HEALTHINEERS AG            | Siemens Healthineers AG
+  0002.HK        -> CLPHF    OTC      sim 1.00  CLP HOLDINGS                       | CLP Holdings Limited
+  9766.T         -> KONMY    OTC      sim 1.00  KONAMI GROUP                       | Konami Group Corporation
+  7013.T         -> IHICF    OTC      sim 1.00  IHI                                | IHI Corporation
+  SOON.SW        -> SONVY    OTC      sim 1.00  SONOVA HOLDING AG                  | Sonova Holding AG
+  TRI.TO         -> TRI      NASDAQ   sim 1.00  THOMSON REUTERS CORP               | Thomson Reuters Corporation
+  ALFA.ST        -> ALFVY    OTC      sim 1.00  ALFA LAVAL                         | Alfa Laval AB (publ)
+  TOU.TO         -> TRMLF    OTC      sim 1.00  TOURMALINE OIL CORP                | Tourmaline Oil Corp.
+  KOG.OL         -> NSKFF    OTC      sim 1.00  KONGSBERG GRUPPEN                  | Kongsberg Gruppen ASA
+  ORG.AX         -> OGFGY    OTC      sim 1.00  ORIGIN ENERGY                      | Origin Energy Limited
+  4507.T         -> SGIOY    OTC      sim 0.89  SHIONOGI                           | Shionogi & Co., Ltd.
+  SUN.AX         -> SNMYF    OTC      sim 1.00  SUNCORP GROUP                      | Suncorp Group Limited
+  8267.T         -> AONNF    OTC      sim 1.00  AEON                               | Aeon Co., Ltd.
+  BAER.SW        -> JBARF    OTC      sim 1.00  JULIUS BAER GRUPPE AG              | Julius Baer Gruppe AG
+  1925.T         -> DWAHF    OTC      sim 1.00  DAIWA HOUSE INDUSTRY               | Daiwa House Industry Co., Ltd.
+  9532.T         -> OSGSY    OTC      sim 1.00  OSAKA GAS                          | Osaka Gas Co., Ltd.
+  RBA.TO         -> RBA      NYSE     sim 1.00  RB GLOBAL                          | RB Global, Inc.
+  EVN.AX         -> CAHPF    OTC      sim 1.00  EVOLUTION MINING                   | Evolution Mining Limited
+  MG.TO          -> MGA      NYSE     sim 1.00  MAGNA INTERNATIONAL                | Magna International Inc.
+  4004.T         -> SHWDY    OTC      sim 1.00  RESONAC HOLDINGS                   | Resonac Holdings Corporation
+  PGHN.SW        -> PGPHF    OTC      sim 1.00  PARTNERS GROUP HOLDING AG          | Partners Group Holding AG
+  2503.T         -> KNBWY    OTC      sim 1.00  KIRIN HOLDINGS                     | Kirin Holdings Company, Limited
+  FBK.MI         -> FCBBF    OTC      sim 0.92  FINECOBANK BANCA FINECO            | FinecoBank Banca Fineco S.p.A.
+  CLNX.MC        -> CLNXF    OTC      sim 0.94  CELLNEX TELECOM                    | Cellnex Telecom, S.A.
+  FMG.AX         -> FSUMF    OTC      sim 1.00  FORTESCUE LTD                      | Fortescue Ltd
+  LOGN.SW        -> LOGI     NASDAQ   sim 0.96  LOGITECH INTERNATIONAL             | Logitech International S.A.
+  8830.T         -> SURDF    OTC      sim 1.00  SUMITOMO REALTY & DEVELOPMENT      | Sumitomo Realty & Development Co.,
+  STMN.SW        -> SAUHY    OTC      sim 1.00  STRAUMANN HOLDING AG               | Straumann Holding AG
+  0006.HK        -> HGKGY    OTC      sim 1.00  POWER ASSETS HOLDINGS              | Power Assets Holdings Limited
+  IAG.AX         -> IAUGY    OTC      sim 1.00  INSURANCE AUSTRALIA GROUP          | Insurance Australia Group Limited
+  8795.T         -> TDHOY    OTC      sim 1.00  T&D HOLDINGS                       | T&D Holdings, Inc.
+  2502.T         -> ASBRF    OTC      sim 1.00  ASAHI GROUP HOLDINGS               | Asahi Group Holdings, Ltd.
+  EMA.TO         -> EMA      NYSE     sim 1.00  EMERA INC                          | Emera Incorporated
+  TSEM.TA        -> TSEM     NASDAQ   sim 1.00  TOWER SEMICONDUCTOR                | Tower Semiconductor Ltd.
+  UU.L           -> UUGRY    OTC      sim 1.00  UNITED UTILITIES GROUP PLC         | United Utilities Group PLC
+  6326.T         -> KUBTF    OTC      sim 1.00  KUBOTA                             | Kubota Corporation
+  PAAS.TO        -> PAAS     NYSE     sim 1.00  PAN AMERICAN SILVER                | Pan American Silver Corp.
+  7453.T         -> RYKKY    OTC      sim 1.00  RYOHIN KEIKAKU                     | Ryohin Keikaku Co., Ltd.
+  FM.TO          -> FQVLF    OTC      sim 1.00  FIRST QUANTUM MINERALS             | First Quantum Minerals Ltd.
+  0823.HK        -> LKREF    OTC      sim 1.00  LINK REAL ESTATE INVESTMENT TRUST  | Link Real Estate Investment Trust
+  CBK.DE         -> CRZBF    OTC      sim 1.00  COMMERZBANK AG                     | Commerzbank AG
+  VNA.DE         -> VNNVF    OTC      sim 1.00  VONOVIA SE                         | Vonovia SE
+  WRT1V.HE       -> WRTBY    OTC      sim 1.00  WARTSILA                           | Wartsila Oyj ADR
+  7936.T         -> ASCCF    OTC      sim 1.00  ASICS                              | ASICS Corporation
+  8697.T         -> JPXGY    OTC      sim 1.00  JAPAN EXCHANGE GROUP               | Japan Exchange Group, Inc.
+  8601.T         -> DSECF    OTC      sim 1.00  DAIWA SECURITIES GROUP             | Daiwa Securities Group Inc.
+  RO.SW          -> RHHBY    OTC      sim 1.00  ROCHE HOLDING AG                   | Roche Holding AG
+  SPSN.SW        -> SWPRF    OTC      sim 1.00  SWISS PRIME SITE AG                | Swiss Prime Site AG
+  S32.AX         -> SOUHY    OTC      sim 1.00  SOUTH32                            | South32 Limited
+  SCG.AX         -> STGPF    OTC      sim 1.00  SCENTRE GROUP                      | Scentre Group
+  AGN.AS         -> AEG      NYSE     sim 1.00  AEGON                              | Aegon Ltd.
+  BOL.ST         -> BDNNY    OTC      sim 1.00  BOLIDEN                            | Boliden AB (publ)
+  SGE.L          -> SGGEF    OTC      sim 1.00  THE SAGE GROUP                     | The Sage Group plc
+  1802.T         -> OBYCF    OTC      sim 1.00  OBAYASHI                           | Obayashi Corporation
+  SY1.DE         -> SYIEF    OTC      sim 1.00  SYMRISE AG                         | Symrise AG
+  3407.T         -> AHKSF    OTC      sim 1.00  ASAHI KASEI                        | Asahi Kasei Corporation
+  KRX.IR         -> KGSPY    OTC      sim 1.00  KINGSPAN GROUP PLC                 | Kingspan Group plc
+  6988.T         -> NDEKF    OTC      sim 1.00  NITTO DENKO                        | Nitto Denko Corporation
+  ADM.L          -> AMIGY    OTC      sim 1.00  ADMIRAL GROUP PLC                  | Admiral Group plc
+  VACN.SW        -> VTTGF    OTC      sim 1.00  VAT GROUP AG                       | VAT Group AG
+  TLS.AX         -> TTRAF    OTC      sim 1.00  TELSTRA GROUP                      | Telstra Group Limited
+  S63.SI         -> SGGKY    OTC      sim 1.00  SINGAPORE TECHNOLOGIES ENGINEERING | Singapore Technologies Engineering
+  PNDORA.CO      -> PNDZF    OTC      sim 0.88  PANDORA                            | Pandora A/S
+  BNZL.L         -> BZLFY    OTC      sim 1.00  BUNZL                              | Bunzl plc
+  SMIN.L         -> SMGZY    OTC      sim 1.00  SMITHS GROUP PLC                   | Smiths Group plc
+  ANTO.L         -> ANFGF    OTC      sim 1.00  ANTOFAGASTA PLC                    | Antofagasta plc
+  1812.T         -> KAJMF    OTC      sim 1.00  KAJIMA                             | Kajima Corporation
+  G1A.DE         -> GEAGF    OTC      sim 1.00  GEA GROUP AG                       | GEA Group AG
+  WN.TO          -> WNGRF    OTC      sim 1.00  GEORGE WESTON                      | George Weston Limited
+  BG.VI          -> BWAGF    OTC      sim 1.00  BAWAG GROUP AG                     | BAWAG Group AG
+  1801.T         -> TISCY    OTC      sim 1.00  TAISEI                             | Taisei Corporation
+  RYA.IR         -> RYAAY    NASDAQ   sim 1.00  RYANAIR HOLDINGS PLC               | Ryanair Holdings plc
+  H.TO           -> HRNNF    OTC      sim 1.00  HYDRO ONE                          | Hydro One Limited
+  6594.T         -> NJDCY    OTC      sim 1.00  NIDEC                              | Nidec Corporation
+  6504.T         -> FELTF    OTC      sim 1.00  FUJI ELECTRIC                      | Fuji Electric Co., Ltd.
+  3402.T         -> TRYIY    OTC      sim 1.00  TORAY INDUSTRIES                   | Toray Industries, Inc.
+  TELIA.ST       -> TLSNY    OTC      sim 1.00  TELIA COMPANY                      | Telia Company AB (publ)
+  PSON.L         -> PSO      NYSE     sim 1.00  PEARSON PLC                        | Pearson plc
+  1928.T         -> SKHSY    OTC      sim 1.00  SEKISUI HOUSE                      | Sekisui House, Ltd.
+  RTO.L          -> RTO      NYSE     sim 1.00  RENTOKIL INITIAL PLC               | Rentokil Initial plc
+  SVT.L          -> SVTRF    OTC      sim 1.00  SEVERN TRENT PLC                   | Severn Trent Plc
+  CNA.L          -> CPYYY    OTC      sim 1.00  CENTRICA PLC                       | Centrica plc
+  FORTUM.HE      -> FOJCF    OTC      sim 1.00  FORTUM                             | Fortum Oyj
+  ENLT.TA        -> ENLT     NASDAQ   sim 1.00  ENLIGHT RENEWABLE ENERGY           | Enlight Renewable Energy Ltd
+  LUN.TO         -> LUNMF    OTC      sim 1.00  LUNDIN MINING                      | Lundin Mining Corporation
+  6383.T         -> DAIUF    OTC      sim 1.00  DAIFUKU                            | Daifuku Co., Ltd.
+  MOWI.OL        -> MHGVY    OTC      sim 1.00  MOWI                               | Mowi ASA
+  MKS.L          -> MAKSF    OTC      sim 1.00  MARKS AND SPENCER GROUP PLC        | Marks and Spencer Group plc
+  4911.T         -> SSDOF    OTC      sim 1.00  SHISEIDO                           | Shiseido Company, Limited
+  6361.T         -> EBCOY    OTC      sim 1.00  EBARA                              | Ebara Corporation
+  HM-B.ST        -> HNNMY    OTC      sim 0.89  HENNES & MAURITZ                   | H & M Hennes & Mauritz AB (publ)
+  OMV.VI         -> OMVKY    OTC      sim 1.00  OMV                                | OMV AG
+  KGF.L          -> KGFHF    OTC      sim 1.00  KINGFISHER PLC                     | Kingfisher plc
+  MNG.L          -> MGPUF    OTC      sim 1.00  M&G PLC                            | M&G plc
+  LYC.AX         -> LYSDY    OTC      sim 1.00  LYNAS RARE EARTHS                  | Lynas Rare Earths Limited
+  TIH.TO         -> TMTNF    OTC      sim 1.00  TOROMONT INDUSTRIES                | Toromont Industries Ltd.
+  ITRK.L         -> IKTSF    OTC      sim 1.00  INTERTEK GROUP PLC                 | Intertek Group plc
+  PME.AX         -> PMCUF    OTC      sim 1.00  PRO MEDICUS                        | Pro Medicus Limited
+  MICC.AS        -> MICC     NYSE     sim 0.94  MAGNUM ICE CREAM                   | The Magnum Ice Cream Company N.V.
+  EQX.TO         -> EQX      AMEX     sim 1.00  EQUINOX GOLD                       | Equinox Gold Corp.
+  J36.SI         -> JMHLY    OTC      sim 1.00  JARDINE MATHESON HOLDINGS          | Jardine Matheson Holdings Limited
+  STN.TO         -> STN      NYSE     sim 1.00  STANTEC                            | Stantec Inc.
+  5713.T         -> SMMYY    OTC      sim 1.00  SUMITOMO METAL MINING              | Sumitomo Metal Mining Co., Ltd.
+  GMD.AX         -> GSISF    OTC      sim 1.00  GENESIS MINERALS                   | Genesis Minerals Limited
+  S68.SI         -> SPXCY    OTC      sim 1.00  SINGAPORE EXCHANGE                 | Singapore Exchange Limited
+  7532.T         -> DQJCY    OTC      sim 1.00  PAN PACIFIC INTERNATIONAL HOLDINGS | Pan Pacific International Holdings
+  BKT.MC         -> BKNIY    OTC      sim 0.90  BANKINTER                          | Bankinter, S.A.
+  7270.T         -> FUJHY    OTC      sim 1.00  SUBARU                             | Subaru Corporation
+  7012.T         -> KWHIF    OTC      sim 1.00  KAWASAKI HEAVY INDUSTRIES          | Kawasaki Heavy Industries, Ltd.
+  WTC.AX         -> WIGBY    OTC      sim 1.00  WISETECH GLOBAL                    | WiseTech Global Limited
+  TLX.DE         -> TLLXY    OTC      sim 1.00  TALANX                             | Talanx AG
+  7186.T         -> CRDIY    OTC      sim 1.00  YOKOHAMA FINANCIAL GROUP           | Yokohama Financial Group, Inc.
+  BN4.SI         -> KPELF    OTC      sim 1.00  KEPPEL                             | Keppel Ltd.
+  NHY.OL         -> NHYKF    OTC      sim 1.00  NORSK HYDRO                        | Norsk Hydro ASA
+  KEY.TO         -> KEYUF    OTC      sim 1.00  KEYERA                             | Keyera Corp.
+  TEL.OL         -> TELNY    OTC      sim 1.00  TELENOR                            | Telenor ASA
+  FME.DE         -> FMS      NYSE     sim 0.86  FRESENIUS MEDICAL CARE AG          | Fresenius Medical Care AG & Co. KG
+  4188.T         -> MTLHY    OTC      sim 1.00  MITSUBISHI CHEMICAL GROUP          | Mitsubishi Chemical Group Corporat
+  MPL.AX         -> MDBPF    OTC      sim 1.00  MEDIBANK PRIVATE                   | Medibank Private Limited
+  SOBI.ST        -> BIOVF    OTC      sim 1.00  SWEDISH ORPHAN BIOVITRUM           | Swedish Orphan Biovitrum AB
+  EDV.L          -> EDVMF    OTC      sim 1.00  ENDEAVOUR MINING                   | Endeavour Mining plc
+  RBI.VI         -> RAIFY    OTC      sim 1.00  RAIFFEISEN BANK INTERNATIONAL AG   | Raiffeisen Bank International AG
+  4612.T         -> NPCPF    OTC      sim 1.00  NIPPON PAINT HOLDINGS              | Nippon Paint Holdings Co., Ltd.
+  2801.T         -> KIKOY    OTC      sim 1.00  KIKKOMAN CORP                      | Kikkoman Corporation
+  9843.T         -> NCLTY    OTC      sim 1.00  NITORI HOLDINGS                    | Nitori Holdings Co., Ltd.
+  9021.T         -> WJRYF    OTC      sim 1.00  WEST JAPAN RAILWAY                 | West Japan Railway Company
+  NVMI.TA        -> NVMI     NASDAQ   sim 1.00  NOVA                               | Nova Ltd.
+  0066.HK        -> MTCPY    OTC      sim 1.00  MTR CORPORATION                    | MTR Corporation Limited
+  YAR.OL         -> YARIY    OTC      sim 1.00  YARA INTERNATIONAL                 | Yara International ASA
+  MZTF.TA        -> MZTFF    OTC      sim 1.00  MIZRAHI TEFAHOT BANK LTD           | Mizrahi Tefahot Bank Ltd.
+  1308.HK        -> SITIF    OTC      sim 1.00  SITC INTERNATIONAL HOLDINGS        | SITC International Holdings Compan
+  8113.T         -> UNCHF    OTC      sim 1.00  UNICHARM                           | Unicharm Corporation
+  4689.T         -> YAHOF    OTC      sim 1.00  LY CORP                            | LY Corporation
+  H78.SI         -> HKHGF    OTC      sim 1.00  HONGKONG LAND HOLDINGS             | Hongkong Land Holdings Limited
+  CON.DE         -> CTTAF    OTC      sim 1.00  CONTINENTAL AG                     | Continental AG
+  BEI.DE         -> BDRFF    OTC      sim 1.00  BEIERSDORF AG                      | Beiersdorf AG
+  GET.PA         -> GRPTY    OTC      sim 1.00  GETLINK                            | Getlink SE
+  7309.T         -> SHMDF    OTC      sim 1.00  SHIMANO INC                        | Shimano Inc.
+  BNR.DE         -> BNTGY    OTC      sim 1.00  BRENNTAG                           | Brenntag SE
+  1803.T         -> SHMUF    OTC      sim 1.00  SHIMIZU                            | Shimizu Corporation
+  ELI.BR         -> ELIAF    OTC      sim 1.00  ELIA GROUP SA                      | Elia Group SA/NV
+  CAE.TO         -> CAE      NASDAQ   sim 1.00  CAE                                | CAE Inc.
+  8331.T         -> CHBAY    OTC      sim 1.00  CHIBA BANK                         | The Chiba Bank, Ltd.
+  8593.T         -> MIUFY    OTC      sim 1.00  MITSUBISHI HC CAPITAL INC          | Mitsubishi HC Capital Inc.
+  ABF.L          -> ASBFF    OTC      sim 1.00  ASSOCIATED BRITISH FOODS PLC       | Associated British Foods plc
+  LUG.TO         -> LUGDF    OTC      sim 1.00  LUNDIN GOLD                        | Lundin Gold Inc.
+  TFII.TO        -> TFII     NYSE     sim 1.00  TFI INTERNATIONAL                  | TFI International Inc.
+  LHA.DE         -> DLAKY    OTC      sim 1.00  DEUTSCHE LUFTHANSA AG              | Deutsche Lufthansa AG
+  ORK.OL         -> ORKLF    OTC      sim 1.00  ORKLA                              | Orkla ASA
+  7202.T         -> ISUZY    OTC      sim 1.00  ISUZU MOTORS                       | Isuzu Motors Limited
+  7259.T         -> ASEKF    OTC      sim 1.00  AISIN                              | Aisin Corporation
+  HAG.DE         -> HAGHY    OTC      sim 1.00  HENSOLDT AG                        | Hensoldt AG
+  BCE.TO         -> BCE      NYSE     sim 1.00  BCE                                | BCE Inc.
+  7912.T         -> DNPCF    OTC      sim 1.00  DAI NIPPON PRINTING                | Dai Nippon Printing Co., Ltd.
+  0288.HK        -> WHGLY    OTC      sim 1.00  WH GROUP                           | WH Group Limited
+  GIL.TO         -> GIL      NYSE     sim 1.00  GILDAN ACTIVEWEAR                  | Gildan Activewear Inc.
+  UHR.SW         -> SWGAF    OTC      sim 1.00  THE SWATCH GROUP AG                | The Swatch Group AG
+  ZAL.DE         -> ZLDSF    OTC      sim 1.00  ZALANDO                            | Zalando SE
+  BARN.SW        -> BRRLY    OTC      sim 1.00  BARRY CALLEBAUT AG                 | Barry Callebaut AG
+  DEMANT.CO      -> WILLF    OTC      sim 0.86  DEMANT                             | Demant A/S
+  SCHN.SW        -> SHLRF    OTC      sim 1.00  SCHINDLER HOLDING AG               | Schindler Holding AG
+  SAP.TO         -> SAPIF    OTC      sim 1.00  SAPUTO                             | Saputo Inc.
+  GJF.OL         -> GJNSF    OTC      sim 1.00  GJENSIDIGE FORSIKRING              | Gjensidige Forsikring ASA
+  0027.HK        -> GXYEF    OTC      sim 1.00  GALAXY ENTERTAINMENT GROUP         | Galaxy Entertainment Group Limited
+  SDLF.L         -> PNXGF    OTC      sim 1.00  STANDARD LIFE PLC                  | Standard Life plc
+  HOT.DE         -> HOCFF    OTC      sim 1.00  HOCHTIEF AG                        | Hochtief AG
+  AIA.NZ         -> ACKDF    OTC      sim 1.00  AUCKLAND INTERNATIONAL AIRPORT     | Auckland International Airport Lim
+  VER.VI         -> OEZVY    OTC      sim 1.00  VERBUND AG                         | Verbund AG
+  4755.T         -> RKUNF    OTC      sim 1.00  RAKUTEN GROUP                      | Rakuten Group, Inc.
+  IGM.TO         -> IGIFF    OTC      sim 1.00  IGM FINANCIAL INC                  | IGM Financial Inc.
+  EVK.DE         -> EVKIY    OTC      sim 1.00  EVONIK INDUSTRIES AG               | Evonik Industries AG
+  AVOL.SW        -> DFRYF    OTC      sim 1.00  AVOLTA AG                          | Avolta AG
+  1997.HK        -> WRFRF    OTC      sim 0.90  WHARF REAL ESTATE INVESTMENT COMPA | Wharf Real Estate Investment Compa
+  BMED.MI        -> BNMDF    OTC      sim 0.89  BANCA MEDIOLANUM                   | Banca Mediolanum S.p.A.
+  3003.T         -> HULCF    OTC      sim 1.00  HULIC                              | Hulic Co., Ltd.
+  6586.T         -> MKTAY    OTC      sim 1.00  MAKITA                             | Makita Corporation
+  8136.T         -> SNROF    OTC      sim 1.00  SANRIO                             | Sanrio Company, Ltd.
+  4091.T         -> TYNPF    OTC      sim 1.00  NIPPON SANSO HOLDINGS              | Nippon Sanso Holdings Corporation
+  ANA.MC         -> ACXIF    OTC      sim 0.88  ACCIONA                            | Acciona, S.A.
+  QAN.AX         -> QUBSF    OTC      sim 1.00  QANTAS AIRWAYS                     | Qantas Airways Limited
+  NEM.DE         -> NEMKY    OTC      sim 1.00  NEMETSCHEK                         | Nemetschek SE
+  F34.SI         -> WLMIY    OTC      sim 1.00  WILMAR INTERNATIONAL               | Wilmar International Limited
+  6841.T         -> YOKEY    OTC      sim 1.00  YOKOGAWA ELECTRIC                  | Yokogawa Electric Corporation
+  T.TO           -> TU       NYSE     sim 1.00  TELUS                              | TELUS Corporation
+  4768.T         -> OSUKF    OTC      sim 1.00  OTSUKA CORP                        | Otsuka Corporation
+  AZRG.TA        -> AZRGF    OTC      sim 1.00  AZRIELI GROUP LTD                  | Azrieli Group Ltd
+  SALM.OL        -> SALRY    OTC      sim 1.00  SALMAR                             | SalMar ASA
+  ICL.TA         -> ICL      NYSE     sim 1.00  ICL GROUP                          | ICL Group Ltd
+  RAA.DE         -> RATIY    OTC      sim 1.00  RATIONAL AG                        | Rational AG
+  HDFCBANK.NS    -> HDB      NYSE     sim 1.00  HDFC BANK                          | HDFC Bank Limited
+  ICICIBANK.NS   -> IBN      NYSE     sim 1.00  ICICI BANK                         | ICICI Bank Limited
+  1398.HK        -> IDCBF    OTC      sim 0.92  INDUSTRIAL AND COMMERCIAL BANK OF  | Industrial and Commercial Bank of 
+  1810.HK        -> XIACF    OTC      sim 1.00  XIAOMI                             | Xiaomi Corporation
+  105560.KS      -> KB       NYSE     sim 1.00  KB FINANCIAL GROUP                 | KB Financial Group Inc.
+  INFY.NS        -> INFY     NYSE     sim 1.00  INFOSYS                            | Infosys Limited
+  GFI.JO         -> GFI      NYSE     sim 1.00  GOLD FIELDS                        | Gold Fields Limited
+  6160.HK        -> ONC      NASDAQ   sim 1.00  BEONE MEDICINES AG                 | BeOne Medicines AG
+  055550.KS      -> SHG      NYSE     sim 1.00  SHINHAN FINANCIAL GROUP            | Shinhan Financial Group Co., Ltd.
+  FSR.JO         -> FANDF    OTC      sim 1.00  FIRSTRAND                          | FirstRand Limited
+  SBK.JO         -> SBGOF    OTC      sim 1.00  STANDARD BANK GROUP                | Standard Bank Group Limited
+  MTN.JO         -> MTNOF    OTC      sim 1.00  MTN GROUP                          | MTN Group Limited
+  SBIN.NS        -> SBKFF    OTC      sim 1.00  STATE BANK OF INDIA                | State Bank of India
+  0992.HK        -> LNVGF    OTC      sim 1.00  LENOVO GROUP                       | Lenovo Group Limited
+  2357.TW        -> ASUUY    OTC      sim 1.00  ASUSTEK COMPUTER INC               | ASUSTeK Computer Inc.
+  BBCA.JK        -> PBCRF    OTC      sim 1.00  BANK CENTRAL ASIA                  | PT Bank Central Asia Tbk
+  005490.KS      -> PKX      NYSE     sim 1.00  POSCO                              | POSCO Holdings Inc.
+  9888.HK        -> BIDU     NASDAQ   sim 1.00  BAIDU                              | Baidu, Inc.
+  CIMB.KL        -> CIMDF    OTC      sim 1.00  CIMB GROUP HOLDINGS                | CIMB Group Holdings Berhad
+  1801.HK        -> IVBXF    OTC      sim 1.00  INNOVENT BIOLOGICS                 | Innovent Biologics, Inc.
+  316140.KS      -> WF       NYSE     sim 1.00  WOORI FINANCIAL GROUP INC          | Woori Financial Group Inc.
+  ETE.AT         -> NBGIF    OTC      sim 0.96  NATIONAL BANK OF GREECE            | National Bank of Greece S.A.
+  2423.HK        -> BEKE     NYSE     sim 1.00  KE HOLDINGS                        | KE Holdings Inc.
+  2020.HK        -> ANPDY    OTC      sim 1.00  ANTA SPORTS PRODUCTS               | ANTA Sports Products Limited
+  MAYBANK.KL     -> MLYNF    OTC      sim 1.00  MALAYAN BANKING                    | Malayan Banking Berhad
+  ABG.JO         -> AGRPF    OTC      sim 1.00  ABSA GROUP                         | Absa Group Limited
+  TPEIR.AT       -> PIRBF    OTC      sim 0.92  PIRAEUS BANK                       | Piraeus Bank S.A.
