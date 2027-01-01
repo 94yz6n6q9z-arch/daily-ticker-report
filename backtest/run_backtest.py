@@ -1011,7 +1011,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
                      franchise: Optional[Dict[str, pd.DataFrame]] = None, universe: str = "core", min_adv_usd: float = 0.0,
-                     closes_local_ff: Optional[pd.DataFrame] = None,
+                     closes_local_ff: Optional[pd.DataFrame] = None, cx_closes: Optional[pd.DataFrame] = None,
                      adv_exception_growth_pct: float = 0.0) -> List[str]:
     """For each weight vector: top-decile membership from each month-end (core lane) applied to the following days;
     entries on the day a member's state turns into a buy state, exits on the day it turns Caution/Exit (variant: or TCB L3);
@@ -1149,7 +1149,18 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     rets = closes_ff[tickers].reindex(cal).pct_change().astype("float32")      # close to close across US trading days
     # the cyclical complex as one index (Raul, 1 Jan 2027: "memory crashes 50-60% — predictable, just not when"): equal weight of every
     # cyclical name that has a price that day; its fall from the 250-session high and its 150-day line gate new cyclical entries
-    _cx_r = rets.loc[:, cyc].where(np.isfinite(rets.loc[:, cyc])).mean(axis=1, skipna=True).fillna(0.0) if cyc.any() else pd.Series(0.0, index=cal)
+    if cx_closes is not None and cx_closes.shape[1] >= 10:
+        # the live definition: every cyclical name on its own tape, read on US days, a bad print masked for that day only
+        _cxp = cx_closes.reindex(cx_closes.index.union(cal)).sort_index().ffill().reindex(cal)
+        _cxr = _cxp / _cxp.shift(1) - 1.0
+        _cxr = _cxr.where(np.isfinite(_cxr) & (_cxr <= 1.5) & (_cxr >= -0.7))
+        _cx_r = _cxr.mean(axis=1, skipna=True).fillna(0.0)
+        _cx_n = _cxr.notna().sum(axis=1)
+        print(f"[complex] index: {cx_closes.shape[1]} names (live definition: own tape, bad prints masked by day)")
+    else:
+        _cx_r = rets.loc[:, cyc].where(np.isfinite(rets.loc[:, cyc])).mean(axis=1, skipna=True).fillna(0.0) if cyc.any() else pd.Series(0.0, index=cal)
+        _cx_n = rets.loc[:, cyc].ne(0).sum(axis=1) if cyc.any() else pd.Series(0, index=cal)
+        print(f"[complex] index: {int(cyc.sum())} names (old definition: USD closes of the traded universe)")
     cx_idx = (1.0 + _cx_r).cumprod()
     cx_dd = (cx_idx / cx_idx.rolling(250, min_periods=60).max() - 1.0).fillna(0.0)
     cx_ma150 = cx_idx.rolling(150, min_periods=100).mean()
@@ -1179,8 +1190,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_run_by = {k: _runlen1(~v) for k, v in cx_ok_by.items()}          # consecutive sessions the breaker has been on
     rets = rets.where(np.isfinite(rets), 0.0)
     try:
-        _cxo = pd.DataFrame({"index": cx_idx, "dd250": cx_dd, "ma150": cx_ma150, "names": rets.loc[:, cyc].ne(0).sum(axis=1) if cyc.any() else 0})
+        _cxo = pd.DataFrame({"index": cx_idx, "dd250": cx_dd, "ma150": cx_ma150, "names": _cx_n, "spx_shock": spx_shock, "on_ex_shocks": ~cx_ok_by["dd10x"]})
         _cxo.to_csv(RESULTS / "complex_index.csv")
+        _onx = (~pd.Series(cx_ok_by["dd10x"], index=cal)).astype(int); _gx = (_onx != _onx.shift()).cumsum()
+        pd.DataFrame([(g.index[0].date(), g.index[-1].date(), len(g), float(cx_dd.loc[g.index].min())) for _, g in _onx.groupby(_gx) if g.iloc[0] == 1],
+                     columns=["from", "to", "sessions", "deepest"]).to_csv(RESULTS / "complex_breaker_spells_ex_shocks.csv", index=False)
         # the spells in which the complex breaker (10% under the 250-session high) was on
         _on = (cx_dd <= -0.10).astype(int); _g = (_on != _on.shift()).cumsum()
         _sp = [(g.index[0].date(), g.index[-1].date(), len(g), float(cx_dd.loc[g.index].min())) for _, g in _on.groupby(_g) if g.iloc[0] == 1 and len(g) >= 5]
@@ -2249,6 +2263,13 @@ def run(args) -> None:
     # artefact in the adjusted series, not a return — drop the ticker from all return analyses
     dr = closes.pct_change()
     glitch = [t for t in closes.columns if ((dr[t] > 1.5) | (dr[t] < -0.7)).any()]
+    # the cyclical complex index by the live engine's definition (gc_lane.py; 1 Jan 2027, after the parity test): every cyclical name
+    # on its own tape — local currency, a bad print masked for that day only — built here, before bad-print tickers are dropped from
+    # the trading universe (a bad TWD/USD print had taken TSMC and MediaTek out of the index; the live index has 62 names, this had 46)
+    _ind0 = dict(zip(uni["Ticker"], uni["industry"]))
+    cx_closes = pd.DataFrame({t: (closes_local[t] if (closes_local is not None and t in closes_local.columns) else d["Close"]).astype("float64")
+                              for t, d in prices.items() if gs.is_cyclical(_ind0.get(t), t)}).sort_index()
+    print(f"[complex] index inputs: {cx_closes.shape[1]} cyclical names on their own tape")
     if glitch:
         print(f"[prices] dropping {len(glitch)} tickers with price glitches: {glitch[:15]}{' …' if len(glitch) > 15 else ''}")
         closes = closes.drop(columns=glitch)
@@ -2447,6 +2468,7 @@ def run(args) -> None:
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series, closes_local_ff=closes_local_ff,
+                               cx_closes=(None if getattr(args, "cx_index", "live") == "old" else cx_closes),
                                us_days=spx.dropna().index, franchise=franchise, universe=args.universe, min_adv_usd=args.min_adv_usd,
                                adv_exception_growth_pct=args.adv_exception_growth_pct)
     except Exception as ex:
@@ -2902,6 +2924,8 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them")
+    ap.add_argument("--cx-index", choices=["live", "old"], default="live",
+                    help="complex index: live = every cyclical name on its own tape, bad prints masked by day (gc_lane.py); old = USD closes of the traded universe (rounds 14-17)")
     ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,
                     help="convert every non-USD listing (ADR-mapped names included) to USD with Yahoo FX; --no-usd keeps local currencies (the pre-2027 convention)")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")

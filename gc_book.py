@@ -217,7 +217,16 @@ def _runlen(b: pd.Series) -> pd.Series:
 
 
 def runs_for(ohlcv: Dict[str, pd.DataFrame], names: List[str], spx: Optional[pd.Series]) -> Dict[str, pd.DataFrame]:
+    """Per name: the daily state and the consecutive sessions in a buy state / in Caution-Exit. States are computed on the
+    name's own bars and then read on US trading days with the last reading carried forward — the backtest's calendar, so a
+    Seoul or Tokyo listing counts its five sessions on the same days as a US one (1 Jan 2027: on its own calendar a fifth
+    session that fell on a US holiday was never seen, and Samsung's April 2026 entry was missed in the parity test)."""
     out = {}
+    us_idx = None
+    if spx is not None and len(spx.dropna()) > 200:
+        us_idx = pd.to_datetime(spx.dropna().index)
+        us_idx = us_idx.tz_localize(None) if getattr(us_idx, "tz", None) is not None else us_idx
+        us_idx = pd.DatetimeIndex(sorted(set(us_idx)))
     for t in names:
         d = ohlcv.get(t)
         if d is None or d.empty or len(d) < 60:
@@ -230,13 +239,20 @@ def runs_for(ohlcv: Dict[str, pd.DataFrame], names: List[str], spx: Optional[pd.
             st, ext = gs.state_series(tf)
             if len(tf) < 200:
                 st[:] = "Base (short history)"
-            buy = st.isin(gs.BUY_STATES)
-            ex = st.isin(EXIT_STATES)
-            fr = pd.DataFrame({"state": st, "ext": ext.astype(bool), "close": tf["close"], "buy": buy, "exit": ex,
-                               "buy_run": _runlen(buy), "exit_run": _runlen(ex), "dd252": tf["dd252"],
+            fr = pd.DataFrame({"state": st, "ext": ext.astype(float), "close": tf["close"], "dd252": tf["dd252"],
                                "sma50": tf["sma50"], "sma150": tf["sma150"], "sma200": tf["sma200"], "sma200_20ago": tf["sma200_20ago"],
                                "lo252": tf["lo252"], "hi252": tf["hi252"], "rs63": tf["rs63"], "hi60_prior": tf.get("hi60_prior"),
                                "ema20": tf.get("ema20"), "ema50": tf.get("ema50"), "ret20": tf.get("ret20"), "atr": tf.get("atr")})
+            if us_idx is not None:
+                fr = fr.reindex(us_idx).ffill()                      # US sessions; a local holiday reads the last local close
+                fr = fr[fr["close"].notna()]
+            if fr.empty:
+                continue
+            fr["ext"] = fr["ext"].fillna(0.0).astype(bool)
+            fr["buy"] = fr["state"].isin(gs.BUY_STATES)
+            fr["exit"] = fr["state"].isin(EXIT_STATES)
+            fr["buy_run"] = _runlen(fr["buy"])
+            fr["exit_run"] = _runlen(fr["exit"])
             out[t] = fr
         except Exception as ex_:  # noqa: BLE001
             print(f"[gc_book] tech {t}: {ex_}")

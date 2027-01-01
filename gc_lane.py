@@ -61,7 +61,8 @@ SHOCK = dict(vol_window=60, dd_window=250, dd_min=20, dd_sigmas=-4.0, day_sigmas
 REBUY = dict(shock_closes=3, shock_window=45, new_high=1.02)
 CAP_MIN, CAP_SHARE = 4, 0.25
 GATE_PROVEN = 0.15
-GLITCH_UP, GLITCH_DOWN = 1.5, -0.7      # a daily move beyond these is a bad print: the name is left out of the complex index
+GLITCH_UP, GLITCH_DOWN = 1.5, -0.7      # a daily move beyond these is a bad print: that day's return is left out of the complex index
+INDEX_MIN_BARS = 300                    # bars a name needs before it counts in the complex index (the backtest's price floor)
 FAR = -10 ** 6
 
 
@@ -222,20 +223,25 @@ class Lane:
         self.shock: pd.Series = spx_shock(s)
         # frames for every cyclical name with prices
         self.frames: Dict[str, pd.DataFrame] = {}
-        self.glitch: List[str] = []
+        self.glitch: List[str] = []                                   # names with a bad print somewhere in the window (for the record)
+        self.index_names: List[str] = []
         for t in self.cyc_all:
-            fr = self._frame(ohlcv.get(t))
+            d_ = ohlcv.get(t)
+            fr = self._frame(d_)
             if fr is None:
                 continue
             self.frames[t] = fr
+            if len(d_) >= INDEX_MIN_BARS:
+                self.index_names.append(t)
             r = fr["ret"]
             if bool(((r > GLITCH_UP) | (r < GLITCH_DOWN)).any()):
                 self.glitch.append(t)
-        # the complex index: equal weight of every cyclical name with a price that day (bad-print names left out)
-        R = pd.DataFrame({t: fr["ret"] for t, fr in self.frames.items() if t not in self.glitch})
+        # the complex index: equal weight of every cyclical name with a price that day, on its own tape; a bad print is masked for
+        # that day only (backtest: the same definition since 1 Jan 2027, so the breaker tested is the breaker run)
+        R = pd.DataFrame({t: self.frames[t]["ret"] for t in self.index_names})
         if R.shape[1] < 10:
             raise ValueError(f"only {R.shape[1]} cyclical names with prices — no complex index")
-        R = R.where(np.isfinite(R))
+        R = R.where(np.isfinite(R) & (R <= GLITCH_UP) & (R >= GLITCH_DOWN))
         r = R.mean(axis=1, skipna=True).fillna(0.0)
         idx = (1.0 + r).cumprod()
         dd = (idx / idx.rolling(BREAKER["high_window"], min_periods=BREAKER["high_min"]).max() - 1.0).fillna(0.0)
