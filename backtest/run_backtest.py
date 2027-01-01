@@ -434,7 +434,10 @@ V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0,
               # bear recoveries (2009, 2023): stock-level confirmation inside the storm's leveraged window, 2x, out when the window closes
               "storm + stock V 2x in bear recoveries": (2.0, 2.0),
               "storm 2x V windows + stock V 2x in bear recoveries": (2.0, 2.0)}
-BEAR_FRESH = ("storm + 2x fresh confirmations in bear recoveries", "storm 2x V windows + 2x fresh confirmations in bear recoveries")
+BEAR_FRESH = {"storm + 2x fresh confirmations in bear recoveries": "storm window",
+              "storm 2x V windows + 2x fresh confirmations in bear recoveries": "storm window",
+              "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak": "until peak",
+              "storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day": "until below 50-day"}
 
 
 def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
@@ -653,6 +656,31 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     for a, b in bear_windows:
         bear_win_start[a:b + 1] = a
     bear_win_start_prev = np.concatenate([[-1], bear_win_start[:-1]])
+    # alternative ends for the bear-recovery window (Raul, 31 Dec: "do we wait for 100% or exit sooner?"): until the index regains its
+    # pre-bear peak, or until it first closes below its 50-day average after the window opened; the storm's own exit is ~90% of the peak
+    ndx_v = ndx_cal.values
+    ma50_v = ndx_cal.rolling(50).mean().values
+    lev01 = np.clip(lv_arr, 0, 1)
+    bear_alt = {}
+    for label, rule in (("until peak", "peak"), ("until below 50-day", "ma50")):
+        day = np.zeros(n_cal, dtype=bool)
+        start_arr = np.full(n_cal, -1)
+        for a, b in bear_windows:
+            pk_val = float(ndx_hi.iloc[a])
+            k = a
+            if rule == "peak":
+                while k < n_cal and ndx_v[k] < pk_val:
+                    k += 1
+            else:
+                k = a + 1
+                while k < n_cal and not (ndx_v[k] < ma50_v[k]):
+                    k += 1
+            end = min(k, n_cal - 1)
+            day[a:end + 1] = True
+            start_arr[a:end + 1] = a
+        bear_alt[label] = (day, np.concatenate([[-1], start_arr[:-1]]))
+        breakers[f"storm, 2x in bear recoveries {label}"] = pd.Series(np.where(day, 2.0 * lev01, lev01), index=cal)
+    bear_start_by = {"storm window": bear_win_start_prev, **{k: v[1] for k, v in bear_alt.items()}}
     expo_prev_by = {k: v.shift(1).fillna(1.0).values for k, v in breakers.items()}
     lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
@@ -723,7 +751,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=False):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None):
+            bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
@@ -740,8 +769,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 if pos.any():
                     r_day = R[i, pos] * (lever[i, pos] if lever is not None else 1.0)
                     scale = np.where(vm[pos] > 0, vm[pos], expo_prev[i])        # V positions: own multiplier, no storm scaling
-                    if fresh2x and bear_win_start_prev[i] >= 0:                  # bear recovery: positions confirmed inside the storm's window run at 2x
-                        scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bear_win_start_prev[i]), 2.0 * expo_prev[i], scale)
+                    if bstart is not None and bstart[i] >= 0:                    # bear recovery: positions confirmed inside the window run at 2x
+                        scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bstart[i]), 2.0 * expo_prev[i], scale)
                     port[i] = float((wts[pos] * r_day * scale).sum())
                     npos[i] = pos.sum()
                     wts[pos] = wts[pos] * (1.0 + r_day * np.where(vm[pos] > 0, vm[pos], 1.0))        # drift
@@ -840,12 +869,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                          "storm, V-shape 2x quality top quintile", "storm, V-shape 2x quality top decile")]
             if cadence == "daily, 5-day confirmation" and spec in V_SPECS and v_trades:
                 configs += [("Caution/Exit", "monthly EW", b) for b in V_VARIANTS]
-                configs += [("Caution/Exit", "monthly EW", b) for b in ("storm, 2x in V windows", "storm, 2x in bear recoveries") + BEAR_FRESH]
+                configs += [("Caution/Exit", "monthly EW", b) for b in ("storm, 2x in V windows", "storm, 2x in bear recoveries",
+                                                                         "storm, 2x in bear recoveries until peak", "storm, 2x in bear recoveries until below 50-day") + tuple(BEAR_FRESH)]
             for exit_name, rebal, brk in configs:
                 ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
-                fresh2x = brk in BEAR_FRESH
+                fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
                 if brk == "storm + book ladder -15/-20":
                     ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
                     if ref is None:
@@ -855,7 +885,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     expo_prev = expo_prev_by["storm"] * mult
                 elif brk.startswith("storm 2x V windows"):
                     expo_prev = expo_prev_by["storm, 2x in V windows"]             # market-level 2x in the V windows, plus the bear rule
-                elif lever is not None or vmult is not None or fresh2x:
+                elif lever is not None or vmult is not None or fresh2x is not None:
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
