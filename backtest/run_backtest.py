@@ -952,6 +952,18 @@ CYC_VARIANTS = {
     "Caution/Exit; lane; no cyclical entries for 252 sessions after 2 PCB exits in 20 sessions": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "pcb_lock": {"n": 2, "window": 20, "days": 252}},
     "Caution/Exit; no cyclical entries while the complex is 15% under its high (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd15"}, "attrib": "canon cx all dd15"},
     "Caution/Exit; no cyclical entries while the complex is under its 150-day (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "ma150"}},
+    # round 15: the breaker's threshold (8 / 12%), and the breaker with the whole complex capped (the canon alone with a 40% complex cap was -28.7%)
+    "Caution/Exit; lane; no cyclical entries while the complex is 8% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd8"}},
+    "Caution/Exit; lane; no cyclical entries while the complex is 12% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd12"}},
+    "Caution/Exit; lane; complex breaker 10% + complex cap 50%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cx_block": {"scope": "all", "rule": "dd10"}, "cap_complex": 0.50, "cap_complex_min": 4},
+    "Caution/Exit; lane; complex breaker 10% + complex cap 40%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cx_block": {"scope": "all", "rule": "dd10"}, "cap_complex": 0.40, "cap_complex_min": 4, "attrib": "lane cx10 cap40"},
+    "Caution/Exit; lane; complex breaker 10% + complex cap 30%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cx_block": {"scope": "all", "rule": "dd10"}, "cap_complex": 0.30, "cap_complex_min": 4},
+    "Caution/Exit; lane; complex breaker 10% + complex cap 25%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cx_block": {"scope": "all", "rule": "dd10"}, "cap_complex": 0.25, "cap_complex_min": 4},
+    "Caution/Exit; lane; PCB lock 126 + complex cap 40%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "pcb_lock": {"n": 2, "window": 20, "days": 126}, "cap_complex": 0.40, "cap_complex_min": 4},
+    "Caution/Exit; lane; complex breaker 15% + complex cap 40%": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cx_block": {"scope": "all", "rule": "dd15"}, "cap_complex": 0.40, "cap_complex_min": 4},
+    "Caution/Exit; lane; complex breaker 10% + PCB lock 126": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "pcb_lock": {"n": 2, "window": 20, "days": 126}},
+    "Caution/Exit; complex breaker 10% + complex cap 40% (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd10"}, "cap_complex": 0.40, "cap_complex_min": 4},
+    "Caution/Exit; no cyclical entries while the complex is 10% under its high (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd10"}},
 }
 
 
@@ -1100,7 +1112,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_idx = (1.0 + _cx_r).cumprod()
     cx_dd = (cx_idx / cx_idx.rolling(250, min_periods=60).max() - 1.0).fillna(0.0)
     cx_ma150 = cx_idx.rolling(150, min_periods=100).mean()
-    cx_ok_by = {"dd10": (cx_dd > -0.10).values, "dd15": (cx_dd > -0.15).values, "dd20": (cx_dd > -0.20).values, "dd25": (cx_dd > -0.25).values,
+    cx_ok_by = {"dd8": (cx_dd > -0.08).values, "dd12": (cx_dd > -0.12).values, "dd10": (cx_dd > -0.10).values, "dd15": (cx_dd > -0.15).values, "dd20": (cx_dd > -0.20).values, "dd25": (cx_dd > -0.25).values,
                 "ma150": (cx_idx >= cx_ma150.fillna(0.0)).values,
                 "dd15_or_ma150": ((cx_dd > -0.15) | (cx_idx >= cx_ma150.fillna(0.0))).values}
     rets = rets.where(np.isfinite(rets), 0.0)
