@@ -37,7 +37,7 @@ on:
         default: ''
         type: string
       mode:
-        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; compare = backtest/compare_names.py (groups in analyze_args); probe = only backtest/fmp_probe.py (prints, commits nothing)'
+        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; compare = backtest/compare_names.py (groups in analyze_args); probe = only backtest/fmp_probe.py (prints, commits nothing); adr = tools/discover_adrs.py (maps non-US names to their US listings, commits config/adr_map_auto.csv)'
         required: false
         default: 'full'
         type: string
@@ -101,6 +101,14 @@ jobs:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: python backtest/fmp_probe.py
 
+      - name: Discover US listings of non-US names (mode = adr; writes config/adr_map_auto.csv)
+        if: ${{ inputs.mode == 'adr' }}
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          mkdir -p "${{ inputs.results_dir }}"
+          python tools/discover_adrs.py ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/adr_discovery.log"
+
       - name: Compare two groups of names (mode = compare; groups in analyze_args as "label:T1,T2;label2:T3")
         if: ${{ inputs.mode == 'compare' }}
         run: |
@@ -147,7 +155,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "${{ inputs.results_dir }}" || true
+          git add "${{ inputs.results_dir }}" config/adr_map_auto.csv || true
           if git diff --cached --quiet; then
             echo "No result changes to commit."
           else

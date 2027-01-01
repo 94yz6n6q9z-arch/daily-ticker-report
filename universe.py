@@ -330,6 +330,31 @@ ADR_MAP: dict = {
 }
 
 
+def _merge_auto_adr_map() -> None:
+    """Raul, 1 Jan 2027 ("we should not leave ADRs out"): `tools/discover_adrs.py` (run in Actions, FMP name search + profile
+    + statements check) writes config/adr_map_auto.csv; its accepted rows join ADR_MAP here.  Hand-written entries above win."""
+    import csv as _csv
+    from pathlib import Path as _Path
+    auto = _Path(__file__).resolve().parent / "config" / "adr_map_auto.csv"
+    if not auto.exists():
+        return
+    try:
+        with auto.open(encoding="utf-8", newline="") as f:
+            n = 0
+            for row in _csv.DictReader(f):
+                if str(row.get("accepted", "")).strip().lower() in ("true", "1", "yes") and row.get("ticker") and row.get("adr_symbol"):
+                    if row["ticker"] not in ADR_MAP:
+                        ADR_MAP[row["ticker"]] = row["adr_symbol"].strip()
+                        n += 1
+        if n:
+            print(f"[universe] ADR_MAP: +{n} mappings from config/adr_map_auto.csv ({len(ADR_MAP)} total)")
+    except Exception as ex:  # noqa: BLE001
+        print(f"[universe] adr_map_auto.csv not merged: {ex}")
+
+
+_merge_auto_adr_map()
+
+
 def get_fmp_symbol(ticker: str) -> str:
     """Return the best FMP symbol to use for analyst estimates.
 
