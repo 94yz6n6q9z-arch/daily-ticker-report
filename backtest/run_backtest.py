@@ -430,13 +430,17 @@ V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0,
               "storm + V 3x top-quartile": (3.0, 1.0), "storm + V 3x top-quartile, 2x rest": (3.0, 2.0), "storm + V stop-sized all": (None, None),
               # stock-level entries and stops, but the trade runs until the INDEX is back at its pre-crash peak (the storm rule's exit)
               "storm + V 2x top-quartile, index exit": (2.0, 1.0), "storm + V 2x all, index exit": (2.0, 2.0),
-              "storm + V 3x top-quartile, 2x rest, index exit": (3.0, 2.0), "storm + V stop-sized all, index exit": (None, None)}
+              "storm + V 3x top-quartile, 2x rest, index exit": (3.0, 2.0), "storm + V stop-sized all, index exit": (None, None),
+              # bear recoveries (2009, 2023): stock-level confirmation inside the storm's leveraged window, 2x, out when the window closes
+              "storm + stock V 2x in bear recoveries": (2.0, 2.0),
+              "storm 2x V windows + stock V 2x in bear recoveries": (2.0, 2.0)}
+BEAR_FRESH = ("storm + 2x fresh confirmations in bear recoveries", "storm 2x V windows + 2x fresh confirmations in bear recoveries")
 
 
 def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
                          hold_n: int = 2, ma_n: int = 20, calm: float = 0.05, hywin: int = 21, shock: float = 1.5, lev_gap: float = 0.05,
                          db_bounce: float = 0.05, db_dip: float = 0.03, db_near: float = 0.05, db_turn: float = 0.03, db_regain: float = 0.25,
-                         max_hold: int = 252, calm_ref: str = "episode", exit_ref: str = "stock") -> List[Dict[str, Any]]:
+                         max_hold: int = 252, calm_ref: str = "episode", exit_ref: str = "stock", mode: str = "v") -> List[Dict[str, Any]]:
     """The NDX storm-warning V-shape rule (v1opt.vrule_windows, PR 24) ported stock by stock. Market-level, as in the storm rule:
     the episode opens when the NASDAQ-100 is `depth` below its 2-year high without a structural short (no −1x leg since its peak),
     and buys need a credit shock (HY OAS at some point since the index peak ≥ 1.5 points above its level that day) that is easing
@@ -472,9 +476,25 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
         while j_end < n_d and nd[j_end] < P:
             j_end += 1
         j_end = min(j_end, n_d - 1)
-        if structural:
+        if mode == "v" and structural:
             i = j_end + 1
             continue
+        if mode == "bear":
+            if not structural:
+                i = j_end + 1
+                continue
+            # a bear: wait for the storm strategy's own all-clear — its leveraged recovery window (lev >= 2); entries while it is open
+            k = i
+            while k < n_d and lv[k] < 2:
+                k += 1
+            if k >= n_d:
+                i = j_end + 1
+                continue
+            i = k
+            j_end = k
+            while j_end < n_d and lv[j_end] >= 2:
+                j_end += 1
+            j_end = min(j_end - 1, n_d - 1)
         hy0 = hyv[pday]
         ep = {"trigger": cal[i], "ndx_peak": cal[pday], "ndx_peak_px": P, "end": cal[j_end]}
         for t in range(n_t):
@@ -517,11 +537,11 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
                             L2, l2day = c, j
                         dbl = c >= L2 * (1 + db_turn) and c >= fl and L2 <= low * (1 + db_near)
                     hyhi = np.nanmax(hyv[pday:j + 1])
-                    shock_ok = hyhi - hy0 >= shock
+                    shock_ok = (hyhi - hy0 >= shock) if mode == "v" else True
                     # easing: the spread receding from its episode high (Raul, 31 Dec 2026: "5% below its peak"); the index
                     # rule in v1opt uses the 1-month high — the same day in every episode since 2007 except when the spread
                     # re-widens within the episode
-                    calm_ok = bool(hyv[j] <= (1 - calm) * (hyhi if calm_ref == "episode" else hym[j]))
+                    calm_ok = bool(hyv[j] <= (1 - calm) * (hyhi if calm_ref == "episode" else hym[j])) if mode == "v" else True
                     via = "third" if (shock_ok and calm_ok and third and fall >= min_fall) else ("db" if (shock_ok and calm_ok and dbl and fall >= min_fall) else None)
                     if via:
                         stop = third_line if via == "third" else L2
@@ -534,7 +554,7 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
                         break                                           # recovered before any buy
                 else:
                     hit = c < tr["stop"]
-                    at_peak = (c >= Ps) if exit_ref == "stock" else (nd[j] >= P)      # the stock's own peak, or the index back at its peak
+                    at_peak = (c >= Ps) if exit_ref == "stock" else ((nd[j] >= P) if exit_ref == "index" else (lv[j] < 2))   # stock peak / index peak / storm window end
                     if at_peak or hit or j - entry >= max_hold:
                         tr.update({"exit_i": j, "exit": cal[j], "exit_px": c, "reason": "stop" if hit else ("peak" if at_peak else "time"),
                                    "ret": c / tr["entry_px"] - 1.0})
@@ -602,6 +622,37 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     lev_raw = regimes.get("ndxsw_lev")                                              # the storm strategy's own exposure (up to 3x)
     lev_d = lev_raw.reindex(cal).ffill().fillna(1.0) if lev_raw is not None else expo_d
     breakers["storm, V-shape 2x all"] = lev_d.clip(0.0, 2.0)
+    # the storm strategy's leveraged windows (lev >= 2), split into V-shape (after an exogenous crash) and bear recoveries
+    # (after a structural bear = a short leg since the index peak): 2009-06 and 2023-02 are bear recoveries; 2019, 2020, 2025 V-shapes
+    lv_arr = lev_d.values
+    n_cal = len(cal)
+    win_rows = []
+    k0 = None
+    for k in range(n_cal):
+        if lv_arr[k] >= 2 and k0 is None:
+            k0 = k
+        elif lv_arr[k] < 2 and k0 is not None:
+            win_rows.append((k0, k - 1)); k0 = None
+    if k0 is not None:
+        win_rows.append((k0, n_cal - 1))
+    ndx_cal = bench_ndx.reindex(cal).ffill() if bench_ndx is not None else spx_c
+    ndx_hi = ndx_cal.rolling(504, min_periods=120).max()
+    bear_day = np.zeros(n_cal, dtype=bool)
+    v_day = np.zeros(n_cal, dtype=bool)
+    bear_windows = []
+    for a, b in win_rows:
+        pk_val = float(ndx_hi.iloc[a])
+        pk_i = int(np.where(ndx_cal.values[:a + 1] >= pk_val - 1e-6)[0][-1]) if (ndx_cal.values[:a + 1] >= pk_val - 1e-6).any() else a
+        structural = bool((lv_arr[pk_i:a] < 0).any())
+        (bear_day if structural else v_day)[a:b + 1] = True
+        if structural:
+            bear_windows.append((a, b))
+    breakers["storm, 2x in V windows"] = pd.Series(np.where(v_day, np.clip(lv_arr, 0, 2), np.clip(lv_arr, 0, 1)), index=cal)
+    breakers["storm, 2x in bear recoveries"] = pd.Series(np.where(bear_day, np.clip(lv_arr, 0, 2), np.clip(lv_arr, 0, 1)), index=cal)
+    bear_win_start = np.full(n_cal, -1)                                        # start index of the open bear window, per day (prev close)
+    for a, b in bear_windows:
+        bear_win_start[a:b + 1] = a
+    bear_win_start_prev = np.concatenate([[-1], bear_win_start[:-1]])
     expo_prev_by = {k: v.shift(1).fillna(1.0).values for k, v in breakers.items()}
     lev_prev = lev_d.shift(1).fillna(1.0).values
     is_me = pd.Series(cal.isin(me_days), index=cal)                             # the last US trading day of each month
@@ -625,15 +676,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         t_v = time.time()
         v_trades = vshape_stock_signals(closes_ff[tickers].reindex(cal), bench_ndx, lev_raw, pd.to_numeric(hy_ser, errors="coerce"))
         v_trades_ix = vshape_stock_signals(closes_ff[tickers].reindex(cal), bench_ndx, lev_raw, pd.to_numeric(hy_ser, errors="coerce"), exit_ref="index")
-        print(f"[daily] V-shape stock signals: {len(v_trades)} candidate trades ({len(v_trades_ix)} with the index exit) in {time.time() - t_v:.0f}s")
+        v_trades_bear = vshape_stock_signals(closes_ff[tickers].reindex(cal), bench_ndx, lev_raw, pd.to_numeric(hy_ser, errors="coerce"), exit_ref="window", mode="bear")
+        print(f"[daily] V-shape stock signals: {len(v_trades)} candidate trades ({len(v_trades_ix)} with the index exit; {len(v_trades_bear)} bear-recovery trades) in {time.time() - t_v:.0f}s")
     else:
         v_trades_ix = []
+        v_trades_bear = []
     tix = {t: k for k, t in enumerate(tickers)}
-    v_by_day_sets: Dict[str, Dict[int, List[Dict[str, Any]]]] = {"stock": {}, "index": {}}
+    v_by_day_sets: Dict[str, Dict[int, List[Dict[str, Any]]]] = {"stock": {}, "index": {}, "bear": {}}
     for tr in v_trades:
         v_by_day_sets["stock"].setdefault(int(tr["entry_i"]), []).append(tr)
     for tr in v_trades_ix:
         v_by_day_sets["index"].setdefault(int(tr["entry_i"]), []).append(tr)
+    for tr in v_trades_bear:
+        v_by_day_sets["bear"].setdefault(int(tr["entry_i"]), []).append(tr)
     v_log: Dict[str, pd.DataFrame] = {}
     results = {}
     curves = {}
@@ -668,7 +723,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=False):
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
@@ -685,6 +740,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 if pos.any():
                     r_day = R[i, pos] * (lever[i, pos] if lever is not None else 1.0)
                     scale = np.where(vm[pos] > 0, vm[pos], expo_prev[i])        # V positions: own multiplier, no storm scaling
+                    if fresh2x and bear_win_start_prev[i] >= 0:                  # bear recovery: positions confirmed inside the storm's window run at 2x
+                        scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bear_win_start_prev[i]), 2.0 * expo_prev[i], scale)
                     port[i] = float((wts[pos] * r_day * scale).sum())
                     npos[i] = pos.sum()
                     wts[pos] = wts[pos] * (1.0 + r_day * np.where(vm[pos] > 0, vm[pos], 1.0))        # drift
@@ -783,10 +840,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                          "storm, V-shape 2x quality top quintile", "storm, V-shape 2x quality top decile")]
             if cadence == "daily, 5-day confirmation" and spec in V_SPECS and v_trades:
                 configs += [("Caution/Exit", "monthly EW", b) for b in V_VARIANTS]
+                configs += [("Caution/Exit", "monthly EW", b) for b in ("storm, 2x in V windows", "storm, 2x in bear recoveries") + BEAR_FRESH]
             for exit_name, rebal, brk in configs:
                 ex = ex_base if exit_name == "Caution/Exit" else (ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True)))
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
+                fresh2x = brk in BEAR_FRESH
                 if brk == "storm + book ladder -15/-20":
                     ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
                     if ref is None:
@@ -794,11 +853,14 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     eq_ref = (1 + ref).cumprod().reindex(cal).ffill().fillna(1.0)
                     mult = drawdown_ladder(eq_ref, -0.15, -0.20).shift(1).fillna(1.0).values
                     expo_prev = expo_prev_by["storm"] * mult
-                elif lever is not None or vmult is not None:
+                elif brk.startswith("storm 2x V windows"):
+                    expo_prev = expo_prev_by["storm, 2x in V windows"]             # market-level 2x in the V windows, plus the bear rule
+                elif lever is not None or vmult is not None or fresh2x:
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, v_by_day_sets["index" if brk.endswith("index exit") else "stock"])
+                vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
