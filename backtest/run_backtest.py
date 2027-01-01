@@ -814,6 +814,11 @@ def _slugify(x: str) -> str:
     return "".join(ch if ch.isalnum() else "_" for ch in x).strip("_")[:80]
 
 
+# the memory project's Parabola Circuit Breaker constants (Raul's file, 1 Jan 2027)
+PCB_CONFIG = dict(first_stop=0.30, start_speed=0.015, step=0.001, max_speed=0.075, doubled_multiple=2.0, doubled_speed=0.10,
+                  excuse_market_shock=True, floor_from_high=0.35, lapse_sessions=126, run_end_fall=0.50)
+
+
 # cyclicals lane variants (exit-name keyed; all with the 5-day confirmation, monthly EW, storm breaker)
 CYC_VARIANTS = {
     "Caution/Exit; cyclicals excluded": {"entry": "excluded"},
@@ -891,6 +896,13 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR confirmed by 2 distribution days, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "sar_dist", "dist_min": 2, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (no peak block, proven 15%) + SAR confirmed by 2 distribution days, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "nopeak15", "stop_k": 1.8, "arm": "x150", "mode": "sar_dist", "dist_min": 2, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    # round 9 (Raul, 11:09 MTY): the memory project's Parabola Circuit Breaker as the lane's parabolic exit
+    "Caution/Exit; lane: upcycle + PCB (brand 4x/6m near 3y high) + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + PCB stop armed at 1.8x150d + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "arm": "x150", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + PCB stop armed at 3x/6m + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 3.0, "arm": "m126", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR armed at the PCB brand + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 4.0, "arm": "pcb", "mode": "sar", "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + PCB stop armed at 1.8x150d + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "pcb", "pcb": PCB_CONFIG, "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -990,6 +1002,16 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     # alternative "parabolic" definitions: the close as a multiple of its own level 3 / 6 / 12 months ago
     arm_ratios = {"x150": stretch.values,
                   "m63": (_px / _px.shift(63)).values, "m126": (_px / _px.shift(126)).values, "m252": (_px / _px.shift(252)).values}
+    # the memory project's Parabola Circuit Breaker (Raul, 11:09 MTY, 1 Jan 2027): brand = 4x in 126 sessions while within 5% of the
+    # 3-year high; market-wide shock days excuse a close under the stop (S&P drawdown from its 250-session high <= -4 of its own
+    # 60-session daily sigmas, or one S&P day <= -2 sigmas, worst of today and yesterday)
+    hi756_d = _px.rolling(756, min_periods=252).max().values
+    arm_ratios["pcb"] = np.where(np.isfinite(hi756_d) & (px_d >= 0.95 * hi756_d), arm_ratios["m126"], np.nan)
+    _spx_ret = _spx_lvl.pct_change()
+    _spx_vol = _spx_ret.rolling(60).std()
+    _spx_dd250 = _spx_lvl / _spx_lvl.rolling(250, min_periods=20).max() - 1.0
+    _worst = lambda s: pd.concat([s, s.shift(1)], axis=1).min(axis=1)     # noqa: E731
+    spx_shock = ((_worst(_spx_dd250 / _spx_vol) <= -4.0) | (_worst(_spx_ret / _spx_vol) <= -2.0)).fillna(False).values
     atr_d = pd.DataFrame({t: tech[t]["atr"].reindex(cal).ffill() if "atr" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     print(f"[daily] cyclicals lane: {int(cyc.sum())} cyclical names; turn-gate open on {int(cyc_enter_m.any(axis=0).sum())} of them at some point; "
           f"peak signature seen on {int(cyc_peak_m.any(axis=0).sum())}")
@@ -1250,6 +1272,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             cyc_reenter_high = bool(cyc_rule.get("reenter_on_new_high")) if cyc_rule else False
             cyc_exit_peak = np.zeros(n_t)                           # the highest close before a parabolic exit (re-entry on a new high)
             cyc_arm_mat = arm_ratios.get(cyc_rule.get("arm", "x150"), arm_ratios["x150"]) if cyc_rule else arm_ratios["x150"]
+            pcb = cyc_rule.get("pcb") if cyc_rule else None                    # the memory project's stop dynamics (dict of its CONFIG)
+            pcb_first = np.zeros(n_t); pcb_stop = np.zeros(n_t); pcb_speed = np.zeros(n_t); pcb_high_i = np.zeros(n_t, dtype=int)
+            pcb_entry = np.zeros(n_t); pcb_doubled = np.zeros(n_t, dtype=bool)
+            pcb_run_high = np.zeros(n_t); pcb_run_high_i = np.zeros(n_t, dtype=int)
             cyc_high_day = np.full(n_t, -10**6)                     # day the new-high rule lifted the spent flag
             entry_channel = np.full(n_t, None, dtype=object)
             cyc_scope = cyc if not (cyc_rule and cyc_rule.get("all_names")) else np.ones(n_t, dtype=bool)
@@ -1315,7 +1341,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 para_hit = np.zeros(n_t, dtype=bool)
                 if cyc_k is not None:                                   # parabolic circuit breaker for cyclical names
                     st_i = stretch.values[i]
-                    cyc_spent &= ~(st_i <= 1.2)                          # the episode is over once the close is back within 20% of the 150-day
+                    if pcb is not None:
+                        # a new brand only after the old run has ended: the close 50% under the run's high, or 126 sessions without a new high
+                        sp_ = cyc_spent
+                        nh = sp_ & (px_d[i] > pcb_run_high)
+                        pcb_run_high[nh] = px_d[i, nh]; pcb_run_high_i[nh] = i
+                        ended = sp_ & ((px_d[i] <= (1.0 - pcb.get("run_end_fall", 0.50)) * pcb_run_high) | ((i - pcb_run_high_i) >= pcb.get("lapse_sessions", 126)))
+                        cyc_spent &= ~ended
+                    else:
+                        cyc_spent &= ~(st_i <= 1.2)                      # the episode is over once the close is back within 20% of the 150-day
                     if cyc_reenter_high:
                         lifted = cyc_spent & (px_d[i] > 1.02 * cyc_exit_peak)
                         cyc_high_day[lifted] = i
@@ -1323,14 +1357,51 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     held_c = pos & cyc_scope
                     if held_c.any():
                         arm_i = cyc_arm_mat[i]
-                        newly = held_c & ~cyc_armed & (arm_i >= cyc_k)
+                        newly = held_c & ~cyc_armed & (arm_i >= cyc_k) & ~cyc_spent
                         cyc_armed[newly] = True
                         cyc_peak_px[newly] = px_d[i, newly]
                         cyc_below[newly] = 0
                         cyc_sar[newly] = np.where(np.isfinite(ema20_d[i, newly]), ema20_d[i, newly], px_d[i, newly] * 0.9)
                         cyc_af[newly] = 0.02
+                        if pcb is not None and newly.any():
+                            pcb_entry[newly] = px_d[i, newly]
+                            pcb_first[newly] = px_d[i, newly] * (1.0 - pcb.get("first_stop", 0.30))
+                            pcb_stop[newly] = pcb_first[newly]
+                            pcb_speed[newly] = pcb.get("start_speed", 0.015)
+                            pcb_high_i[newly] = i
+                            pcb_doubled[newly] = False
                         arm = held_c & cyc_armed
-                        if arm.any():
+                        if pcb is not None and arm.any():
+                            # the memory project's stop: toward the highest close at `speed`, never above the lower of the two previous closes
+                            prev2 = np.minimum(px_d[i - 1], px_d[i - 2]) if i >= 2 else px_d[i - 1]
+                            was_new = arm & (px_d[i] > cyc_peak_px)
+                            pcb_stop[arm] = pcb_stop[arm] + pcb_speed[arm] * (cyc_peak_px[arm] - pcb_stop[arm])
+                            pcb_stop[arm] = np.minimum(pcb_stop[arm], np.nan_to_num(prev2[arm], nan=np.inf))
+                            below = arm & (px_d[i] < pcb_stop)
+                            if pcb.get("excuse_market_shock", True) and spx_shock[i]:
+                                floor_ = np.maximum(pcb_first, cyc_peak_px * (1.0 - pcb.get("floor_from_high", 0.35)))
+                                below = below & ~(px_d[i] > floor_)
+                            hit = below
+                            # new closing high: faster stop; doubled the brand close: the fast speed
+                            cyc_peak_px[was_new] = px_d[i, was_new]
+                            pcb_high_i[was_new] = i
+                            step_up = was_new & ~pcb_doubled
+                            pcb_speed[step_up] = np.minimum(pcb_speed[step_up] + pcb.get("step", 0.001), pcb.get("max_speed", 0.075))
+                            dbl = arm & ~pcb_doubled & (cyc_peak_px / np.where(pcb_entry > 0, pcb_entry, np.inf) >= pcb.get("doubled_multiple", 2.0))
+                            if pcb.get("doubled_speed") is not None:
+                                pcb_speed[dbl] = np.maximum(pcb_speed[dbl], pcb.get("doubled_speed", 0.10))
+                            pcb_doubled[dbl] = True
+                            # the brand lapses after 126 sessions without a new closing high: back to the ordinary rules
+                            lapsed = arm & ((i - pcb_high_i) >= pcb.get("lapse_sessions", 126)) & ~hit
+                            cyc_armed[lapsed] = False
+                            if hit.any():
+                                cyc_exits += int((hit & ~xo).sum())
+                                cyc_spent[hit] = True
+                                cyc_exit_peak[hit] = cyc_peak_px[hit]
+                                pcb_run_high[hit] = cyc_peak_px[hit]; pcb_run_high_i[hit] = pcb_high_i[hit]
+                                para_hit = hit & ~xo
+                                xo = xo | hit
+                        elif arm.any():
                             new_high = arm & (px_d[i] > cyc_peak_px)
                             if cyc_mode in ("sar", "sar_dist"):
                                 # Wilder's parabolic SAR on closes: the stop accelerates while new highs keep coming
