@@ -61,7 +61,14 @@ def main() -> None:
     a = ap.parse_args()
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
-    adr_syms = set(getattr(U, "ADR_MAP", {}).values())
+    adr_syms = set(getattr(U, "ADR_MAP", {}).values())            # the map this run uses (GC_ADR_AUTO; the canon is dmmem)
+    all_adr = set(adr_syms) | set(getattr(U, "ADR_MAP_SUPPLEMENT", {}).values())
+    try:                                                           # every discovered US listing of a non-US name, accepted or not
+        import csv as _csv
+        with open(ROOT / "config" / "adr_map_auto.csv", newline="", encoding="utf-8") as fh:
+            all_adr |= {r["adr_symbol"] for r in _csv.DictReader(fh) if r.get("adr_symbol")}
+    except Exception:  # noqa: BLE001
+        pass
     files = sorted(FMP_DIR.glob(f"*{a.suffix}.json")) if a.suffix else sorted(p for p in FMP_DIR.glob("*.json") if "_L" not in p.stem)
     rows = []
     for p in files:
@@ -70,7 +77,7 @@ def main() -> None:
         except Exception:  # noqa: BLE001
             continue
         sym = rec.get("symbol") or p.stem.replace(a.suffix, "")
-        kind = "ADR / foreign filer" if sym in adr_syms else "US filer"
+        kind = "foreign filer, in this run's ADR map" if sym in adr_syms else ("foreign filer, outside the map" if sym in all_adr else "US filer")
         # the earnings-release dates, to compare with the statement dates
         rel = sorted(x for x in (_d(r.get("date")) for r in (rec.get("earnings") or []) if isinstance(r, dict) and (r.get("epsActual") is not None or r.get("actualEarningResult") is not None)) if x)
         for r in rec.get("income") or []:
@@ -120,13 +127,32 @@ def main() -> None:
           f"- every quarter bad: {int((s['share_bad'] >= 0.999).sum())} symbols ({', '.join(s[s['share_bad'] >= 0.999].sort_values('quarters', ascending=False)['symbol'].head(40))})",
           f"- more than half bad: {int((s['share_bad'] > 0.5).sum())} symbols",
           f"- none bad: {int((s['share_bad'] == 0).sum())} of {len(s)} symbols"]
+    for k in sorted(s["kind"].unique()):
+        sk = s[s["kind"] == k]
+        L.append(f"- {k}: {len(sk)} symbols — every quarter bad {int((sk['share_bad'] >= 0.999).sum())}, more than half bad {int((sk['share_bad'] > 0.5).sum())}, none bad {int((sk['share_bad'] == 0).sum())}")
     us = s[(s["kind"] == "US filer") & (s["bad"] > 0)].sort_values("bad", ascending=False).head(40)
     L += ["", "US filers with the most bad quarters: " + ", ".join(f"{r['symbol']} ({int(r['bad'])}/{int(r['quarters'])})" for _, r in us.iterrows())]
     # by year, US filers
     yy = by[by["kind"] == "US filer"]
     L += ["", "## US filers by year (share of quarters bad)", "", ", ".join(f"{int(r['year'])}: {r['share_bad'] * 100:.0f}%" for _, r in yy.iterrows() if r["year"] >= 2003)]
-    yy = by[by["kind"] != "US filer"]
-    L += ["", "## ADR / foreign filers by year", "", ", ".join(f"{int(r['year'])}: {r['share_bad'] * 100:.0f}%" for _, r in yy.iterrows() if r["year"] >= 2003)]
+    for k in sorted(x for x in by["kind"].unique() if x != "US filer"):
+        yy = by[by["kind"] == k]
+        L += ["", f"## {k} by year", "", ", ".join(f"{int(r['year'])}: {r['share_bad'] * 100:.0f}%" for _, r in yy.iterrows() if r["year"] >= 2003)]
+    # US filers: is the bad share a few symbols or spread out?
+    su = s[s["kind"] == "US filer"]
+    if len(su):
+        q = su["share_bad"].quantile([0.1, 0.25, 0.5, 0.75, 0.9]).round(2).tolist()
+        L += ["", f"US filers, share of bad quarters per symbol — 10th/25th/50th/75th/90th percentile: {q}"]
+        # fiscal-quarter pattern: are the bad ones the Q4 rows (10-K)?
+        du = df[df["kind"] == "US filer"].copy()
+        du["m"] = du["period_end"].map(lambda d: d.month)
+        L += ["US filers, share bad by month of the period end: " + ", ".join(f"{int(m)}: {v * 100:.0f}%" for m, v in du.groupby("m")["bad"].mean().items())]
+        ex = du[du["bad"]].sort_values("period_end").groupby("symbol").tail(2).head(0)
+        big = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "MU", "AMD", "AVGO", "CRM", "NFLX", "TSLA"]
+        for sy in big:
+            d1 = du[du["symbol"] == sy].sort_values("period_end")
+            if len(d1):
+                L.append(f"- {sy}: {int(d1['bad'].sum())}/{len(d1)} bad; last 6 lags {d1['lag'].tail(6).tolist()}; 2009 lags {d1[d1['year'] == 2009]['lag'].tolist()}")
     (out / "filing_lag.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
