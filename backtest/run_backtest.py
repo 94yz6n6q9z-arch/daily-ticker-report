@@ -1103,6 +1103,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cyc_upcycle_by_proven["nopeak15"] = (cyc_turn_m | cyc_up_raw_m) & (np.nan_to_num(_ommax, nan=-1.0) >= 0.15) & cyc[None, :]
     cyc_upcycle_by_proven["raw"] = (cyc_turn_m | cyc_up_raw_m) & cyc[None, :]
     cyc_upcycle_by_proven["raw15"] = (cyc_turn_m | cyc_up_raw_m) & ((np.nan_to_num(_ommax, nan=-1.0) >= 0.15) | ~_known12) & cyc[None, :]
+    # the live gate's safeguard, same in the backtest: a name whose newest quarter on file is more than 200 days old has no
+    # current reading (statements stopped arriving) — closed, not carried
+    _stale_m = _cyc_mat("cyc_stale")
+    print(f"[lane] gate open-days removed by the stale-statements guard: {int((cyc_upcycle_by_proven['raw15'] & _stale_m).sum()):,} of {int(cyc_upcycle_by_proven['raw15'].sum()):,}")
+    cyc_upcycle_by_proven["raw15"] = cyc_upcycle_by_proven["raw15"] & ~_stale_m
     ema20_d = pd.DataFrame({t: tech[t]["ema20"].reindex(cal).ffill() if "ema20" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     # the memory project's tape ingredients (Raul, 1 Jan 2027): distribution days (close <= -1.5% on volume >= 1.3x the 50-day median,
     # counted over 20 sessions), the 90-day high and its age, and whether the market itself is in a drawdown (macro-excused falls)

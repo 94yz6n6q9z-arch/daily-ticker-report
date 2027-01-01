@@ -723,10 +723,14 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         why_not = lane.blocked(t, last_close) if lane is not None else None
         if why_not:
             status = f"{st}" + (f", day {int(r['buy_run'])}" if int(r["buy_run"]) > 0 else "") + f" — cyclical, not eligible: {why_not}"
+        elif int(r["buy_run"]) > CONFIRM:
+            status = f"{st}, day {int(r['buy_run'])} — past day {CONFIRM} of this run (fresh runs only): waits for a new run"
         elif int(r["buy_run"]) > 0:
             status = f"{st}, day {int(r['buy_run'])} of {CONFIRM}" + (" — **buys at today's close if it holds**" if int(r["buy_run"]) == CONFIRM - 1 else "")
         elif int(r["exit_run"]) > 0:
             status = f"{st} — not eligible"
+        elif st.startswith("Base (short history)"):
+            status = "Base — fewer than 200 sessions of price history: no state yet"
         else:
             needs = waiting_for(r)
             status = "Base — needs " + ("; ".join(needs) if needs else "a breakout or pullback signal")
@@ -850,7 +854,8 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                 continue
             g = lane.gate(t, last_close)
             r = last(t)
-            tape = "–" if r is None else (str(r["state"]) + (f" (day {int(r['buy_run'])} of {CONFIRM})" if int(r["buy_run"]) > 0 else ""))
+            n_run = 0 if r is None else int(r["buy_run"])
+            tape = "–" if r is None else (str(r["state"]) + (f" (day {n_run} of {CONFIRM})" if 0 < n_run <= CONFIRM else (f" (day {n_run})" if n_run > CONFIRM else "")))
             br = lane.brand_reading(t, last_close)
             c_l = br.get("close")
             brand_txt = f"x{br['m126']:.1f} · {br['vs_high']:+.0%}" if (br.get("m126") is not None and br.get("vs_high") is not None) else "–"
@@ -866,6 +871,8 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                 status, rank = "; ".join(bits), 2
             elif brk["on"]:
                 status, rank = "not eligible — complex breaker on", 4
+            elif is_open and r is not None and int(r["buy_run"]) > CONFIRM:
+                status, rank = f"gate open — past day {CONFIRM} of this run: waits for a new run", 3
             elif is_open and r is not None and int(r["buy_run"]) > 0:
                 status, rank = f"gate open — buys on day {CONFIRM}" + (" (**today's close if it holds**)" if int(r["buy_run"]) == CONFIRM - 1 else ""), 3
             elif is_open:

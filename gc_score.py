@@ -390,6 +390,9 @@ def is_cyclical(industry: Optional[str], ticker: Optional[str] = None) -> bool:
     return i in CYCLICAL_INDUSTRIES or (ticker or "").upper() in CYCLICAL_TICKERS
 
 
+CYC_STALE_DAYS = 200
+
+
 def cyclical_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str, Any]:
     """Cycle-position signals from the quarters visible on `asof` (point in time):
       cyc_turn   — coming off a slowdown (YoY growth <= +5% somewhere in the last 6 quarters), YoY growth has now
@@ -402,9 +405,13 @@ def cyclical_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str
       cyc_amp_hi / cyc_amp_lo — highest / lowest quarterly YoY growth in the last 10 years (an empirical cyclicality
                    measure: boom and bust both seen)."""
     f: Dict[str, Any] = {"cyc_turn": False, "cyc_up": False, "cyc_up_raw": False, "cyc_late": False, "cyc_peak": False, "cyc_proven": False,
-                         "cyc_amp_hi": None, "cyc_amp_lo": None, "cyc_om_ttm": None, "cyc_om_med5y": None, "cyc_om_max10y": None}
+                         "cyc_amp_hi": None, "cyc_amp_lo": None, "cyc_om_ttm": None, "cyc_om_med5y": None, "cyc_om_max10y": None,
+                         "cyc_stale": False}
     vis = _visible(quarters, asof)
     revq = [q for q in vis if q.get("revenue") not in (None, 0) and q["revenue"] > 0]
+    # a report is missing when the newest quarter on file ended more than CYC_STALE_DAYS ago (a quarter plus its filing lag
+    # is ~150 days at most): the readings below are then old news and the lane's gate treats them as closed
+    f["cyc_stale"] = bool(revq and (asof - revq[-1]["period_end"]).days > CYC_STALE_DAYS)
     if len(revq) >= 6:
         # the bare up-cycle read, available from 6 quarters (spin-offs such as SanDisk): growth positive and accelerating, or 25%+
         yy = _yoy_series([q["revenue"] for q in revq])

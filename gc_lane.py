@@ -51,7 +51,7 @@ LANE_VERSION = "1.0.0"
 ROOT = Path(__file__).resolve().parent
 FEED_PATH = ROOT / "data" / "cyclical_quarters.json"
 FEED_MAX_AGE_DAYS = 10            # older than this the gate is not trusted: no new lane entries (exits and the breaker still run)
-STALE_DAYS = 200                  # the latest quarter on file ends longer ago than this: a report is missing, the gate stays closed
+STALE_DAYS = gs.CYC_STALE_DAYS    # the latest quarter on file ends longer ago than this (200 days): a report is missing, the gate stays closed
 
 # the memory project's Parabola Circuit Breaker (Raul's file, 1 Jan 2027) — same constants as PCB_CONFIG in the backtest
 PCB = dict(brand_multiple=4.0, brand_window=126, high_window=756, high_min=252, near_high=0.95,
@@ -123,6 +123,15 @@ def extend_with_cache(quarters: List[Dict[str, Any]], entry: Optional[Dict[str, 
     add = [q for q in yq if last is None or (q["period_end"] - last).days > 45] if quarters else []
     if not add:
         return quarters, 0
+    # the two sources must be the same series: the quarters both hold (same period within 20 days) agree on revenue
+    # within 15% — otherwise (another currency, another revenue definition, no common quarter) nothing is appended
+    ratios = []
+    for y in yq:
+        for f in quarters:
+            if f.get("revenue") and abs((y["period_end"] - f["period_end"]).days) <= 20:
+                ratios.append(float(y["revenue"]) / float(f["revenue"]))
+    if not ratios or any(abs(r - 1.0) > 0.15 for r in ratios[-3:]):
+        return quarters, 0
     return sorted(list(quarters) + add, key=lambda q: q["period_end"]), len(add)
 
 
@@ -159,7 +168,7 @@ def gate(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str, Any]:
             why = g + " — slowing, under 25%"
         if (turn or up) and not proven:
             why += f"; peak operating margin {om * 100:.0f}% in ten years (needs {GATE_PROVEN * 100:.0f}%)"
-    stale = bool(revq) and (asof - revq[-1]["period_end"]).days > STALE_DAYS
+    stale = bool(f.get("cyc_stale"))
     if stale:
         is_open = False
         why = f"statements stale — the last quarter on file ends {last_pe}"
