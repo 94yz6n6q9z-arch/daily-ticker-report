@@ -1,0 +1,766 @@
+{
+ "version": "1.0.0",
+ "rule": "G15.Q75.G67",
+ "confirm_days": 5,
+ "start": "2026-10-30",
+ "as_of": "2026-12-31",
+ "value": 0.9798456507029737,
+ "positions": {
+  "ETERNAL.NS": {
+   "entry": "2026-10-30",
+   "entry_close": 343.6499938964844,
+   "weight": 0.041666666666666664
+  },
+  "PLTR": {
+   "entry": "2026-10-30",
+   "entry_close": 184.11000061035156,
+   "weight": 0.041666666666666664
+  },
+  "ETEL.CA": {
+   "entry": "2026-10-30",
+   "entry_close": 120.0999984741211,
+   "weight": 0.041666666666666664
+  },
+  "SHOP.TO": {
+   "entry": "2026-10-30",
+   "entry_close": 220.3699951171875,
+   "weight": 0.041666666666666664
+  },
+  "IOT": {
+   "entry": "2026-10-30",
+   "entry_close": 42.06999969482422,
+   "weight": 0.041666666666666664
+  },
+  "GMAB.CO": {
+   "entry": "2026-10-30",
+   "entry_close": 3912.0,
+   "weight": 0.041666666666666664
+  },
+  "CRWD": {
+   "entry": "2026-10-30",
+   "entry_close": 250.42999267578125,
+   "weight": 0.041666666666666664
+  },
+  "INDHOTEL.NS": {
+   "entry": "2026-10-30",
+   "entry_close": 811.6500244140625,
+   "weight": 0.041666666666666664
+  },
+  "NYKAA.NS": {
+   "entry": "2026-11-04",
+   "entry_close": 355.5,
+   "weight": 0.041666666666666664
+  },
+  "MANKIND.NS": {
+   "entry": "2026-11-11",
+   "entry_close": 2660.0,
+   "weight": 0.041666666666666664
+  },
+  "NET": {
+   "entry": "2026-11-18",
+   "entry_close": 300.9100036621094,
+   "weight": 0.041666666666666664
+  },
+  "LENSKART.NS": {
+   "entry": "2026-11-20",
+   "entry_close": 744.3499755859375,
+   "weight": 0.041666666666666664
+  },
+  "PANW": {
+   "entry": "2026-11-24",
+   "entry_close": 352.989990234375,
+   "weight": 0.041666666666666664
+  },
+  "GROWW.NS": {
+   "entry": "2026-11-27",
+   "entry_close": 222.41000366210938,
+   "weight": 0.041666666666666664
+  },
+  "ZS": {
+   "entry": "2026-11-30",
+   "entry_close": 260.4599914550781,
+   "weight": 0.041666666666666664
+  },
+  "TRENT.NS": {
+   "entry": "2026-12-01",
+   "entry_close": 3325.0,
+   "weight": 0.041666666666666664
+  },
+  "BAM.TO": {
+   "entry": "2026-12-03",
+   "entry_close": 79.05999755859375,
+   "weight": 0.041666666666666664
+  },
+  "INSM": {
+   "entry": "2026-12-03",
+   "entry_close": 170.5,
+   "weight": 0.041666666666666664
+  },
+  "ANET": {
+   "entry": "2026-12-07",
+   "entry_close": 191.1999969482422,
+   "weight": 0.041666666666666664
+  },
+  "ATZ.TO": {
+   "entry": "2026-12-07",
+   "entry_close": 147.6699981689453,
+   "weight": 0.041666666666666664
+  },
+  "VEEV": {
+   "entry": "2026-12-10",
+   "entry_close": 270.3900146484375,
+   "weight": 0.041666666666666664
+  },
+  "6446.TW": {
+   "entry": "2026-12-21",
+   "entry_close": 1290.0,
+   "weight": 0.041666666666666664
+  },
+  "BSE.NS": {
+   "entry": "2026-12-21",
+   "entry_close": 4288.0,
+   "weight": 0.041666666666666664
+  },
+  "P": {
+   "entry": "2026-12-22",
+   "entry_close": 136.57000732421875,
+   "weight": 0.041666666666666664
+  }
+ },
+ "list": {
+  "locked_on": "2026-12-31",
+  "names": [
+   "6181.HK",
+   "9863.HK",
+   "9995.HK",
+   "ETERNAL.NS",
+   "278470.KS",
+   "6446.TW",
+   "2268.HK",
+   "ALAB",
+   "285A.T",
+   "1801.HK",
+   "SPCX",
+   "FUTU",
+   "BSE.NS",
+   "BAM.TO",
+   "MUTHOOTFIN.NS",
+   "AVGO",
+   "APP",
+   "POLICYBZR.NS",
+   "POWERINDIA.NS",
+   "LENSKART.NS",
+   "ANET",
+   "0175.HK",
+   "GROWW.NS",
+   "LITE",
+   "003230.KS",
+   "8136.T",
+   "MPWR",
+   "CRCL",
+   "ETEL.CA",
+   "ENRIN.NS",
+   "NYKAA.NS",
+   "CGPOWER.NS",
+   "MRVL",
+   "SNOW",
+   "TRENT.NS",
+   "LRCX",
+   "1519.HK",
+   "NET",
+   "TIINDIA.NS",
+   "267260.KS",
+   "NVDA",
+   "MAXHEALTH.NS",
+   "GMRAIRPORT.NS",
+   "STX",
+   "VRT",
+   "196170.KQ",
+   "CRWD",
+   "INDHOTEL.NS",
+   "042660.KS",
+   "3308.HK",
+   "MU",
+   "JIOFIN.NS",
+   "7936.T",
+   "PLTR",
+   "IOT",
+   "1530.HK",
+   "KEYS",
+   "ADI",
+   "HDFCAMC.NS",
+   "7203.SR",
+   "INSM",
+   "MANKIND.NS",
+   "APH",
+   "AFRM",
+   "RDDT",
+   "DDOG",
+   "FIX",
+   "MELI",
+   "DASH",
+   "4507.T",
+   "9880.HK",
+   "SE",
+   "BE",
+   "AMD",
+   "ORCL",
+   "LLY",
+   "COFORGE.NS",
+   "3653.TW",
+   "8473.T",
+   "CIEN",
+   "9866.HK",
+   "GVT&D.NS",
+   "P",
+   "AXON",
+   "SUZLON.NS",
+   "NOW",
+   "ATZ.TO",
+   "ZS",
+   "JBL",
+   "BAJAJ-AUTO.NS"
+  ]
+ },
+ "curve": [
+  {
+   "date": "2026-10-30",
+   "value": 1.0,
+   "n": 10,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-02",
+   "value": 0.977486,
+   "n": 10,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-03",
+   "value": 0.975186,
+   "n": 11,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-04",
+   "value": 0.982665,
+   "n": 13,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-05",
+   "value": 0.944334,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-06",
+   "value": 0.959548,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-09",
+   "value": 0.992684,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-10",
+   "value": 0.984529,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-11",
+   "value": 0.996229,
+   "n": 15,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-12",
+   "value": 0.99812,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-13",
+   "value": 0.987088,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-16",
+   "value": 0.979107,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-17",
+   "value": 0.967286,
+   "n": 14,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-18",
+   "value": 0.967783,
+   "n": 16,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-19",
+   "value": 0.950517,
+   "n": 16,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-20",
+   "value": 0.911423,
+   "n": 17,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-23",
+   "value": 0.919324,
+   "n": 17,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-24",
+   "value": 0.917225,
+   "n": 18,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-25",
+   "value": 0.914321,
+   "n": 16,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-27",
+   "value": 0.924172,
+   "n": 15,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-30",
+   "value": 0.936113,
+   "n": 16,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-01",
+   "value": 0.938276,
+   "n": 17,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-02",
+   "value": 0.943801,
+   "n": 17,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-03",
+   "value": 0.958451,
+   "n": 19,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-04",
+   "value": 0.958033,
+   "n": 20,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-07",
+   "value": 0.948183,
+   "n": 22,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-08",
+   "value": 0.957468,
+   "n": 22,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-09",
+   "value": 0.956363,
+   "n": 22,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-10",
+   "value": 0.944032,
+   "n": 23,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "value": 0.945178,
+   "n": 22,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-14",
+   "value": 0.941892,
+   "n": 22,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-15",
+   "value": 0.946934,
+   "n": 22,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-16",
+   "value": 0.949027,
+   "n": 21,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-17",
+   "value": 0.958714,
+   "n": 21,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-18",
+   "value": 0.967602,
+   "n": 21,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-21",
+   "value": 0.970512,
+   "n": 23,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-22",
+   "value": 0.968724,
+   "n": 24,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-23",
+   "value": 0.974593,
+   "n": 24,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-24",
+   "value": 0.974992,
+   "n": 24,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-28",
+   "value": 0.975624,
+   "n": 24,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-29",
+   "value": 0.977296,
+   "n": 24,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-30",
+   "value": 0.982624,
+   "n": 24,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-31",
+   "value": 0.979846,
+   "n": 24,
+   "exposure": 0.5
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-10-30",
+   "action": "LIST",
+   "ticker": "",
+   "detail": "first list locked: 91 names"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "ETERNAL.NS",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "PLTR",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "ETEL.CA",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "AMD",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "SHOP.TO",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "IOT",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "GMAB.CO",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "CRWD",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "INDHOTEL.NS",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "PANW",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-11-03",
+   "action": "BUY",
+   "ticker": "CSU.TO",
+   "detail": "5th session in a buy state (Breakout); 1/11 of the book"
+  },
+  {
+   "date": "2026-11-04",
+   "action": "BUY",
+   "ticker": "6446.TW",
+   "detail": "5th session in a buy state (Confirmed trend); 1/13 of the book"
+  },
+  {
+   "date": "2026-11-04",
+   "action": "BUY",
+   "ticker": "NYKAA.NS",
+   "detail": "5th session in a buy state (Confirmed trend); 1/13 of the book"
+  },
+  {
+   "date": "2026-11-05",
+   "action": "BUY",
+   "ticker": "2268.HK",
+   "detail": "5th session in a buy state (Confirmed trend); 1/14 of the book"
+  },
+  {
+   "date": "2026-11-11",
+   "action": "BUY",
+   "ticker": "MANKIND.NS",
+   "detail": "5th session in a buy state (Confirmed trend); 1/15 of the book"
+  },
+  {
+   "date": "2026-11-12",
+   "action": "SELL",
+   "ticker": "PANW",
+   "detail": "5th session in Caution; -11.8% since 2026-10-30"
+  },
+  {
+   "date": "2026-11-18",
+   "action": "BUY",
+   "ticker": "ANET",
+   "detail": "5th session in a buy state (Confirmed trend); 1/16 of the book"
+  },
+  {
+   "date": "2026-11-18",
+   "action": "BUY",
+   "ticker": "NET",
+   "detail": "5th session in a buy state (Confirmed trend); 1/16 of the book"
+  },
+  {
+   "date": "2026-11-20",
+   "action": "BUY",
+   "ticker": "LENSKART.NS",
+   "detail": "5th session in a buy state (Confirmed trend); 1/17 of the book"
+  },
+  {
+   "date": "2026-11-20",
+   "action": "EXPOSURE",
+   "ticker": "",
+   "detail": "storm exposure 1 → 0.5"
+  },
+  {
+   "date": "2026-11-24",
+   "action": "BUY",
+   "ticker": "PANW",
+   "detail": "5th session in a buy state (Confirmed trend); 1/18 of the book"
+  },
+  {
+   "date": "2026-11-25",
+   "action": "SELL",
+   "ticker": "AMD",
+   "detail": "5th session in Exit; -19.6% since 2026-10-30"
+  },
+  {
+   "date": "2026-11-25",
+   "action": "SELL",
+   "ticker": "2268.HK",
+   "detail": "5th session in Exit; -22.6% since 2026-11-05"
+  },
+  {
+   "date": "2026-11-27",
+   "action": "SELL",
+   "ticker": "6446.TW",
+   "detail": "5th session in Caution; -7.2% since 2026-11-04"
+  },
+  {
+   "date": "2026-11-27",
+   "action": "SELL",
+   "ticker": "ANET",
+   "detail": "5th session in Caution; -9.9% since 2026-11-18"
+  },
+  {
+   "date": "2026-11-27",
+   "action": "BUY",
+   "ticker": "GROWW.NS",
+   "detail": "5th session in a buy state (Confirmed trend); 1/15 of the book"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "BUY",
+   "ticker": "ZS",
+   "detail": "5th session in a buy state (Confirmed trend); 1/16 of the book"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "REBALANCE",
+   "ticker": "",
+   "detail": "month-end: 16 names to equal weight"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "LIST",
+   "ticker": "",
+   "detail": "90 names; in: 042660.KS, 3653.TW, 7203.SR, ATZ.TO, BAM.TO, COFORGE.NS, DASH, HPE, KEYS, LLY, NOW, P, SUZLON.NS, VEEV; out: 2383.TW, 3606.HK, CSU.TO, CUMMINSIND.NS, GMAB.CO, PANW, PHOE.TA, POLYCAB.NS, PWR, RKLB, SAAB-B.ST, SHOP.TO, STN.TO, TOST, ZS"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "BUY",
+   "ticker": "TRENT.NS",
+   "detail": "5th session in a buy state (Breakout); 1/17 of the book"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "BUY",
+   "ticker": "BAM.TO",
+   "detail": "5th session in a buy state (Breakout); 1/19 of the book"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "BUY",
+   "ticker": "INSM",
+   "detail": "5th session in a buy state (Breakout); 1/19 of the book"
+  },
+  {
+   "date": "2026-12-04",
+   "action": "BUY",
+   "ticker": "APH",
+   "detail": "5th session in a buy state (Confirmed trend); 1/20 of the book"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "BUY",
+   "ticker": "ANET",
+   "detail": "5th session in a buy state (Confirmed trend); 1/22 of the book"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "BUY",
+   "ticker": "ATZ.TO",
+   "detail": "5th session in a buy state (Confirmed trend); 1/22 of the book"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "BUY",
+   "ticker": "VEEV",
+   "detail": "5th session in a buy state (Confirmed trend); 1/23 of the book"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "SELL",
+   "ticker": "APH",
+   "detail": "5th session in Caution; -6.0% since 2026-12-04"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "SELL",
+   "ticker": "CSU.TO",
+   "detail": "5th session in Caution; -19.5% since 2026-11-03"
+  },
+  {
+   "date": "2026-12-21",
+   "action": "BUY",
+   "ticker": "6446.TW",
+   "detail": "5th session in a buy state (Confirmed trend); 1/23 of the book"
+  },
+  {
+   "date": "2026-12-21",
+   "action": "BUY",
+   "ticker": "BSE.NS",
+   "detail": "5th session in a buy state (Breakout); 1/23 of the book"
+  },
+  {
+   "date": "2026-12-22",
+   "action": "BUY",
+   "ticker": "P",
+   "detail": "5th session in a buy state (Confirmed trend); 1/24 of the book"
+  },
+  {
+   "date": "2026-12-31",
+   "action": "REBALANCE",
+   "ticker": "",
+   "detail": "month-end: 24 names to equal weight"
+  },
+  {
+   "date": "2026-12-31",
+   "action": "LIST",
+   "ticker": "",
+   "detail": "90 names; in: 9866.HK, BAJAJ-AUTO.NS, JBL, ORCL, ZS; out: 9961.HK, HPE, MDB, SNPS, VEEV"
+  }
+ ],
+ "today": {
+  "date": "2026-12-31",
+  "actions": [
+   {
+    "action": "REBALANCE",
+    "ticker": "",
+    "detail": "month-end: reset 24 names to equal weight (4.2% each)"
+   },
+   {
+    "action": "LIST",
+    "ticker": "",
+    "detail": "new month-end list — 90 names; in: 9866.HK, BAJAJ-AUTO.NS, JBL, ORCL, ZS; out: 9961.HK, HPE, MDB, SNPS, VEEV"
+   }
+  ]
+ }
+}

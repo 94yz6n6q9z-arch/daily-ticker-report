@@ -1,170 +1,69 @@
 # Daily Report
 
-_Generated: **2026-12-31 19:24 CET** | Version: **v103**_
+_Generated: **2027-01-01 08:22 CET** | Version: **v104**_
 
-## 1) Market recap & positioning
+## 1) Action & state
+
+**REBALANCE** reset 24 names to equal weight (4.2% each)
+
+NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LONG, as of 2026-12-31). Back to 1×: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).
+
+The rule's book since 30 Oct 2026: **-2.0%**; 24 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 90 names.
+
+**Watch:**
+
+- **ATZ.TO** — earnings 07 Jan
+
+## 2) Market recap & positioning
 
 **Executive summary:**
 
-Headline: Year-end positioning turned defensive as investors looked ahead to 2027 themes from prediction markets to housing and AI, while an oil spike added to the caution. The Nasdaq 100 fell 1.65% and the S&P 500 slid 1.33%, extending the past few weeks’ choppy pullback (NDX -3.23% over 7D), as the VIX jumped 13.56% and WTI surged 5.50%. Biggest movers on the watchlist were Silver up 5.74% and QBTS down 4.60%.
+Headline: Year-end positioning turned defensive as investors weighed the outlook for prediction markets, housing and the AI wild card alongside an oil shock. The Nasdaq 100 fell 1.1% and the S&P 500 slid 0.9% as the VIX rose 5.2%, extending the choppy, risk-off tone of the past few weeks (NDX -2.6% over 7D); in notable moves, Silver jumped 5.4% while IONQ dropped 4.2% and QBTS fell 4.1%. **REBALANCE** reset 24 names to equal weight (4.2% each), while keeping the NASDAQ storm-warning at **0.5× NASDAQ-100** and noting **ATZ.TO** — earnings 07 Jan.
 
 **Key tape (multi-horizon):**
 
-| Instrument       |     Last | 1D                                          | 7D                                          | 1M                                          | 3M                                          | 6M                                          |
+| Instrument       |     Last | 1D                                         | 7D                                          | 1M                                          | 3M                                          | 6M                                          |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Nasdaq 100       | 27099.2  | <span style="color:#b91c1c;">-1.65%</span>  | <span style="color:#b91c1c;">-3.23%</span>  | <span style="color:#b91c1c;">-1.54%</span>  | <span style="color:#b91c1c;">-12.04%</span> | <span style="color:#b91c1c;">-7.60%</span>  |
-| S&P 500          |  7233.6  | <span style="color:#b91c1c;">-1.33%</span>  | <span style="color:#b91c1c;">-2.66%</span>  | <span style="color:#b91c1c;">-2.30%</span>  | <span style="color:#b91c1c;">-6.33%</span>  | <span style="color:#b91c1c;">-3.34%</span>  |
-| STOXX Europe 600 |   662.68 | <span style="color:#b91c1c;">-0.05%</span>  | <span style="color:#11823b;">+0.85%</span>  | <span style="color:#11823b;">+2.15%</span>  | <span style="color:#11823b;">+4.96%</span>  | <span style="color:#11823b;">+1.52%</span>  |
-| DAX              | 26585.1  | <span style="color:#11823b;">+0.35%</span>  | <span style="color:#11823b;">+1.06%</span>  | <span style="color:#11823b;">+4.77%</span>  | <span style="color:#11823b;">+6.60%</span>  | <span style="color:#11823b;">+3.13%</span>  |
-| CAC 40           |  8377.92 | <span style="color:#b91c1c;">-0.32%</span>  | <span style="color:#b91c1c;">-0.05%</span>  | <span style="color:#11823b;">+1.95%</span>  | <span style="color:#11823b;">+6.09%</span>  | <span style="color:#b91c1c;">-1.53%</span>  |
-| FTSE 100         | 10960.3  | <span style="color:#11823b;">+0.11%</span>  | <span style="color:#11823b;">+0.20%</span>  | <span style="color:#11823b;">+1.62%</span>  | <span style="color:#11823b;">+4.76%</span>  | <span style="color:#11823b;">+2.63%</span>  |
-| VIX              |    19.1  | <span style="color:#11823b;">+13.56%</span> | <span style="color:#11823b;">+28.88%</span> | <span style="color:#b91c1c;">-0.83%</span>  | <span style="color:#11823b;">+24.76%</span> | <span style="color:#11823b;">+18.27%</span> |
-| EUR/USD          |     1.05 | <span style="color:#b91c1c;">-0.78%</span>  | <span style="color:#b91c1c;">-1.20%</span>  | <span style="color:#b91c1c;">-3.09%</span>  | <span style="color:#b91c1c;">-6.25%</span>  | <span style="color:#b91c1c;">-7.67%</span>  |
-| WTI Crude        |    80.56 | <span style="color:#11823b;">+5.50%</span>  | <span style="color:#b91c1c;">-0.46%</span>  | <span style="color:#b91c1c;">-6.77%</span>  | <span style="color:#b91c1c;">-11.58%</span> | <span style="color:#11823b;">+17.28%</span> |
-| Gold             |  3590.8  | <span style="color:#11823b;">+1.62%</span>  | <span style="color:#b91c1c;">-1.53%</span>  | <span style="color:#b91c1c;">-1.02%</span>  | <span style="color:#b91c1c;">-13.73%</span> | <span style="color:#b91c1c;">-12.97%</span> |
-| Silver           |    42.58 | <span style="color:#11823b;">+5.74%</span>  | <span style="color:#11823b;">+0.38%</span>  | <span style="color:#b91c1c;">-0.50%</span>  | <span style="color:#b91c1c;">-29.00%</span> | <span style="color:#b91c1c;">-29.78%</span> |
-| Coffee           |   281.5  | <span style="color:#b91c1c;">-0.79%</span>  | <span style="color:#b91c1c;">-3.97%</span>  | <span style="color:#11823b;">+5.33%</span>  | <span style="color:#b91c1c;">-2.51%</span>  | <span style="color:#b91c1c;">-10.82%</span> |
-| Cocoa            |  5159    | <span style="color:#b91c1c;">-3.04%</span>  | <span style="color:#b91c1c;">-9.36%</span>  | <span style="color:#b91c1c;">-1.09%</span>  | <span style="color:#b91c1c;">-10.74%</span> | <span style="color:#b91c1c;">-1.17%</span>  |
-| Bitcoin          | 49086.7  | <span style="color:#b91c1c;">-1.71%</span>  | <span style="color:#b91c1c;">-0.20%</span>  | <span style="color:#b91c1c;">-17.67%</span> | <span style="color:#b91c1c;">-41.91%</span> | <span style="color:#b91c1c;">-22.19%</span> |
+| Nasdaq 100       | 27264.4  | <span style="color:#b91c1c;">-1.06%</span> | <span style="color:#b91c1c;">-2.64%</span>  | <span style="color:#b91c1c;">-0.94%</span>  | <span style="color:#b91c1c;">-11.50%</span> | <span style="color:#b91c1c;">-7.04%</span>  |
+| S&P 500          |  7265.61 | <span style="color:#b91c1c;">-0.90%</span> | <span style="color:#b91c1c;">-2.22%</span>  | <span style="color:#b91c1c;">-1.87%</span>  | <span style="color:#b91c1c;">-5.92%</span>  | <span style="color:#b91c1c;">-2.91%</span>  |
+| STOXX Europe 600 |   662.68 | <span style="color:#b91c1c;">-0.05%</span> | <span style="color:#11823b;">+0.85%</span>  | <span style="color:#11823b;">+2.15%</span>  | <span style="color:#11823b;">+4.96%</span>  | <span style="color:#11823b;">+1.52%</span>  |
+| DAX              | 26585.1  | <span style="color:#11823b;">+0.35%</span> | <span style="color:#11823b;">+1.06%</span>  | <span style="color:#11823b;">+4.77%</span>  | <span style="color:#11823b;">+6.60%</span>  | <span style="color:#11823b;">+3.13%</span>  |
+| CAC 40           |  8377.92 | <span style="color:#b91c1c;">-0.32%</span> | <span style="color:#b91c1c;">-0.05%</span>  | <span style="color:#11823b;">+1.95%</span>  | <span style="color:#11823b;">+6.09%</span>  | <span style="color:#b91c1c;">-1.53%</span>  |
+| FTSE 100         | 10960.3  | <span style="color:#11823b;">+0.11%</span> | <span style="color:#11823b;">+0.20%</span>  | <span style="color:#11823b;">+1.62%</span>  | <span style="color:#11823b;">+4.76%</span>  | <span style="color:#11823b;">+2.63%</span>  |
+| VIX              |    17.69 | <span style="color:#11823b;">+5.17%</span> | <span style="color:#11823b;">+19.37%</span> | <span style="color:#b91c1c;">-8.15%</span>  | <span style="color:#11823b;">+15.55%</span> | <span style="color:#11823b;">+9.54%</span>  |
+| EUR/USD          |     1.06 | <span style="color:#b91c1c;">-0.43%</span> | <span style="color:#b91c1c;">-1.15%</span>  | <span style="color:#b91c1c;">-2.82%</span>  | <span style="color:#b91c1c;">-6.20%</span>  | <span style="color:#b91c1c;">-7.62%</span>  |
+| WTI Crude        |    80.87 | <span style="color:#11823b;">+5.91%</span> | <span style="color:#b91c1c;">-0.07%</span>  | <span style="color:#b91c1c;">-6.41%</span>  | <span style="color:#b91c1c;">-11.24%</span> | <span style="color:#11823b;">+17.73%</span> |
+| Gold             |  3596.7  | <span style="color:#11823b;">+1.79%</span> | <span style="color:#b91c1c;">-1.37%</span>  | <span style="color:#b91c1c;">-0.85%</span>  | <span style="color:#b91c1c;">-13.59%</span> | <span style="color:#b91c1c;">-12.82%</span> |
+| Silver           |    42.44 | <span style="color:#11823b;">+5.38%</span> | <span style="color:#11823b;">+0.04%</span>  | <span style="color:#b91c1c;">-0.83%</span>  | <span style="color:#b91c1c;">-29.24%</span> | <span style="color:#b91c1c;">-30.01%</span> |
+| Coffee           |   282    | <span style="color:#b91c1c;">-0.62%</span> | <span style="color:#b91c1c;">-3.80%</span>  | <span style="color:#11823b;">+5.52%</span>  | <span style="color:#b91c1c;">-2.34%</span>  | <span style="color:#b91c1c;">-10.66%</span> |
+| Cocoa            |  5161    | <span style="color:#b91c1c;">-3.01%</span> | <span style="color:#b91c1c;">-9.33%</span>  | <span style="color:#b91c1c;">-1.05%</span>  | <span style="color:#b91c1c;">-10.71%</span> | <span style="color:#b91c1c;">-1.13%</span>  |
+| Bitcoin          | 49267.1  | <span style="color:#b91c1c;">-0.11%</span> | <span style="color:#b91c1c;">-1.18%</span>  | <span style="color:#b91c1c;">-16.31%</span> | <span style="color:#b91c1c;">-41.88%</span> | <span style="color:#b91c1c;">-22.47%</span> |
 
 **Macro charts (5Y):**
 
-<table><tr><td style='padding-right:12px;'><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_vix_5y.png?v=20261231182451' width='414' style='width:414px;max-width:414px;height:auto;'></td><td><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_eurusd_5y.png?v=20261231182451' width='414' style='width:414px;max-width:414px;height:auto;'></td></tr></table>
+<table><tr><td style='padding-right:12px;'><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_vix_5y.png?v=20270101072231' width='414' style='width:414px;max-width:414px;height:auto;'></td><td><img src='https://94yz6n6q9z-arch.github.io/daily-ticker-report/img/macro_eurusd_5y.png?v=20270101072231' width='414' style='width:414px;max-width:414px;height:auto;'></td></tr></table>
 
 
-## 2) Biggest movers (≥ 4%)
+## 3) Movers — our names
 
-**Session gainers:**
+**Session — strongest:** 285A (+4.1%), 2268 (+4.0%), 278470 (+3.9%), SE (+3.0%), **ETEL** (+2.8%)
 
-| Ticker   | pct    |
-| :--- | ---: |
-| Silver   | +5.74% |
+**Session — weakest:** **ATZ** (-4.0%), MU (-2.6%), CIEN (-2.6%), RDDT (-2.5%), VRT (-2.5%)
 
-**Session losers:**
+**After-hours:** no move of 2% or more among our names.
 
-| Ticker   | pct    |
-| :--- | ---: |
-| QBTS     | -4.60% |
+_Bold = held. Names = the book's positions plus the locked and live lists._
 
-**After-hours gainers:** _None ≥ 4%_
+## 4) Earnings next 14 days — our names
 
-**After-hours losers:** _None ≥ 4%_
+_The book's positions and the list._
 
-## 3) Earnings next 14 days (your watchlist)
-
-_Upcoming earnings dates for your  watchlist._
-
-| Ticker   | Earnings Date   |   Days |
+| Ticker     | Earnings Date   |   Days |
 | :--- | ---: | ---: |
-| TSM      | 2027-01-14      |     14 |
+| **ATZ      | 2027-01-07      |      6 |
+| HDFCAMC    | 2027-01-14      |     13 |
+| **INDHOTEL | 2027-01-14      |     13 |
 
-## 4) Technical triggers
+## 5) The book
 
-### Signal engine health (diagnostics)
-
-- Tickers scanned: **1979**; usable OHLCV: **1937**
-
-- Candidates found: **703** (top patterns: IHS:170, DEAD_CAT_BOUNCE:120, HS_TOP:84, RECT:80, MOMO_TREND:75, RECT_TOP:66, RECT_BOTTOM:54, DESC_TRIANGLE:28)
-
-- Live signals: EARLY **43**, CONFIRMED **8**, VALIDATED **14** (total 65)
-
-- Geometry restored today: HS/IHS **70**, Band **115**
-
-- Download: universe **1945** → downloaded **1910** → usable(≥80 bars) **1903** | short(<80) **7** | no data **35**
-
-  - No data by exchange: .KL: 21/21, .AE: 9/16, US: 2/536, .BO: 1/2, .NS: 1/166, .L: 1/64
-
-  - No data by country: Malaysia: 21, Ver. Arabische Emirate: 9, Indien: 2, Vereinigte Staaten: 2, Russland: 1
-
-- **GC Data Layer** (as of 2026-12-31): universe **1921** tickers
- (World: 1211 + EM: 722)
- | rev data: **1508** (78%) | EPS history: **1884** (98%) | blind: **0** (0%)
-
-
-**Data source breakdown** (per ticker with EPS history, dominant source):
-
-| Field | yf earn_dates | yf income_stmt | yf fwd_est | FMP | missing |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| EPS reported | **1645** (85%) | **239** (12%) | **0** (0%) | **0** (0%) | **0** (0%) |
-| EPS estimate | **1653** (86%) | **0** (0%) | **0** (0%) | **44** (2%) | **187** (9%) |
-| Rev reported | **172** (8%) | **1244** (64%) | **0** (0%) | **91** (4%) | **377** (19%) |
-| Rev estimate | **0** (0%) | **0** (0%) | **0** (0%) | **721** (37%) | **1163** (60%) |
-
-_yf earn_dates=HTML table all markets · yf income_stmt=quarterly financials · yf fwd_est=earningsTrend API · FMP=paid gap-filler · fwd_est: pending (earningsTrend v0.6.5)_
-
-
-**Forward revenue estimate coverage** (tickers where yfinance provides EPS estimate):
-
-| Market | N | yf earningsTrend | FMP only | no rev est |
-| :--- | ---: | ---: | ---: | ---: |
-| 🇺🇸 .US | 510 | – | **509** (99%) | **1** (0%) |
-| 🇮🇳 .NS | 164 | – | **5** (3%) | **159** (96%) |
-| 🇯🇵 .T | 162 | – | **12** (7%) | **150** (92%) |
-| 🇭🇰 .HK | 91 | – | **5** (5%) | **86** (94%) |
-| 🇨🇦 .TO | 79 | – | **50** (63%) | **29** (36%) |
-| 🇰🇷 .KS | 69 | – | – | **69** (100%) |
-| 🇹🇼 .TW | 65 | – | **3** (4%) | **62** (95%) |
-| 🇩🇪 .DE | 49 | – | **13** (26%) | **36** (73%) |
-| 🇧🇷 .SA | 39 | – | – | **39** (100%) |
-| 🇫🇷 .PA | 31 | – | **10** (32%) | **21** (67%) |
-| 🇬🇧 .L | 29 | – | **15** (51%) | **14** (48%) |
-| 🇸🇪 .ST | 29 | – | **2** (6%) | **27** (93%) |
-| 🇸🇦 .SR | 25 | – | – | **25** (100%) |
-| 🇨🇭 .SW | 24 | – | **2** (8%) | **22** (91%) |
-| 🇮🇹 .MI | 23 | – | **6** (26%) | **17** (73%) |
-| 🇪🇸 .MC | 21 | – | **8** (38%) | **13** (61%) |
-| 🇲🇽 .MX | 21 | – | **1** (4%) | **20** (95%) |
-| .BK .BK | 18 | – | **4** (22%) | **14** (77%) |
-| .AS .AS | 17 | – | **5** (29%) | **12** (70%) |
-| 🇵🇱 .WA | 15 | – | **2** (13%) | **13** (86%) |
-| .CO .CO | 13 | – | **1** (7%) | **12** (92%) |
-| 🇦🇺 .AX | 13 | – | **3** (23%) | **10** (76%) |
-| .OL .OL | 12 | – | **4** (33%) | **8** (66%) |
-| .HE .HE | 12 | – | – | **12** (100%) |
-| .TA .TA | 11 | – | **5** (45%) | **6** (54%) |
-| 🇹🇷 .IS | 10 | – | – | **10** (100%) |
-| .AT .AT | 10 | – | **3** (30%) | **7** (70%) |
-| .SN .SN | 10 | – | **1** (10%) | **9** (90%) |
-| .SI .SI | 10 | – | – | **10** (100%) |
-| .QA .QA | 9 | – | **1** (11%) | **8** (88%) |
-| .JO .JO | 7 | – | **2** (28%) | **5** (71%) |
-| 🇮🇩 .JK | 7 | – | – | **7** (100%) |
-| .AE .AE | 7 | – | – | **7** (100%) |
-| .BR .BR | 7 | – | **3** (42%) | **4** (57%) |
-| .TWO .TWO | 6 | – | – | **6** (100%) |
-| .LS .LS | 5 | – | – | **5** (100%) |
-| .VI .VI | 5 | – | **3** (60%) | **2** (40%) |
-| **Total** | **1635** | **0** (0%) | **678** (41%) | **957** (58%) |
-
-_yf earningsTrend: free, covers all markets with analyst consensus · FMP only: paid, fills where earningsTrend unavailable · no rev est: no analyst revenue consensus (small-cap, local-only)_
-
-
-**Per-country estimate coverage** (N = tickers | EPS est only = has EPS est but no Rev est | No est = both missing):
-
-| Country | N | EPS rep | EPS est | Rev rep | Rev est | All-4 | EPS est only | Rev est only | No est ⚠ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🇺🇸 US | 514 | **511** (99%) | **511** (99%) | **510** (99%) | **510** (99%) | 510 | 1 | – | 0 |
-| 🇮🇳 India | 166 | **165** (99%) | **164** (98%) | **143** (86%) | **5** (3%) | 5 | 159 | – | 1 |
-| 🇯🇵 Japan | 162 | **162** (100%) | **162** (100%) | **140** (86%) | **12** (7%) | 12 | 150 | – | 0 |
-| 🇭🇰 Hong Kong | 159 | **159** (100%) | **91** (57%) | **118** (74%) | **5** (3%) | 5 | 86 | – | **68** ⚠ |
-| 🇨🇦 Canada | 81 | **81** (100%) | **81** (100%) | **76** (93%) | **52** (64%) | 52 | 29 | – | 0 |
-| 🇰🇷 S. Korea | 71 | **71** (100%) | **69** (97%) | **54** (76%) | **0** (0%) | 0 | 69 | – | 2 |
-| 🇹🇼 Taiwan | 66 | **66** (100%) | **65** (98%) | **47** (71%) | **3** (4%) | 3 | 62 | – | 1 |
-| 🇬🇧 UK | 64 | **63** (98%) | **39** (60%) | **40** (62%) | **17** (26%) | 17 | 22 | – | **24** ⚠ |
-| 🇫🇷 France | 51 | **51** (100%) | **38** (74%) | **31** (60%) | **12** (23%) | 12 | 26 | – | **13** ⚠ |
-| 🇩🇪 Germany | 50 | **49** (98%) | **49** (98%) | **39** (78%) | **12** (24%) | 12 | 37 | – | 0 |
-| 🇦🇺 Australia | 41 | **41** (100%) | **25** (60%) | **17** (41%) | **15** (36%) | 15 | 10 | – | **16** ⚠ |
-| 🇧🇷 Brazil/SA | 40 | **40** (100%) | **39** (97%) | **34** (85%) | **0** (0%) | 0 | 39 | – | 1 |
-| 🇨🇭 Switzerland | 39 | **39** (100%) | **26** (66%) | **20** (51%) | **3** (7%) | 3 | 23 | – | **13** ⚠ |
-| 🇸🇪 Sweden | 36 | **36** (100%) | **30** (83%) | **30** (83%) | **3** (8%) | 3 | 27 | – | **6** ⚠ |
-| .SR | 26 | **26** (100%) | **25** (96%) | **15** (57%) | **0** (0%) | 0 | 25 | – | 1 |
-| 🇿🇦 S. Africa | 25 | **25** (100%) | **13** (52%) | **17** (68%) | **6** (24%) | 6 | 7 | – | **12** ⚠ |
-| 🇳🇱 Netherlands | 23 | **23** (100%) | **17** (73%) | **14** (60%) | **5** (21%) | 4 | 13 | 1 | 5 |
-| 🇮🇹 Italy | 23 | **23** (100%) | **23** (100%) | **13** (56%) | **5** (21%) | 5 | 18 | – | 0 |
-| 🇪🇸 Spain | 21 | **21** (100%) | **21** (100%) | **15** (71%) | **8** (38%) | 8 | 13 | – | 0 |
-| 🇲🇽 Mexico | 21 | **21** (100%) | **21** (100%) | **17** (80%) | **1** (4%) | 1 | 20 | – | 0 |
-| 🇲🇾 Malaysia | 21 | **0** (0%) | **0** (0%) | **0** (0%) | **0** (0%) | 0 | – | – | 0 |
-| 🇹🇭 Thailand | 18 | **18** (100%) | **18** (100%) | **14** (77%) | **4** (22%) | 4 | 14 | – | 0 |
-| 🇦🇪 UAE | 16 | **7** (43%) | **7** (43%) | **5** (31%) | **0** (0%) | 0 | 7 | – | 0 |
-| 🇵🇱 Poland | 15 | **15** (100%) | **15** (100%) | **7** (46%) | **1** (6%) | 1 | 14 | – | 0 |
-| 🇩🇰 Denmark | 14 | **14** (100%) | **13** (92%) | **10** (71%) | **1** (7%) | 1 | 12 | – 
+<style>table.tblauto{table-layout:auto;width:100%;border-collapse:collapse;margin:8px 0;}table.tblauto th,table.tblauto td{border:1px solid #e5e7eb;padding:5px 7px;vertical-align:top;font-size:13px;}table.tblauto th{background:#f6f8fa;font-weight:600;white-space:nowrap;}table.tblauto td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}table.tblauto td.txt{white-space:nowrap;}</style><div style="overflow-x:auto"><table class="tblauto"><thead><tr><th>Ticker</th><th>Name</th><th>Since</th><th>Weight</th><th>P&L</th><th>State</th><th>vs 52w hi</th><th>Notes</th></tr></thead><tbody><tr><td class="txt">ETERNAL.NS</td><td class="txt">ETERNAL</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+21.3%</td><td class="txt">Confirmed trend (day 54)</td><td class="num">+0%</td><td class="txt"></td></tr><tr><td class="txt">PLTR</td><td class="txt">PALANTIR TECHNOLOGIES</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+14.4%</td><td class="txt">Confirmed trend (day 22)</td><td class="num">-1%</td><td class="txt"></td></tr><tr><td class="txt">ETEL.CA</td><td class="txt">TELECOM EGYPT</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+23.2%</td><td class="txt">Confirmed trend (day 113)</td><td class="num">-2%</td><td class="txt">extended above trend</td></tr><tr><td class="txt">SHOP.TO</td><td class="txt">SHOPIFY SUBORDINATE VOTING</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+13.0%</td><td class="txt">Confirmed trend (day 23)</td><td class="num">-3%</td><td class="txt">off today's list (stays until an exit; no re-entry)</td></tr><tr><td class="txt">IOT</td><td class="txt">SAMSARA CLASS A</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+6.2%</td><td class="txt">Confirmed trend (day 24)</td><td class="num">-1%</td><td class="txt"></td></tr><tr><td class="txt">GMAB.CO</td><td class="txt">GENMAB</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">-4.7%</td><td class="txt">Confirmed trend (day 50)</td><td class="num">-11%</td><td class="txt">off today's list (stays until an exit; no re-entry)</td></tr><tr><td class="txt">CRWD</td><td class="txt">CROWDSTRIKE HOLDINGS CLASS</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+7.6%</td><td class="txt">Confirmed trend (day 24)</td><td class="num">-3%</td><td class="txt"></td></tr><tr><td class="txt">INDHOTEL.NS</td><td class="txt">INDIAN HOTELS</td><td class="txt">2026-10-30</td><td class="num">4.2%</td><td class="num">+14.0%</td><td class="txt">Confirmed trend (day 48)</td><td class="num">+0%</td><td class="txt"></td></tr><tr><td class="txt">NYKAA.NS</td><td class="txt">FSN E-COMMERCE VENTURES</td><td class="txt">2026-11-04</td><td class="num">4.2%</td><td class="num">+8.5%</td><td class="txt">Confirmed trend (day 43)</td><td class="num">+0%</td><td class="txt"></td></tr><tr><td class="txt">MANKIND.NS</td><td class="txt">MANKIND PHARMA LTD</td><td class="txt">2026-11-11</td><td class="num">4.2%</td><td class="num">+4.3%</td><td class="txt">Confirmed trend (day 38)</td><td class="num">-2%</td><td class="txt"></td></tr><tr><td class="txt">NET</td><td class="txt">CLOUDFLARE INC CLASS A</td><td class="txt">2026-11-18</td><td class="num">4.2%</td><td class="num">+36.4%</td><td class="txt">Confirmed trend (day 24)</td><td class="num">-2%</td><td class="txt">extended above trend</td></tr><tr><td class="txt">LENSKART.NS</td><td class="txt">LENSKART SOLUTIONS LTD</td><td class="txt">2026-11-20</td><td class="num">4.2%</td><td class="num">-3.1%</td><td class="txt">Confirmed trend (day 32)</td><td class="num">-3%</td><td class="txt"></td></tr><tr><td class="txt">PANW</td><td class="txt">PALO ALTO NETWORKS</td><td class="txt">2026-11-24</td><td class="num">4.2%</td><td class="num">+45.7%</td><td class="txt">Confirmed trend (day 30)</td><td class="num">-2%</td><td class="txt">extended above trend; off today's list (stays until an exit; no re-entry)</td></tr><tr><td class="txt">GROWW.NS</td><td class="txt">BILLIONBRAINS GARAGE VENTU</td><td class="txt">2026-11-27</td><td class="num">4.2%</td><td class="num">+12.0%</td><td class="txt">Breakout (day 28)</td><td class="num">-2%</td><td class="txt"></td></tr><tr><td class="txt">ZS</td><td class="txt">ZSCALER</td><td class="txt">2026-11-30</td><td class="num">4.2%</td><td class="num">+15.6%</td><td class="txt">Confirmed trend (day 27)</td><td class="num">-1%</td><td class="txt"></td></tr><tr><td class="txt">TRENT.NS</td><td class="txt">TRENT LTD</td><td class="txt">2026-12-01</td><td class="num">4.2%</td><td class="num">+1.6%</td><td class="txt">Confirmed trend (day 3)</td><td class="num">-21%</td><td class="txt">-21% from its 52-week high</td></tr><tr><td class="txt">BAM.TO</td><td class="txt">BROOKFIELD ASSET MANAGEMEN</td><td class="txt">2026-12-03</td><td class="num">4.2%</td><td class="num">-7.3%</td><td class="txt">Base</td><td class="num">-7%</td><td class="txt"></td></tr><tr><td class="txt">INSM</td><td class="txt">INSMED INC</td><td class="txt">2026-12-03</td><td class="num">4.2%</td><td class="num">-0.1%</td><td class="txt">Base</td><td class="num">-4%</td><td class="txt"></td></tr><tr><td class="txt">ANET</td><td class="txt">ARISTA NETWORKS</td><td class="txt">2026-12-07</td><td class="num">4.2%</td><td class="num">+19.3%</td><td class="txt">Confirmed trend (day 22)</td><td class="num">-3%</td><td class="txt"></td></tr><tr><td class="txt">ATZ.TO</td><td class="txt">ARITZIA SUBORDINATE VOTING</td><td class="txt">2026-12-07</td><td class="num">4.2%</td><td class="num">+2.0%</td><td cl
