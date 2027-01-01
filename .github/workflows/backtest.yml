@@ -85,8 +85,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: backtest/cache
-          key: gc-backtest-cache-v1-${{ github.run_id }}
+          key: gc-backtest-cache-v1-${{ inputs.start_year }}-${{ github.run_id }}
           restore-keys: |
+            gc-backtest-cache-v1-${{ inputs.start_year }}-
             gc-backtest-cache-v1-
 
       - name: Probe FMP endpoints (mode = probe)
