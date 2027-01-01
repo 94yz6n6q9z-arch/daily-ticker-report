@@ -378,7 +378,8 @@ def _yoy_series(vals: List[Optional[float]]) -> List[Optional[float]]:
 # on the day.  Nothing here changes the ordinary scoring.
 # ──────────────────────────────────────────────────────────────────────────────
 CYCLICAL_INDUSTRIES = {"semiconductors", "semiconductor equipment & materials"}
-CYCLICAL_TICKERS = {"MU", "WDC", "STX", "SNDK", "NTAP", "PSTG", "SMCI"}       # memory / storage / servers listed under other industries
+CYCLICAL_TICKERS = {"MU", "WDC", "STX", "SNDK", "NTAP", "PSTG", "SMCI",         # memory / storage / servers listed under other industries
+                    "000660.KS", "005930.KS", "285A.T"}                        # SK Hynix, Samsung Electronics, Kioxia (home listings)
 
 
 def is_cyclical(industry: Optional[str], ticker: Optional[str] = None) -> bool:

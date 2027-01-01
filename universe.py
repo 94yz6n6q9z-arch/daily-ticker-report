@@ -329,6 +329,10 @@ ADR_MAP: dict = {
     # Exceptions handled via HK dual-listings if applicable.
 }
 
+# The memory-cycle names: statements reachable on FMP through these symbols (probe 1 Jan 2027: SKHYV 77 quarters from 2007 in KRW,
+# SSNLF 79 quarters in KRW, KXIAY 5 quarters in JPY since the Dec 2024 IPO); prices stay the home listings, converted to USD
+MEMORY_ADRS: dict = {"000660.KS": "SKHYV", "005930.KS": "SSNLF", "285A.T": "KXIAY"}
+
 # Hand-written supplements (1 Jan 2027) for names the automatic discovery (config/adr_map_auto.csv) could not match; merged with
 # the automatic ones (GC_ADR_AUTO=0 keeps the original 24 above only, for controlled comparisons)
 ADR_MAP_SUPPLEMENT: dict = {
@@ -360,8 +364,11 @@ def _merge_auto_adr_map() -> None:
     mode = os.environ.get("GC_ADR_AUTO", "1").strip().lower()
     if mode in ("0", "false", "no"):                                  # the original 24 hand-written mappings only
         return
-    major_only = mode in ("major", "dmmajor")                          # NYSE / NASDAQ / AMEX listings only (no OTC)
-    dm_only = mode in ("dm", "dmmajor")                                # developed markets only (the MSCI World file; no EM names)
+    major_only = mode in ("major", "dmmajor", "dmmem")                 # NYSE / NASDAQ / AMEX listings only (no OTC)
+    dm_only = mode in ("dm", "dmmajor", "dmmem")                       # developed markets only (the MSCI World file; no EM names)
+    if mode == "dmmem":                                                # ...plus the memory-cycle names (Raul, 1 Jan 2027): FMP serves their statements
+        for k, v in MEMORY_ADRS.items():                               # through these symbols (SKHYV: 77 quarters although the ADR is not trading yet)
+            ADR_MAP.setdefault(k, v)
     _major_sup = {"ERIC-B.ST", "ITUB4.SA", "PETR4.SA", "AMXB.MX"}
     _em_sup = {"ITUB4.SA", "PETR4.SA", "AMXB.MX", "WALMEX.MX", "2318.HK"}
     dm_tickers = None
