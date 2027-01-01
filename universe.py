@@ -336,7 +336,7 @@ def _merge_auto_adr_map() -> None:
     import csv as _csv
     from pathlib import Path as _Path
     auto = _Path(__file__).resolve().parent / "config" / "adr_map_auto.csv"
-    if not auto.exists():
+    if not auto.exists() or os.environ.get("GC_ADR_AUTO", "1") in ("0", "false", "no"):   # GC_ADR_AUTO=0: the 24 hand-written mappings only
         return
     try:
         with auto.open(encoding="utf-8", newline="") as f:

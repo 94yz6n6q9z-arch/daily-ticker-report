@@ -37,7 +37,7 @@ on:
         default: ''
         type: string
       mode:
-        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; compare = backtest/compare_names.py (groups in analyze_args); probe = only backtest/fmp_probe.py (prints, commits nothing); adr = tools/discover_adrs.py (maps non-US names to their US listings, commits config/adr_map_auto.csv)'
+        description: 'full = simulate + analyse; simulate = run_backtest.py only (panel + daily engine, no analysis); analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; compare = backtest/compare_names.py (groups in analyze_args); probe = only backtest/fmp_probe.py (prints, commits nothing); adr = tools/discover_adrs.py (maps non-US names to their US listings, commits config/adr_map_auto.csv); tool = python <extra_args> on the cache'
         required: false
         default: 'full'
         type: string
@@ -46,6 +46,10 @@ on:
         required: false
         default: 'backtest/results'
         type: string
+      adr_auto:
+        description: '1 = include the auto-discovered ADR mappings (config/adr_map_auto.csv) in the universe; 0 = the 24 hand-written ones only'
+        required: false
+        default: '1'
       cache_tag:
         description: 'optional tag appended to the cache key (e.g. intl) so a run with a different universe keeps its own panel'
         required: false
@@ -109,6 +113,12 @@ jobs:
           mkdir -p "${{ inputs.results_dir }}"
           python tools/discover_adrs.py ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/adr_discovery.log"
 
+      - name: Run an analysis script on the cache (mode = tool; the command line after "python" in extra_args)
+        if: ${{ inputs.mode == 'tool' }}
+        run: |
+          mkdir -p "${{ inputs.results_dir }}"
+          python ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/tool.log"
+
       - name: Compare two groups of names (mode = compare; groups in analyze_args as "label:T1,T2;label2:T3")
         if: ${{ inputs.mode == 'compare' }}
         run: |
@@ -131,7 +141,7 @@ jobs:
           mkdir -p "${{ inputs.results_dir }}"
           LIMIT_FLAG=""
           if [ "${{ inputs.limit }}" != "0" ] && [ -n "${{ inputs.limit }}" ]; then LIMIT_FLAG="--limit ${{ inputs.limit }}"; fi
-          python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} --results-dir "${{ inputs.results_dir }}" $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/run.log"
+          GC_ADR_AUTO="${{ inputs.adr_auto }}" python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} --results-dir "${{ inputs.results_dir }}" $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/run.log"
 
       - name: Analyse the panel (actions, weights, exclusions, circuit breaker)
         if: ${{ inputs.mode == 'full' || inputs.mode == 'analyze' }}

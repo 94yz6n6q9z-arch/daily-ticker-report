@@ -859,6 +859,16 @@ CYC_VARIANTS = {
     "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 35% of book per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_share": 0.35},
     "Caution/Exit; max 4 per industry": {"cap_industry": 4},
     "Caution/Exit; max 30% of book per industry": {"cap_share": 0.30},
+    # round 5 (Raul, 1 Jan 2027): the cap as "4 or 25% of the book, whichever is higher", and exits informed by the memory project's tape work
+    "Caution/Exit; lane: upcycle + SAR 1.8x + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + trail -20% + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "trail", "stop_pct": 0.20, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + trail -20% idio / -30% macro + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "trail_idio", "stop_pct": 0.20, "macro_pct": 0.30, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + 20% under a 45-day-old 90-day high + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "p5c", "stop_pct": 0.20, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR confirmed by 3 distribution days + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar_dist", "dist_min": 3, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR confirmed by 2 distribution days + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar_dist", "dist_min": 2, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + slow SAR (AF max 0.10) + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "af_max": 0.10, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR, re-entry on a new high + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR 1.5x + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.5, "mode": "sar", "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -923,6 +933,17 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cyc_enter_m = cyc_turn_m & cyc_proven_m & ~cyc_late_m & cyc[None, :]          # the turn gate: early cycle, proven franchise, not late
     cyc_upcycle_m = (cyc_turn_m | cyc_up_m) & cyc_proven_m & ~cyc_peak_m & cyc[None, :]   # the up-cycle gate: turn or mid-cycle, no peak signature
     ema20_d = pd.DataFrame({t: tech[t]["ema20"].reindex(cal).ffill() if "ema20" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
+    # the memory project's tape ingredients (Raul, 1 Jan 2027): distribution days (close <= -1.5% on volume >= 1.3x the 50-day median,
+    # counted over 20 sessions), the 90-day high and its age, and whether the market itself is in a drawdown (macro-excused falls)
+    _px = pd.DataFrame(px_d, index=cal, columns=tickers)
+    _ret1 = _px.pct_change()
+    _volr = pd.DataFrame({t: tech[t]["volr50"].reindex(cal) if "volr50" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64")
+    dist20_d = ((_ret1 <= -0.015) & (_volr >= 1.3)).astype(float).rolling(20, min_periods=1).sum().values
+    hi90_d = _px.rolling(90, min_periods=20).max().values
+    _idx = _px.rolling(90, min_periods=20).apply(lambda a: float(np.argmax(a[::-1])), raw=True)   # sessions since the 90-day high
+    hi90_age_d = _idx.fillna(0).values
+    _spx_lvl = spx_al.reindex(cal).ffill()
+    spx_dd60 = (_spx_lvl / _spx_lvl.rolling(60, min_periods=10).max() - 1.0).fillna(0.0).values
     atr_d = pd.DataFrame({t: tech[t]["atr"].reindex(cal).ffill() if "atr" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     print(f"[daily] cyclicals lane: {int(cyc.sum())} cyclical names; turn-gate open on {int(cyc_enter_m.any(axis=0).sum())} of them at some point; "
           f"peak signature seen on {int(cyc_peak_m.any(axis=0).sum())}")
@@ -1176,7 +1197,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             bstart = bear_start_by.get(fresh2x) if fresh2x is not None else None
             cyc_k = float(cyc_rule["stop_k"]) if cyc_rule and cyc_rule.get("stop_k") else None
             cyc_pct = float(cyc_rule.get("stop_pct", 0.12)) if cyc_rule else None
-            cyc_mode = (cyc_rule.get("mode") or "trail") if cyc_rule else None      # trail | ema20 | chandelier | sar
+            cyc_mode = (cyc_rule.get("mode") or "trail") if cyc_rule else None      # trail | ema20 | chandelier | sar | sar_dist | trail_idio | p5c
+            cyc_af_max = float(cyc_rule.get("af_max", 0.20)) if cyc_rule else 0.20
+            cyc_dist_min = int(cyc_rule.get("dist_min", 3)) if cyc_rule else 3
+            cyc_macro_pct = float(cyc_rule.get("macro_pct", 0.30)) if cyc_rule else 0.30
+            cyc_reenter_high = bool(cyc_rule.get("reenter_on_new_high")) if cyc_rule else False
+            cyc_exit_peak = np.zeros(n_t)                           # the highest close before a parabolic exit (re-entry on a new high)
             cyc_scope = cyc if not (cyc_rule and cyc_rule.get("all_names")) else np.ones(n_t, dtype=bool)
             cyc_armed = np.zeros(n_t, dtype=bool)
             cyc_peak_px = np.zeros(n_t)
@@ -1241,6 +1267,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 if cyc_k is not None:                                   # parabolic circuit breaker for cyclical names
                     st_i = stretch.values[i]
                     cyc_spent &= ~(st_i <= 1.2)                          # the episode is over once the close is back within 20% of the 150-day
+                    if cyc_reenter_high:
+                        cyc_spent &= ~(px_d[i] > 1.02 * cyc_exit_peak)   # ...or once the parabola resumes above its pre-exit high
                     held_c = pos & cyc_scope
                     if held_c.any():
                         newly = held_c & ~cyc_armed & (st_i >= cyc_k)
@@ -1252,13 +1280,30 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         arm = held_c & cyc_armed
                         if arm.any():
                             new_high = arm & (px_d[i] > cyc_peak_px)
-                            if cyc_mode == "sar":
+                            if cyc_mode in ("sar", "sar_dist"):
                                 # Wilder's parabolic SAR on closes: the stop accelerates while new highs keep coming
                                 cyc_sar[arm] = cyc_sar[arm] + cyc_af[arm] * (np.maximum(cyc_peak_px[arm], px_d[i, arm]) - cyc_sar[arm])
-                                cyc_af[new_high] = np.minimum(cyc_af[new_high] + 0.02, 0.20)
+                                cyc_af[new_high] = np.minimum(cyc_af[new_high] + 0.02, cyc_af_max)
                             cyc_peak_px[arm] = np.maximum(cyc_peak_px[arm], px_d[i, arm])
                             if cyc_mode == "trail":
                                 hit = arm & (px_d[i] <= (1.0 - cyc_pct) * cyc_peak_px)
+                            elif cyc_mode == "trail_idio":
+                                # the memory project's rule: a fall of our stock alone exits at -20%; a fall the whole market shares rides to -30%
+                                macro = spx_dd60[i] <= -0.08
+                                lim = cyc_macro_pct if macro else cyc_pct
+                                hit = arm & (px_d[i] <= (1.0 - lim) * cyc_peak_px)
+                            elif cyc_mode == "p5c":
+                                # the memory project's Phase-5 price rule: 20% under the 90-day high, and that high at least 45 sessions old
+                                hit = arm & np.isfinite(hi90_d[i]) & (px_d[i] <= (1.0 - cyc_pct) * hi90_d[i]) & (hi90_age_d[i] >= 45)
+                            elif cyc_mode == "sar_dist":
+                                # a SAR break counts only with distribution behind it; otherwise the stop re-arms from today's close
+                                brk_ = arm & (px_d[i] < cyc_sar)
+                                hit = brk_ & (dist20_d[i] >= cyc_dist_min)
+                                rearm = brk_ & ~hit
+                                if rearm.any():
+                                    cyc_sar[rearm] = np.where(np.isfinite(ema20_d[i, rearm]), np.minimum(ema20_d[i, rearm], px_d[i, rearm] * 0.97), px_d[i, rearm] * 0.9)
+                                    cyc_af[rearm] = 0.02
+                                    cyc_peak_px[rearm] = px_d[i, rearm]
                             elif cyc_mode == "ema20":
                                 under = arm & np.isfinite(ema20_d[i]) & (px_d[i] < ema20_d[i])
                                 cyc_below[arm] = np.where(under[arm], cyc_below[arm] + 1, 0)
@@ -1272,6 +1317,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             if hit.any():
                                 cyc_exits += int((hit & ~xo).sum())
                                 cyc_spent[hit] = True
+                                cyc_exit_peak[hit] = cyc_peak_px[hit]
                                 para_hit = hit & ~xo
                                 xo = xo | hit
                 if frm is not None:
@@ -1301,7 +1347,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & frm[i])
                 if eo.any() and cap is not None:
                     gcodes, gmax = cap
-                    if isinstance(gmax, float) and gmax < 1.0:             # a share of the book: the book after today's entries, at least 2 names
+                    if isinstance(gmax, tuple):                            # (share, minimum count): Raul's "4 or 25% of the book, whichever is higher"
+                        share, cmin = gmax
+                        gmax = max(int(cmin), int(np.floor(share * (int((wts > 0).sum()) + int(eo.sum())) + 1e-9)))
+                    elif isinstance(gmax, float) and gmax < 1.0:           # a share of the book: the book after today's entries, at least 2 names
                         gmax = max(2, int(np.floor(gmax * (int((wts > 0).sum()) + int(eo.sum())) + 1e-9)))
                     held_g = np.bincount(gcodes[wts > 0], minlength=gcodes.max() + 1) if (wts > 0).any() else np.zeros(gcodes.max() + 1, dtype=int)
                     for j in np.flatnonzero(eo):
@@ -1406,7 +1455,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     ent_use = entm
                     if cv.get("stop_k"):
                         cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share")}
-                    if cv.get("cap_industry"):
+                        if cv.get("mode") in ("trail_idio", "p5c") and "stop_pct" not in cv:
+                            cyc_use["stop_pct"] = 0.20
+                    if cv.get("cap_industry") and cv.get("cap_share"):
+                        cap_use = (ind_codes, (float(cv["cap_share"]), int(cv["cap_industry"])))
+                    elif cv.get("cap_industry"):
                         cap_use = (ind_codes, int(cv["cap_industry"]))
                     elif cv.get("cap_share"):
                         cap_use = (ind_codes, float(cv["cap_share"]))
@@ -1736,6 +1789,11 @@ def run(args) -> None:
             slim = tf[SLIM].copy()
             slim["state"] = st
             slim["extended"] = ext
+            try:
+                vol = d["Volume"].astype("float64").reindex(slim.index)
+                slim["volr50"] = (vol / vol.rolling(50, min_periods=20).median().replace(0, np.nan)).astype("float32")
+            except Exception:
+                slim["volr50"] = np.nan
             try:
                 slim["tcb"] = gs.tcb_levels(d).reindex(slim.index).ffill().fillna(0).astype("int8")
             except Exception as ex:
