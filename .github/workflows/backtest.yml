@@ -37,7 +37,7 @@ on:
         default: ''
         type: string
       mode:
-        description: 'full = simulate + analyse; analyze = only re-run backtest/analyze_panel.py on the cached panel; probe = only backtest/fmp_probe.py (prints, commits nothing)'
+        description: 'full = simulate + analyse; analyze = only backtest/analyze_panel.py on the cached panel; legend = only backtest/legend_sleeve.py on the cached prices; probe = only backtest/fmp_probe.py (prints, commits nothing)'
         required: false
         default: 'full'
         type: string
@@ -95,6 +95,12 @@ jobs:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: python backtest/fmp_probe.py
 
+      - name: Legend sleeve (mode = legend)
+        if: ${{ inputs.mode == 'legend' }}
+        run: |
+          mkdir -p "${{ inputs.results_dir }}"
+          python backtest/legend_sleeve.py --results-dir "${{ inputs.results_dir }}" 2>&1 | tee "${{ inputs.results_dir }}/legend_sleeve.log"
+
       - name: Run backtest
         if: ${{ inputs.mode == 'full' }}
         env:
@@ -107,7 +113,7 @@ jobs:
           python backtest/run_backtest.py --start-year ${{ inputs.start_year }} --fmp-scope ${{ inputs.fmp_scope }} --results-dir "${{ inputs.results_dir }}" $LIMIT_FLAG ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/run.log"
 
       - name: Analyse the panel (actions, weights, exclusions, circuit breaker)
-        if: ${{ inputs.mode != 'probe' }}
+        if: ${{ inputs.mode == 'full' || inputs.mode == 'analyze' }}
         run: |
           set -o pipefail
           mkdir -p "${{ inputs.results_dir }}"
