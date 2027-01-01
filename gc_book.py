@@ -608,18 +608,22 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     candidates, warnings (list of str), context (dict for the LLM summary)."""
     expo, storm_today, storm_note = load_storm()
     lane, lane_err = make_lane(ec, ohlcv, spx)
+    stalled = LANE_ON and lane is None            # the lane is part of the rule: without it the book is not advanced (the next run catches up)
     book = load_book()
     restarted = None
-    if book is not None and (book.get("version") != GC_BOOK_VERSION or bool(book.get("lane_on")) != LANE_ON):
-        restarted = (f"the rule changed (book {book.get('version')} → {GC_BOOK_VERSION}"
-                     f"{', cyclicals lane on' if LANE_ON else ', cyclicals lane off'}): the paper book is replayed from {START_DEFAULT} under the current rule")
-        book = None
-    if book is None:
+    if not stalled:
+        if book is not None and (book.get("version") != GC_BOOK_VERSION or bool(book.get("lane_on")) != LANE_ON):
+            restarted = (f"the rule changed (book {book.get('version')} → {GC_BOOK_VERSION}"
+                         f"{', cyclicals lane on' if LANE_ON else ', cyclicals lane off'}): the paper book is replayed from {START_DEFAULT} under the current rule")
+            book = None
+        if book is None:
+            book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON)
+            if restarted:
+                _log(book, dt.date.fromisoformat(START_DEFAULT), "RULE", "", restarted)
+        book = replay(book, ec, meta, ohlcv, spx, expo, last_close, lane=lane)
+        save_book(book)
+    elif book is None:
         book = new_book(dt.date.fromisoformat(START_DEFAULT), lane_on=LANE_ON)
-        if restarted:
-            _log(book, dt.date.fromisoformat(START_DEFAULT), "RULE", "", restarted)
-    book = replay(book, ec, meta, ohlcv, spx, expo, last_close, lane=lane)
-    save_book(book)
     pos = book["positions"]
     listed = book["list"]["names"]
     live = scored_table(ec, meta, last_close)                        # today's list (not locked until month-end)
@@ -631,8 +635,9 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     warnings: List[str] = []
     rows_pos, rows_cand = [], []
     brk = lane.breaker(last_close) if lane is not None else None
-    if LANE_ON and lane is None:
-        warnings.append(f"**Cyclicals lane not computed this run** ({lane_err}) — PCB stops, the complex breaker and gate entries were not checked today.")
+    if stalled:
+        warnings.append(f"**The book was not advanced today**: the cyclicals lane could not be computed ({lane_err}). Positions and the list below are as of "
+                        f"{book.get('as_of')}; PCB stops, the complex breaker and today's entries and exits were not checked. The next run catches up.")
     if restarted:
         warnings.append(restarted[0].upper() + restarted[1:] + ".")
     if lane is not None:
@@ -755,6 +760,8 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     if expo_chg:
         parts.append("**EXPOSURE** " + expo_chg[0]["detail"] + (" — halve every position" if e_book < 1 and e_book > 0 else (" — sell everything to cash" if e_book == 0 else " — back to full size")))
     action_line = " · ".join(parts) if parts else "**No action today** — hold."
+    if stalled:
+        action_line = f"**Book not advanced today** — the cyclicals lane could not be computed; nothing to act on from this email (book as of {book.get('as_of')})."
     # storm line (+ a flag when the storm run has not yet reported this close)
     if storm_today and storm_today.get("as_of"):
         try:

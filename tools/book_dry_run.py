@@ -70,10 +70,10 @@ def yahoo_prices(tickers: List[str], period: str = "3y") -> Dict[str, pd.DataFra
 
 
 def cache_prices(tickers: List[str]) -> Dict[str, pd.DataFrame]:
-    from backtest.run_backtest import _price_path  # noqa: PLC0415
+    price_dir = ROOT / "backtest" / "cache" / "prices"               # run_backtest._price_path, without importing the backtest
     out: Dict[str, pd.DataFrame] = {}
     for t in sorted(set(tickers)):
-        p = _price_path(t)
+        p = price_dir / (t.replace("/", "_") + ".parquet")
         if not p.exists():
             continue
         try:
@@ -87,7 +87,8 @@ def cache_prices(tickers: List[str]) -> Dict[str, pd.DataFrame]:
 
 
 def paired_trades(book: Dict[str, Any]) -> pd.DataFrame:
-    rows, open_: Dict[str, Dict[str, Any]] = [], {}
+    rows: List[Dict[str, Any]] = []
+    open_: Dict[str, Dict[str, Any]] = {}
     for e in book.get("log", []):
         if e["action"] == "BUY":
             open_[e["ticker"]] = {"ticker": e["ticker"], "entry": e["date"], "how": e["detail"].split(";")[0][:70]}
