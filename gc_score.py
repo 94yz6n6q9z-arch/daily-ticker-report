@@ -269,6 +269,10 @@ def annual_from_gc_state(entry: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+MIN_FILING_LAG_DAYS = 10      # a "filing date" closer to the period end than this is not a filing date
+FALLBACK_AVAIL_DAYS = 60      # a quarter with no usable filing date and no release date is visible this long after it ends
+
+
 def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow: Optional[list],
                       earnings: Optional[list]) -> List[Dict[str, Any]]:
     """Build quarter rows from FMP /stable endpoints (quarterly statements + earnings)."""
@@ -282,10 +286,17 @@ def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow:
             continue
         filing = _date(r.get("filingDate") or r.get("fillingDate") or r.get("acceptedDate"))
         q = by_pe.setdefault(pe, {"period_end": pe})
-        # FMP stamps many non-US filers' statements with the period end itself (Samsung, SK Hynix, Tokyo Electron: every
-        # quarter; ASML, STMicro: most of the older ones — found 1 Jan 2027). Nobody files within ten days of a quarter's
-        # end, so such a date is treated as missing: visible 60 days after the period end, never on the day it ends.
-        q["avail_date"] = filing if (filing and filing >= pe + dt.timedelta(days=10)) else pe + dt.timedelta(days=60)
+        # When was this quarter public?  (1 Jan 2027, backtest/filing_lag_check.py.)  FMP stamps the period end itself as
+        # the "filing date" on 8% of US-filer quarters (history under a predecessor entity: Alphabet before 2015, Broadcom
+        # before 2018) and on about two-thirds of foreign filers' quarters (Samsung, SK Hynix, Tokyo Electron: every one).
+        # Until today such a quarter was visible on the day it ended — four to six weeks early.  Nobody files within ten days
+        # of a quarter's end, so such a date is not a filing date: the quarter is then visible on its earnings-release day
+        # (FMP's earnings calendar, below), and at the latest FALLBACK_AVAIL_DAYS after the period end (also when no release
+        # is on file; the calendar carries placeholder dates around day 91).
+        if filing and filing >= pe + dt.timedelta(days=MIN_FILING_LAG_DAYS):
+            q["avail_date"], q["avail_src"] = filing, "filing"
+        else:
+            q["avail_date"], q["avail_src"] = pe + dt.timedelta(days=FALLBACK_AVAIL_DAYS), "assumed"
         q["revenue"] = _f(r.get("revenue"))
         q["gross_profit"] = _f(r.get("grossProfit"))
         q["operating_income"] = _f(r.get("operatingIncome"))
@@ -330,6 +341,9 @@ def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow:
             # the report date is the true availability date for EPS; statements file later
             if q.get("avail_date") is None or rd < q["avail_date"]:
                 q["avail_date_eps"] = rd
+            # a quarter without a usable filing date: public on its release day, when that is earlier than the fallback
+            if q.get("avail_src") in ("assumed", "release") and rd < q["avail_date"]:
+                q["avail_date"], q["avail_src"] = rd, "release"
     out = []
     for pe in pes:
         q = by_pe[pe]
@@ -337,7 +351,8 @@ def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow:
                   "eps_estimate", "revenue_estimate", "revenue_actual", "shares_diluted",
                   "fcf", "net_debt", "total_equity", "revenue"):
             q.setdefault(k, None)
-        q.setdefault("avail_date", pe + dt.timedelta(days=60))
+        q.setdefault("avail_date", pe + dt.timedelta(days=FALLBACK_AVAIL_DAYS))
+        q.setdefault("avail_src", "assumed")
         out.append(q)
     return out
 

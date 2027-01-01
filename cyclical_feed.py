@@ -21,6 +21,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -30,6 +31,7 @@ OUT = ROOT / "data" / "cyclical_quarters.json"
 FMP_BASE = "https://financialmodelingprep.com/stable"
 LIMIT = 48                       # 12 years of quarters: the 10-year margin record plus the year-on-year base
 KEEP = ("date", "filingDate", "fillingDate", "acceptedDate", "period", "fiscalYear", "reportedCurrency", "revenue", "operatingIncome", "grossProfit", "netIncome")
+KEEP_E = ("date", "epsActual", "epsEstimated", "revenueActual", "revenueEstimated")   # the earnings calendar: when each quarter was released
 _LAST = [0.0]
 
 
@@ -87,14 +89,21 @@ def fetch(key: str, path: Path = OUT, only: Optional[List[str]] = None) -> Dict[
     if only:
         names = {t: s for t, s in names.items() if t in only}
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    out: Dict[str, Any] = {"fetched_at": now, "source": "FMP /stable/income-statement, period=quarter", "limit": LIMIT, "names": dict(prev.get("names") or {})}
+    out: Dict[str, Any] = {"fetched_at": now, "source": "FMP /stable/income-statement (period=quarter) + /stable/earnings", "limit": LIMIT, "names": dict(prev.get("names") or {})}
     ok = kept = failed = 0
     for t, sym in names.items():
         rows = _fmp("/income-statement", {"symbol": sym, "period": "quarter", "limit": LIMIT}, key)
         good = isinstance(rows, list) and len(rows) > 0 and isinstance(rows[0], dict)
         if good:
             slim = [{k: r.get(k) for k in KEEP if r.get(k) is not None} for r in rows if isinstance(r, dict) and r.get("date")]
-            out["names"][t] = {"symbol": sym, "fetched_at": now, "income": slim}
+            rec = {"symbol": sym, "fetched_at": now, "income": slim}
+            # release dates: FMP stamps many foreign filers' statements with the period end, so the release day dates them
+            er = _fmp("/earnings", {"symbol": sym, "limit": LIMIT}, key)
+            if isinstance(er, list) and er and isinstance(er[0], dict):
+                rec["earnings"] = [{k: r.get(k) for k in KEEP_E if r.get(k) is not None} for r in er if isinstance(r, dict) and r.get("date")]
+            elif (out["names"].get(t) or {}).get("earnings"):
+                rec["earnings"] = out["names"][t]["earnings"]            # keep the last good calendar
+            out["names"][t] = rec
             ok += 1
         elif t in out["names"]:
             kept += 1
@@ -114,10 +123,17 @@ def show(tickers: List[str], path: Path = OUT) -> None:
     import gc_book as gb                               # noqa: PLC0415
     feed, meta = gl.load_feed(path)
     asof = gl.gate_asof(dt.date.today(), gb.is_month_end, gb.trading_days)
+    try:
+        ec = json.loads(STATE.read_text(encoding="utf-8")).get("earnings_cache", {})
+    except Exception:  # noqa: BLE001
+        ec = {}
     print(f"[feed] file of {meta.get('fetched_at')} ({meta.get('age_days')} days old), {len(feed)} names; gate as of {asof}")
     for t in (tickers or sorted(feed)):
-        g = gl.gate(feed.get(t) or [], asof)
-        print(f"  {t:10s} {'OPEN  ' if g['open'] else 'closed'} {g['why']}")
+        q, n_add = gl.extend_with_cache(feed.get(t) or [], ec.get(t))      # as the lane reads it: Yahoo's newer quarters appended
+        g = gl.gate(q, asof)
+        src = Counter(x.get("avail_src", "?") for x in q[-8:])
+        print(f"  {t:10s} {'OPEN  ' if g['open'] else 'closed'} {g['why']}" + (f"  [+{n_add} quarter(s) from the nightly Yahoo layer]" if n_add else "")
+              + f"  [last 8 quarters dated by: {', '.join(f'{k} {v}' for k, v in src.items())}]")
 
 
 def main() -> None:

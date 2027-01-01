@@ -79,7 +79,7 @@ def load_feed(path: Path = FEED_PATH) -> Tuple[Dict[str, List[Dict[str, Any]]], 
     out: Dict[str, List[Dict[str, Any]]] = {}
     for t, rec in (raw.get("names") or {}).items():
         try:
-            q = gs.quarters_from_fmp(rec.get("income"), None, None, None)
+            q = gs.quarters_from_fmp(rec.get("income"), None, None, rec.get("earnings"))
         except Exception:  # noqa: BLE001
             q = []
         if q:
