@@ -1,6 +1,6 @@
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2027-01-01 01:04 UTC · 181 month-ends 2011-12-30 → 2026-12-31 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2027-01-01 01:41 UTC · 181 month-ends 2011-12-30 → 2026-12-31 · 1830 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -239,6 +239,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 2x all, index exit | +35.1% | -35.7% | 2020-04-03 | 1.29 | 628 | 49% | +15.9% | -0.7% | 12% | 2% | 103 / 155 | 17.6 | 34 |
 | 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +35.9% | -36.9% | 2020-04-03 | 1.29 | 628 | 49% | +15.9% | -0.7% | 12% | 2% | 103 / 155 | 17.6 | 34 |
 | 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V stop-sized all, index exit | +35.9% | -36.5% | 2020-04-03 | 1.29 | 628 | 49% | +15.9% | -0.7% | 12% | 2% | 103 / 155 | 17.6 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + stock V 2x in bear recoveries | +31.5% | -30.5% | 2025-04-08 | 1.22 | 541 | 48% | +16.6% | -0.7% | 13% | 2% | 132 / 178 | 17.3 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +38.3% | -30.5% | 2025-04-08 | 1.35 | 541 | 48% | +16.6% | -0.7% | 13% | 2% | 132 / 178 | 17.3 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in V windows | +37.7% | -30.5% | 2025-04-08 | 1.35 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in bear recoveries | +30.8% | -34.5% | 2023-05-02 | 1.15 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + 2x fresh confirmations in bear recoveries | +31.3% | -32.1% | 2023-10-26 | 1.18 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 | 34 |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +38.1% | -32.1% | 2023-10-26 | 1.30 | 531 | 49% | +16.8% | -0.4% | 13% | 2% | 131 / 176 | 17.1 | 34 |
 | 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | storm | +28.1% | -34.8% | 2025-04-11 | 1.10 | 512 | 48% | +13.7% | -0.9% | 12% | 1% | 126 / 163 | 15.3 | 34 |
 | 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | storm | +27.2% | -33.5% | 2025-04-11 | 1.10 | 512 | 48% | +13.7% | -0.9% | 12% | 1% | 126 / 163 | 15.3 | 34 |
 | 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | storm | +27.8% | -34.8% | 2025-04-11 | 1.12 | 482 | 51% | +13.7% | +0.4% | 12% | 0% | 126 / 162 | 14.3 | 34 |
@@ -601,6 +607,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 2x all, index exit | +32.6% | -34.6% | 2020-04-03 | 1.21 | 506 | 50% | +15.9% | -0.2% | 12% | 2% | 106 / 157 | 14.4 | 26 |
 | G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +33.3% | -34.7% | 2020-04-03 | 1.22 | 506 | 50% | +15.9% | -0.2% | 12% | 2% | 106 / 157 | 14.4 | 26 |
 | G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V stop-sized all, index exit | +33.4% | -35.6% | 2020-04-03 | 1.22 | 506 | 50% | +15.9% | -0.2% | 12% | 2% | 106 / 157 | 14.4 | 26 |
+| G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + stock V 2x in bear recoveries | +29.0% | -30.9% | 2025-04-07 | 1.14 | 438 | 48% | +16.6% | -0.8% | 13% | 2% | 134 / 180 | 14.2 | 26 |
+| G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +35.7% | -30.9% | 2025-04-07 | 1.27 | 438 | 48% | +16.6% | -0.8% | 13% | 2% | 134 / 180 | 14.2 | 26 |
+| G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in V windows | +35.3% | -30.9% | 2025-04-07 | 1.28 | 430 | 49% | +16.8% | -0.4% | 13% | 2% | 132 / 178 | 14.0 | 26 |
+| G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in bear recoveries | +29.1% | -31.3% | 2023-02-21 | 1.11 | 430 | 49% | +16.8% | -0.4% | 13% | 2% | 132 / 178 | 14.0 | 26 |
+| G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + 2x fresh confirmations in bear recoveries | +29.6% | -31.0% | 2023-10-26 | 1.13 | 430 | 49% | +16.8% | -0.4% | 13% | 2% | 132 / 178 | 14.0 | 26 |
+| G10.Q75 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +36.4% | -31.0% | 2023-10-26 | 1.26 | 430 | 49% | +16.8% | -0.4% | 13% | 2% | 132 / 178 | 14.0 | 26 |
 | G10.Q75 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | storm | +25.3% | -35.6% | 2026-11-23 | 1.00 | 419 | 47% | +12.5% | -1.4% | 11% | 1% | 126 / 163 | 12.6 | 26 |
 | G10.Q75 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | storm | +24.5% | -34.1% | 2025-04-11 | 1.00 | 419 | 47% | +12.5% | -1.4% | 11% | 1% | 126 / 163 | 12.6 | 26 |
 | G10.Q75 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | storm | +25.7% | -35.4% | 2025-04-11 | 1.04 | 398 | 50% | +12.6% | +0.1% | 11% | 1% | 124 / 162 | 11.8 | 26 |
@@ -740,6 +752,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 2x all, index exit | +32.9% | -31.8% | 2025-04-21 | 1.23 | 501 | 50% | +16.1% | +0.2% | 12% | 2% | 108 / 161 | 14.6 | 27 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +33.8% | -32.6% | 2025-04-21 | 1.24 | 501 | 50% | +16.1% | +0.2% | 12% | 2% | 108 / 161 | 14.6 | 27 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V stop-sized all, index exit | +33.7% | -32.8% | 2025-04-21 | 1.24 | 501 | 50% | +16.1% | +0.2% | 12% | 2% | 108 / 161 | 14.6 | 27 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + stock V 2x in bear recoveries | +29.7% | -31.1% | 2025-04-07 | 1.17 | 439 | 49% | +17.0% | -0.4% | 13% | 2% | 137 / 182 | 14.4 | 27 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +36.7% | -31.1% | 2025-04-07 | 1.30 | 439 | 49% | +17.0% | -0.4% | 13% | 2% | 137 / 182 | 14.4 | 27 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in V windows | +36.3% | -31.1% | 2025-04-07 | 1.31 | 430 | 49% | +17.2% | -0.3% | 13% | 2% | 132 / 180 | 14.2 | 27 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in bear recoveries | +30.0% | -31.1% | 2025-04-07 | 1.13 | 430 | 49% | +17.2% | -0.3% | 13% | 2% | 132 / 180 | 14.2 | 27 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + 2x fresh confirmations in bear recoveries | +30.5% | -31.1% | 2025-04-07 | 1.16 | 430 | 49% | +17.2% | -0.3% | 13% | 2% | 132 / 180 | 14.2 | 27 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +37.5% | -31.1% | 2025-04-07 | 1.28 | 430 | 49% | +17.2% | -0.3% | 13% | 2% | 132 / 180 | 14.2 | 27 |
 | G15.Q75.G67 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | storm | +26.9% | -35.5% | 2026-11-23 | 1.06 | 420 | 48% | +13.8% | -1.0% | 11% | 1% | 126 / 166 | 12.8 | 27 |
 | G15.Q75.G67 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | storm | +26.2% | -34.1% | 2025-04-11 | 1.06 | 420 | 48% | +13.8% | -1.0% | 11% | 1% | 126 / 166 | 12.8 | 27 |
 | G15.Q75.G67 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | storm | +27.3% | -35.4% | 2025-04-11 | 1.09 | 398 | 51% | +14.0% | +0.3% | 12% | 1% | 126 / 165 | 12.1 | 27 |
@@ -780,6 +798,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 2x all, index exit | +33.2% | -35.0% | 2026-11-20 | 1.19 | 403 | 47% | +16.0% | -1.6% | 13% | 2% | 100 / 154 | 11.3 | 20 |
 | G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +34.0% | -35.0% | 2026-11-20 | 1.20 | 403 | 47% | +16.0% | -1.6% | 13% | 2% | 100 / 154 | 11.3 | 20 |
 | G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + V stop-sized all, index exit | +34.2% | -35.0% | 2026-11-20 | 1.20 | 403 | 47% | +16.0% | -1.6% | 13% | 2% | 100 / 154 | 11.3 | 20 |
+| G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + stock V 2x in bear recoveries | +29.9% | -35.0% | 2026-11-20 | 1.12 | 357 | 47% | +17.1% | -1.6% | 14% | 3% | 132 / 174 | 11.2 | 20 |
+| G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +37.0% | -35.0% | 2026-11-20 | 1.25 | 357 | 47% | +17.1% | -1.6% | 14% | 3% | 132 / 174 | 11.2 | 20 |
+| G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in V windows | +36.6% | -35.0% | 2026-11-20 | 1.26 | 350 | 47% | +17.2% | -1.6% | 14% | 3% | 127 / 172 | 11.0 | 20 |
+| G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm, 2x in bear recoveries | +30.3% | -35.0% | 2026-11-20 | 1.08 | 350 | 47% | +17.2% | -1.6% | 14% | 3% | 127 / 172 | 11.0 | 20 |
+| G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm + 2x fresh confirmations in bear recoveries | +30.9% | -35.0% | 2026-11-20 | 1.11 | 350 | 47% | +17.2% | -1.6% | 14% | 3% | 127 / 172 | 11.0 | 20 |
+| G15.Q75.G50 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +38.1% | -35.0% | 2026-11-20 | 1.24 | 350 | 47% | +17.2% | -1.6% | 14% | 3% | 127 / 172 | 11.0 | 20 |
 | G15.Q75.G50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | drift | storm | +26.9% | -37.7% | 2026-12-21 | 1.01 | 347 | 48% | +14.8% | -0.9% | 12% | 1% | 118 / 164 | 10.6 | 20 |
 | G15.Q75.G50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit | monthly EW | storm | +25.9% | -35.3% | 2026-11-20 | 1.00 | 347 | 48% | +14.8% | -0.9% | 12% | 1% | 118 / 164 | 10.6 | 20 |
 | G15.Q75.G50 | daily, Breakout/Pullback/Ignition events only | Caution/Exit or TCB L3 | monthly EW | storm | +27.9% | -36.0% | 2025-04-11 | 1.05 | 324 | 52% | +15.3% | +0.6% | 13% | 1% | 124 / 164 | 9.8 | 20 |
@@ -911,6 +935,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm + V 2x all, index exit | +124.3% | +146.4% | +39.7% | +81.1% |  | +97.8% |
 | 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +136.1% | +157.1% | +39.7% | +80.0% |  | +103.2% |
 | 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm + V stop-sized all, index exit | +135.1% | +148.5% | +39.7% | +88.2% |  | +102.9% |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm + stock V 2x in bear recoveries | +69.2% | +123.0% | +48.6% | +65.2% |  | +76.5% |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +113.1% | +194.3% | +48.6% | +113.3% |  | +117.3% |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm, 2x in V windows | +113.1% | +194.3% | +39.7% | +113.3% |  | +115.1% |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm, 2x in bear recoveries | +69.2% | +123.0% | +37.6% | +65.2% |  | +73.8% |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm + 2x fresh confirmations in bear recoveries | +69.2% | +123.0% | +45.4% | +65.2% |  | +75.7% |
+| 50/50/0/0/0/0 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +113.1% | +194.3% | +45.4% | +113.3% |  | +116.5% |
 | 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | drift | storm | +64.7% | +124.8% | +36.1% | +42.7% |  | +67.1% |
 | 50/50/0/0/0/0 | daily, Breakout/Pullback/Ignition events only | monthly EW | storm | +64.8% | +122.4% | +35.6% | +40.2% |  | +65.8% |
 | 50/50/0/0/0/0 | month-end | drift | storm | +59.6% | +123.0% | +53.4% | +68.2% |  | +76.0% |
@@ -1198,6 +1228,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G10.Q75 | daily, 5-day confirmation | monthly EW | storm + V 2x all, index exit | +87.0% | +149.3% | +41.9% | +78.9% |  | +89.3% |
 | G10.Q75 | daily, 5-day confirmation | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +90.7% | +166.3% | +41.9% | +78.7% |  | +94.4% |
 | G10.Q75 | daily, 5-day confirmation | monthly EW | storm + V stop-sized all, index exit | +90.8% | +153.3% | +41.9% | +89.7% |  | +93.9% |
+| G10.Q75 | daily, 5-day confirmation | monthly EW | storm + stock V 2x in bear recoveries | +45.8% | +123.1% | +48.7% | +61.4% |  | +69.8% |
+| G10.Q75 | daily, 5-day confirmation | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +77.9% | +195.0% | +48.7% | +114.6% |  | +109.1% |
+| G10.Q75 | daily, 5-day confirmation | monthly EW | storm, 2x in V windows | +77.9% | +195.0% | +41.9% | +114.6% |  | +107.3% |
+| G10.Q75 | daily, 5-day confirmation | monthly EW | storm, 2x in bear recoveries | +45.8% | +123.1% | +51.8% | +61.4% |  | +70.5% |
+| G10.Q75 | daily, 5-day confirmation | monthly EW | storm + 2x fresh confirmations in bear recoveries | +45.8% | +123.1% | +61.1% | +61.4% |  | +72.9% |
+| G10.Q75 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +77.9% | +195.0% | +61.1% | +114.6% |  | +112.2% |
 | G10.Q75 | daily, Breakout/Pullback/Ignition events only | drift | storm | +40.3% | +124.7% | +37.3% | +55.0% |  | +64.3% |
 | G10.Q75 | daily, Breakout/Pullback/Ignition events only | monthly EW | storm | +41.4% | +120.3% | +37.5% | +50.3% |  | +62.4% |
 | G10.Q75 | month-end | drift | storm | +46.3% | +129.3% | +47.5% | +74.0% |  | +74.3% |
@@ -1312,6 +1348,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + V 2x all, index exit | +101.7% | +146.5% | +42.9% | +67.8% |  | +89.7% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +106.0% | +167.1% | +42.9% | +67.8% |  | +95.9% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + V stop-sized all, index exit | +105.9% | +149.9% | +42.9% | +78.2% |  | +94.2% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + stock V 2x in bear recoveries | +55.9% | +122.0% | +48.2% | +61.4% |  | +71.9% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +93.0% | +195.2% | +48.2% | +114.6% |  | +112.8% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm, 2x in V windows | +93.0% | +195.2% | +42.9% | +114.6% |  | +111.4% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm, 2x in bear recoveries | +55.9% | +122.0% | +52.8% | +61.4% |  | +73.1% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm + 2x fresh confirmations in bear recoveries | +55.9% | +122.0% | +62.2% | +61.4% |  | +75.4% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +93.0% | +195.2% | +62.2% | +114.6% |  | +116.3% |
 | G15.Q75.G67 | daily, Breakout/Pullback/Ignition events only | drift | storm | +47.4% | +124.7% | +38.5% | +55.1% |  | +66.4% |
 | G15.Q75.G67 | daily, Breakout/Pullback/Ignition events only | monthly EW | storm | +48.5% | +120.3% | +38.3% | +50.5% |  | +64.4% |
 | G15.Q75.G67 | month-end | drift | storm | +51.6% | +121.7% | +46.1% | +73.5% |  | +73.2% |
@@ -1347,6 +1389,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm + V 2x all, index exit | +114.5% | +167.7% | +48.5% | +40.9% |  | +92.9% |
 | G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm + V 3x top-quartile, 2x rest, index exit | +119.9% | +189.5% | +48.5% | +39.4% |  | +99.3% |
 | G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm + V stop-sized all, index exit | +118.1% | +174.2% | +48.5% | +51.0% |  | +98.0% |
+| G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm + stock V 2x in bear recoveries | +61.7% | +142.5% | +55.2% | +35.3% |  | +73.7% |
+| G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm 2x V windows + stock V 2x in bear recoveries | +100.1% | +226.9% | +55.2% | +80.1% |  | +115.6% |
+| G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm, 2x in V windows | +100.1% | +226.9% | +48.5% | +80.1% |  | +113.9% |
+| G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm, 2x in bear recoveries | +61.7% | +142.5% | +62.0% | +35.3% |  | +75.4% |
+| G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm + 2x fresh confirmations in bear recoveries | +61.7% | +142.5% | +74.2% | +35.3% |  | +78.4% |
+| G15.Q75.G50 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries | +100.1% | +226.9% | +74.2% | +80.1% |  | +120.3% |
 | G15.Q75.G50 | daily, Breakout/Pullback/Ignition events only | drift | storm | +45.6% | +134.6% | +43.0% | +54.4% |  | +69.4% |
 | G15.Q75.G50 | daily, Breakout/Pullback/Ignition events only | monthly EW | storm | +48.3% | +130.0% | +42.8% | +49.4% |  | +67.6% |
 | G15.Q75.G50 | month-end | drift | storm | +65.6% | +129.4% | +56.8% | +67.1% |  | +79.7% |
@@ -1394,6 +1442,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | 50/50/0/0/0/0 | storm + V 2x all, index exit | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
 | 50/50/0/0/0/0 | storm + V 3x top-quartile, 2x rest, index exit | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
 | 50/50/0/0/0/0 | storm + V stop-sized all, index exit | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
+| 50/50/0/0/0/0 | storm + stock V 2x in bear recoveries | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
+| 50/50/0/0/0/0 | storm 2x V windows + stock V 2x in bear recoveries | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
+| 50/50/0/0/0/0 | storm, 2x in V windows | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
+| 50/50/0/0/0/0 | storm, 2x in bear recoveries | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
+| 50/50/0/0/0/0 | storm + 2x fresh confirmations in bear recoveries | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
+| 50/50/0/0/0/0 | storm 2x V windows + 2x fresh confirmations in bear recoveries | -24.0% | -24.9% | -24.2% | -28.8% | -27.9% |
 | 30/30/25/5/5/0 | storm | -27.4% | -25.2% | -21.4% | -30.8% | -26.8% |
 | 30/30/25/5/5/0 | storm + trend half | -28.6% | -21.7% | -21.4% | -27.2% | -24.2% |
 | 30/30/25/5/5/0 | storm + trend out | -30.5% | -18.3% | -21.4% | -23.6% | -23.3% |
@@ -1486,6 +1540,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G10.Q75 | storm + V 2x all, index exit | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
 | G10.Q75 | storm + V 3x top-quartile, 2x rest, index exit | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
 | G10.Q75 | storm + V stop-sized all, index exit | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
+| G10.Q75 | storm + stock V 2x in bear recoveries | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
+| G10.Q75 | storm 2x V windows + stock V 2x in bear recoveries | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
+| G10.Q75 | storm, 2x in V windows | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
+| G10.Q75 | storm, 2x in bear recoveries | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
+| G10.Q75 | storm + 2x fresh confirmations in bear recoveries | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
+| G10.Q75 | storm 2x V windows + 2x fresh confirmations in bear recoveries | -25.3% | -25.5% | -23.2% | -28.9% | -28.1% |
 | G10.Q67 | storm | -24.8% | -24.3% | -21.6% | -28.6% | -28.1% |
 | G10.Q67 | storm + trend half | -26.3% | -20.6% | -21.6% | -26.8% | -25.4% |
 | G10.Q67 | storm + trend out | -28.4% | -17.1% | -21.6% | -25.2% | -24.5% |
@@ -1535,6 +1595,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | storm + V 2x all, index exit | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
 | G15.Q75.G67 | storm + V 3x top-quartile, 2x rest, index exit | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
 | G15.Q75.G67 | storm + V stop-sized all, index exit | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm + stock V 2x in bear recoveries | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm 2x V windows + stock V 2x in bear recoveries | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm, 2x in V windows | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm, 2x in bear recoveries | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm + 2x fresh confirmations in bear recoveries | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
+| G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries | -24.8% | -24.7% | -22.0% | -29.3% | -28.1% |
 | G15.Q75.G50 | storm | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
 | G15.Q75.G50 | storm + trend half | -27.6% | -20.9% | -22.7% | -27.0% | -27.1% |
 | G15.Q75.G50 | storm + trend out | -30.3% | -16.8% | -22.7% | -25.1% | -25.3% |
@@ -1557,6 +1623,12 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G50 | storm + V 2x all, index exit | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
 | G15.Q75.G50 | storm + V 3x top-quartile, 2x rest, index exit | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
 | G15.Q75.G50 | storm + V stop-sized all, index exit | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
+| G15.Q75.G50 | storm + stock V 2x in bear recoveries | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
+| G15.Q75.G50 | storm 2x V windows + stock V 2x in bear recoveries | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
+| G15.Q75.G50 | storm, 2x in V windows | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
+| G15.Q75.G50 | storm, 2x in bear recoveries | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
+| G15.Q75.G50 | storm + 2x fresh confirmations in bear recoveries | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
+| G15.Q75.G50 | storm 2x V windows + 2x fresh confirmations in bear recoveries | -25.6% | -25.1% | -22.7% | -29.1% | -30.3% |
 | exposure: storm (mean in window) | | 0.98 | 0.63 | 0.15 | 0.96 | 0.99 |
 | exposure: storm + trend half (mean in window) | | 0.73 | 0.49 | 0.15 | 0.69 | 0.93 |
 | exposure: trend half (mean in window) | | 0.73 | 0.67 | 0.62 | 0.71 | 0.94 |

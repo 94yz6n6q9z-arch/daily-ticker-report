@@ -443,41 +443,6 @@ Names scored in the lane: 43 per month-end on average; 2.1 in the top decile and
 Growth composite = level + durability (50/50); quality composite = profitability 25 / ROIC 5 / earnings quality 5 (the balance sheet left out). Percentiles are within the scored core universe at that date; a later stage re-ranks among the survivors of the previous one. 'Positions' = the list's names that were in a buy state at that close (the daily engine then buys once the state has held five sessions).
 
 
-**G10.Q75** — growth top 10% of 382 → 39 → quality top 75% of 39 → 30; in a buy state: 4
-
-| Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| ALAB | Technology | Exit | 100 | 85 | 99 | 100 | 64 | 54 | 87 | +115% | +74% | +18% |
-| AVGO | Technology | Caution | 99 | 90 | 96 | 98 | 77 | 77 | 15 | +67% | +69% | +31% |
-| APH | Technology | Caution | 99 | 82 | 95 | 97 | 58 | 70 | 83 | +58% | +39% | +24% |
-| PLTR | Technology | Confirmed trend * | 99 | 99 | 97 | 94 | 94 | 80 | 84 | +87% | +85% | +34% |
-| ANET | Technology | Confirmed trend * | 98 | 79 | 92 | 99 | 55 | 76 | 84 | +41% | +63% | +29% |
-| MPWR | Technology | Caution | 98 | 67 | 92 | 98 | 54 | 75 | 50 | +40% | +55% | +27% |
-| STX | Technology | Exit | 98 | 97 | 92 | 98 | 80 | 97 | 67 | +44% | +50% | +95% |
-| LITE | Technology | Exit | 98 | 76 | 96 | 93 | 65 | 44 | 51 | +103% | +46% | +14% |
-| VRT | Industrials | Exit | 97 | 93 | 90 | 99 | 71 | 94 | 59 | +35% | +38% | +40% |
-| 2330.TW | Technology | Exit | 97 | 96 | 90 | 98 | 82 | 86 | 31 | +36% | +66% | +51% |
-| FIX | Industrials | Exit | 97 | 91 | 94 | 94 | 60 | 100 | 92 | +51% | +26% | +107% |
-| SNOW | Technology | Caution | 96 | 64 | 89 | 97 | 64 | 1 | 67 | +36% | +67% | -27% |
-| LRCX | Technology | Exit | 96 | 87 | 86 | 99 | 67 | 94 | 36 | +33% | +51% | +75% |
-| AFRM | Financial Services | Caution | 96 | 90 | 88 | 98 | 75 | 10 | 98 | +30% | +71% | +4% |
-| SOFI | Financial Services | Exit | 95 | 58 | 90 | 94 | 57 | 14 | 72 | +38% | +77% | +6% |
-| SMCI | Technology | Exit | 95 | 46 | 99 | 84 | 38 | 64 | 79 | +156% | +12% | +21% |
-| APP | Communication Services | Base | 94 | 99 | 93 | 87 | 94 | 100 | 51 | +46% | +89% | +128% |
-| NVDA | Technology | Exit | 94 | 99 | 98 | 82 | 86 | 91 | 75 | +93% | +75% | +69% |
-| MU | Technology | Exit | 93 | 100 | 100 | 77 | 97 | 96 | 72 | +333% | +85% | +91% |
-| CRWD | Technology | Confirmed trend * | 93 | 85 | 83 | 93 | 80 | 5 | 54 | +26% | +75% | -3% |
-| IOT | Technology | Confirmed trend * | 93 | 78 | 86 | 89 | 62 | 14 | 98 | +30% | +77% | +3% |
-| CRDO | Technology | Exit | 92 | 73 | 98 | 77 | 63 | 58 | 38 | +134% | +66% | +18% |
-| INSM | Healthcare | Base | 92 | 61 | 99 | 76 | 71 | 2 | 19 | +240% | +84% | -40% |
-| DELL | Technology | Exit | 92 | 51 | 93 | 81 | 33 | 90 | 99 | +72% | +20% | +65% |
-| DDOG | Technology | Exit | 92 | 82 | 87 | 87 | 69 | 10 | 92 | +33% | +80% | +1% |
-| SNDK | Technology | Exit | 91 | 100 | 99 | 74 | 96 | 100 | 90 | +272% | +80% | +126% |
-| RDDT | Communication Services | Exit | 91 | 98 | 95 | 78 | 84 | 90 | 90 | +62% | +92% | +32% |
-| BE | Industrials | Exit | 91 | 75 | 97 | 76 | 49 | 73 | 99 | +111% | +32% | +20% |
-| HPE | Technology | Exit | 90 | 62 | 86 | 86 | 58 | 30 | 63 | +36% | +38% | +9% |
-| ISRG | Healthcare | Base | 90 | 80 | 77 | 94 | 56 | 70 | 86 | +20% | +67% | +20% |
-
 **G15.Q75.G67** — growth top 15% of 382 → 58 → quality top 75% of 58 → 44 → growth top 67% of 44 → 30; in a buy state: 4
 
 | Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
@@ -513,35 +478,7 @@ Growth composite = level + durability (50/50); quality composite = profitability
 | SNDK | Technology | Exit | 91 | 100 | 99 | 74 | 96 | 100 | 90 | +272% | +80% | +126% |
 | RDDT | Communication Services | Exit | 91 | 98 | 95 | 78 | 84 | 90 | 90 | +62% | +92% | +32% |
 
-**G15.Q75.G50** — growth top 15% of 382 → 58 → quality top 75% of 58 → 44 → growth top 50% of 44 → 23; in a buy state: 3
-
-| Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| ALAB | Technology | Exit | 100 | 85 | 99 | 100 | 64 | 54 | 87 | +115% | +74% | +18% |
-| AVGO | Technology | Caution | 99 | 90 | 96 | 98 | 77 | 77 | 15 | +67% | +69% | +31% |
-| RKLB | Industrials | Exit | 99 | 36 | 96 | 97 | 59 | 1 | 11 | +59% | +36% | -13% |
-| APH | Technology | Caution | 99 | 82 | 95 | 97 | 58 | 70 | 83 | +58% | +39% | +24% |
-| PLTR | Technology | Confirmed trend * | 99 | 99 | 97 | 94 | 94 | 80 | 84 | +87% | +85% | +34% |
-| ANET | Technology | Confirmed trend * | 98 | 79 | 92 | 99 | 55 | 76 | 84 | +41% | +63% | +29% |
-| MPWR | Technology | Caution | 98 | 67 | 92 | 98 | 54 | 75 | 50 | +40% | +55% | +27% |
-| STX | Technology | Exit | 98 | 97 | 92 | 98 | 80 | 97 | 67 | +44% | +50% | +95% |
-| LITE | Technology | Exit | 98 | 76 | 96 | 93 | 65 | 44 | 51 | +103% | +46% | +14% |
-| VRT | Industrials | Exit | 97 | 93 | 90 | 99 | 71 | 94 | 59 | +35% | +38% | +40% |
-| 2330.TW | Technology | Exit | 97 | 96 | 90 | 98 | 82 | 86 | 31 | +36% | +66% | +51% |
-| FIX | Industrials | Exit | 97 | 91 | 94 | 94 | 60 | 100 | 92 | +51% | +26% | +107% |
-| MRVL | Technology | Exit | 96 | 45 | 88 | 98 | 60 | 23 | 10 | +35% | +53% | +7% |
-| SNOW | Technology | Caution | 96 | 64 | 89 | 97 | 64 | 1 | 67 | +36% | +67% | -27% |
-| LRCX | Technology | Exit | 96 | 87 | 86 | 99 | 67 | 94 | 36 | +33% | +51% | +75% |
-| AFRM | Financial Services | Caution | 96 | 90 | 88 | 98 | 75 | 10 | 98 | +30% | +71% | +4% |
-| SOFI | Financial Services | Exit | 95 | 58 | 90 | 94 | 57 | 14 | 72 | +38% | +77% | +6% |
-| SMCI | Technology | Exit | 95 | 46 | 99 | 84 | 38 | 64 | 79 | +156% | +12% | +21% |
-| PWR | Industrials | Caution | 94 | 40 | 90 | 92 | 39 | 44 | 85 | +37% | +15% | +13% |
-| APP | Communication Services | Base | 94 | 99 | 93 | 87 | 94 | 100 | 51 | +46% | +89% | +128% |
-| NVDA | Technology | Exit | 94 | 99 | 98 | 82 | 86 | 91 | 75 | +93% | +75% | +69% |
-| MU | Technology | Exit | 93 | 100 | 100 | 77 | 97 | 96 | 72 | +333% | +85% | +91% |
-| CRWD | Technology | Confirmed trend * | 93 | 85 | 83 | 93 | 80 | 5 | 54 | +26% | +75% | -3% |
-
-**G20.Q75.G50** — growth top 20% of 382 → 77 → quality top 75% of 77 → 58 → growth top 50% of 58 → 30; in a buy state: 4
+**G10.Q75** — growth top 10% of 382 → 39 → quality top 75% of 39 → 30; in a buy state: 4
 
 | Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -556,13 +493,11 @@ Growth composite = level + durability (50/50); quality composite = profitability
 | VRT | Industrials | Exit | 97 | 93 | 90 | 99 | 71 | 94 | 59 | +35% | +38% | +40% |
 | 2330.TW | Technology | Exit | 97 | 96 | 90 | 98 | 82 | 86 | 31 | +36% | +66% | +51% |
 | FIX | Industrials | Exit | 97 | 91 | 94 | 94 | 60 | 100 | 92 | +51% | +26% | +107% |
-| MRVL | Technology | Exit | 96 | 45 | 88 | 98 | 60 | 23 | 10 | +35% | +53% | +7% |
 | SNOW | Technology | Caution | 96 | 64 | 89 | 97 | 64 | 1 | 67 | +36% | +67% | -27% |
 | LRCX | Technology | Exit | 96 | 87 | 86 | 99 | 67 | 94 | 36 | +33% | +51% | +75% |
 | AFRM | Financial Services | Caution | 96 | 90 | 88 | 98 | 75 | 10 | 98 | +30% | +71% | +4% |
 | SOFI | Financial Services | Exit | 95 | 58 | 90 | 94 | 57 | 14 | 72 | +38% | +77% | +6% |
 | SMCI | Technology | Exit | 95 | 46 | 99 | 84 | 38 | 64 | 79 | +156% | +12% | +21% |
-| PWR | Industrials | Caution | 94 | 40 | 90 | 92 | 39 | 44 | 85 | +37% | +15% | +13% |
 | APP | Communication Services | Base | 94 | 99 | 93 | 87 | 94 | 100 | 51 | +46% | +89% | +128% |
 | NVDA | Technology | Exit | 94 | 99 | 98 | 82 | 86 | 91 | 75 | +93% | +75% | +69% |
 | MU | Technology | Exit | 93 | 100 | 100 | 77 | 97 | 96 | 72 | +333% | +85% | +91% |
@@ -575,6 +510,8 @@ Growth composite = level + durability (50/50); quality composite = profitability
 | SNDK | Technology | Exit | 91 | 100 | 99 | 74 | 96 | 100 | 90 | +272% | +80% | +126% |
 | RDDT | Communication Services | Exit | 91 | 98 | 95 | 78 | 84 | 90 | 90 | +62% | +92% | +32% |
 | BE | Industrials | Exit | 91 | 75 | 97 | 76 | 49 | 73 | 99 | +111% | +32% | +20% |
+| HPE | Technology | Exit | 90 | 62 | 86 | 86 | 58 | 30 | 63 | +36% | +38% | +9% |
+| ISRG | Healthcare | Base | 90 | 80 | 77 | 94 | 56 | 70 | 86 | +20% | +67% | +20% |
 
 **50/50/0/0/0/0** — top decile of the 50/50/0/0/0/0 blend → 39; in a buy state: 5
 
@@ -620,66 +557,19 @@ Growth composite = level + durability (50/50); quality composite = profitability
 | HPE | Technology | Exit | 90 | 62 | 86 | 86 | 58 | 30 | 63 | +36% | +38% | +9% |
 | ISRG | Healthcare | Base | 90 | 80 | 77 | 94 | 56 | 70 | 86 | +20% | +67% | +20% |
 
-**20/15/15/10/15/10** — top decile of the 20/15/15/10/15/10 blend → 39; in a buy state: 8
-
-| Ticker | Sector | State | Growth pct | Quality pct | Level | Durability | Profitability | ROIC | Earn. quality | Rev growth TTM | Gross margin | ROIC (raw) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| ALAB | Technology | Exit | 100 | 85 | 99 | 100 | 64 | 54 | 87 | +115% | +74% | +18% |
-| AVGO | Technology | Caution | 99 | 90 | 96 | 98 | 77 | 77 | 15 | +67% | +69% | +31% |
-| APH | Technology | Caution | 99 | 82 | 95 | 97 | 58 | 70 | 83 | +58% | +39% | +24% |
-| PLTR | Technology | Confirmed trend * | 99 | 99 | 97 | 94 | 94 | 80 | 84 | +87% | +85% | +34% |
-| ANET | Technology | Confirmed trend * | 98 | 79 | 92 | 99 | 55 | 76 | 84 | +41% | +63% | +29% |
-| MPWR | Technology | Caution | 98 | 67 | 92 | 98 | 54 | 75 | 50 | +40% | +55% | +27% |
-| STX | Technology | Exit | 98 | 97 | 92 | 98 | 80 | 97 | 67 | +44% | +50% | +95% |
-| VRT | Industrials | Exit | 97 | 93 | 90 | 99 | 71 | 94 | 59 | +35% | +38% | +40% |
-| 2330.TW | Technology | Exit | 97 | 96 | 90 | 98 | 82 | 86 | 31 | +36% | +66% | +51% |
-| FIX | Industrials | Exit | 97 | 91 | 94 | 94 | 60 | 100 | 92 | +51% | +26% | +107% |
-| LRCX | Technology | Exit | 96 | 87 | 86 | 99 | 67 | 94 | 36 | +33% | +51% | +75% |
-| AFRM | Financial Services | Caution | 96 | 90 | 88 | 98 | 75 | 10 | 98 | +30% | +71% | +4% |
-| SMCI | Technology | Exit | 95 | 46 | 99 | 84 | 38 | 64 | 79 | +156% | +12% | +21% |
-| APP | Communication Services | Base | 94 | 99 | 93 | 87 | 94 | 100 | 51 | +46% | +89% | +128% |
-| NVDA | Technology | Exit | 94 | 99 | 98 | 82 | 86 | 91 | 75 | +93% | +75% | +69% |
-| MU | Technology | Exit | 93 | 100 | 100 | 77 | 97 | 96 | 72 | +333% | +85% | +91% |
-| IOT | Technology | Confirmed trend * | 93 | 78 | 86 | 89 | 62 | 14 | 98 | +30% | +77% | +3% |
-| DELL | Technology | Exit | 92 | 51 | 93 | 81 | 33 | 90 | 99 | +72% | +20% | +65% |
-| SNDK | Technology | Exit | 91 | 100 | 99 | 74 | 96 | 100 | 90 | +272% | +80% | +126% |
-| RDDT | Communication Services | Exit | 91 | 98 | 95 | 78 | 84 | 90 | 90 | +62% | +92% | +32% |
-| BE | Industrials | Exit | 91 | 75 | 97 | 76 | 49 | 73 | 99 | +111% | +32% | +20% |
-| ISRG | Healthcare | Base | 90 | 80 | 77 | 94 | 56 | 70 | 86 | +20% | +67% | +20% |
-| LLY | Healthcare | Confirmed trend * | 88 | 97 | 91 | 78 | 69 | 93 | 97 | +46% | +84% | +37% |
-| WDC | Technology | Exit | 88 | 97 | 79 | 88 | 80 | 87 | 75 | +43% | +53% | +51% |
-| P | Technology | Confirmed trend * | 87 | 65 | 87 | 79 | 48 | 62 | 87 | +37% | +69% | +20% |
-| EME | Industrials | Exit | 87 | 54 | 80 | 84 | 35 | 93 | 91 | +22% | +20% | +39% |
-| FICO | Technology | Exit | 86 | 98 | 81 | 79 | 88 | 95 | 41 | +27% | +86% | +84% |
-| TEAM | Technology | Exit | 83 | 98 | 81 | 74 | 85 | 67 | 84 | +27% | +86% | +23% |
-| ADSK | Technology | Exit | 82 | 95 | 70 | 83 | 79 | 72 | 50 | +18% | +91% | +24% |
-| SN | Consumer Cyclical | Confirmed trend * | 81 | 87 | 77 | 73 | 64 | 68 | 79 | +19% | +51% | +25% |
-| KEYS | Technology | Exit | 80 | 96 | 77 | 70 | 77 | 63 | 76 | +33% | +66% | +20% |
-| HWM | Industrials | Caution | 79 | 95 | 78 | 64 | 73 | 78 | 77 | +22% | +37% | +23% |
-| TER | Technology | Exit | 77 | 92 | 92 | 47 | 66 | 83 | 90 | +75% | +59% | +38% |
-| GEV | Industrials | Exit | 77 | 92 | 74 | 64 | 65 | 99 | 76 | +17% | +22% | +100% |
-| EXPD | Industrials | Confirmed trend * | 76 | 75 | 70 | 66 | 48 | 96 | 83 | +19% | +27% | +58% |
-| REGN | Healthcare | Confirmed trend * | 76 | 90 | 71 | 64 | 71 | 49 | 84 | +19% | +86% | +12% |
-| FTNT | Technology | Caution | 72 | 93 | 74 | 54 | 66 | 99 | 76 | +20% | +80% | +100% |
-| TPR | Consumer Cyclical | Caution | 60 | 99 | 54 | 49 | 86 | 91 | 82 | +14% | +78% | +40% |
-| EXPE | Consumer Cyclical | Exit | 51 | 98 | 57 | 33 | 77 | 96 | 86 | +13% | +90% | +96% |
-
 **Overlap between the rules (names in both):**
 
-| | G10.Q75 | G15.Q75.G67 | G15.Q75.G50 | G20.Q75.G50 | 50/50/0/0/0/0 | 20/15/15/10/15/10 |
-|---|---:|---:|---:|---:|---:|---:|
-| G10.Q75 | 30 | 27 | 20 | 28 | 30 | 22 |
-| G15.Q75.G67 | 27 | 30 | 23 | 29 | 30 | 20 |
-| G15.Q75.G50 | 20 | 23 | 23 | 22 | 23 | 16 |
-| G20.Q75.G50 | 28 | 29 | 22 | 30 | 30 | 21 |
-| 50/50/0/0/0/0 | 30 | 30 | 23 | 30 | 39 | 22 |
-| 20/15/15/10/15/10 | 22 | 20 | 16 | 21 | 22 | 39 |
+| | G15.Q75.G67 | G10.Q75 | 50/50/0/0/0/0 |
+|---|---:|---:|---:|
+| G15.Q75.G67 | 30 | 27 | 30 |
+| G10.Q75 | 27 | 30 | 30 |
+| 50/50/0/0/0/0 | 30 | 30 | 39 |
 
-Only in G10.Q75: BE, HPE, ISRG  
-Only in G15.Q75.G67: MRVL, PWR, RKLB
+Only in G15.Q75.G67: MRVL, PWR, RKLB  
+Only in G10.Q75: BE, HPE, ISRG
 
-Only in G15.Q75.G67: CRDO, DDOG, DELL, INSM, IOT, RDDT, SNDK  
-Only in G15.Q75.G50: —
+Only in G10.Q75: —  
+Only in 50/50/0/0/0/0: COHR, CRWV, FTAI, GRAB, MELI, MRVL, NET, PWR, RKLB
 
 ## G. All-weather test — what each weight mix held going into a crash, how far it fell, and who came back
 
@@ -692,38 +582,23 @@ Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regi
 | Aug 2018 → Dec 2018 (-23%) | 20/15/15/10/15/10 | 33 | -3.3% | -11.8% | 97% | +43.3% | +50.5% | 97% | 67% | -11.0% | +28.9% |
 | Aug 2018 → Dec 2018 (-23%) | 50/50/0/0/0/0 | 33 | -2.6% | -13.6% | 97% | +37.3% | +48.0% | 97% | 61% | -11.0% | +28.9% |
 | Aug 2018 → Dec 2018 (-23%) | 0/0/33/33/0/33 | 33 | -3.5% | -9.7% | 85% | +29.9% | +34.1% | 91% | 58% | -11.0% | +28.9% |
-| Aug 2018 → Dec 2018 (-23%) | G10.Q75 | 25 | +1.3% | -8.3% | 96% | +32.1% | +39.4% | 96% | 56% | -11.0% | +28.9% |
 | Aug 2018 → Dec 2018 (-23%) | G15.Q75.G67 | 26 | +0.9% | -8.3% | 96% | +33.7% | +44.8% | 96% | 58% | -11.0% | +28.9% |
-| Aug 2018 → Dec 2018 (-23%) | G15.Q75.G50 | 19 | +1.3% | -8.9% | 95% | +37.3% | +47.9% | 95% | 63% | -11.0% | +28.9% |
-| Aug 2018 → Dec 2018 (-23%) | G20.Q75.G50 | 26 | +0.9% | -8.3% | 96% | +33.7% | +44.8% | 96% | 58% | -11.0% | +28.9% |
 | Feb 2020 → Mar 2020 (-28%) | 20/15/15/10/15/10 | 35 | -2.9% | -11.6% | 100% | +71.4% | +82.4% | 97% | 69% | -19.9% | +53.7% |
 | Feb 2020 → Mar 2020 (-28%) | 50/50/0/0/0/0 | 35 | +1.1% | -6.0% | 100% | +80.3% | +124.8% | 100% | 74% | -19.9% | +53.7% |
 | Feb 2020 → Mar 2020 (-28%) | 0/0/33/33/0/33 | 35 | -6.4% | -13.1% | 100% | +61.9% | +57.7% | 97% | 63% | -19.9% | +53.7% |
-| Feb 2020 → Mar 2020 (-28%) | G10.Q75 | 27 | +1.4% | -6.0% | 100% | +77.5% | +107.7% | 100% | 74% | -19.9% | +53.7% |
 | Feb 2020 → Mar 2020 (-28%) | G15.Q75.G67 | 27 | +3.9% | -6.0% | 100% | +77.9% | +115.2% | 100% | 74% | -19.9% | +53.7% |
-| Feb 2020 → Mar 2020 (-28%) | G15.Q75.G50 | 21 | +4.5% | -6.0% | 100% | +80.3% | +129.9% | 100% | 76% | -19.9% | +53.7% |
-| Feb 2020 → Mar 2020 (-28%) | G20.Q75.G50 | 27 | +3.9% | -6.0% | 100% | +77.9% | +115.2% | 100% | 74% | -19.9% | +53.7% |
 | Nov 2021 → Dec 2022 (-36%) | 20/15/15/10/15/10 | 37 | -22.2% | -37.5% | 62% | +58.3% | +61.7% | 92% | 73% | -16.6% | +24.2% |
 | Nov 2021 → Dec 2022 (-36%) | 50/50/0/0/0/0 | 37 | -46.2% | -67.9% | 41% | +65.1% | +78.5% | 89% | 73% | -16.6% | +24.2% |
 | Nov 2021 → Dec 2022 (-36%) | 0/0/33/33/0/33 | 37 | -2.1% | -20.1% | 68% | +28.7% | +38.7% | 92% | 54% | -16.6% | +24.2% |
-| Nov 2021 → Dec 2022 (-36%) | G10.Q75 | 28 | -36.1% | -63.0% | 54% | +80.9% | +84.1% | 93% | 75% | -16.6% | +24.2% |
 | Nov 2021 → Dec 2022 (-36%) | G15.Q75.G67 | 29 | -31.3% | -62.4% | 55% | +79.8% | +82.7% | 93% | 76% | -16.6% | +24.2% |
-| Nov 2021 → Dec 2022 (-36%) | G15.Q75.G50 | 22 | -40.7% | -68.6% | 50% | +83.1% | +78.8% | 91% | 68% | -16.6% | +24.2% |
-| Nov 2021 → Dec 2022 (-36%) | G20.Q75.G50 | 28 | -33.0% | -61.4% | 57% | +79.6% | +85.6% | 96% | 79% | -16.6% | +24.2% |
 | Feb 2025 → Apr 2025 (-23%) | 20/15/15/10/15/10 | 38 | -4.3% | -12.1% | 92% | +21.0% | +47.3% | 66% | 42% | -7.8% | +29.4% |
 | Feb 2025 → Apr 2025 (-23%) | 50/50/0/0/0/0 | 38 | -4.3% | -15.2% | 84% | +10.7% | +28.9% | 53% | 37% | -7.8% | +29.4% |
 | Feb 2025 → Apr 2025 (-23%) | 0/0/33/33/0/33 | 38 | -0.8% | -8.4% | 89% | +21.5% | +48.0% | 68% | 39% | -7.8% | +29.4% |
-| Feb 2025 → Apr 2025 (-23%) | G10.Q75 | 29 | -5.5% | -15.7% | 83% | +3.9% | +24.6% | 52% | 31% | -7.8% | +29.4% |
 | Feb 2025 → Apr 2025 (-23%) | G15.Q75.G67 | 29 | -5.5% | -15.7% | 83% | +3.9% | +24.6% | 52% | 31% | -7.8% | +29.4% |
-| Feb 2025 → Apr 2025 (-23%) | G15.Q75.G50 | 22 | -6.2% | -17.0% | 86% | +10.7% | +24.9% | 55% | 27% | -7.8% | +29.4% |
-| Feb 2025 → Apr 2025 (-23%) | G20.Q75.G50 | 29 | -4.2% | -15.7% | 86% | +3.9% | +25.0% | 52% | 31% | -7.8% | +29.4% |
 | Oct 2026 → Nov 2026 (-20%) | 20/15/15/10/15/10 | 39 | -19.0% | -30.8% | 28% |  |  | 0% |  | -4.0% |  |
 | Oct 2026 → Nov 2026 (-20%) | 50/50/0/0/0/0 | 39 | -20.8% | -35.8% | 26% |  |  | 0% |  | -4.0% |  |
 | Oct 2026 → Nov 2026 (-20%) | 0/0/33/33/0/33 | 39 | -0.8% | -14.1% | 46% |  |  | 0% |  | -4.0% |  |
-| Oct 2026 → Nov 2026 (-20%) | G10.Q75 | 30 | -25.5% | -36.0% | 23% |  |  | 0% |  | -4.0% |  |
 | Oct 2026 → Nov 2026 (-20%) | G15.Q75.G67 | 30 | -25.5% | -36.0% | 23% |  |  | 0% |  | -4.0% |  |
-| Oct 2026 → Nov 2026 (-20%) | G15.Q75.G50 | 23 | -24.7% | -35.8% | 22% |  |  | 0% |  | -4.0% |  |
-| Oct 2026 → Nov 2026 (-20%) | G20.Q75.G50 | 30 | -22.8% | -36.0% | 27% |  |  | 0% |  | -4.0% |  |
 
 **Average across the crashes (equal weight per crash):**
 
@@ -732,10 +607,7 @@ Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regi
 | 0/0/33/33/0/33 | 5 | -2.7% | 78% | +35.5% | +44.6% | 70% | 53% |
 | 20/15/15/10/15/10 | 5 | -10.3% | 76% | +48.5% | +60.5% | 70% | 63% |
 | 50/50/0/0/0/0 | 5 | -14.6% | 69% | +48.4% | +70.1% | 68% | 61% |
-| G10.Q75 | 5 | -12.9% | 71% | +48.6% | +63.9% | 68% | 59% |
-| G15.Q75.G50 | 5 | -13.2% | 71% | +52.8% | +70.4% | 68% | 59% |
 | G15.Q75.G67 | 5 | -11.5% | 71% | +48.8% | +66.8% | 68% | 60% |
-| G20.Q75.G50 | 5 | -11.0% | 73% | +48.8% | +67.7% | 69% | 60% |
 
 **The portfolio (event-driven rule) through and after each crash:**
 
@@ -744,38 +616,23 @@ Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regi
 | Aug 2018 → Dec 2018 (-23%) | 20/15/15/10/15/10 | -9.5% | +36.9% | +36.7% | +28.9% |
 | Aug 2018 → Dec 2018 (-23%) | 50/50/0/0/0/0 | -4.9% | +58.2% | +57.3% | +28.9% |
 | Aug 2018 → Dec 2018 (-23%) | 0/0/33/33/0/33 | -7.5% | +27.3% | +26.5% | +28.9% |
-| Aug 2018 → Dec 2018 (-23%) | G10.Q75 | -2.3% | +44.7% | +44.0% | +28.9% |
 | Aug 2018 → Dec 2018 (-23%) | G15.Q75.G67 | -2.3% | +48.1% | +47.8% | +28.9% |
-| Aug 2018 → Dec 2018 (-23%) | G15.Q75.G50 | +0.3% | +63.3% | +62.5% | +28.9% |
-| Aug 2018 → Dec 2018 (-23%) | G20.Q75.G50 | -1.8% | +49.4% | +49.1% | +28.9% |
 | Feb 2020 → Mar 2020 (-28%) | 20/15/15/10/15/10 | -14.7% | +84.6% | +87.6% | +53.7% |
 | Feb 2020 → Mar 2020 (-28%) | 50/50/0/0/0/0 | -18.0% | +125.4% | +121.5% | +53.7% |
 | Feb 2020 → Mar 2020 (-28%) | 0/0/33/33/0/33 | -18.3% | +30.6% | +31.3% | +53.7% |
-| Feb 2020 → Mar 2020 (-28%) | G10.Q75 | -19.7% | +128.1% | +125.7% | +53.7% |
 | Feb 2020 → Mar 2020 (-28%) | G15.Q75.G67 | -18.9% | +119.5% | +117.7% | +53.7% |
-| Feb 2020 → Mar 2020 (-28%) | G15.Q75.G50 | -18.4% | +132.9% | +131.0% | +53.7% |
-| Feb 2020 → Mar 2020 (-28%) | G20.Q75.G50 | -18.9% | +109.0% | +107.3% | +53.7% |
 | Nov 2021 → Dec 2022 (-36%) | 20/15/15/10/15/10 | -11.4% | +28.1% | +39.4% | +24.2% |
 | Nov 2021 → Dec 2022 (-36%) | 50/50/0/0/0/0 | -23.3% | +35.8% | +44.7% | +24.2% |
 | Nov 2021 → Dec 2022 (-36%) | 0/0/33/33/0/33 | -10.6% | +17.1% | +23.3% | +24.2% |
-| Nov 2021 → Dec 2022 (-36%) | G10.Q75 | -21.4% | +29.7% | +42.5% | +24.2% |
 | Nov 2021 → Dec 2022 (-36%) | G15.Q75.G67 | -21.0% | +27.6% | +40.2% | +24.2% |
-| Nov 2021 → Dec 2022 (-36%) | G15.Q75.G50 | -20.4% | +26.4% | +41.0% | +24.2% |
-| Nov 2021 → Dec 2022 (-36%) | G20.Q75.G50 | -21.0% | +27.5% | +40.1% | +24.2% |
 | Feb 2025 → Apr 2025 (-23%) | 20/15/15/10/15/10 | -15.5% | +60.7% | +60.7% | +29.4% |
 | Feb 2025 → Apr 2025 (-23%) | 50/50/0/0/0/0 | -17.8% | +77.8% | +77.8% | +29.4% |
 | Feb 2025 → Apr 2025 (-23%) | 0/0/33/33/0/33 | -9.2% | +49.1% | +49.1% | +29.4% |
-| Feb 2025 → Apr 2025 (-23%) | G10.Q75 | -15.7% | +69.3% | +69.3% | +29.4% |
 | Feb 2025 → Apr 2025 (-23%) | G15.Q75.G67 | -17.2% | +69.7% | +69.7% | +29.4% |
-| Feb 2025 → Apr 2025 (-23%) | G15.Q75.G50 | -18.8% | +51.0% | +51.0% | +29.4% |
-| Feb 2025 → Apr 2025 (-23%) | G20.Q75.G50 | -16.6% | +57.6% | +57.6% | +29.4% |
 | Oct 2026 → Nov 2026 (-20%) | 20/15/15/10/15/10 | -18.4% |  |  |  |
 | Oct 2026 → Nov 2026 (-20%) | 50/50/0/0/0/0 | -20.1% |  |  |  |
 | Oct 2026 → Nov 2026 (-20%) | 0/0/33/33/0/33 | -7.7% |  |  |  |
-| Oct 2026 → Nov 2026 (-20%) | G10.Q75 | -19.3% |  |  |  |
 | Oct 2026 → Nov 2026 (-20%) | G15.Q75.G67 | -19.3% |  |  |  |
-| Oct 2026 → Nov 2026 (-20%) | G15.Q75.G50 | -21.0% |  |  |  |
-| Oct 2026 → Nov 2026 (-20%) | G20.Q75.G50 | -19.3% |  |  |  |
 
 **Average across the crashes:**
 
@@ -784,10 +641,7 @@ Crash = NASDAQ-100 close 18%+ below its 2-year high (from the storm-warning regi
 | 0/0/33/33/0/33 | -10.7% | +31.0% | +32.6% |
 | 20/15/15/10/15/10 | -13.9% | +52.6% | +56.1% |
 | 50/50/0/0/0/0 | -16.8% | +74.3% | +75.3% |
-| G10.Q75 | -15.7% | +68.0% | +70.4% |
-| G15.Q75.G50 | -15.7% | +68.4% | +71.4% |
 | G15.Q75.G67 | -15.8% | +66.2% | +68.8% |
-| G20.Q75.G50 | -15.5% | +60.9% | +63.5% |
 
 ## Breakdown — weights 50/50/0/0/0/0 (50/50/0/0/0/0), event-driven + storm-warning breaker
 

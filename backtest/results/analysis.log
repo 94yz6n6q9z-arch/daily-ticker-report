@@ -3,6 +3,6 @@
 [sweep] stage 1: 327 vectors in 6s
 [sweep] stage 2: event-driven for 56 shortlisted vectors in 4s
 [weights] done 16s
-[crash] done 21s
-[breakdown] 50/50/0/0/0/0 done 21s
-[done] analysis.md written in 21s
+[crash] done 20s
+[breakdown] 50/50/0/0/0/0 done 20s
+[done] analysis.md written in 20s
