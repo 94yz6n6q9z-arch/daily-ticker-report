@@ -281,6 +281,12 @@ def main() -> None:
     sleeve_rows.append({"definition": "NASDAQ-100, storm breaker", "N": "", "exit": "", "breaker": "", **st})
     sb40 = None
     legends_df = pd.DataFrame(LEGENDS, columns=["ticker", "start", "end"])
+    def _ret(t, a, b):
+        try:
+            return float(px_m.at[b, t] / px_m.at[a, t] - 1.0)
+        except Exception:  # noqa: BLE001
+            return np.nan
+
     def _fwd12(t: str, b) -> float:
         if pd.isna(b) or t not in px_m.columns:
             return np.nan
@@ -318,12 +324,6 @@ def main() -> None:
                             rosters.append({"definition": name, "date": d, "list": ", ".join(sorted(mem.columns[mem.loc[dd].values]))})
                     sp = spells(mem)
                     sp["definition"] = name
-                    # return during the spell and in the 12 months after the exit
-                    def _ret(t, a, b):
-                        try:
-                            return float(px_m.at[b, t] / px_m.at[a, t] - 1.0)
-                        except Exception:  # noqa: BLE001
-                            return np.nan
                     sp["spell return"] = [_ret(t, a, b if pd.notna(b) else px_m.index[-1]) for t, a, b in zip(sp["ticker"], sp["entry"], sp["exit"])]
                     sp["fwd 12M after exit"] = [_fwd12(t, b) for t, b in zip(sp["ticker"], sp["exit"])]
                     sp["NDX 12M after exit"] = [float(ndx.asof(b + pd.Timedelta(days=365)) / ndx.asof(b) - 1.0) if pd.notna(b) and b + pd.Timedelta(days=365) <= ndx.index[-1] else np.nan for b in sp["exit"]]
@@ -409,6 +409,49 @@ def main() -> None:
             deth_rows.append({"definition": name, "exit": exit_label, **st, **tv})
             md.append(f"| {name} | {exit_label} | {st['CAGR']:.1%} | {st['MaxDD']:.0%} | {tv['names ever']} | {tv['avg held']:.1f} | {tv['entries / year']:.1f} | {tv['median spell (months)']:.0f} |")
     pd.DataFrame(deth_rows).to_csv(out / "legend_exante_exits.csv", index=False)
+
+    # 7. case files: the legends as the data saw them, month by month ---------------------------------------------------
+    md.append("\n## 7. Case files — the legends as the data saw them (dominance rank, growth percentile, 2-year RS percentile)\n")
+    md.append("For each hindsight legend: the months it was on the top-8 dominance list (no margin), the dates the 'dethroned' flag first came on in "
+              "each episode (growth below the universe median for two quarterly prints, or 2-year RS under the 30th percentile), and what the stock "
+              "did over the following 12 months — the NFLX-2018 question: does the data see the king losing the crown, and when.\n")
+    dom_score = defs["dominance: RS + growth vs peers + GP growth + beats (no margin)"][0]
+    dom_rank = _wide(sc, dom_score).rank(axis=1, ascending=False, method="first")
+    mem_dom = select(sc, dom_score, 8, 24)
+    case_rows = []
+    for t in sorted({x[0] for x in LEGENDS}):
+        if t not in dom_rank.columns:
+            continue
+        seq = pd.DataFrame({"rank": dom_rank[t], "g_pct": g_pct[t] if t in g_pct.columns else np.nan, "rs_pct": _wide(sc, sc["ret504_pct"])[t] if t in g_pct.columns else np.nan,
+                            "on_list": mem_dom[t] if t in mem_dom.columns else False, "deth": deth_flag[t] if t in deth_flag.columns else False})
+        seq["close"] = px_m[t].reindex(seq.index) if t in px_m.columns else np.nan
+        seq["fwd12"] = seq["close"].shift(-12) / seq["close"] - 1.0
+        seq["dd_from_high"] = seq["close"] / seq["close"].cummax() - 1.0
+        seq.to_csv(out / f"legend_case_{t}.csv")
+        # dethroned episodes: first month on after ≥ 1 month off
+        on = seq["deth"].fillna(False).astype(bool)
+        starts = seq.index[on & ~on.shift(1, fill_value=False)]
+        for d in starts:
+            x = seq.loc[d]
+            case_rows.append({"ticker": t, "event": "dethroned", "date": d, "rank": x["rank"], "growth pct": x["g_pct"], "RS pct": x["rs_pct"],
+                              "drawdown from high at the time": x["dd_from_high"], "next 12M": x["fwd12"]})
+        sp = spells(mem_dom[[t]]) if t in mem_dom.columns else pd.DataFrame()
+        for _, r in sp.iterrows():
+            case_rows.append({"ticker": t, "event": "on the top-8 list", "date": r["entry"], "exit": r["exit"], "months": r["months"],
+                              "spell return": _ret(t, r["entry"], r["exit"] if pd.notna(r["exit"]) else px_m.index[-1]), "next 12M": _fwd12(t, r["exit"])})
+    cases = pd.DataFrame(case_rows).sort_values(["ticker", "date"]) if case_rows else pd.DataFrame()
+    if len(cases):
+        cases.to_csv(out / "legend_exante_cases.csv", index=False)
+        for t, g in cases.groupby("ticker"):
+            lines = []
+            for _, x in g.iterrows():
+                if x["event"] == "dethroned":
+                    lines.append(f"dethroned {x['date']:%Y-%m} (rank {x['rank']:.0f}, growth pct {x['growth pct']:.2f}, RS pct {x['RS pct']:.2f}, {x['drawdown from high at the time']:+.0%} from its high) → next 12M {x['next 12M']:+.0%}"
+                                 if pd.notna(x["next 12M"]) else f"dethroned {x['date']:%Y-%m} (rank {x['rank']:.0f}, {x['drawdown from high at the time']:+.0%} from its high)")
+                else:
+                    ex = f"{x['exit']:%Y-%m}" if pd.notna(x["exit"]) else "open"
+                    lines.append(f"on list {x['date']:%Y-%m}→{ex} ({x['months']:.0f} m, {x['spell return']:+.0%}" + (f"; next 12M after exit {x['next 12M']:+.0%})" if pd.notna(x["next 12M"]) else ")"))
+            md.append(f"- **{t}**: " + "; ".join(lines))
     (out / "legend_exante.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))
 
