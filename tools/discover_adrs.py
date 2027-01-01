@@ -57,10 +57,30 @@ STOP = {"inc", "incorporated", "corp", "corporation", "co", "company", "ltd", "l
         "unit", "common", "stock", "ordinary", "bearer", "reg", "non-voting", "pref", "preference", "a", "b", "c", "h", "n", "-"}
 
 
+def _ascii(s: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode("ascii")
+
+
 def norm(name: str) -> str:
-    s = re.sub(r"[^a-z0-9& ]+", " ", (name or "").lower().replace("&amp;", "&"))
+    s = re.sub(r"[^a-z0-9& ]+", " ", _ascii(name).lower().replace("&amp;", "&"))
     toks = [t for t in s.split() if t not in STOP]
     return " ".join(toks)
+
+
+QUERY_DROP = {"class", "pref", "preferred", "subordinate", "voting", "non", "shs", "ord", "npv", "reg", "registered", "n", "ag", "sa",
+              "se", "nv", "plc", "ltd", "limited", "inc", "co", "corp", "corporation", "holdings", "holding", "group", "the", "a", "b",
+              "c", "h", "sab", "de", "cv", "sh", "s", "oyj", "asa", "ab", "publ", "bhd", "berhad", "tbk", "pt", "pcl", "spa", "company"}
+
+
+def query_for(name: str) -> str:
+    """The two or three words FMP's name search needs: 'NOVO NORDISK CLASS B' -> 'NOVO NORDISK', 'CIA VALE DO RIO DOCE  SH' -> 'VALE'."""
+    toks = [t for t in re.sub(r"[^A-Za-z0-9 &]", " ", _ascii(name)).split() if t.lower() not in QUERY_DROP]
+    if not toks:
+        toks = _ascii(name).split()
+    if toks and toks[0].lower() in ("cia", "companhia", "compania") and len(toks) > 1:
+        toks = toks[1:]
+    return " ".join(toks[:3])
 
 
 def sim(a: str, b: str) -> float:
@@ -70,8 +90,24 @@ def sim(a: str, b: str) -> float:
     r = SequenceMatcher(None, na, nb).ratio()
     ta, tb = set(na.split()), set(nb.split())
     jac = len(ta & tb) / max(1, len(ta | tb))
-    first = 1.0 if na.split()[0] == nb.split()[0] else 0.0
-    return max(r, 0.5 * r + 0.3 * jac + 0.2 * first)
+    fa, fb = na.split()[0], nb.split()[0]
+    first = 1.0 if fa == fb else 0.0
+    out = max(r, 0.5 * r + 0.3 * jac + 0.2 * first)
+    if first and len(fa) >= 4 and fa not in GENERIC:          # 'CIA VALE DO RIO DOCE' vs 'Vale S.A.': the distinctive first word carries it
+        out = max(out, 0.62)
+    return out
+
+
+GENERIC = {"china", "bank", "banco", "grupo", "first", "national", "american", "international", "general", "united", "global", "pacific",
+           "asia", "asian", "royal", "north", "south", "east", "west", "hong", "kong", "japan", "korea", "india", "indian", "canadian",
+           "british", "deutsche", "swiss", "nippon", "mitsubishi", "sumitomo", "mitsui", "tata", "samsung", "hyundai", "compagnie",
+           "societe", "power", "energy", "telecom", "capital", "industries", "industrial", "pharma", "pharmaceutical", "steel",
+           "electric", "motor", "motors", "financial", "insurance", "life", "land", "property", "properties", "real", "estate",
+           "china", "sino", "great", "golden", "standard", "western", "eastern", "central", "european", "africa", "african", "brasil",
+           "mexico", "mexicana", "mexicano", "australia", "australian", "singapore", "thai", "saudi", "arab", "emirates", "qatar",
+           "kuwait", "petroleo", "petrol", "shipping", "marine", "airlines", "airways", "media", "digital", "technology", "technologies",
+           "semiconductor", "software", "systems", "health", "healthcare", "medical", "food", "foods", "retail", "stores", "chemical",
+           "chemicals", "materials", "construction", "engineering", "development", "investment", "investments", "trust", "securities"}
 
 
 def get(path: str, params: dict):
@@ -109,35 +145,67 @@ def main() -> None:
     args = ap.parse_args()
     if not KEY:
         print("no FMP_API_KEY"); sys.exit(1)
+    prev = {}
+    if OUT.exists() and not args.only:
+        with OUT.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                prev[row["ticker"]] = row
+    keep = {t: r for t, r in prev.items() if str(r.get("accepted", "")).lower() == "true"}
     u = load_universe()
     u = u[~u["Ticker"].apply(is_ghost_ticker)]
     u = u[u["Ticker"].str.contains(r"\.")]
     u = u[~u["Ticker"].apply(lambda t: t.rsplit(".", 1)[1] in DEAD_MARKET_SUFFIXES)]
     u = u[~u["Ticker"].isin(ADR_MAP)]
+    u = u[~u["Ticker"].isin(keep)]                       # already mapped by an earlier run: kept as they are
     if args.only:
         u = u[u["Ticker"].isin(args.only.split(","))]
     if args.limit:
         u = u.head(args.limit)
-    print(f"[adr] {len(u)} non-US listings without a mapping")
-    rows = []
-    used = {}
+    print(f"[adr] {len(u)} non-US listings without a mapping ({len(keep)} kept from the previous run)")
+    rows = list(keep.values())
+    used = {r["adr_symbol"]: r["ticker"] for r in rows}
     t0 = time.time()
     for i, r in enumerate(u.itertuples(index=False), 1):
         t, name, country = r.Ticker, r.Company, r.Country
         iso = COUNTRY_ISO.get(country)
-        st, body = get("/search-name", {"query": re.sub(r"[^A-Za-z0-9 &]", " ", name)[:60], "limit": 30})
+        q = query_for(name)
         cands = []
-        for c in (body or []) if isinstance(body, list) else []:
-            cls = exchange_class(c.get("exchange") or c.get("exchangeShortName") or "")
-            if cls == "other":
-                continue
-            s = sim(name, c.get("name") or "")
-            cands.append((cls == "major", s, c))
+        seen = set()
+        # FMP's name search takes an exchange filter: ask the US exchanges one by one, OTC last (a plain search fills its
+        # limit with the home-market listings of big names and never shows the ADR)
+        for exch in ("NYSE", "NASDAQ", "AMEX", "OTC"):
+            st, body = get("/search-name", {"query": q[:60], "limit": 50, "exchange": exch})
+            for c in (body or []) if isinstance(body, list) else []:
+                sym = c.get("symbol") or ""
+                if not sym or sym in seen or "-" in sym or "." in sym:
+                    continue                                   # preferreds, warrants and units carry a dash; foreign listings a dot
+                nm = c.get("name") or ""
+                if re.search(r"\b(preferred|pref|warrant|units?|notes?|fund|trust|etf|%)\b", nm, flags=re.I) and not re.search(r"\b(unit trust)\b", nm, flags=re.I):
+                    continue
+                seen.add(sym)
+                cls = exchange_class(c.get("exchange") or c.get("exchangeShortName") or exch)
+                if cls == "other":
+                    cls = "otc" if exch == "OTC" else "major"
+                cands.append((cls == "major", sim(name, nm), c))
+            if exch == "AMEX" and any(x[0] for x in cands):
+                break                                          # a major-exchange listing exists: no need to look at OTC
+        if not cands and " " in q:                             # nothing at all: try the distinctive first word alone
+            q1 = q.split()[0]
+            if len(q1) >= 4 and q1.lower() not in GENERIC:
+                for exch in ("NYSE", "NASDAQ", "OTC"):
+                    st, body = get("/search-name", {"query": q1, "limit": 50, "exchange": exch})
+                    for c in (body or []) if isinstance(body, list) else []:
+                        sym = c.get("symbol") or ""
+                        if not sym or sym in seen or "-" in sym or "." in sym:
+                            continue
+                        seen.add(sym)
+                        cls = "otc" if exch == "OTC" else "major"
+                        cands.append((cls == "major", sim(name, c.get("name") or ""), c))
         cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
         best = None
         for is_major, s, c in cands:
-            bar = 0.80 if is_major else 0.85
-            if s >= 0.60:
+            bar = 0.60 if is_major else 0.70                   # the profile check (ADR flag / home country) does the real validation
+            if s >= 0.55:
                 best = (is_major, s, c, bar)
                 break
         row = {"ticker": t, "company": name, "country": country, "adr_symbol": "", "adr_name": "", "exchange": "", "similarity": 0.0,
