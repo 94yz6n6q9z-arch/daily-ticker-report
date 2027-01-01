@@ -878,6 +878,12 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle + SAR armed at 1.6x in 3 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.6, "arm": "m63", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle + SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle + slow SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "arm": "x150", "mode": "sar", "af_max": 0.10, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    # round 7: the proven-margin bar (20% kept WDC / STX / SNDK out), on the recommended lane
+    "Caution/Exit; lane: upcycle (proven 15%) + SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.15, "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (proven 10%) + SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.10, "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (no proven bar) + SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.0, "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (proven 15%) + slow SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.15, "stop_k": 1.8, "arm": "x150", "mode": "sar", "af_max": 0.10, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (proven 15%) + trail -20% idio / -30% macro, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.15, "stop_k": 1.8, "arm": "x150", "mode": "trail_idio", "stop_pct": 0.20, "macro_pct": 0.30, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -941,6 +947,19 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cyc_turn_m, cyc_late_m, cyc_peak_m, cyc_proven_m, cyc_up_m = _cyc_mat("cyc_turn"), _cyc_mat("cyc_late"), _cyc_mat("cyc_peak"), _cyc_mat("cyc_proven"), _cyc_mat("cyc_up")
     cyc_enter_m = cyc_turn_m & cyc_proven_m & ~cyc_late_m & cyc[None, :]          # the turn gate: early cycle, proven franchise, not late
     cyc_upcycle_m = (cyc_turn_m | cyc_up_m) & cyc_proven_m & ~cyc_peak_m & cyc[None, :]   # the up-cycle gate: turn or mid-cycle, no peak signature
+    # the "proven" bar at other levels (round 7: the 20% bar kept WDC / STX / SNDK — peak margins 15–20% — out of the lane)
+    def _om_max_mat() -> np.ndarray:
+        col = "cyc_om_max10y"
+        if col not in panel.columns:
+            return np.full((len(cal), len(tickers)), np.nan)
+        sub = panel[panel["cyclical"] == True][["date", "ticker", col]]
+        m = sub.pivot_table(index="date", columns="ticker", values=col, aggfunc="max")
+        return m.reindex(index=cal, columns=tickers).ffill().values.astype(float)
+    _ommax = _om_max_mat()
+    cyc_upcycle_by_proven = {0.20: cyc_upcycle_m}
+    for bar in (0.15, 0.10, 0.0):
+        prov = np.nan_to_num(_ommax, nan=-1.0) >= bar if bar > 0 else np.ones_like(cyc_up_m, dtype=bool)
+        cyc_upcycle_by_proven[bar] = (cyc_turn_m | cyc_up_m) & prov & ~cyc_peak_m & cyc[None, :]
     ema20_d = pd.DataFrame({t: tech[t]["ema20"].reindex(cal).ffill() if "ema20" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     # the memory project's tape ingredients (Raul, 1 Jan 2027): distribution days (close <= -1.5% on volume >= 1.3x the 50-day median,
     # counted over 20 sessions), the 90-day high and its age, and whether the market itself is in a drawdown (macro-excused falls)
@@ -1469,7 +1488,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     elif cv.get("entry") == "turn only":
                         entm = (entm & ~cyc[None, :]) | (ent_raw & cyc_enter_m)
                     elif cv.get("entry") == "upcycle add-on":
-                        entm = entm | (ent_raw & cyc_upcycle_m)
+                        entm = entm | (ent_raw & cyc_upcycle_by_proven.get(cv.get("proven", 0.20), cyc_upcycle_m))
                     elif cv.get("entry") == "upcycle only":
                         entm = (entm & ~cyc[None, :]) | (ent_raw & cyc_upcycle_m)
                     if cv.get("peak_exit"):
