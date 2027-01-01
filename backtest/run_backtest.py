@@ -850,6 +850,15 @@ CYC_VARIANTS = {
     "Caution/Exit; cyclicals: upcycle add-on + SAR 1.5x": {"entry": "upcycle add-on", "stop_k": 1.5, "mode": "sar"},
     "Caution/Exit; cyclicals: turn add-on + SAR 1.8x": {"entry": "turn add-on", "stop_k": 1.8, "mode": "sar"},
     "Caution/Exit; cyclicals: upcycle add-on + all-names SAR 1.8x + max 4 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "all_names": True, "cap_industry": 4},
+    # round 4 (Raul, 1 Jan 2027: "fine capping at max 7 on a 20–30 horizon"): the cap as a count 5 / 6 / 7 and as a share of the book
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 5 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_industry": 5},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 6 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_industry": 6},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 7 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_industry": 7},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 25% of book per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_share": 0.25},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 30% of book per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_share": 0.30},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 35% of book per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_share": 0.35},
+    "Caution/Exit; max 4 per industry": {"cap_industry": 4},
+    "Caution/Exit; max 30% of book per industry": {"cap_share": 0.30},
 }
 
 
@@ -1292,6 +1301,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & frm[i])
                 if eo.any() and cap is not None:
                     gcodes, gmax = cap
+                    if isinstance(gmax, float) and gmax < 1.0:             # a share of the book: the book after today's entries, at least 2 names
+                        gmax = max(2, int(np.floor(gmax * (int((wts > 0).sum()) + int(eo.sum())) + 1e-9)))
                     held_g = np.bincount(gcodes[wts > 0], minlength=gcodes.max() + 1) if (wts > 0).any() else np.zeros(gcodes.max() + 1, dtype=int)
                     for j in np.flatnonzero(eo):
                         if held_g[gcodes[j]] >= gmax:
@@ -1394,9 +1405,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         entm = entm & ~(cyc_peak_m & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
-                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry")}
+                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share")}
                     if cv.get("cap_industry"):
                         cap_use = (ind_codes, int(cv["cap_industry"]))
+                    elif cv.get("cap_share"):
+                        cap_use = (ind_codes, float(cv["cap_share"]))
                 elif exit_name == "Caution/Exit or TCB L3":
                     ex = ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True))
                 elif exit_name.startswith("Caution/Exit or parabolic"):
