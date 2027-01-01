@@ -193,7 +193,8 @@ def main() -> None:
         lines.append("## Breaker spells (shock days excused) since 2024\n")
         lines.append(sp[sp["to"].astype(str) >= "2024-01-01"].to_string(index=False) + "\n")
         sh = lane.shock[lane.shock]
-        lines.append(f"S&P shock days since 2025: {[d.date().isoformat() for d in sh.index if d.year >= 2025][:80]}\n")
+        lines.append(f"Days the S&P 500 was itself in a drawdown (the PCB's market test) since 2025: {len([d for d in sh.index if d.year >= 2025])}; "
+                     f"since 2008: {len([d for d in sh.index if d.year >= 2008])}\n")
         lines.append("## Brands, excuses and PCB exits in the log\n")
         for e in book["log"]:
             if e["action"] in ("BRAND", "EXCUSED", "LAPSE", "BREAKER", "RULE") or (e["action"] == "SELL" and ("PCB" in e["detail"] or "breaker" in e["detail"])) \

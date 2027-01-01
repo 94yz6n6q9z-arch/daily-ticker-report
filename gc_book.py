@@ -483,7 +483,7 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 todays.append({"action": "BRAND", "ticker": t, "detail": det})
             for t in lres["excused"]:
                 st_ = lane.st.get(t, {})
-                det = f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) on a market-shock day — excused, position kept"
+                det = f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) with the S&P 500 itself in a drawdown — excused, position kept"
                 _log(book, d, "EXCUSED", t, det)
                 todays.append({"action": "EXCUSED", "ticker": t, "detail": det})
             for t in lres["lapsed"]:
@@ -690,7 +690,7 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                 flags.append(f"branded {st_l.get('brand_date')}: PCB stop {stop:,.2f} ({stop / c_l - 1.0:+.0%} from the close), "
                              f"highest close {float(st_l.get('peak') or 0):,.2f}")
                 warnings.append(f"**{t}** — on the PCB stop: {stop:,.2f}, {c_l / stop - 1.0:.0%} under the close ({c_l:,.2f}); a close below sells it"
-                                + (" unless today is a market-shock day and the close holds above the floor" if (brk or {}).get("shock") else ""))
+                                + (" unless the S&P 500 is itself in a drawdown that day and the close holds above the floor" if (brk or {}).get("shock") else ""))
             elif (brk or {}).get("on") and c_l and br.get("sma50"):
                 gap = c_l / br["sma50"] - 1.0
                 flags.append(f"complex breaker on: sells on a close under the 50-day ({br['sma50']:,.2f}, {gap:+.1%})")
@@ -844,7 +844,8 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         lane_line += (f"Up-cycle gate (statements to {asof_g:%d %b}): open on {len(open_names)} of {len(lane_names)} lane names"
                       + (": " + ", ".join(open_names[:14]) + ("…" if len(open_names) > 14 else "") if open_names else "") + ".")
         if brk.get("shock"):
-            lane_line += " Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor."
+            lane_line += (" The S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its 250-session high, or a -2 sigma day): "
+                          "a close under a PCB stop is excused while it holds above the floor.")
         rows_lane = []
         for t in sorted(set(lane_names) | {x for x in pos if lane.is_cyclical(x)}):
             st_l = lane.st.get(t) or {}

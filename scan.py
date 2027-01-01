@@ -7739,7 +7739,7 @@ def main():
             md.append("_Up-cycle gate = revenue growth positive and accelerating, or 25%+ (six quarters of statements, read at each month-end); a gated name is "
                       "bought on the 5th session in a buy state without being on the list. 6-month multiple · vs 3-year high = how close the name is to the brand "
                       "(x4.0 within 5% of the high). A name sold by the PCB is re-bought only on a close 2% above the high it was sold from, or on three closes "
-                      "above its exit price after a market-shock stop-out._\n")
+                      "above its exit price after a stop-out on a day the S&P 500 was itself in a drawdown._\n")
         md.append("_Growth pct / Quality pct = universe percentiles of the two composites (growth level + durability; profitability, ROIC, earnings quality). "
                   "Book: held / locked = on the month-end list the rule trades from / joins at month-end = on today's ranks only. "
                   "ᶠ = fintech add-on: a financials-lane name in the pooled growth top 5% with quality above the bottom quarter._\n")
