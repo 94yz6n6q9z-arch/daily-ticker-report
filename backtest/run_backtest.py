@@ -1116,6 +1116,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 "ma150": (cx_idx >= cx_ma150.fillna(0.0)).values,
                 "dd15_or_ma150": ((cx_dd > -0.15) | (cx_idx >= cx_ma150.fillna(0.0))).values}
     rets = rets.where(np.isfinite(rets), 0.0)
+    try:
+        _cxo = pd.DataFrame({"index": cx_idx, "dd250": cx_dd, "ma150": cx_ma150, "names": rets.loc[:, cyc].ne(0).sum(axis=1) if cyc.any() else 0})
+        _cxo.to_csv(RESULTS / "complex_index.csv")
+        # the spells in which the complex breaker (10% under the 250-session high) was on
+        _on = (cx_dd <= -0.10).astype(int); _g = (_on != _on.shift()).cumsum()
+        _sp = [(g.index[0].date(), g.index[-1].date(), len(g), float(cx_dd.loc[g.index].min())) for _, g in _on.groupby(_g) if g.iloc[0] == 1 and len(g) >= 5]
+        pd.DataFrame(_sp, columns=["from", "to", "sessions", "deepest"]).to_csv(RESULTS / "complex_breaker_spells.csv", index=False)
+    except Exception as _e:
+        print(f"[complex] index output failed: {_e}")
     expo = regimes.get("ndxsw")
     expo_d = (expo.reindex(cal).ffill().fillna(1.0) if expo is not None else pd.Series(1.0, index=cal))
     spx_c = spx_al.reindex(cal).ffill()
