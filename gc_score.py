@@ -397,10 +397,15 @@ def cyclical_features(quarters: List[Dict[str, Any]], asof: dt.date) -> Dict[str
       cyc_proven — the business earned a 20%+ TTM operating margin at some point in the last 10 years.
       cyc_amp_hi / cyc_amp_lo — highest / lowest quarterly YoY growth in the last 10 years (an empirical cyclicality
                    measure: boom and bust both seen)."""
-    f: Dict[str, Any] = {"cyc_turn": False, "cyc_up": False, "cyc_late": False, "cyc_peak": False, "cyc_proven": False,
+    f: Dict[str, Any] = {"cyc_turn": False, "cyc_up": False, "cyc_up_raw": False, "cyc_late": False, "cyc_peak": False, "cyc_proven": False,
                          "cyc_amp_hi": None, "cyc_amp_lo": None, "cyc_om_ttm": None, "cyc_om_med5y": None, "cyc_om_max10y": None}
     vis = _visible(quarters, asof)
     revq = [q for q in vis if q.get("revenue") not in (None, 0) and q["revenue"] > 0]
+    if len(revq) >= 6:
+        # the bare up-cycle read, available from 6 quarters (spin-offs such as SanDisk): growth positive and accelerating, or 25%+
+        yy = _yoy_series([q["revenue"] for q in revq])
+        if yy[-1] is not None and yy[-2] is not None:
+            f["cyc_up_raw"] = bool(yy[-1] > 0 and (yy[-1] > yy[-2] or yy[-1] >= 0.25))
     if len(revq) < 12:
         return f
     rev = [q["revenue"] for q in revq]

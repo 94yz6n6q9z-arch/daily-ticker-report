@@ -884,6 +884,13 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle (no proven bar) + SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.0, "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (proven 15%) + slow SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.15, "stop_k": 1.8, "arm": "x150", "mode": "sar", "af_max": 0.10, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (proven 15%) + trail -20% idio / -30% macro, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": 0.15, "stop_k": 1.8, "arm": "x150", "mode": "trail_idio", "stop_pct": 0.20, "macro_pct": 0.30, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    # round 8: the gate without the peak-signature block, and the bare read for short histories
+    "Caution/Exit; lane: upcycle (no peak block) + SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "nopeak", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (no peak block, proven 15%) + SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "nopeak15", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, 6+ quarters, no bars) + SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (bare read, proven 15% or unknown) + SAR confirmed by 2 distribution days, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 1.8, "arm": "x150", "mode": "sar_dist", "dist_min": 2, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle (no peak block, proven 15%) + SAR confirmed by 2 distribution days, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "nopeak15", "stop_k": 1.8, "arm": "x150", "mode": "sar_dist", "dist_min": 2, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -960,6 +967,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     for bar in (0.15, 0.10, 0.0):
         prov = np.nan_to_num(_ommax, nan=-1.0) >= bar if bar > 0 else np.ones_like(cyc_up_m, dtype=bool)
         cyc_upcycle_by_proven[bar] = (cyc_turn_m | cyc_up_m) & prov & ~cyc_peak_m & cyc[None, :]
+    # round 8: the peak signature as an entry block kept STX (record margins for a year before the top) out; the bare read
+    # (from 6 quarters) lets spin-offs such as SanDisk in
+    cyc_up_raw_m = _cyc_mat("cyc_up_raw")
+    cyc_upcycle_by_proven["nopeak"] = (cyc_turn_m | cyc_up_m) & cyc_proven_m & cyc[None, :]
+    cyc_upcycle_by_proven["nopeak15"] = (cyc_turn_m | cyc_up_m) & (np.nan_to_num(_ommax, nan=-1.0) >= 0.15) & cyc[None, :]
+    cyc_upcycle_by_proven["raw"] = (cyc_turn_m | cyc_up_m | cyc_up_raw_m) & cyc[None, :]
+    cyc_upcycle_by_proven["raw15"] = (cyc_turn_m | cyc_up_m | cyc_up_raw_m) & ((np.nan_to_num(_ommax, nan=-1.0) >= 0.15) | ~np.isfinite(_ommax)) & cyc[None, :]
     ema20_d = pd.DataFrame({t: tech[t]["ema20"].reindex(cal).ffill() if "ema20" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     # the memory project's tape ingredients (Raul, 1 Jan 2027): distribution days (close <= -1.5% on volume >= 1.3x the 50-day median,
     # counted over 20 sessions), the 90-day high and its age, and whether the market itself is in a drawdown (macro-excused falls)
