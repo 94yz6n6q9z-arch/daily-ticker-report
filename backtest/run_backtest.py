@@ -811,7 +811,12 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
 
 
 def _slugify(x: str) -> str:
-    return "".join(ch if ch.isalnum() else "_" for ch in x).strip("_")[:80]
+    """file-name slug; long names keep 72 characters plus a 6-character hash so two variants never share a file"""
+    sl = "".join(ch if ch.isalnum() else "_" for ch in x).strip("_")
+    if len(sl) <= 80:
+        return sl
+    import hashlib
+    return sl[:72] + "_" + hashlib.md5(x.encode()).hexdigest()[:6]
 
 
 # the memory project's Parabola Circuit Breaker constants (Raul's file, 1 Jan 2027)
@@ -2033,11 +2038,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                               f"{'open' if pd.isna(x['exit']) else pd.Timestamp(x['exit']).date()}, {x['exit_px']:.2f} | {x['reason']} | {x['ret'] * 100:+.1f}% | {'yes' if x['top_quartile'] else ''} | {x['mult']:.0f}x |")
     # persist
     pd.DataFrame({f"{spec} | {cad} | {exn} | {reb} | {brk}": r for (spec, cad, exn, reb, brk), r in curves.items()}).to_csv(RESULTS / "daily_curves.csv")
+    _slug_index: List[Dict[str, Any]] = []
     for (spec, cad, exn, reb, brk), tr in trade_logs.items():
         if exn in CYC_VARIANTS and brk == "storm" and len(tr) and spec in HEADLINE_SPECS:
             tr2 = tr.copy()
             tr2["cyclical"] = tr2["ticker"].map(dict(zip(tickers, cyc)))
             tr2.to_csv(RESULTS / f"cyc_trades_{selection.slug(spec)}_{_slugify(exn)}.csv", index=False)
+            _slug_index.append({"variant": exn, "file": f"cyc_trades_{selection.slug(spec)}_{_slugify(exn)}.csv", "trades": len(tr2)})
+    if _slug_index:
+        pd.DataFrame(_slug_index).to_csv(RESULTS / "cyc_trades_index.csv", index=False)
     # when did the turn gate open and the peak signature fire, name by name (the check against what Raul knows from the memory cycle)
     try:
         rows_c = []
