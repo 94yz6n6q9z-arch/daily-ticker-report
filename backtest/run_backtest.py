@@ -980,6 +980,21 @@ CYC_VARIANTS = {
     "Caution/Exit; lane; complex breaker 12%: no entries, held cyclicals out below the 50-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd12"}, "cx_exit": {"rule": "dd12", "mode": "sma50"}},
     "Caution/Exit; lane; complex breaker 8%: no entries, held cyclicals out below the 50-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd8"}, "cx_exit": {"rule": "dd8", "mode": "sma50"}},
     "Caution/Exit; complex breaker 10%: no entries, held cyclicals out below the 50-day (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd10"}, "cx_exit": {"rule": "dd10", "mode": "sma50"}},
+    # round 17 (the leash sold SK Hynix / Micron in the March 2026 shock and Seagate in Nov 2025): branded names exempt, market shocks excused, persistence
+    "Caution/Exit; lane; breaker 10%: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "leash": {"rule": "dd10", "mode": "sma50"}},
+    "Caution/Exit; lane; breaker 10% ex shocks: block only": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "attrib": "lane cx10x block"},
+    "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50"}, "attrib": "lane cx10x leash"},
+    "Caution/Exit; lane; breaker 10%: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "leash": {"rule": "dd10", "mode": "sma50", "after": 10}},
+    "Caution/Exit; lane; breaker 10% ex shocks: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50", "after": 10}, "attrib": "lane cx10x leash10"},
+    "Caution/Exit; lane; breaker 10% ex shocks: block + leash after 5 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50", "after": 5}},
+    "Caution/Exit; lane; breaker 10% ex shocks: block + leash after 20 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50", "after": 20}},
+    "Caution/Exit; lane; breaker 10% ex shocks: block + first-Caution leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "caution1", "after": 10}},
+    "Caution/Exit; lane; breaker 10% ex shocks: block + leash after 10 sessions, branded too": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10x"}, "leash": {"rule": "dd10x", "mode": "sma50", "after": 10, "exempt_branded": False}},
+    "Caution/Exit; lane; breaker 8% ex shocks: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd8x"}, "leash": {"rule": "dd8x", "mode": "sma50", "after": 10}},
+    "Caution/Exit; lane; breaker 12% ex shocks: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd12x"}, "leash": {"rule": "dd12x", "mode": "sma50", "after": 10}},
+    "Caution/Exit; lane; breaker 15% ex shocks: block + leash after 10 sessions, branded exempt": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd15x"}, "leash": {"rule": "dd15x", "mode": "sma50", "after": 10}},
+    "Caution/Exit; lane; breaker 8% ex shocks: block only": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd8x"}},
+    "Caution/Exit; lane; breaker 12% ex shocks: block only": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd12x"}},
 }
 
 
@@ -1132,6 +1147,27 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_ok_by = {"dd8": (cx_dd > -0.08).values, "dd12": (cx_dd > -0.12).values, "dd10": (cx_dd > -0.10).values, "dd15": (cx_dd > -0.15).values, "dd20": (cx_dd > -0.20).values, "dd25": (cx_dd > -0.25).values,
                 "ma150": (cx_idx >= cx_ma150.fillna(0.0)).values,
                 "dd15_or_ma150": ((cx_dd > -0.15) | (cx_idx >= cx_ma150.fillna(0.0))).values}
+    def _cx_latch(thr: float) -> np.ndarray:
+        """the breaker as a latch that ignores market-wide shock days (the PCB's own S&P test): it switches on when the complex is
+        thr under its high on a day the S&P is not in shock, and off when the complex is back within thr of its high"""
+        below = (cx_dd <= -thr).values
+        out = np.zeros(len(below), dtype=bool); on = False
+        for i_ in range(len(below)):
+            if not on and below[i_] and not spx_shock[i_]:
+                on = True
+            elif on and not below[i_]:
+                on = False
+            out[i_] = on
+        return out
+    for _thr, _lab in ((0.08, "dd8x"), (0.10, "dd10x"), (0.12, "dd12x"), (0.15, "dd15x")):
+        cx_ok_by[_lab] = ~_cx_latch(_thr)
+    def _runlen1(b: np.ndarray) -> np.ndarray:
+        out = np.zeros(len(b), dtype=int); n_ = 0
+        for i_ in range(len(b)):
+            n_ = n_ + 1 if b[i_] else 0
+            out[i_] = n_
+        return out
+    cx_run_by = {k: _runlen1(~v) for k, v in cx_ok_by.items()}          # consecutive sessions the breaker has been on
     rets = rets.where(np.isfinite(rets), 0.0)
     try:
         _cxo = pd.DataFrame({"index": cx_idx, "dd250": cx_dd, "ma150": cx_ma150, "names": rets.loc[:, cyc].ne(0).sum(axis=1) if cyc.any() else 0})
@@ -1419,6 +1455,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
             attrib = np.zeros((n_d, n_t), dtype="float32") if (cyc_rule and cyc_rule.get("attrib")) else None   # per-name contribution by day
+            leash = cyc_rule.get("leash") if cyc_rule else None            # {"on": bool per day, "mode": "sma50" | "caution1", "exempt_branded": True}
             pcb_lock = cyc_rule.get("pcb_lock") if cyc_rule else None      # {"n": 2, "window": 20, "days": 126}
             pcb_exit_days: List[int] = []
             lock_until = -1
@@ -1485,6 +1522,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             if tot > 0:
                                 wts /= tot
                 xo = pos & ex[i] & (vm <= 0)
+                if leash is not None and leash["on"][i]:
+                    # complex breaker on: cyclicals that never branded are sold on the first close under their 50-day (or first Caution day)
+                    lcond = (px_d[i] < sma50_d[i]) if leash.get("mode", "sma50") == "sma50" else exitm.values[i]
+                    lz = pos & cyc & np.nan_to_num(lcond, nan=False).astype(bool) & (vm <= 0)
+                    if leash.get("exempt_branded", True):
+                        lz &= ~cyc_armed
+                    xo = xo | lz
                 para_hit = np.zeros(n_t, dtype=bool)
                 if cyc_k is not None:                                   # parabolic circuit breaker for cyclical names
                     st_i = stretch.values[i]
@@ -1752,7 +1796,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                  "Caution/Exit; max 3 per industry", "Caution/Exit; max 2 per industry", "Caution/Exit; max 5 per sector")]
                 # cyclicals lane (Raul, 1 Jan 2027): cyclical names excluded / let in by the turn gate (added to the list, or instead of it) /
                 # taken out by the fundamental peak signature and by the parabolic stop
-                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS]
+                _cf = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
+                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS if not _cf or any(f_ in x for f_ in _cf)]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
@@ -1819,11 +1864,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         ex = ex | (extra & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
-                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit", "cx_block", "cx_exit")}
+                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit", "cx_block", "cx_exit", "leash")}
                         if cv.get("mode") in ("trail_idio", "p5c") and "stop_pct" not in cv:
                             cyc_use["stop_pct"] = 0.20
                     elif cv.get("trim_mult") or cv.get("attrib"):
                         cyc_use = {"trim_mult": cv.get("trim_mult"), "trim_scope": cv.get("trim_scope"), "attrib": cv.get("attrib")}
+                    if cv.get("leash") and cyc_use is not None:
+                        lz_ = cv["leash"]
+                        cyc_use["leash"] = {"on": (cx_run_by[lz_["rule"]] >= int(lz_.get("after", 1))), "mode": lz_.get("mode", "sma50"),
+                                            "exempt_branded": bool(lz_.get("exempt_branded", True))}
                     if cv.get("cap_complex"):
                         cap_use = (cx_codes, (float(cv["cap_complex"]), int(cv.get("cap_complex_min", 4))))
                     elif cv.get("cap_industry") and cv.get("cap_share"):
@@ -2839,6 +2888,7 @@ if __name__ == "__main__":
     ap.add_argument("--results-dir", default=str(RESULTS), help="where summary.md / CSVs / PNGs go")
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
+    ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them")
     ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,
                     help="convert every non-USD listing (ADR-mapped names included) to USD with Yahoo FX; --no-usd keeps local currencies (the pre-2027 convention)")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
@@ -2846,6 +2896,8 @@ if __name__ == "__main__":
     ap.add_argument("--adv-exception-growth-pct", type=float, default=0.0, help="with --min-adv-usd: keep an illiquid name if its growth composite percentile is at least this (e.g. 95)")
     ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon", "us"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
     args = ap.parse_args()
+    if getattr(args, "cyc_filter", ""):
+        os.environ["GC_CYC_FILTER"] = args.cyc_filter
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
     FMP_LIMIT = int(args.fmp_limit)
