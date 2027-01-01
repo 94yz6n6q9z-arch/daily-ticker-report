@@ -838,6 +838,18 @@ CYC_VARIANTS = {
     "Caution/Exit; cyclicals: upcycle only + SAR 1.8x": {"entry": "upcycle only", "stop_k": 1.8, "mode": "sar"},
     "Caution/Exit; cyclicals: turn add-on + ema20 1.8x": {"entry": "turn add-on", "stop_k": 1.8, "mode": "ema20", "n_closes": 2},
     "Caution/Exit; cyclicals: upcycle add-on + peak exit + ema20 1.8x": {"entry": "upcycle add-on", "peak_exit": True, "stop_k": 1.8, "mode": "ema20", "n_closes": 2},
+    # round 3 (1 Jan 2027): the parabolic stop on every name, the peak signature, concentration caps, later arming
+    "Caution/Exit; cyclicals: upcycle add-on + all-names SAR 1.8x": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "all_names": True},
+    "Caution/Exit; cyclicals: upcycle add-on + all-names ema20 1.8x": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "ema20", "n_closes": 2, "all_names": True},
+    "Caution/Exit; cyclicals: upcycle add-on + peak exit + SAR 1.8x": {"entry": "upcycle add-on", "peak_exit": True, "stop_k": 1.8, "mode": "sar"},
+    "Caution/Exit; cyclicals: upcycle add-on + peak exit + all-names SAR 1.8x": {"entry": "upcycle add-on", "peak_exit": True, "stop_k": 1.8, "mode": "sar", "all_names": True},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 4 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_industry": 4},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.8x + max 3 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "cap_industry": 3},
+    "Caution/Exit; cyclicals: upcycle add-on + peak exit + SAR 1.8x + max 4 per industry": {"entry": "upcycle add-on", "peak_exit": True, "stop_k": 1.8, "mode": "sar", "cap_industry": 4},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 2.0x": {"entry": "upcycle add-on", "stop_k": 2.0, "mode": "sar"},
+    "Caution/Exit; cyclicals: upcycle add-on + SAR 1.5x": {"entry": "upcycle add-on", "stop_k": 1.5, "mode": "sar"},
+    "Caution/Exit; cyclicals: turn add-on + SAR 1.8x": {"entry": "turn add-on", "stop_k": 1.8, "mode": "sar"},
+    "Caution/Exit; cyclicals: upcycle add-on + all-names SAR 1.8x + max 4 per industry": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "all_names": True, "cap_industry": 4},
 }
 
 
@@ -1382,7 +1394,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         entm = entm & ~(cyc_peak_m & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
-                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit")}
+                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry")}
+                    if cv.get("cap_industry"):
+                        cap_use = (ind_codes, int(cv["cap_industry"]))
                 elif exit_name == "Caution/Exit or TCB L3":
                     ex = ex_base | ((tcb.values >= 3) & (is_me.values[:, None] if cadence == "month-end" else True))
                 elif exit_name.startswith("Caution/Exit or parabolic"):
