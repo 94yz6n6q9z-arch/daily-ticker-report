@@ -914,6 +914,12 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle (bare read) + PCB (USD tape), shock re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb", "mode": "pcb", "pcb": {**PCB_CONFIG, "reenter_after_shock": True}, "cap_industry": 4, "cap_share": 0.25},
+    # round 11 (Raul, 12:48 MTY, Samsung's exit): the cyclicals that never brand get a tighter breaker than Caution/Exit
+    "Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or TCB L3 + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cyc_exit": "tcb3", "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or TCB L2 + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cyc_exit": "tcb2", "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or -20% from the 250-day high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cyc_exit": "trail20", "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: PCB local, shock re-entry; cyclicals: or -25% from the 250-day high + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "cyc_exit": "trail25", "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit or TCB L3; lane: PCB local, shock re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "all_exit": "tcb3", "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -1007,6 +1013,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     _volr = pd.DataFrame({t: tech[t]["volr50"].reindex(cal) if "volr50" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64")
     dist20_d = ((_ret1 <= -0.015) & (_volr >= 1.3)).astype(float).rolling(20, min_periods=1).sum().values
     hi90_d = _px.rolling(90, min_periods=20).max().values
+    dd250_d = (_px / _px.rolling(250, min_periods=20).max() - 1.0).values
     _idx = _px.rolling(90, min_periods=20).apply(lambda a: float(np.argmax(a[::-1])), raw=True)   # sessions since the 90-day high
     hi90_age_d = _idx.fillna(0).values
     _spx_lvl = spx_al.reindex(cal).ffill()
@@ -1385,9 +1392,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     else:
                         cyc_spent &= ~(st_i <= 1.2)                      # the episode is over once the close is back within 20% of the 150-day
                     if cyc_reenter_high:
-                        lifted = cyc_spent & (px_d[i] > 1.02 * cyc_exit_peak)
+                        lifted = cyc_spent & (pxt[i] > 1.02 * cyc_exit_peak)
                         cyc_high_day[lifted] = i
                         cyc_spent &= ~lifted                              # ...or once the parabola resumes above its pre-exit high
+                        if pcb is not None:
+                            reclaim_now = reclaim_now | lifted            # PCB lane: buy back that day (a melt-up never restarts the 5-day run)
                     held_c = pos & cyc_scope
                     if held_c.any():
                         arm_i = cyc_arm_mat[i]
@@ -1503,7 +1512,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 eo = ent[i] & (wts <= 0) & ~ex[i]
                 if cyc_k is not None:
                     eo = eo & ~cyc_spent
-                    if pcb is not None and shock_reenter:
+                    if pcb is not None and (shock_reenter or cyc_reenter_high):
                         eo = eo | (reclaim_now & (wts <= 0) & cyc_scope)
                 if wide is not None:                           # ent was built on the list; add re-entries of recent holdings still in the wide screen
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & wide[i] & (i - last_exit <= 252))
@@ -1531,7 +1540,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     entry_day[eo] = i
                     if cyc_k is not None:
                         for j in np.flatnonzero(eo):
-                            entry_channel[j] = "re-entry (shock reclaim)" if (pcb is not None and shock_reenter and reclaim_now[j]) else ("re-entry (new high)" if (i - cyc_high_day[j]) <= 126 else None)
+                            entry_channel[j] = "re-entry (new high)" if (i - cyc_high_day[j]) <= 126 else ("re-entry (shock reclaim)" if (pcb is not None and shock_reenter and reclaim_now[j]) else None)
                 # V-shape entries at today's close: list names whose own confirmation printed today under the credit gate
                 if vmult is not None and i in v_by_day:
                     new_v = []
@@ -1620,6 +1629,20 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     if cv.get("peak_exit"):
                         ex = ex | (cyc_peak_m & cyc[None, :])
                         entm = entm & ~(cyc_peak_m & cyc[None, :])
+                    if cv.get("all_exit") == "tcb3":
+                        ex = ex | (tcb.values >= 3)
+                    if cv.get("cyc_exit"):
+                        # Raul, 1 Jan 2027 (Samsung's exit): the cyclicals that never branded still fall 50-60% — a tighter breaker for them
+                        ce = cv["cyc_exit"]
+                        if ce == "tcb2":
+                            extra = tcb.values >= 2
+                        elif ce == "tcb3":
+                            extra = tcb.values >= 3
+                        elif ce.startswith("trail"):
+                            extra = dd250_d <= -float(ce[5:]) / 100.0
+                        else:
+                            raise ValueError(ce)
+                        ex = ex | (extra & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
                         cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share")}
