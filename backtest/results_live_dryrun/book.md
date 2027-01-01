@@ -72,7 +72,7 @@ The rule's book since 30 Oct 2026: **-5.7%** (vs NDX -3.9%, S&P -4.1%); 8 positi
 |---|---|---|---|---|---|
 | ALAB | Astera Labs, Inc. | 100 | 89 | Exit — cyclical, not eligible: complex breaker on | -60% |
 | 285A.T | KIOXIA HOLDINGS CORPORATIO | 99 | 86 | Exit — cyclical, not eligible: complex breaker on | -75% |
-| SPCX | Space Exploration Technolo | 99 | 43 | Base — needs close above the 150-day (nan); close above the 200-day (nan); 200-day turning up | – |
+| SPCX | Space Exploration Technolo | 99 | 43 | Base — fewer than 200 sessions of price history: no state yet | – |
 | FUTU | Futu Holdings Limited | 99 | 90 | Exit — not eligible | -54% |
 | AVGO | Broadcom Inc. | 99 | 92 | Caution — cyclical, not eligible: complex breaker on | -20% |
 | APP | Applovin Corporation | 98 | 99 | Base — needs within 25% of its 52-week high (505) | -27% |
@@ -98,7 +98,7 @@ The rule's book since 30 Oct 2026: **-5.7%** (vs NDX -3.9%, S&P -4.1%); 8 positi
 | BE | Bloom Energy Corporation | 91 | 44 | Exit — not eligible | -41% |
 | AMD | Advanced Micro Devices, In | 90 | 55 | Caution — cyclical, not eligible: complex breaker on | -28% |
 | ORCL | Oracle Corporation | 90 | 50 | Exit — not eligible | -55% |
-| LLY | Eli Lilly and Company | 90 | 87 | Confirmed trend, day 55 of 5 | -8% |
+| LLY | Eli Lilly and Company | 90 | 87 | Confirmed trend, day 55 — past day 5 of this run (fresh runs only): waits for a new run | -8% |
 | CIEN | Ciena Corporation | 90 | 49 | Exit — not eligible | -59% |
 
 **Cyclicals lane:**

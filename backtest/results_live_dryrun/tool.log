@@ -1,10 +1,10 @@
 [universe] ADR_MAP: +101 mappings from config/adr_map_auto.csv (129 total)
 [dry-run] 100 names to price (64 cyclical); ADR map 129; prices: yahoo
 [dry-run] prices for 100 of 100 names; missing: []
-[dry-run] book 2026-10-30 -> 2026-12-31 in 6s: value -5.7%, 8 positions, 11 buys, 3 sells; lane on: True
+[dry-run] book 2026-10-30 -> 2026-12-31 in 4s: value -5.7%, 8 positions, 11 buys, 3 sells; lane on: True
 # Lane check
 
-complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: []); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T21:40:31+00:00', 'age_days': 0, 'missing': False, 'n': 38})
+complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: []); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T22:33:56+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
 ## Breaker spells (shock days excused) since 2024
 

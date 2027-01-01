@@ -1,6 +1,6 @@
 # Lane check
 
-complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: []); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T21:40:31+00:00', 'age_days': 0, 'missing': False, 'n': 38})
+complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: []); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T22:33:56+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
 ## Breaker spells (shock days excused) since 2024
 
