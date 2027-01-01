@@ -1,96 +1,60 @@
 ticker,company,country,adr_symbol,adr_name,exchange,similarity,is_adr,profile_country,country_match,has_statements,accepted,reason
 ASML.AS,ASML HOLDING,Niederlande,ASML,ASML Holding N.V.,NASDAQ,0.8,True,NL,True,True,True,auto
-ROP.SW,ROCHE PS PAR AG,Schweiz,,,,0.0,,,,,False,no candidate
 SHEL.L,SHELL,Vereinigtes Königreich,SHEL,Shell plc,NYSE,1.0,True,GB,True,True,True,auto
 NOVN.SW,NOVARTIS AG,Schweiz,NVS,Novartis AG,NYSE,1.0,True,CH,True,True,True,auto
 HSBA.L,HSBC HOLDINGS PLC,Vereinigtes Königreich,HSBC,HSBC Holdings plc,NYSE,1.0,True,GB,True,True,True,auto
 AZN.L,ASTRAZENECA PLC,Vereinigtes Königreich,AZN,AstraZeneca PLC,NYSE,1.0,False,GB,True,True,True,auto
-NESN.SW,NESTLE SA,Schweiz,,,,0.0,,,,,False,no candidate
 RY.TO,ROYAL BANK OF CANADA,Kanada,RY,Royal Bank of Canada,NYSE,1.0,False,CA,True,True,True,auto
-SHOP.TO,SHOPIFY SUBORDINATE VOTING CLASS A,Kanada,,,,0.0,,,,,False,no candidate
-SIE.DE,SIEMENS N AG,Deutschland,,,,0.0,,,,,False,no candidate
 8306.T,MITSUBISHI UFJ FINANCIAL GROUP,Japan,MUFG,"Mitsubishi UFJ Financial Group, Inc.",NYSE,1.0,True,JP,True,True,True,auto
 SAP.DE,SAP,Deutschland,SAP,SAP SE,NYSE,1.0,True,DE,True,True,True,auto
 ALV.DE,ALLIANZ,Deutschland,ALIZY,Allianz SE,OTC,1.0,True,DE,True,True,True,auto
-BHP.AX,BHP GROUP LTD,Australien,,,,0.0,,,,,False,no candidate
-TD.TO,TORONTO DOMINION,Kanada,,,,0.0,,,,,False,no candidate
 CBA.AX,COMMONWEALTH BANK OF AUSTRALIA,Australien,CBAUF,Commonwealth Bank of Australia,OTC,1.0,False,AU,True,True,True,auto
 TTE.PA,TOTALENERGIES,Frankreich,TTE,TotalEnergies SE,NYSE,1.0,False,FR,True,True,True,auto
 SAN.MC,BANCO SANTANDER,Spanien,SAN,"Banco Santander, S.A.",NYSE,0.938,True,ES,True,True,True,auto
-RR.L,ROLLS-ROYCE HOLDINGS PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 IBE.MC,IBERDROLA,Spanien,IBDSF,"Iberdrola, S.A.",OTC,0.9,False,ES,True,True,True,auto
 ULVR.L,UNILEVER PLC,Vereinigtes Königreich,UL,Unilever PLC,NYSE,1.0,True,GB,True,True,True,auto
 SU.PA,SCHNEIDER ELECTRIC,Frankreich,SBGSF,Schneider Electric S.E.,OTC,0.9,False,FR,True,True,True,auto
 6098.T,RECRUIT HOLDINGS,Japan,RCRUY,"Recruit Holdings Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
-UCG.MI,UNICREDIT,Italien,UNCRY,UniCredit S.p.A.,OTC,0.818,True,IT,True,,False,review
 UBSG.SW,UBS GROUP AG,Schweiz,UBS,UBS Group AG,NYSE,1.0,False,CH,True,True,True,auto
 8316.T,SUMITOMO MITSUI FINANCIAL GROUP,Japan,SMFG,"Sumitomo Mitsui Financial Group, Inc.",NYSE,1.0,True,JP,True,True,True,auto
-AIR.PA,AIRBUS GROUP,Frankreich,,,,0.0,,,,,False,no candidate
-NOVO-B.CO,NOVO NORDISK CLASS B,Dänemark,,,,0.0,,,,,False,no candidate
 BBVA.MC,BANCO BILBAO VIZCAYA ARGENTARIA,Spanien,BBVA,"Banco Bilbao Vizcaya Argentaria, S.A.",NYSE,0.969,True,ES,True,True,True,auto
-ABBN.SW,ABB LTD,Schweiz,ABB,ABB Ltd,NYSE,1.0,True,CH,True,,False,inactive or fund
-AI.PA,LAIR LIQUIDE SOCIETE ANONYME POUR,Frankreich,,,,0.0,,,,,False,no candidate
-SAF.PA,SAFRAN SA,Frankreich,,,,0.0,,,,,False,no candidate
-SAN.PA,SANOFI SA,Frankreich,,,,0.0,,,,,False,no candidate
 BATS.L,BRITISH AMERICAN TOBACCO,Vereinigtes Königreich,BTI,British American Tobacco p.l.c.,NYSE,0.882,True,GB,True,True,True,auto
-OR.PA,LOREAL SA,Frankreich,,,,0.0,,,,,False,no candidate
 ZURN.SW,ZURICH INSURANCE GROUP AG,Schweiz,ZFSVF,Zurich Insurance Group AG,OTC,1.0,False,CH,True,True,True,auto
-BP.L,BP PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
-ENR.DE,SIEMENS ENERGY N AG,Deutschland,,,,0.0,,,,,False,no candidate
 ENB.TO,ENBRIDGE,Kanada,ENB,Enbridge Inc.,NYSE,1.0,False,CA,True,True,True,auto
 8411.T,MIZUHO FINANCIAL GROUP,Japan,MFG,"Mizuho Financial Group, Inc.",NYSE,1.0,True,JP,True,True,True,auto
-DTE.DE,DEUTSCHE TELEKOM N AG,Deutschland,,,,0.0,,,,,False,no candidate
-CFR.SW,COMPAGNIE FINANCIERE RICHEMONT SA,Schweiz,,,,0.0,,,,,False,no candidate
 BMO.TO,BANK OF MONTREAL,Kanada,BMO,Bank of Montreal,NYSE,1.0,False,CA,True,True,True,auto
-BNP.PA,BNP PARIBAS SA,Frankreich,,,,0.0,,,,,False,no candidate
-GSK.L,GLAXOSMITHKLINE,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 8766.T,TOKIO MARINE HOLDINGS,Japan,TKOMF,"Tokio Marine Holdings, Inc.",OTC,1.0,False,JP,True,True,True,auto
 D05.SI,DBS GROUP HOLDINGS LTD,Singapur,DBSDF,DBS Group Holdings Ltd,OTC,1.0,False,SG,True,True,True,auto
 BNS.TO,BANK OF NOVA SCOTIA,Kanada,BNS,The Bank of Nova Scotia,NYSE,1.0,False,CA,True,True,True,auto
 8058.T,MITSUBISHI,Japan,MTSUY,Mitsubishi Corporation,OTC,1.0,True,JP,True,True,True,auto
 1299.HK,AIA GROUP,Hongkong,AAIGF,AIA Group Limited,OTC,1.0,False,HK,True,True,True,auto
 CM.TO,CANADIAN IMPERIAL BANK OF COMMERCE,Kanada,CM,Canadian Imperial Bank of Commerce,NYSE,1.0,False,CA,True,True,True,auto
-MC.PA,LVMH,Frankreich,,,,0.0,,,,,False,no candidate
-CNQ.TO,CANADIAN NATURAL RESOURCES LTD,Kanada,,,,0.0,,,,,False,no candidate
 6861.T,KEYENCE,Japan,KYCCF,Keyence Corporation,OTC,1.0,False,JP,True,True,True,auto
 9983.T,FAST RETAILING,Japan,FRCOF,"Fast Retailing Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 INGA.AS,ING GROEP,Niederlande,ING,ING Groep N.V.,NYSE,0.9,True,NL,True,True,True,auto
 ISP.MI,INTESA SANPAOLO,Italien,ISNPY,Intesa Sanpaolo S.p.A.,OTC,0.882,True,IT,True,True,True,auto
 AEM.TO,AGNICO EAGLE MINES,Kanada,AEM,Agnico Eagle Mines Limited,NYSE,1.0,False,CA,True,True,True,auto
-BN.TO,BROOKFIELD CLASS A,Kanada,,,,0.0,,,,,False,no candidate
-CS.PA,AXA SA,Frankreich,,,,0.0,,,,,False,no candidate
 CP.TO,CANADIAN PACIFIC KANSAS CITY,Kanada,CP,Canadian Pacific Kansas City Ltd.,NYSE,1.0,False,CA,True,True,True,auto
 BA.L,BAE SYSTEMS PLC,Vereinigtes Königreich,BAESF,BAE Systems plc,OTC,1.0,False,GB,True,True,True,auto
-MUV2.DE,MUENCHENER RUECKVERSICHERUNGS-GESE,Deutschland,,,,0.0,,,,,False,no candidate
 RIO.L,RIO TINTO,Vereinigtes Königreich,RIO,Rio Tinto Group,NYSE,1.0,True,GB,True,True,True,auto
 SU.TO,SUNCOR ENERGY,Kanada,SU,Suncor Energy Inc.,NYSE,1.0,False,CA,True,True,True,auto
-ENEL.MI,ENEL,Italien,GNLX,Genelux Corporation,NASDAQ,0.727,False,US,False,,False,"profile country US does not match IT, not flagged ADR"
 NG.L,NATIONAL GRID PLC,Vereinigtes Königreich,NGG,National Grid plc,NYSE,1.0,True,GB,True,True,True,auto
 REL.L,RELX PLC,Vereinigtes Königreich,RELX,RELX Plc,NYSE,1.0,True,GB,True,True,True,auto
 ANZ.AX,ANZ GROUP HOLDINGS,Australien,ANZGY,ANZ Group Holdings Limited,OTC,1.0,True,AU,True,True,True,auto
-WBC.AX,WESTPAC BANKING CORPORATION,Australien,WBK,Westpac Banking Corporation,NYSE,1.0,True,AU,True,,False,inactive or fund
-8031.T,MITSUI LTD,Japan,,,,0.0,,,,,False,no candidate
 NAB.AX,NATIONAL AUSTRALIA BANK,Australien,NABZY,National Australia Bank Limited,OTC,1.0,True,AU,True,True,True,auto
-INVE-B.ST,INVESTOR CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 BARC.L,BARCLAYS PLC,Vereinigtes Königreich,BCS,Barclays PLC,NYSE,1.0,True,GB,True,True,True,auto
 ARGX.BR,ARGENX,Belgien,ARGX,argenx SE,NASDAQ,1.0,True,NL,False,True,True,auto
 MFC.TO,MANULIFE FINANCIAL,Kanada,MFC,Manulife Financial Corporation,NYSE,1.0,False,CA,True,True,True,auto
-ITX.MC,INDUSTRIA DE DISENO TEXTIL SA,Spanien,,,,0.0,,,,,False,no candidate
 TRP.TO,TC ENERGY,Kanada,TRP,TC Energy Corporation,NYSE,1.0,False,CA,True,True,True,auto
 4502.T,TAKEDA PHARMACEUTICAL,Japan,TAK,Takeda Pharmaceutical Company Limited,NYSE,1.0,True,JP,True,True,True,auto
 7011.T,MITSUBISHI HEAVY INDUSTRIES,Japan,MHVYF,"Mitsubishi Heavy Industries, Ltd.",OTC,1.0,False,JP,True,True,True,auto
 LLOY.L,LLOYDS BANKING GROUP PLC,Vereinigtes Königreich,LYG,Lloyds Banking Group plc,NYSE,1.0,True,GB,True,True,True,auto
-ABI.BR,ANHEUSER-BUSCH INBEV SA,Belgien,,,,0.0,,,,,False,no candidate
 IFX.DE,INFINEON TECHNOLOGIES AG,Deutschland,IFNNY,Infineon Technologies AG,OTC,1.0,True,DE,True,True,True,auto
 CNR.TO,CANADIAN NATIONAL RAILWAY,Kanada,CNI,Canadian National Railway Company,NYSE,1.0,False,CA,True,True,True,auto
 CSL.AX,CSL,Australien,CSLLY,CSL Limited,OTC,1.0,True,AU,True,True,True,auto
 6503.T,MITSUBISHI ELECTRIC,Japan,MIELF,Mitsubishi Electric Corp.,OTC,1.0,False,JP,True,True,True,auto
 285A.T,KIOXIA HOLDINGS,Japan,KXIAY,Kioxia Holdings Corporation,OTC,1.0,True,JP,True,True,True,auto
-LSEG.L,LONDON STOCK EXCHANGE GROUP PLC,Vereinigtes Königreich,LNSTY,London Stock Exchange Group plc,OTC,1.0,True,GB,True,,False,inactive or fund
-DB1.DE,DEUTSCHE BOERSE AG,Deutschland,,,,0.0,,,,,False,no candidate
 CPG.L,COMPASS GROUP PLC,Vereinigtes Königreich,CMPGF,Compass Group PLC,OTC,1.0,False,GB,True,True,True,auto
-O39.SI,OVERSEA-CHINESE BANKING,Singapur,,,,0.0,,,,,False,no candidate
-DG.PA,VINCI SA,Frankreich,,,,0.0,,,,,False,no candidate
 LONN.SW,LONZA GROUP AG,Schweiz,LZAGF,Lonza Group AG,OTC,1.0,False,CH,True,True,True,auto
 NWG.L,NATWEST GROUP PLC,Vereinigtes Königreich,NWG,NatWest Group plc,NYSE,1.0,True,GB,True,True,True,auto
 DBK.DE,DEUTSCHE BANK AG,Deutschland,DB,Deutsche Bank AG,NYSE,1.0,False,DE,True,True,True,auto
@@ -100,165 +64,93 @@ BAYN.DE,BAYER AG,Deutschland,BAYRY,Bayer AG,OTC,1.0,True,DE,True,True,True,auto
 WES.AX,WESFARMERS,Australien,WFAFF,Wesfarmers Limited,OTC,1.0,False,AU,True,True,True,auto
 DHL.DE,DHL AG,Deutschland,DHLGY,Dhl AG,OTC,1.0,True,DE,True,True,True,auto
 ABX.TO,BARRICK MINING,Kanada,B,Barrick Mining Corporation,NYSE,1.0,False,CA,True,True,True,auto
-MQG.AX,MACQUARIE GROUP LTD DEF,Australien,,,,0.0,,,,,False,no candidate
 NA.TO,NATIONAL BANK OF CANADA,Kanada,NTIOF,National Bank of Canada,OTC,1.0,False,CA,True,True,True,auto
-NDA-FI.HE,NORDEA BANK,Finnland,NBNKF,Nordea Bank Abp,OTC,0.846,False,FI,True,,False,review
 7741.T,HOYA,Japan,HOCPF,HOYA Corporation,OTC,1.0,False,JP,True,True,True,auto
 6981.T,MURATA MANUFACTURING,Japan,MRAAF,"Murata Manufacturing Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
-VOLV-B.ST,VOLVO CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 DGE.L,DIAGEO PLC,Vereinigtes Königreich,DEO,Diageo plc,NYSE,1.0,True,GB,True,True,True,auto
-GLE.PA,SOCIETE GENERALE SA,Frankreich,,,,0.0,,,,,False,no candidate
 RACE.MI,FERRARI,Italien,RACE,Ferrari N.V.,NYSE,0.875,False,IT,True,True,True,auto
 SREN.SW,SWISS RE AG,Schweiz,SSREY,Swiss Re AG,OTC,1.0,True,CH,True,True,True,auto
-ENGI.PA,ENGIE SA,Frankreich,,,,0.0,,,,,False,no candidate
-EL.PA,ESSILORLUXOTTICA SA,Frankreich,,,,0.0,,,,,False,no candidate
-FNV.TO,FRANCO NEVADA,Kanada,,,,0.0,,,,,False,no candidate
-ATCO-A.ST,ATLAS COPCO CLASS A,Schweden,,,,0.0,,,,,False,no candidate
-BAS.DE,BASF N,Deutschland,,,,0.0,,,,,False,no candidate
-ENI.MI,ENI,Italien,E,Eni S.p.A.,NYSE,0.6,True,IT,True,,False,review
 0388.HK,HONG KONG EXCHANGES AND CLEARING,Hongkong,HKXCY,Hong Kong Exchanges and Clearing Limited,OTC,1.0,True,HK,True,True,True,auto
 6701.T,NEC,Japan,NIPNF,NEC Corporation,OTC,1.0,False,JP,True,True,True,auto
-EOAN.DE,E.ON N,Deutschland,,,,0.0,,,,,False,no candidate
 8053.T,SUMITOMO,Japan,SSUMY,Sumitomo Corporation,OTC,1.0,True,JP,True,True,True,auto
 7267.T,HONDA MOTOR,Japan,HMC,"Honda Motor Co., Ltd.",NYSE,1.0,True,JP,True,True,True,auto
-6702.T,FUJITSU,Japan,FUISF,Fujitsu Limited,OTC,1.0,False,JP,True,,False,inactive or fund
-ATD.TO,ALIMENTATION COUCHE TARD INC,Kanada,,,,0.0,,,,,False,no candidate
-BN.PA,DANONE SA,Frankreich,,,,0.0,,,,,False,no candidate
 TSCO.L,TESCO PLC,Vereinigtes Königreich,TSCDF,Tesco PLC,OTC,1.0,False,GB,True,True,True,auto
-GIVN.SW,GIVAUDAN SA,Schweiz,,,,0.0,,,,,False,no candidate
 NOKIA.HE,NOKIA,Finnland,NOK,Nokia Oyj,NYSE,1.0,True,FI,True,True,True,auto
-RMS.PA,HERMES INTERNATIONAL,Frankreich,FGFAX,Federated Hermes International Leaders Fund Class A Shares,NASDAQ,0.635,False,US,False,,False,inactive or fund
 9434.T,SOFTBANK,Japan,SFBQF,SoftBank Corp.,OTC,1.0,False,JP,True,True,True,auto
-PRX.AS,PROSUS NV CLASS N,Niederlande,,,,0.0,,,,,False,no candidate
 SSE.L,SSE PLC,Vereinigtes Königreich,SSEZY,SSE plc,OTC,1.0,True,GB,True,True,True,auto
 STAN.L,STANDARD CHARTERED PLC,Vereinigtes Königreich,SCBFY,Standard Chartered PLC,OTC,1.0,True,GB,True,True,True,auto
-6752.T,PANASONIC HOLDINGS,Japan,PCRFY,Panasonic Holdings Corporation,OTC,1.0,True,JP,True,,False,inactive or fund
-UCB.BR,UCB SA,Belgien,,,,0.0,,,,,False,no candidate
 SDZ.SW,SANDOZ GROUP AG,Schweiz,SDZNY,Sandoz Group AG,OTC,1.0,True,CH,True,True,True,auto
 RWE.DE,RWE AG,Deutschland,RWNFF,RWE AG,OTC,1.0,False,DE,True,True,True,auto
 2914.T,JAPAN TOBACCO,Japan,JAPAY,Japan Tobacco Inc.,OTC,1.0,True,JP,True,True,True,auto
 RHM.DE,RHEINMETALL AG,Deutschland,RNMBF,Rheinmetall AG,OTC,1.0,False,DE,True,True,True,auto
-HOLN.SW,HOLCIM LTD AG,Schweiz,,,,0.0,,,,,False,no candidate
 AAL.L,ANGLO AMERICAN PLC,Vereinigtes Königreich,AAUKF,Anglo American plc,OTC,1.0,False,GB,True,True,True,auto
-8750.T,DAIICHI LIFE GROUP,Japan,,,,0.0,,,,,False,no candidate
 HLN.L,HALEON PLC,Vereinigtes Königreich,HLN,Haleon plc,NYSE,1.0,True,GB,True,True,True,auto
 8630.T,SOMPO HOLDINGS,Japan,SMPNY,"Sompo Holdings, Inc.",OTC,1.0,True,JP,True,True,True,auto
-GALD.SW,GALDERMA GROUP N AG,Schweiz,,,,0.0,,,,,False,no candidate
-FFH.TO,FAIRFAX FINANCIAL HOLDINGS SUB VOT,Kanada,,,,0.0,,,,,False,no candidate
-CABK.MC,CAIXABANK SA,Spanien,,,,0.0,,,,,False,no candidate
 RKT.L,RECKITT BENCKISER GROUP PLC,Vereinigtes Königreich,RBGLY,Reckitt Benckiser Group plc,OTC,1.0,True,GB,True,True,True,auto
 WDS.AX,WOODSIDE ENERGY GROUP LTD,Australien,WDS,Woodside Energy Group Ltd,NYSE,1.0,True,AU,True,True,True,auto
-DSV.CO,DSV,Dänemark,DSDVF,DSV A/S,OTC,0.75,False,DK,True,,False,review
 8725.T,MS&AD INSURANCE GROUP HOLDINGS,Japan,MSADY,"MS&AD Insurance Group Holdings, Inc.",OTC,1.0,True,JP,True,True,True,auto
 DOL.TO,DOLLARAMA,Kanada,DLMAF,Dollarama Inc.,OTC,1.0,False,CA,True,True,True,auto
 8002.T,MARUBENI,Japan,MARUF,Marubeni Corporation,OTC,1.0,False,JP,True,True,True,auto
 8591.T,ORIX,Japan,IX,ORIX Corporation,NYSE,1.0,True,JP,True,True,True,auto
-ALC.SW,ALCON AG,Schweiz,,,,0.0,,,,,False,no candidate
-GMG.AX,GOODMAN GROUP UNITS,Australien,,,,0.0,,,,,False,no candidate
-LR.PA,LEGRAND SA,Frankreich,,,,0.0,,,,,False,no candidate
 CSU.TO,CONSTELLATION SOFTWARE,Kanada,CNSWF,Constellation Software Inc.,OTC,1.0,False,CA,True,True,True,auto
 CVE.TO,CENOVUS ENERGY,Kanada,CVE,Cenovus Energy Inc.,NYSE,1.0,False,CA,True,True,True,auto
 AD.AS,KONINKLIJKE AHOLD DELHAIZE,Niederlande,AHODF,Koninklijke Ahold Delhaize N.V.,OTC,0.963,False,NL,True,True,True,auto
 REP.MC,REPSOL,Spanien,REPYY,"Repsol, S.A.",OTC,0.857,True,ES,True,True,True,auto
 SLF.TO,SUN LIFE FINANCIAL INC,Kanada,SLF,Sun Life Financial Inc.,NYSE,1.0,False,CA,True,True,True,auto
-RIO.AX,RIO TINTO,Australien,RIO,Rio Tinto Group,NYSE,1.0,True,GB,False,True,False,symbol already taken by RIO.L
 IMB.L,IMPERIAL BRANDS PLC,Vereinigtes Königreich,IMBBF,Imperial Brands PLC,OTC,1.0,False,GB,True,True,True,auto
 G.MI,ASSICURAZIONI GENERALI,Italien,ARZGY,Assicurazioni Generali S.p.A.,OTC,0.917,True,IT,True,True,True,auto
-ASSA-B.ST,ASSA ABLOY B,Schweden,,,,0.0,,,,,False,no candidate
 EXPN.L,EXPERIAN PLC,Vereinigtes Königreich,EXPGY,Experian plc,OTC,1.0,True,IE,True,True,True,auto
-ORA.PA,ORANGE SA,Frankreich,,,,0.0,,,,,False,no candidate
 POW.TO,POWER CORPORATION OF CANADA,Kanada,PWCDF,Power Corporation of Canada,OTC,1.0,False,CA,True,True,True,auto
-IFC.TO,INTACT FINANCIAL,Kanada,INTAF,Intact Financial Corporation,OTC,1.0,False,CA,True,,False,inactive or fund
 GMAB.CO,GENMAB,Dänemark,GMAB,Genmab A/S,NASDAQ,0.857,True,DK,True,True,True,auto
 SAND.ST,SANDVIK,Schweden,SDVKF,Sandvik AB (publ),OTC,1.0,False,SE,True,True,True,auto
 SIKA.SW,SIKA AG,Schweiz,SKFOF,Sika AG,OTC,1.0,False,CH,True,True,True,auto
 EBS.VI,ERSTE GROUP BANK AG,Österreich,EBKOF,Erste Group Bank AG,OTC,1.0,False,AT,True,True,True,auto
-III.L,3I GROUP FUND PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
-SGO.PA,COMPAGNIE DE SAINT GOBAIN SA,Frankreich,,,,0.0,,,,,False,no candidate
 6301.T,KOMATSU,Japan,KMTUY,Komatsu Ltd.,OTC,1.0,True,JP,True,True,True,auto
 PRU.L,PRUDENTIAL PLC,Vereinigtes Königreich,PUK,Prudential plc,NYSE,1.0,True,HK,False,True,True,auto
-4568.T,DAIICHI SANKYO LTD,Japan,,,,0.0,,,,,False,no candidate
-LUMI.TA,BANK LEUMI LE ISRAEL,Israel,,,,0.0,,,,,False,no candidate
-FER.MC,FERROVIAL NV,Spanien,,,,0.0,,,,,False,no candidate
 U11.SI,UNITED OVERSEAS BANK,Singapur,UOVEY,United Overseas Bank Limited,OTC,1.0,True,SG,True,True,True,auto
 SWED-A.ST,SWEDBANK,Schweden,SWDBY,Swedbank AB (publ),OTC,1.0,True,SE,True,True,True,auto
 DANSKE.CO,DANSKE BANK,Dänemark,DNKEY,Danske Bank A/S,OTC,0.917,True,DK,True,True,True,auto
-ASM.AS,ASM INTERNATIONAL NV,Niederlande,,,,0.0,,,,,False,no candidate
 NTR.TO,NUTRIEN,Kanada,NTR,Nutrien Ltd.,NYSE,1.0,False,CA,True,True,True,auto
-MBG.DE,MERCEDES-BENZ GROUP N AG,Deutschland,,,,0.0,,,,,False,no candidate
 SLHN.SW,SWISS LIFE HOLDING AG,Schweiz,SWSDF,Swiss Life Holding AG,OTC,1.0,False,CH,True,True,True,auto
 4578.T,OTSUKA HOLDINGS,Japan,OTSKF,"Otsuka Holdings Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
-7182.T,JAPAN POST BANK LTD,Japan,,,,0.0,,,,,False,no candidate
-HO.PA,THALES SA,Frankreich,,,,0.0,,,,,False,no candidate
 CLS.TO,CELESTICA,Kanada,CLS,Celestica Inc.,NYSE,1.0,False,CA,True,True,True,auto
 FTS.TO,FORTIS,Kanada,FTS,Fortis Inc.,NYSE,1.0,False,CA,True,True,True,auto
 6762.T,TDK,Japan,TTDKF,TDK Corporation,OTC,1.0,False,JP,True,True,True,auto
 SEB-A.ST,SKANDINAVISKA ENSKILDA BANKEN,Schweden,SVKEF,Skandinaviska Enskilda Banken AB (publ),OTC,1.0,False,SE,True,True,True,auto
-TCL.AX,TRANSURBAN GROUP STAPLED UNITS,Australien,,,,0.0,,,,,False,no candidate
 VOD.L,VODAFONE GROUP PLC,Vereinigtes Königreich,VODPF,Vodafone Group Plc,OTC,1.0,False,GB,True,True,True,auto
 AMS.MC,AMADEUS IT GROUP,Spanien,AMADY,"Amadeus IT Group, S.A.",OTC,0.909,True,ES,True,True,True,auto
-PRY.MI,PRYSMIAN,Italien,PRYMF,Prysmian S.p.A.,OTC,0.8,False,IT,True,,False,review
 BIP.TO,BROOKFIELD INFRASTRUCTURE PARTNERS,Kanada,BIPF-PB,Brookfield Infrastructure Partners Inc.,NYSE,1.0,False,US,True,True,True,auto
 4503.T,ASTELLAS PHARMA,Japan,ALPMF,Astellas Pharma Inc.,OTC,1.0,False,JP,True,True,True,auto
-8802.T,MITSUBISHI ESTATE CO LTD,Japan,,,,0.0,,,,,False,no candidate
 AV.L,AVIVA PLC,Vereinigtes Königreich,AVVIY,Aviva plc,OTC,1.0,True,GB,True,True,True,auto
 PPL.TO,PEMBINA PIPELINE,Kanada,PBA,Pembina Pipeline Corporation,NYSE,1.0,False,CA,True,True,True,auto
-ADS.DE,ADIDAS N AG,Deutschland,,,,0.0,,,,,False,no candidate
 5108.T,BRIDGESTONE,Japan,BRDCY,Bridgestone Corporation,OTC,1.0,True,JP,True,True,True,auto
 QBE.AX,QBE INSURANCE GROUP,Australien,QBIEY,QBE Insurance Group Limited,OTC,1.0,True,AU,True,True,True,auto
 STMPA.PA,STMICROELECTRONICS,Frankreich,STM,STMicroelectronics N.V.,NYSE,0.947,True,CH,False,True,True,auto
 ALL.AX,ARISTOCRAT LEISURE,Australien,ARLUF,Aristocrat Leisure Limited,OTC,1.0,False,AU,True,True,True,auto
-7751.T,CANON,Japan,CAJ,Canon Inc.,NYSE,1.0,True,JP,True,,False,inactive or fund
 0669.HK,TECHTRONIC INDUSTRIES,Hongkong,TTNDY,Techtronic Industries Company Limited,OTC,1.0,True,HK,True,True,True,auto
 6723.T,RENESAS ELECTRONICS CORP,Japan,RNECY,Renesas Electronics Corporation,OTC,1.0,True,JP,True,True,True,auto
 EQNR.OL,EQUINOR,Norwegen,EQNR,Equinor ASA,NYSE,1.0,True,NO,True,True,True,auto
-ERIC-B.ST,ERICSSON B,Schweden,,,,0.0,,,,,False,no candidate
 CCO.TO,CAMECO,Kanada,CCJ,Cameco Corporation,NYSE,1.0,False,CA,True,True,True,auto
 5802.T,SUMITOMO ELECTRIC INDUSTRIES,Japan,SMTOY,"Sumitomo Electric Industries, Ltd.",OTC,1.0,True,JP,True,True,True,auto
 4901.T,FUJIFILM HOLDINGS,Japan,FUJIF,FUJIFILM Holdings Corporation,OTC,1.0,False,JP,True,True,True,auto
 WOW.AX,WOOLWORTHS GROUP,Australien,WOLWF,Woolworths Group Limited,OTC,1.0,False,AU,True,True,True,auto
 8801.T,MITSUI FUDOSAN,Japan,MTSFF,"Mitsui Fudosan Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
-L.TO,LOBLAW COMPANIES LTD,Kanada,,,,0.0,,,,,False,no candidate
-POLI.TA,BANK HAPOALIM BM,Israel,,,,0.0,,,,,False,no candidate
 8015.T,TOYOTA TSUSHO,Japan,TYHOF,Toyota Tsusho Corporation,OTC,1.0,False,JP,True,True,True,auto
 IHG.L,INTERCONTINENTAL HOTELS GROUP PLC,Vereinigtes Königreich,IHG,InterContinental Hotels Group PLC,NYSE,1.0,True,GB,True,True,True,auto
 DNB.OL,DNB BANK,Norwegen,DNBBF,DNB Bank ASA,OTC,1.0,False,NO,True,True,True,auto
-SAMPO.HE,SAMPO CLASS A,Finnland,,,,0.0,,,,,False,no candidate
-MT.AS,ARCELORMITTAL SA,Frankreich,,,,0.0,,,,,False,no candidate
 PUB.PA,PUBLICIS GROUPE,Frankreich,PUBGY,Publicis Groupe S.A.,OTC,0.938,True,FR,True,True,True,auto
-LDO.MI,LEONARDO FINMECCANICA SPA,Italien,,,,0.0,,,,,False,no candidate
-KBC.BR,KBC GROEP,Belgien,,,,0.0,,,,,False,no candidate
-Z74.SI,SINGAPORE TELECOMMUNICATIONS LTD,Singapur,,,,0.0,,,,,False,no candidate
 6146.T,DISCO CORP,Japan,DSCSY,Disco Corporation,OTC,1.0,True,JP,True,True,True,auto
-ATCO-B.ST,ATLAS COPCO CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 8604.T,NOMURA HOLDINGS,Japan,NMR,"Nomura Holdings, Inc.",NYSE,1.0,True,JP,True,True,True,auto
 ESLT.TA,ELBIT SYSTEMS,Israel,ESLT,Elbit Systems Ltd.,NASDAQ,1.0,False,IL,True,True,True,auto
-DSFIR.AS,DSM FIRMENICH AG,Niederlande,,,,0.0,,,,,False,no candidate
 3382.T,SEVEN & I HOLDINGS,Japan,SVNDY,"Seven & i Holdings Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
-VIE.PA,VEOLIA ENVIRON. SA,Frankreich,,,,0.0,,,,,False,no candidate
 6902.T,DENSO,Japan,DNZOY,DENSO Corporation,OTC,1.0,True,JP,True,True,True,auto
 VWS.CO,VESTAS WIND SYSTEMS,Dänemark,VWDRY,Vestas Wind Systems A/S,OTC,0.95,True,DK,True,True,True,auto
 HEI.DE,HEIDELBERG MATERIALS AG,Deutschland,HDLMY,Heidelberg Materials AG,OTC,1.0,True,DE,True,True,True,auto
-2388.HK,BOC HONG KONG HOLDINGS LTD,Hongkong,,,,0.0,,,,,False,no candidate
-8309.T,SUMITOMO MITSUI TRUST GROUP,Japan,,,,0.0,,,,,False,no candidate
-ABN.AS,ABN AMRO BANK NV,Niederlande,,,,0.0,,,,,False,no candidate
 6971.T,KYOCERA,Japan,KYOCF,Kyocera Corporation,OTC,1.0,False,JP,True,True,True,auto
-NN.AS,NN GROUP,Niederlande,NNGRY,NN Group N.V.,OTC,0.683,True,NL,True,,False,review
 WKL.AS,WOLTERS KLUWER,Niederlande,WOLTF,Wolters Kluwer N.V.,OTC,0.933,False,NL,True,True,True,auto
-FRE.DE,FRESENIUS N,Deutschland,,,,0.0,,,,,False,no candidate
-5803.T,FUJIKURA,Japan,,,,0.0,,,,,False,no candidate
-HEIA.AS,HEINEKEN NV,Niederlande,,,,0.0,,,,,False,no candidate
-DTG.DE,DAIMLER TRUCK HOLDING E AG,Deutschland,,,,0.0,,,,,False,no candidate
-6178.T,JAPAN POST HOLDINGS LTD,Japan,,,,0.0,,,,,False,no candidate
-2802.T,AJINOMOTO,Japan,AJINY,"Ajinomoto Co., Inc.",OTC,1.0,True,JP,True,,False,inactive or fund
 9020.T,EAST JAPAN RAILWAY,Japan,EJPRY,East Japan Railway Company,OTC,1.0,True,JP,True,True,True,auto
 NXT.L,NEXT PLC,Vereinigtes Königreich,NXGPY,NEXT plc,OTC,1.0,True,GB,True,True,True,auto
-BMPS.MI,BANCA MONTE DEI PASCHI DI SIENA SP,Italien,,,,0.0,,,,,False,no candidate
-QSR.TO,RESTAURANTS BRANDS INTERNATIONAL,Kanada,,,,0.0,,,,,False,no candidate
-BMW.DE,BMW,Deutschland,,,,0.0,,,,,False,no candidate
 7832.T,BANDAI NAMCO HOLDINGS INC,Japan,NCBDF,BANDAI NAMCO Holdings Inc.,OTC,1.0,False,JP,True,True,True,auto
-AENA.MC,AENA SME SA,Spanien,,,,0.0,,,,,False,no candidate
-KNEBV.HE,KONE,Finnland,NEWTH,"NewtekOne, Inc.",NASDAQ,0.615,False,US,False,,False,"profile country US does not match FI, not flagged ADR"
 K.TO,KINROSS GOLD,Kanada,KGC,Kinross Gold Corporation,NYSE,1.0,False,CA,True,True,True,auto
 5401.T,NIPPON STEEL,Japan,NPSCY,Nippon Steel Corporation,OTC,1.0,True,JP,True,True,True,auto
 8308.T,RESONA HOLDINGS,Japan,RSNHF,"Resona Holdings, Inc.",OTC,1.0,False,JP,True,True,True,auto
@@ -266,127 +158,75 @@ K.TO,KINROSS GOLD,Kanada,KGC,Kinross Gold Corporation,NYSE,1.0,False,CA,True,Tru
 0001.HK,CK HUTCHISON HOLDINGS,Hongkong,CKHUY,CK Hutchison Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
 PHIA.AS,KONINKLIJKE PHILIPS,Niederlande,PHG,Koninklijke Philips N.V.,NYSE,0.95,True,NL,True,True,True,auto
 PST.MI,POSTE ITALIANE,Italien,PITAF,Poste Italiane S.p.A.,OTC,0.875,False,IT,True,True,True,auto
-ADYEN.AS,ADYEN,Niederlande,ADYYF,Adyen N.V.,OTC,0.833,False,NL,True,,False,review
 4452.T,KAO,Japan,KAOCF,Kao Corporation,OTC,1.0,False,JP,True,True,True,auto
-NSIS-B.CO,NOVOZYMES B,Dänemark,,,,0.0,,,,,False,no candidate
-HEXA-B.ST,HEXAGON CLASS B,Schweden,,,,0.0,,,,,False,no candidate
-SAAB-B.ST,SAAB CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 9022.T,CENTRAL JAPAN RAILWAY,Japan,CJPRF,Central Japan Railway Company,OTC,1.0,False,JP,True,True,True,auto
 4661.T,ORIENTAL LAND,Japan,OLCLY,"Oriental Land Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
-ML.PA,MICHELIN,Frankreich,,,,0.0,,,,,False,no candidate
 4543.T,TERUMO,Japan,TRUMY,Terumo Corporation,OTC,1.0,True,JP,True,True,True,auto
 CAP.PA,CAPGEMINI,Frankreich,CAPMF,Capgemini SE,OTC,1.0,False,FR,True,True,True,auto
-SHB-A.ST,SVENSKA HANDELSBANKEN-A SHS,Schweden,,,,0.0,,,,,False,no candidate
 UMG.AS,UNIVERSAL MUSIC GROUP,Niederlande,UMGNF,Universal Music Group N.V.,OTC,0.938,False,NL,True,True,True,auto
-LGEN.L,LEGAL AND GENERAL GROUP PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
-HBAN.SW,HELVETIA BALOISE HOLDING N AG,Schweiz,,,,0.0,,,,,False,no candidate
 GEBN.SW,GEBERIT AG,Schweiz,GBERY,Geberit AG,OTC,1.0,True,CH,True,True,True,auto
 7269.T,SUZUKI MOTOR,Japan,SZKMY,Suzuki Motor Corporation,OTC,1.0,True,JP,True,True,True,auto
-TECK-B.TO,TECK RESOURCES SUBORDINATE VOTING,Kanada,,,,0.0,,,,,False,no candidate
-BBD-B.TO,BOMBARDIER CLASS B,Kanada,,,,0.0,,,,,False,no candidate
-BAM.TO,BROOKFIELD ASSET MANAGEMENT VOTING,Kanada,,,,0.0,,,,,False,no candidate
-6273.T,SMC (JAPAN) CORP,Japan,,,,0.0,,,,,False,no candidate
 BXB.AX,BRAMBLES,Australien,BMBLF,Brambles Limited,OTC,1.0,False,AU,True,True,True,auto
-KPN.AS,KONINKLIJKE KPN NV,Niederlande,,,,0.0,,,,,False,no candidate
-IMO.TO,IMPERIAL OIL LTD,Kanada,,,,0.0,,,,,False,no candidate
-COL.AX,COLES GROUP LTD,Australien,,,,0.0,,,,,False,no candidate
-MRK.DE,MERCK,Deutschland,MRK,"Merck & Co., Inc.",NYSE,0.833,False,US,False,,False,"profile country US does not match DE, not flagged ADR"
 A5G.IR,AIB GROUP PLC,Irland,AIBGY,AIB Group plc,OTC,1.0,True,IE,True,True,True,auto
-0016.HK,SUN HUNG KAI PROPERTIES LTD,Hongkong,,,,0.0,,,,,False,no candidate
 9101.T,NIPPON YUSEN,Japan,NPNYY,Nippon Yusen Kabushiki Kaisha,OTC,1.0,True,JP,True,True,True,auto
-NST.AX,NORTHERN STAR RESOURCES LTD,Australien,,,,0.0,,,,,False,no candidate
 BT-A.L,BT GROUP PLC,Vereinigtes Königreich,BTGOF,BT Group plc,OTC,1.0,False,GB,True,True,True,auto
-BPE.MI,BPER BANCA,Italien,BPXXY,BPER Banca S.p.A.,OTC,0.833,True,IT,True,,False,review
-MTX.DE,MTU AERO ENGINES HOLDING AG,Deutschland,,,,0.0,,,,,False,no candidate
 1605.T,INPEX,Japan,IPXHY,Inpex Corporation,OTC,1.0,True,JP,True,True,True,auto
 HLMA.L,HALMA PLC,Vereinigtes Königreich,HLMAF,Halma plc,OTC,1.0,False,GB,True,True,True,auto
 STO.AX,SANTOS,Australien,SSLZY,Santos Limited,OTC,1.0,True,AU,True,True,True,auto
 9735.T,SECOM,Japan,SOMLF,"SECOM Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 BIRG.IR,BANK OF IRELAND GROUP PLC,Irland,BKRIY,Bank of Ireland Group plc,OTC,1.0,True,IE,True,True,True,auto
-9104.T,MITSUI OSK LINES LTD,Japan,,,,0.0,,,,,False,no candidate
-GIB-A.TO,CGI INC CLASS A,Kanada,,,,0.0,,,,,False,no candidate
 SCMN.SW,SWISSCOM AG,Schweiz,SCMWY,Swisscom AG,OTC,1.0,True,CH,True,True,True,auto
 WSP.TO,WSP GLOBAL,Kanada,WSPOF,WSP Global Inc.,OTC,1.0,False,CA,True,True,True,auto
 SAB.MC,BANCO DE SABADELL,Spanien,BNDSF,"Banco de Sabadell, S.A.",OTC,0.933,False,ES,True,True,True,auto
 INF.L,INFORMA PLC,Vereinigtes Königreich,IFPJF,Informa plc,OTC,1.0,False,GB,True,True,True,auto
-SGSN.SW,SGS AG,Schweiz,,,,0.0,,,,,False,no candidate
 4307.T,NOMURA RESEARCH INSTITUTE,Japan,NURAF,"Nomura Research Institute, Ltd.",OTC,1.0,False,JP,True,True,True,auto
 9503.T,KANSAI ELECTRIC POWER,Japan,KAEPF,"The Kansai Electric Power Company, Incorporated",OTC,1.0,False,JP,True,True,True,auto
 KRZ.IR,KERRY GROUP PLC,Irland,KRYAY,Kerry Group plc,OTC,1.0,True,IE,True,True,True,auto
 6920.T,LASERTEC,Japan,LSRCF,Lasertec Corporation,OTC,1.0,False,JP,True,True,True,auto
-DSY.PA,DASSAULT SYSTEMES,Frankreich,,,,0.0,,,,,False,no candidate
-HNR1.DE,HANNOVER RUECK,Deutschland,,,,0.0,,,,,False,no candidate
-BAMI.MI,BANCO BPM,Italien,BNCZF,Banco BPM S.p.A.,OTC,0.818,False,IT,True,,False,review
-FPH.NZ,FISHER AND PAYKEL HEALTHCARE CORPO,Neuseeland,,,,0.0,,,,,False,no candidate
 SHL.DE,SIEMENS HEALTHINEERS AG,Deutschland,SMMNY,Siemens Healthineers AG,OTC,1.0,True,DE,True,True,True,auto
 0002.HK,CLP HOLDINGS,Hongkong,CLPHF,CLP Holdings Limited,OTC,1.0,False,HK,True,True,True,auto
 9766.T,KONAMI GROUP,Japan,KONMY,Konami Group Corporation,OTC,1.0,True,JP,True,True,True,auto
-ACA.PA,CREDIT AGRICOLE SA,Frankreich,,,,0.0,,,,,False,no candidate
 7013.T,IHI,Japan,IHICF,IHI Corporation,OTC,1.0,False,JP,True,True,True,auto
 SOON.SW,SONOVA HOLDING AG,Schweiz,SONVY,Sonova Holding AG,OTC,1.0,True,CH,True,True,True,auto
 TRI.TO,THOMSON REUTERS CORP,Kanada,TRI,Thomson Reuters Corporation,NASDAQ,1.0,False,CA,True,True,True,auto
-CPU.AX,COMPUTERSHARE LTD,Australien,,,,0.0,,,,,False,no candidate
 ALFA.ST,ALFA LAVAL,Schweden,ALFVY,Alfa Laval AB (publ),OTC,1.0,True,SE,True,True,True,auto
-4062.T,IBIDEN LTD,Japan,,,,0.0,,,,,False,no candidate
-ACS.MC,ACS ACTIVIDADES DE CONSTRUCCION Y,Spanien,,,,0.0,,,,,False,no candidate
 TOU.TO,TOURMALINE OIL CORP,Kanada,TRMLF,Tourmaline Oil Corp.,OTC,1.0,False,CA,True,True,True,auto
 KOG.OL,KONGSBERG GRUPPEN,Norwegen,NSKFF,Kongsberg Gruppen ASA,OTC,1.0,False,NO,True,True,True,auto
 ORG.AX,ORIGIN ENERGY,Australien,OGFGY,Origin Energy Limited,OTC,1.0,True,AU,True,True,True,auto
-ESSITY-B.ST,ESSITY CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 4507.T,SHIONOGI,Japan,SGIOY,"Shionogi & Co., Ltd.",OTC,0.889,True,JP,True,True,True,auto
-HEN3.DE,HENKEL & KGAA PREF AG,Deutschland,,,,0.0,,,,,False,no candidate
 SUN.AX,SUNCORP GROUP,Australien,SNMYF,Suncorp Group Limited,OTC,1.0,False,AU,True,True,True,auto
 8267.T,AEON,Japan,AONNF,"Aeon Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 BAER.SW,JULIUS BAER GRUPPE AG,Schweiz,JBARF,Julius Baer Gruppe AG,OTC,1.0,False,CH,True,True,True,auto
-EPI-A.ST,EPIROC CLASS A,Schweden,,,,0.0,,,,,False,no candidate
-TEF.MC,TELEFONICA SA,Spanien,,,,0.0,,,,,False,no candidate
 1925.T,DAIWA HOUSE INDUSTRY,Japan,DWAHF,"Daiwa House Industry Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 9532.T,OSAKA GAS,Japan,OSGSY,"Osaka Gas Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
 RBA.TO,RB GLOBAL,Kanada,RBA,"RB Global, Inc.",NYSE,1.0,False,US,True,True,True,auto
-MRU.TO,METRO,Kanada,MILEW,"Metromile, Inc.",NASDAQ,0.714,False,US,True,,False,inactive or fund
-GWO.TO,GREAT WEST LIFECO INC,Kanada,,,,0.0,,,,,False,no candidate
 EVN.AX,EVOLUTION MINING,Australien,CAHPF,Evolution Mining Limited,OTC,1.0,False,AU,True,True,True,auto
 MG.TO,MAGNA INTERNATIONAL,Kanada,MGA,Magna International Inc.,NYSE,1.0,False,CA,True,True,True,auto
 4004.T,RESONAC HOLDINGS,Japan,SHWDY,Resonac Holdings Corporation,OTC,1.0,True,JP,True,True,True,auto
 PGHN.SW,PARTNERS GROUP HOLDING AG,Schweiz,PGPHF,Partners Group Holding AG,OTC,1.0,False,CH,True,True,True,auto
 2503.T,KIRIN HOLDINGS,Japan,KNBWY,"Kirin Holdings Company, Limited",OTC,1.0,True,JP,True,True,True,auto
-EDP.LS,EDP ENERGIAS DE PORTUGAL,Portugal,,,,0.0,,,,,False,no candidate
-RCI-B.TO,ROGERS COMMUNICATIONS NON-VOTING I,Kanada,,,,0.0,,,,,False,no candidate
 FBK.MI,FINECOBANK BANCA FINECO,Italien,FCBBF,FinecoBank Banca Fineco S.p.A.,OTC,0.92,False,IT,True,True,True,auto
 CLNX.MC,CELLNEX TELECOM,Spanien,CLNXF,"Cellnex Telecom, S.A.",OTC,0.938,False,ES,True,True,True,auto
 FMG.AX,FORTESCUE LTD,Australien,FSUMF,Fortescue Ltd,OTC,1.0,False,AU,True,True,True,auto
 LOGN.SW,LOGITECH INTERNATIONAL,Schweiz,LOGI,Logitech International S.A.,NASDAQ,0.957,False,CH,True,True,True,auto
 8830.T,SUMITOMO REALTY & DEVELOPMENT,Japan,SURDF,"Sumitomo Realty & Development Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 STMN.SW,STRAUMANN HOLDING AG,Schweiz,SAUHY,Straumann Holding AG,OTC,1.0,True,CH,True,True,True,auto
-CCH.L,COCA COLA HBC AG,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 0006.HK,POWER ASSETS HOLDINGS,Hongkong,HGKGY,Power Assets Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
 IAG.AX,INSURANCE AUSTRALIA GROUP,Australien,IAUGY,Insurance Australia Group Limited,OTC,1.0,True,AU,True,True,True,auto
 8795.T,T&D HOLDINGS,Japan,TDHOY,"T&D Holdings, Inc.",OTC,1.0,True,JP,True,True,True,auto
 2502.T,ASAHI GROUP HOLDINGS,Japan,ASBRF,"Asahi Group Holdings, Ltd.",OTC,1.0,False,JP,True,True,True,auto
 EMA.TO,EMERA INC,Kanada,EMA,Emera Incorporated,NYSE,1.0,False,CA,True,True,True,auto
-1113.HK,CK ASSET HOLDINGS LTD,Hongkong,,,,0.0,,,,,False,no candidate
-4684.T,OBIC LTD,Japan,,,,0.0,,,,,False,no candidate
 TSEM.TA,TOWER SEMICONDUCTOR,Israel,TSEM,Tower Semiconductor Ltd.,NASDAQ,1.0,False,IL,True,True,True,auto
 UU.L,UNITED UTILITIES GROUP PLC,Vereinigtes Königreich,UUGRY,United Utilities Group PLC,OTC,1.0,True,GB,True,True,True,auto
-SGRO.L,SEGRO REIT PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 6326.T,KUBOTA,Japan,KUBTF,Kubota Corporation,OTC,1.0,False,JP,True,True,True,auto
-KNIN.SW,KUEHNE UND NAGEL INTERNATIONAL AG,Schweiz,,,,0.0,,,,,False,no candidate
 PAAS.TO,PAN AMERICAN SILVER,Kanada,PAAS,Pan American Silver Corp.,NYSE,1.0,False,CA,True,True,True,auto
-MAERSK-B.CO,A P MOLLER MAERSK B,Dänemark,,,,0.0,,,,,False,no candidate
-EQT.ST,EQT,Schweden,EQT,EQT Corporation,NYSE,1.0,False,US,False,,False,"profile country US does not match SE, not flagged ADR"
 7453.T,RYOHIN KEIKAKU,Japan,RYKKY,"Ryohin Keikaku Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
-9531.T,TOKYO GAS LTD,Japan,,,,0.0,,,,,False,no candidate
-VOW3.DE,VOLKSWAGEN NON-VOTING PREF AG,Deutschland,,,,0.0,,,,,False,no candidate
 FM.TO,FIRST QUANTUM MINERALS,Kanada,FQVLF,First Quantum Minerals Ltd.,OTC,1.0,False,CA,True,True,True,auto
 0823.HK,LINK REAL ESTATE INVESTMENT TRUST,Hongkong,LKREF,Link Real Estate Investment Trust,OTC,1.0,False,HK,True,True,True,auto
-UNI.MI,UNIPOL ASSICURAZIONI SPA,Italien,,,,0.0,,,,,False,no candidate
 CBK.DE,COMMERZBANK AG,Deutschland,CRZBF,Commerzbank AG,OTC,1.0,False,DE,True,True,True,auto
 VNA.DE,VONOVIA SE,Deutschland,VNNVF,Vonovia SE,OTC,1.0,False,DE,True,True,True,auto
-NTGY.MC,NATURGY ENERGY GROUP SA,Spanien,,,,0.0,,,,,False,no candidate
-RI.PA,PERNOD RICARD SA,Frankreich,,,,0.0,,,,,False,no candidate
 WRT1V.HE,WARTSILA,Finnland,WRTBY,Wartsila Oyj ADR,OTC,1.0,True,FI,True,True,True,auto
 7936.T,ASICS,Japan,ASCCF,ASICS Corporation,OTC,1.0,False,JP,True,True,True,auto
-WCP.TO,WHITECAP RESOURCES INC,Kanada,SPGYF,Whitecap Resources Inc.,OTC,1.0,False,CA,True,,False,inactive or fund
 8697.T,JAPAN EXCHANGE GROUP,Japan,JPXGY,"Japan Exchange Group, Inc.",OTC,1.0,True,JP,True,True,True,auto
 8601.T,DAIWA SECURITIES GROUP,Japan,DSECF,Daiwa Securities Group Inc.,OTC,1.0,False,JP,True,True,True,auto
 RO.SW,ROCHE HOLDING AG,Schweiz,RHHBY,Roche Holding AG,OTC,1.0,True,CH,True,True,True,auto
@@ -394,474 +234,691 @@ SPSN.SW,SWISS PRIME SITE AG,Schweiz,SWPRF,Swiss Prime Site AG,OTC,1.0,False,CH,T
 S32.AX,SOUTH32,Australien,SOUHY,South32 Limited,OTC,1.0,True,AU,True,True,True,auto
 SCG.AX,SCENTRE GROUP,Australien,STGPF,Scentre Group,OTC,1.0,False,AU,True,True,True,auto
 AGN.AS,AEGON,Niederlande,AEG,Aegon Ltd.,NYSE,1.0,True,NL,True,True,True,auto
-AGS.BR,AGEAS,Belgien,AGESF,ageas SA/NV,OTC,1.0,False,BE,True,,False,inactive or fund
 BOL.ST,BOLIDEN,Schweden,BDNNY,Boliden AB (publ),OTC,1.0,True,SE,True,True,True,auto
 SGE.L,THE SAGE GROUP,Vereinigtes Königreich,SGGEF,The Sage Group plc,OTC,1.0,False,GB,True,True,True,auto
 1802.T,OBAYASHI,Japan,OBYCF,Obayashi Corporation,OTC,1.0,False,JP,True,True,True,auto
 SY1.DE,SYMRISE AG,Deutschland,SYIEF,Symrise AG,OTC,1.0,False,DE,True,True,True,auto
 3407.T,ASAHI KASEI,Japan,AHKSF,Asahi Kasei Corporation,OTC,1.0,False,JP,True,True,True,auto
 KRX.IR,KINGSPAN GROUP PLC,Irland,KGSPY,Kingspan Group plc,OTC,1.0,True,IE,True,True,True,auto
-ASRNL.AS,ASR NEDERLAND,Niederlande,,,,0.0,,,,,False,no candidate
 6988.T,NITTO DENKO,Japan,NDEKF,Nitto Denko Corporation,OTC,1.0,False,JP,True,True,True,auto
 ADM.L,ADMIRAL GROUP PLC,Vereinigtes Königreich,AMIGY,Admiral Group plc,OTC,1.0,True,GB,True,True,True,auto
-URW.PA,UNIBAIL RODAMCO WE STAPLED UNITS,Frankreich,,,,0.0,,,,,False,no candidate
 VACN.SW,VAT GROUP AG,Schweiz,VTTGF,VAT Group AG,OTC,1.0,False,CH,True,True,True,auto
 TLS.AX,TELSTRA GROUP,Australien,TTRAF,Telstra Group Limited,OTC,1.0,False,AU,True,True,True,auto
 S63.SI,SINGAPORE TECHNOLOGIES ENGINEERING,Singapur,SGGKY,Singapore Technologies Engineering Ltd,OTC,1.0,True,SG,True,True,True,auto
-ELE.MC,ENDESA SA,Spanien,,,,0.0,,,,,False,no candidate
-TEN.MI,TENARIS SA,Italien,,,,0.0,,,,,False,no candidate
 PNDORA.CO,PANDORA,Dänemark,PNDZF,Pandora A/S,OTC,0.875,False,DK,True,True,True,auto
-7733.T,OLYMPUS,Japan,OCPNY,Olympus Corporation,OTC,1.0,True,JP,True,,False,inactive or fund
-DPLM.L,DIPLOMA PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 BNZL.L,BUNZL,Vereinigtes Königreich,BZLFY,Bunzl plc,OTC,1.0,True,GB,True,True,True,auto
 SMIN.L,SMITHS GROUP PLC,Vereinigtes Königreich,SMGZY,Smiths Group plc,OTC,1.0,True,GB,True,True,True,auto
 ANTO.L,ANTOFAGASTA PLC,Vereinigtes Königreich,ANFGF,Antofagasta plc,OTC,1.0,False,GB,True,True,True,auto
-TRN.MI,TERNA RETE ELETTRICA NAZIONALE,Italien,,,,0.0,,,,,False,no candidate
 1812.T,KAJIMA,Japan,KAJMF,Kajima Corporation,OTC,1.0,False,JP,True,True,True,auto
-SCHP.SW,SCHINDLER HOLDING PAR AG,Schweiz,,,,0.0,,,,,False,no candidate
 G1A.DE,GEA GROUP AG,Deutschland,GEAGF,GEA Group AG,OTC,1.0,False,DE,True,True,True,auto
-UPM.HE,UPM-KYMMENE,Finnland,,,,0.0,,,,,False,no candidate
-ENX.PA,EURONEXT NV,Frankreich,,,,0.0,,,,,False,no candidate
 WN.TO,GEORGE WESTON,Kanada,WNGRF,George Weston Limited,OTC,1.0,False,CA,True,True,True,auto
-ERF.PA,EUROFINS SCIENTIFIC,Frankreich,ERFSF,Eurofins Scientific SE,OTC,1.0,False,LU,False,,False,"profile country LU does not match FR, not flagged ADR"
-EVO.ST,EVOLUTION,Schweden,EPM,Evolution Petroleum Corporation,AMEX,0.671,False,US,False,,False,"profile country US does not match SE, not flagged ADR"
 BG.VI,BAWAG GROUP AG,Österreich,BWAGF,BAWAG Group AG,OTC,1.0,False,AT,True,True,True,auto
 1801.T,TAISEI,Japan,TISCY,Taisei Corporation,OTC,1.0,True,JP,True,True,True,auto
-CARL-B.CO,CARLSBERG AS  CL B,Dänemark,,,,0.0,,,,,False,no candidate
-SN.L,SMITH AND NEPHEW PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 RYA.IR,RYANAIR HOLDINGS PLC,Irland,RYAAY,Ryanair Holdings plc,NASDAQ,1.0,True,IE,True,True,True,auto
 H.TO,HYDRO ONE,Kanada,HRNNF,Hydro One Limited,OTC,1.0,False,CA,True,True,True,auto
-BVI.PA,BUREAU VERITAS SA,Frankreich,,,,0.0,,,,,False,no candidate
 6594.T,NIDEC,Japan,NJDCY,Nidec Corporation,OTC,1.0,True,JP,True,True,True,auto
-X.TO,TMX GROUP LTD,Kanada,,,,0.0,,,,,False,no candidate
-METSO.HE,METSO CORPORATION,Finnland,,,,0.0,,,,,False,no candidate
-SRG.MI,SNAM,Italien,SNMRF,Snam S.p.A.,OTC,0.667,False,IT,True,,False,review
 6504.T,FUJI ELECTRIC,Japan,FELTF,"Fuji Electric Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 3402.T,TORAY INDUSTRIES,Japan,TRYIY,"Toray Industries, Inc.",OTC,1.0,True,JP,True,True,True,auto
 TELIA.ST,TELIA COMPANY,Schweden,TLSNY,Telia Company AB (publ),OTC,1.0,True,SE,True,True,True,auto
-ORSTED.CO,ORSTED A/S,Dänemark,,,,0.0,,,,,False,no candidate
-IAG.TO,IA FINANCIAL INC,Kanada,,,,0.0,,,,,False,no candidate
 PSON.L,PEARSON PLC,Vereinigtes Königreich,PSO,Pearson plc,NYSE,1.0,True,GB,True,True,True,auto
-APA.AX,APA GROUP UNITS,Australien,,,,0.0,,,,,False,no candidate
-AKZA.AS,AKZO NOBEL NV,Niederlande,,,,0.0,,,,,False,no candidate
 1928.T,SEKISUI HOUSE,Japan,SKHSY,"Sekisui House, Ltd.",OTC,1.0,True,JP,True,True,True,auto
-SOL.AX,WASHINGTON H SOUL PATTINSON & COMP,Australien,,,,0.0,,,,,False,no candidate
-MRO.L,MELROSE INDUSTRIES PLC,Vereinigtes Königreich,MLSYY,Melrose Industries PLC,OTC,1.0,True,GB,True,,False,inactive or fund
-GFL.TO,GFL ENVIRONMENTAL SUBORDINATE VOTI,Kanada,,,,0.0,,,,,False,no candidate
 RTO.L,RENTOKIL INITIAL PLC,Vereinigtes Königreich,RTO,Rentokil Initial plc,NYSE,1.0,True,GB,True,True,True,auto
 SVT.L,SEVERN TRENT PLC,Vereinigtes Königreich,SVTRF,Severn Trent Plc,OTC,1.0,False,GB,True,True,True,auto
-QIA.DE,QIAGEN,Deutschland,QGEN,Qiagen N.V.,NYSE,0.857,False,NL,False,,False,"profile country NL does not match DE, not flagged ADR"
 CNA.L,CENTRICA PLC,Vereinigtes Königreich,CPYYY,Centrica plc,OTC,1.0,True,GB,True,True,True,auto
-AGI.TO,ALAMOS GOLD CLASS A,Kanada,,,,0.0,,,,,False,no candidate
-8473.T,SBI HOLDINGS INC,Japan,,,,0.0,,,,,False,no candidate
 FORTUM.HE,FORTUM,Finnland,FOJCF,Fortum Oyj,OTC,1.0,False,FI,True,True,True,auto
 ENLT.TA,ENLIGHT RENEWABLE ENERGY,Israel,ENLT,Enlight Renewable Energy Ltd,NASDAQ,1.0,False,IL,True,True,True,auto
-ATRL.TO,ATKINSREALIS GROUP INC,Kanada,,,,0.0,,,,,False,no candidate
-KER.PA,KERING SA,Frankreich,,,,0.0,,,,,False,no candidate
-9697.T,CAPCOM LTD,Japan,,,,0.0,,,,,False,no candidate
-BESI.AS,BE SEMICONDUCTOR INDUSTRIES NV,Niederlande,,,,0.0,,,,,False,no candidate
-ALA.TO,ALTAGAS,Kanada,AGEEF,AltaGas Ltd.,OTC,1.0,False,CA,True,,False,inactive or fund
-DSCT.TA,ISRAEL DISCOUNT BANK LTD,Israel,,,,0.0,,,,,False,no candidate
 LUN.TO,LUNDIN MINING,Kanada,LUNMF,Lundin Mining Corporation,OTC,1.0,False,CA,True,True,True,auto
 6383.T,DAIFUKU,Japan,DAIUF,"Daifuku Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 MOWI.OL,MOWI,Norwegen,MHGVY,Mowi ASA,OTC,1.0,True,NO,True,True,True,auto
-PHOE.TA,PHOENIX FINANCIAL LTD,Israel,,,,0.0,,,,,False,no candidate
-EN.PA,BOUYGUES SA,Frankreich,,,,0.0,,,,,False,no candidate
-9502.T,CHUBU ELECTRIC POWER INC,Japan,,,,0.0,,,,,False,no candidate
 MKS.L,MARKS AND SPENCER GROUP PLC,Vereinigtes Königreich,MAKSF,Marks and Spencer Group plc,OTC,1.0,False,GB,True,True,True,auto
-GALP.LS,GALP ENERGIA SGPS SA CLASS B,Portugal,,,,0.0,,,,,False,no candidate
 4911.T,SHISEIDO,Japan,SSDOF,"Shiseido Company, Limited",OTC,1.0,False,JP,True,True,True,auto
 6361.T,EBARA,Japan,EBCOY,Ebara Corporation,OTC,1.0,True,JP,True,True,True,auto
-TEL2-B.ST,TELE2 B,Schweden,,,,0.0,,,,,False,no candidate
-AKRBP.OL,AKER BP,Norwegen,DETNF,Aker BP ASA,OTC,1.0,False,NO,True,,False,inactive or fund
 HM-B.ST,HENNES & MAURITZ,Schweden,HNNMY,H & M Hennes & Mauritz AB (publ),OTC,0.889,True,SE,True,True,True,auto
-4523.T,EISAI,Japan,ESALY,"Eisai Co., Ltd.",OTC,1.0,True,JP,True,,False,inactive or fund
 OMV.VI,OMV,Österreich,OMVKY,OMV AG,OTC,1.0,True,AT,True,True,True,auto
 KGF.L,KINGFISHER PLC,Vereinigtes Königreich,KGFHF,Kingfisher plc,OTC,1.0,False,GB,True,True,True,auto
-TLC.AX,THE LOTTERY CORPORATION LTD,Australien,,,,0.0,,,,,False,no candidate
-NESTE.HE,NESTE,Finnland,SNES,"SenesTech, Inc.",NASDAQ,0.714,False,US,False,,False,"profile country US does not match FI, not flagged ADR"
 MNG.L,M&G PLC,Vereinigtes Königreich,MGPUF,M&G plc,OTC,1.0,False,GB,True,True,True,auto
 LYC.AX,LYNAS RARE EARTHS,Australien,LYSDY,Lynas Rare Earths Limited,OTC,1.0,True,AU,True,True,True,auto
 TIH.TO,TOROMONT INDUSTRIES,Kanada,TMTNF,Toromont Industries Ltd.,OTC,1.0,False,CA,True,True,True,auto
 ITRK.L,INTERTEK GROUP PLC,Vereinigtes Königreich,IKTSF,Intertek Group plc,OTC,1.0,False,GB,True,True,True,auto
 PME.AX,PRO MEDICUS,Australien,PMCUF,Pro Medicus Limited,OTC,1.0,False,AU,True,True,True,auto
-ORNBV.HE,ORION CLASS B,Finnland,,,,0.0,,,,,False,no candidate
 MICC.AS,MAGNUM ICE CREAM,Niederlande,MICC,The Magnum Ice Cream Company N.V.,NYSE,0.941,False,NL,True,True,True,auto
-TREL-B.ST,TRELLEBORG B,Schweden,,,,0.0,,,,,False,no candidate
 EQX.TO,EQUINOX GOLD,Kanada,EQX,Equinox Gold Corp.,AMEX,1.0,False,CA,True,True,True,auto
 J36.SI,JARDINE MATHESON HOLDINGS,Hongkong,JMHLY,Jardine Matheson Holdings Limited,OTC,1.0,True,BM,True,True,True,auto
-LISN.SW,CHOCOLADEFABRIKEN LINDT & SPRUENGL,Schweiz,LDSVF,Chocoladefabriken Lindt & Spruengli AG Partizipsch.,OTC,0.84,False,CH,True,,False,review
 STN.TO,STANTEC,Kanada,STN,Stantec Inc.,NYSE,1.0,False,CA,True,True,True,auto
-7272.T,YAMAHA MOTOR,Japan,YAMHY,"Yamaha Motor Co., Ltd.",OTC,1.0,True,JP,True,,False,inactive or fund
 5713.T,SUMITOMO METAL MINING,Japan,SMMYY,"Sumitomo Metal Mining Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
 GMD.AX,GENESIS MINERALS,Australien,GSISF,Genesis Minerals Limited,OTC,1.0,False,AU,True,True,True,auto
-ATZ.TO,ARITZIA SUBORDINATE VOTING,Kanada,,,,0.0,,,,,False,no candidate
-HEIO.AS,HEINEKEN HOLDING NV,Niederlande,,,,0.0,,,,,False,no candidate
 S68.SI,SINGAPORE EXCHANGE,Singapur,SPXCY,Singapore Exchange Limited,OTC,1.0,True,SG,True,True,True,auto
-BCP.LS,BANCO COMERCIAL PORTUGUES SA,Portugal,,,,0.0,,,,,False,no candidate
-6479.T,MINEBEA MITSUMI INC,Japan,MNBEY,MINEBEA MITSUMI Inc.,OTC,1.0,True,JP,True,,False,inactive or fund
 7532.T,PAN PACIFIC INTERNATIONAL HOLDINGS,Japan,DQJCY,Pan Pacific International Holdings Corporation,OTC,1.0,True,JP,True,True,True,auto
-SKA-B.ST,SKANSKA B,Schweden,,,,0.0,,,,,False,no candidate
 BKT.MC,BANKINTER,Spanien,BKNIY,"Bankinter, S.A.",OTC,0.9,True,ES,True,True,True,auto
-BEAN.SW,BELIMO N AG,Schweiz,,,,0.0,,,,,False,no candidate
 7270.T,SUBARU,Japan,FUJHY,Subaru Corporation,OTC,1.0,True,JP,True,True,True,auto
-CCL-B.TO,CCL INDUSTRIES CLASS B,Kanada,,,,0.0,,,,,False,no candidate
-SKF-B.ST,SKF B,Schweden,,,,0.0,,,,,False,no candidate
 7012.T,KAWASAKI HEAVY INDUSTRIES,Japan,KWHIF,"Kawasaki Heavy Industries, Ltd.",OTC,1.0,False,JP,True,True,True,auto
 WTC.AX,WISETECH GLOBAL,Australien,WIGBY,WiseTech Global Limited,OTC,1.0,True,AU,True,True,True,auto
 TLX.DE,TALANX,Deutschland,TLLXY,Talanx AG,OTC,1.0,True,DE,True,True,True,auto
-3659.T,NEXON,Japan,ANNX,"Annexon, Inc.",NASDAQ,0.833,False,US,False,,False,"profile country US does not match JP, not flagged ADR"
 7186.T,YOKOHAMA FINANCIAL GROUP,Japan,CRDIY,"Yokohama Financial Group, Inc.",OTC,1.0,True,JP,True,True,True,auto
 BN4.SI,KEPPEL,Singapur,KPELF,Keppel Ltd.,OTC,1.0,False,SG,True,True,True,auto
 NHY.OL,NORSK HYDRO,Norwegen,NHYKF,Norsk Hydro ASA,OTC,1.0,False,NO,True,True,True,auto
 KEY.TO,KEYERA,Kanada,KEYUF,Keyera Corp.,OTC,1.0,False,CA,True,True,True,auto
-0003.HK,HONG KONG AND CHINA GAS LTD,Hongkong,,,,0.0,,,,,False,no candidate
 TEL.OL,TELENOR,Norwegen,TELNY,Telenor ASA,OTC,1.0,True,NO,True,True,True,auto
 FME.DE,FRESENIUS MEDICAL CARE AG,Deutschland,FMS,Fresenius Medical Care AG & Co. KGaA,NYSE,0.863,True,DE,True,True,True,auto
-BEP.TO,BROOKFIELD RENEWABLE PARTNERS CLAS,Kanada,,,,0.0,,,,,False,no candidate
 4188.T,MITSUBISHI CHEMICAL GROUP,Japan,MTLHY,Mitsubishi Chemical Group Corporation,OTC,1.0,True,JP,True,True,True,auto
-BS6.SI,YANGZIJIANG SHIPBUILDING (HOLDINGS,Singapur,,,,0.0,,,,,False,no candidate
-AC.PA,ACCOR SA,Frankreich,,,,0.0,,,,,False,no candidate
 MPL.AX,MEDIBANK PRIVATE,Australien,MDBPF,Medibank Private Limited,OTC,1.0,False,AU,True,True,True,auto
 SOBI.ST,SWEDISH ORPHAN BIOVITRUM,Schweden,BIOVF,Swedish Orphan Biovitrum AB,OTC,1.0,False,SE,True,True,True,auto
-LI.PA,KLEPIERRE REIT SA,Frankreich,,,,0.0,,,,,False,no candidate
 EDV.L,ENDEAVOUR MINING,Vereinigtes Königreich,EDVMF,Endeavour Mining plc,OTC,1.0,False,GB,True,True,True,auto
 RBI.VI,RAIFFEISEN BANK INTERNATIONAL AG,Österreich,RAIFY,Raiffeisen Bank International AG,OTC,1.0,True,AT,True,True,True,auto
 4612.T,NIPPON PAINT HOLDINGS,Japan,NPCPF,"Nippon Paint Holdings Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 2801.T,KIKKOMAN CORP,Japan,KIKOY,Kikkoman Corporation,OTC,1.0,True,JP,True,True,True,auto
 9843.T,NITORI HOLDINGS,Japan,NCLTY,"Nitori Holdings Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
-EXO.AS,EXOR NV,Niederlande,,,,0.0,,,,,False,no candidate
-ADDT-B.ST,ADDTECH CLASS B,Schweden,,,,0.0,,,,,False,no candidate
-5801.T,FURUKAWA ELECTRIC LTD,Japan,,,,0.0,,,,,False,no candidate
-FGR.PA,EIFFAGE SA,Frankreich,,,,0.0,,,,,False,no candidate
-HEN.DE,HENKEL AG,Deutschland,HENKY,Henkel AG & Co. KGaA,OTC,0.632,True,DE,True,,False,review
 9021.T,WEST JAPAN RAILWAY,Japan,WJRYF,West Japan Railway Company,OTC,1.0,False,JP,True,True,True,auto
-TRYG.CO,TRYG,Dänemark,TGVSF,Tryg A/S,OTC,0.8,False,DK,True,,False,review
 NVMI.TA,NOVA,Israel,NVMI,Nova Ltd.,NASDAQ,1.0,False,IL,True,True,True,auto
 0066.HK,MTR CORPORATION,Hongkong,MTCPY,MTR Corporation Limited,OTC,1.0,True,HK,True,True,True,auto
-EMSN.SW,EMS-CHEMIE HOLDING AG,Schweiz,,,,0.0,,,,,False,no candidate
-LISP.SW,CHOCOLADEFABRIKEN LINDT & SPRUENGL,Schweiz,LDSVF,Chocoladefabriken Lindt & Spruengli AG Partizipsch.,OTC,0.84,False,CH,True,,False,review
 YAR.OL,YARA INTERNATIONAL,Norwegen,YARIY,Yara International ASA,OTC,1.0,True,NO,True,True,True,auto
 MZTF.TA,MIZRAHI TEFAHOT BANK LTD,Israel,MZTFF,Mizrahi Tefahot Bank Ltd.,OTC,1.0,False,IL,True,True,True,auto
 1308.HK,SITC INTERNATIONAL HOLDINGS,Hongkong,SITIF,SITC International Holdings Company Limited,OTC,1.0,False,HK,True,True,True,auto
-SIG.AX,SIGMA HEALTHCARE,Australien,,,,0.0,,,,,False,no candidate
-LIFCO-B.ST,LIFCO CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 8113.T,UNICHARM,Japan,UNCHF,Unicharm Corporation,OTC,1.0,False,JP,True,True,True,auto
-COLO-B.CO,COLOPLAST B,Dänemark,,,,0.0,,,,,False,no candidate
-MONC.MI,MONCLER,Italien,MONRY,Moncler S.p.A.,OTC,0.778,True,IT,True,,False,review
-9107.T,KAWASAKI KISEN LTD,Japan,,,,0.0,,,,,False,no candidate
 4689.T,LY CORP,Japan,YAHOF,LY Corporation,OTC,1.0,False,JP,True,True,True,auto
-RXL.PA,REXEL SA,Frankreich,,,,0.0,,,,,False,no candidate
-GBLB.BR,GROUPE BRUXELLES LAMBERT NV,Belgien,,,,0.0,,,,,False,no candidate
 H78.SI,HONGKONG LAND HOLDINGS,Hongkong,HKHGF,Hongkong Land Holdings Limited,OTC,1.0,False,BM,True,True,True,auto
 CON.DE,CONTINENTAL AG,Deutschland,CTTAF,Continental AG,OTC,1.0,False,DE,True,True,True,auto
-7911.T,TOPPAN HOLDINGS,Japan,,,,0.0,,,,,False,no candidate
-MAERSK-A.CO,A P MOLLER MAERSK,Dänemark,,,,0.0,,,,,False,no candidate
-ASX.AX,ASX LTD,Australien,,,,0.0,,,,,False,no candidate
 BEI.DE,BEIERSDORF AG,Deutschland,BDRFF,Beiersdorf AG,OTC,1.0,False,DE,True,True,True,auto
-AM.PA,DASSAULT AVIATION SA,Frankreich,,,,0.0,,,,,False,no candidate
 GET.PA,GETLINK,Frankreich,GRPTY,Getlink SE,OTC,1.0,True,FR,True,True,True,auto
 7309.T,SHIMANO INC,Japan,SHMDF,Shimano Inc.,OTC,1.0,False,JP,True,True,True,auto
-CTC-A.TO,CANADIAN TIRE LTD CLASS A,Kanada,,,,0.0,,,,,False,no candidate
-CA.PA,CARREFOUR SA,Frankreich,,,,0.0,,,,,False,no candidate
 BNR.DE,BRENNTAG,Deutschland,BNTGY,Brenntag SE,OTC,1.0,True,DE,True,True,True,auto
-KESKOB.HE,KESKO CORP CLASS B,Finnland,,,,0.0,,,,,False,no candidate
 1803.T,SHIMIZU,Japan,SHMUF,Shimizu Corporation,OTC,1.0,False,JP,True,True,True,auto
 ELI.BR,ELIA GROUP SA,Belgien,ELIAF,Elia Group SA/NV,OTC,1.0,False,BE,True,True,True,auto
-C6L.SI,SINGAPORE AIRLINES LTD,Singapur,,,,0.0,,,,,False,no candidate
-SRT3.DE,SARTORIUS PREF AG,Deutschland,,,,0.0,,,,,False,no candidate
 CAE.TO,CAE,Kanada,CAE,CAE Inc.,NASDAQ,1.0,False,CA,True,True,True,auto
-IAG.MC,INTERNATIONAL AIRLINES GROUP,Spanien,,,,0.0,,,,,False,no candidate
 8331.T,CHIBA BANK,Japan,CHBAY,"The Chiba Bank, Ltd.",OTC,1.0,True,JP,True,True,True,auto
-SYENS.BR,SYENSQO NV,Belgien,,,,0.0,,,,,False,no candidate
 8593.T,MITSUBISHI HC CAPITAL INC,Japan,MIUFY,Mitsubishi HC Capital Inc.,OTC,1.0,True,JP,True,True,True,auto
 ABF.L,ASSOCIATED BRITISH FOODS PLC,Vereinigtes Königreich,ASBFF,Associated British Foods plc,OTC,1.0,False,GB,True,True,True,auto
 LUG.TO,LUNDIN GOLD,Kanada,LUGDF,Lundin Gold Inc.,OTC,1.0,False,CA,True,True,True,auto
 TFII.TO,TFI INTERNATIONAL,Kanada,TFII,TFI International Inc.,NYSE,1.0,False,CA,True,True,True,auto
-WISE.L,WISE PLC CLASS A,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 LHA.DE,DEUTSCHE LUFTHANSA AG,Deutschland,DLAKY,Deutsche Lufthansa AG,OTC,1.0,True,DE,True,True,True,auto
-KBX.DE,KNORR BREMSE AG,Deutschland,,,,0.0,,,,,False,no candidate
-SGH.AX,SGH,Australien,,,,0.0,,,,,False,no candidate
-5019.T,IDEMITSU KOSAN LTD,Japan,,,,0.0,,,,,False,no candidate
-IFT.NZ,INFRATIL LTD,Neuseeland,,,,0.0,,,,,False,no candidate
-5016.T,JX ADVANCED METALS CORP,Japan,,,,0.0,,,,,False,no candidate
-INDU-A.ST,INDUSTRIVARDEN A,Schweden,,,,0.0,,,,,False,no candidate
 ORK.OL,ORKLA,Norwegen,ORKLF,Orkla ASA,OTC,1.0,False,NO,True,True,True,auto
 7202.T,ISUZU MOTORS,Japan,ISUZY,Isuzu Motors Limited,OTC,1.0,True,JP,True,True,True,auto
-INDU-C.ST,INDUSTRIVARDEN SERIES,Schweden,,,,0.0,,,,,False,no candidate
 7259.T,AISIN,Japan,ASEKF,Aisin Corporation,OTC,1.0,False,JP,True,True,True,auto
-REA.AX,REA GROUP LTD,Australien,,,,0.0,,,,,False,no candidate
 HAG.DE,HENSOLDT AG,Deutschland,HAGHY,Hensoldt AG,OTC,1.0,True,DE,True,True,True,auto
-SECU-B.ST,SECURITAS B,Schweden,,,,0.0,,,,,False,no candidate
 BCE.TO,BCE,Kanada,BCE,BCE Inc.,NYSE,1.0,False,CA,True,True,True,auto
 7912.T,DAI NIPPON PRINTING,Japan,DNPCF,"Dai Nippon Printing Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 0288.HK,WH GROUP,Hongkong,WHGLY,WH Group Limited,OTC,1.0,True,HK,True,True,True,auto
-HARL.TA,HAREL INSURANCE INVESTMENTS & FINA,Israel,HAHRF,Harel Insurance Investments & Financial Services Ltd,OTC,0.829,False,IL,True,,False,inactive or fund
-INDT.ST,INDUTRADE,Schweden,IDTRY,Indutrade AB (publ),OTC,1.0,True,SE,True,False,False,no statements on FMP
 GIL.TO,GILDAN ACTIVEWEAR,Kanada,GIL,Gildan Activewear Inc.,NYSE,1.0,False,CA,True,True,True,auto
-6823.HK,HKT TRUST AND HKT UNITS,Hongkong,,,,0.0,,,,,False,no candidate
-SW.PA,SODEXO SA,Frankreich,,,,0.0,,,,,False,no candidate
-FRES.L,FRESNILLO PLC,Vereinigtes Königreich,FNLPF,Fresnillo plc,OTC,1.0,False,MX,False,,False,"profile country MX does not match GB, not flagged ADR"
-EPI-B.ST,EPIROC CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 UHR.SW,THE SWATCH GROUP AG,Schweiz,SWGAF,The Swatch Group AG,OTC,1.0,False,CH,True,True,True,auto
-4151.T,KYOWA KIRIN LTD,Japan,,,,0.0,,,,,False,no candidate
 ZAL.DE,ZALANDO,Deutschland,ZLDSF,Zalando SE,OTC,1.0,False,DE,True,True,True,auto
-DIM.PA,SARTORIUS STEDIM BIOTECH SA,Frankreich,,,,0.0,,,,,False,no candidate
-0012.HK,HENDERSON LAND DEVELOPMENT LTD,Hongkong,,,,0.0,,,,,False,no candidate
-IDR.MC,INDRA SISTEMAS SA,Spanien,,,,0.0,,,,,False,no candidate
 BARN.SW,BARRY CALLEBAUT AG,Schweiz,BRRLY,Barry Callebaut AG,OTC,1.0,True,CH,True,True,True,auto
-SPX.L,SPIRAX GROUP PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
 DEMANT.CO,DEMANT,Dänemark,WILLF,Demant A/S,OTC,0.857,False,DK,True,True,True,auto
 SCHN.SW,SCHINDLER HOLDING AG,Schweiz,SHLRF,Schindler Holding AG,OTC,1.0,False,CH,True,True,True,auto
 SAP.TO,SAPUTO,Kanada,SAPIF,Saputo Inc.,OTC,1.0,False,CA,True,True,True,auto
-OPCE.TA,OPC ENERGY LTD,Israel,,,,0.0,,,,,False,no candidate
 GJF.OL,GJENSIDIGE FORSIKRING,Norwegen,GJNSF,Gjensidige Forsikring ASA,OTC,1.0,False,NO,True,True,True,auto
 0027.HK,GALAXY ENTERTAINMENT GROUP,Hongkong,GXYEF,Galaxy Entertainment Group Limited,OTC,1.0,False,HK,True,True,True,auto
-IG.MI,ITALGAS,Italien,ITGGF,Italgas S.p.A.,OTC,0.778,False,IT,True,,False,review
-IPN.PA,IPSEN SA,Frankreich,,,,0.0,,,,,False,no candidate
-JMT.LS,JERONIMO MARTINS SA,Portugal,,,,0.0,,,,,False,no candidate
-LAND.L,LAND SECURITIES GROUP REIT PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
-STLAM.MI,STELLANTIS,Italien,STLA,Stellantis N.V.,NYSE,0.909,False,NL,False,,False,"profile country NL does not match IT, not flagged ADR"
-9602.T,TOHO (TOKYO),Japan,,,,0.0,,,,,False,no candidate
-RNO.PA,RENAULT SA,Frankreich,,,,0.0,,,,,False,no candidate
 SDLF.L,STANDARD LIFE PLC,Vereinigtes Königreich,PNXGF,Standard Life plc,OTC,1.0,False,GB,True,True,True,auto
 HOT.DE,HOCHTIEF AG,Deutschland,HOCFF,Hochtief AG,OTC,1.0,False,DE,True,True,True,auto
-SCA-B.ST,SVENSKA CELLULOSA B,Schweden,,,,0.0,,,,,False,no candidate
-AMUN.PA,AMUNDI SA,Frankreich,,,,0.0,,,,,False,no candidate
 AIA.NZ,AUCKLAND INTERNATIONAL AIRPORT,Neuseeland,ACKDF,Auckland International Airport Limited,OTC,1.0,False,NZ,True,True,True,auto
-SBRY.L,SAINSBURY(J) PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
-DHE1.DE,DELIVERY HERO V,Deutschland,,,,0.0,,,,,False,no candidate
 VER.VI,VERBUND AG,Österreich,OEZVY,Verbund AG,OTC,1.0,True,AT,True,True,True,auto
-BEIJ-B.ST,BEIJER REF CLASS B,Schweden,,,,0.0,,,,,False,no candidate
 4755.T,RAKUTEN GROUP,Japan,RKUNF,"Rakuten Group, Inc.",OTC,1.0,False,JP,True,True,True,auto
 IGM.TO,IGM FINANCIAL INC,Kanada,IGIFF,IGM Financial Inc.,OTC,1.0,False,CA,True,True,True,auto
 EVK.DE,EVONIK INDUSTRIES AG,Deutschland,EVKIY,Evonik Industries AG,OTC,1.0,True,DE,True,True,True,auto
-P911.DE,DR ING HC F PORSCHE PRF AG,Deutschland,,,,0.0,,,,,False,no candidate
-CU.TO,CANADIAN UTILITIES CLASS A,Kanada,,,,0.0,,,,,False,no candidate
 AVOL.SW,AVOLTA AG,Schweiz,DFRYF,Avolta AG,OTC,1.0,False,CH,True,True,True,auto
-7735.T,SCREEN HOLDINGS LTD,Japan,,,,0.0,,,,,False,no candidate
 1997.HK,WHARF REAL ESTATE INVESTMENT COMPA,Hongkong,WRFRF,Wharf Real Estate Investment Company Limited,OTC,0.903,False,HK,True,True,True,auto
-TUB.BR,FINANCIERE DE TUBIZE SA,Belgien,,,,0.0,,,,,False,no candidate
-ABVX.PA,ABIVAX SA,Frankreich,,,,0.0,,,,,False,no candidate
 BMED.MI,BANCA MEDIOLANUM,Italien,BNMDF,Banca Mediolanum S.p.A.,OTC,0.889,False,IT,True,True,True,auto
 3003.T,HULIC,Japan,HULCF,"Hulic Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
 6586.T,MAKITA,Japan,MKTAY,Makita Corporation,OTC,1.0,True,JP,True,True,True,auto
 8136.T,SANRIO,Japan,SNROF,"Sanrio Company, Ltd.",OTC,1.0,False,JP,True,True,True,auto
-NIBE-B.ST,NIBE INDUSTRIER CLASS B,Schweden,,,,0.0,,,,,False,no candidate
-0083.HK,SINO LAND LTD,Hongkong,,,,0.0,,,,,False,no candidate
-1038.HK,CHEUNG KONG INFRASTRUCTURE HOLDING,Hongkong,,,,0.0,,,,,False,no candidate
-5201.T,AGC,Japan,AGCO,AGCO Corporation,NYSE,0.857,False,US,False,,False,"profile country US does not match JP, not flagged ADR"
-SOF.BR,SOFINA SA,Belgien,,,,0.0,,,,,False,no candidate
 4091.T,NIPPON SANSO HOLDINGS,Japan,TYNPF,Nippon Sanso Holdings Corporation,OTC,1.0,False,JP,True,True,True,auto
 ANA.MC,ACCIONA,Spanien,ACXIF,"Acciona, S.A.",OTC,0.875,False,ES,True,True,True,auto
 QAN.AX,QANTAS AIRWAYS,Australien,QUBSF,Qantas Airways Limited,OTC,1.0,False,AU,True,True,True,auto
-PAH3.DE,PORSCHE AUTOMOBIL HOLDING PREF,Deutschland,,,,0.0,,,,,False,no candidate
 NEM.DE,NEMETSCHEK,Deutschland,NEMKY,Nemetschek SE,OTC,1.0,True,DE,True,True,True,auto
-5706.T,MITSUI KINZOKU LIMITED LTD,Japan,,,,0.0,,,,,False,no candidate
-9435.T,HIKARI TSUSHIN INC,Japan,,,,0.0,,,,,False,no candidate
-VAR.OL,VAR ENERGI,Norwegen,,,,0.0,,,,,False,no candidate
-EMP-A.TO,EMPIRE CLASS A,Kanada,,,,0.0,,,,,False,no candidate
-STERV.HE,STORA ENSO CLASS R,Finnland,,,,0.0,,,,,False,no candidate
-7550.T,ZENSHO HOLDINGS,Japan,,,,0.0,,,,,False,no candidate
-9CI.SI,CAPITALAND INVESTMENT LTD,Singapur,,,,0.0,,,,,False,no candidate
-DIE.BR,DIETEREN (D) SA,Belgien,,,,0.0,,,,,False,no candidate
-LUND-B.ST,LUNDBERGFORETAGEN CLASS B,Schweden,,,,0.0,,,,,False,no candidate
-EDPR.LS,EDP RENEWABLES SA,Portugal,,,,0.0,,,,,False,no candidate
-7181.T,JAPAN POST INSURANCE LTD,Japan,,,,0.0,,,,,False,no candidate
-MAP.MC,MAPFRE SA,Spanien,,,,0.0,,,,,False,no candidate
-AYV.PA,AYVENS SA,Frankreich,,,,0.0,,,,,False,no candidate
 F34.SI,WILMAR INTERNATIONAL,Singapur,WLMIY,Wilmar International Limited,OTC,1.0,True,SG,True,True,True,auto
-LOTB.BR,LOTUS BAKERIES NV,Belgien,,,,0.0,,,,,False,no candidate
 6841.T,YOKOGAWA ELECTRIC,Japan,YOKEY,Yokogawa Electric Corporation,OTC,1.0,True,JP,True,True,True,auto
 T.TO,TELUS,Kanada,TU,TELUS Corporation,NYSE,1.0,False,CA,True,True,True,auto
-6525.T,KOKUSAI ELECTRIC,Japan,,,,0.0,,,,,False,no candidate
-CEN.NZ,CONTACT ENERGY LTD,Neuseeland,,,,0.0,,,,,False,no candidate
 4768.T,OTSUKA CORP,Japan,OSUKF,Otsuka Corporation,OTC,1.0,False,JP,True,True,True,auto
-CPR.MI,DAVIDE CAMPARI MILANO NV,Italien,,,,0.0,,,,,False,no candidate
-BIM.PA,BIOMERIEUX SA,Frankreich,,,,0.0,,,,,False,no candidate
-BZU.MI,BUZZI,Italien,BZZUF,Buzzi S.p.A.,OTC,0.714,False,IT,True,,False,review
-BCVN.SW,BC VAUD N,Schweiz,,,,0.0,,,,,False,no candidate
 AZRG.TA,AZRIELI GROUP LTD,Israel,AZRGF,Azrieli Group Ltd,OTC,1.0,False,IL,True,True,True,auto
-0019.HK,SWIRE PACIFIC LTD A,Hongkong,,,,0.0,,,,,False,no candidate
-CVC.AS,CVC CAPITAL PARTNERS PLC,Niederlande,,,,0.0,,,,,False,no candidate
-MEL.NZ,MERIDIAN ENERGY LTD,Neuseeland,,,,0.0,,,,,False,no candidate
-ALO.PA,ALSTOM SA,Frankreich,,,,0.0,,,,,False,no candidate
 SALM.OL,SALMAR,Norwegen,SALRY,SalMar ASA,OTC,1.0,True,NO,True,True,True,auto
 ICL.TA,ICL GROUP,Israel,ICL,ICL Group Ltd,NYSE,1.0,False,IL,True,True,True,auto
 RAA.DE,RATIONAL AG,Deutschland,RATIY,Rational AG,OTC,1.0,True,DE,True,True,True,auto
-ADP.PA,AEROPORTS DE PARIS SA,Frankreich,,,,0.0,,,,,False,no candidate
-2587.T,SUNTORY BEVERAGE & FOOD LTD,Japan,,,,0.0,,,,,False,no candidate
-IVN.TO,IVANHOE MINES CLASS A,Kanada,,,,0.0,,,,,False,no candidate
-RED.MC,REDEIA CORPORACION SA,Spanien,,,,0.0,,,,,False,no candidate
-005930.KS,SAMSUNG ELECTRONICS LTD,Korea,,,,0.0,,,,,False,no candidate
-000660.KS,SK HYNIX,Korea,SKHYV,SK hynix Inc.,NASDAQ,1.0,True,KR,True,,False,inactive or fund
-0939.HK,CHINA CONSTRUCTION BANK CORP H,China,,,,0.0,,,,,False,no candidate
 HDFCBANK.NS,HDFC BANK,Indien,HDB,HDFC Bank Limited,NYSE,1.0,True,IN,True,True,True,auto
 ICICIBANK.NS,ICICI BANK,Indien,IBN,ICICI Bank Limited,NYSE,1.0,True,IN,True,True,True,auto
-005935.KS,SAMSUNG ELECTRONICS NON VOTING PRE,Korea,,,,0.0,,,,,False,no candidate
-2317.TW,HON HAI PRECISION INDUSTRY LTD,Taiwan,,,,0.0,,,,,False,no candidate
-RELIANCE.NS,RELIANCE INDUSTRIES,Indien,,,,0.0,,,,,False,no candidate
 1398.HK,INDUSTRIAL AND COMMERCIAL BANK OF,China,IDCBF,Industrial and Commercial Bank of China Limited,OTC,0.917,False,CN,True,True,True,auto
-2308.TW,DELTA ELECTRONICS,Taiwan,DLEGF,Delta Electronics (Thailand) Public Company Limited,OTC,0.69,False,TH,False,,False,"profile country TH does not match TW, not flagged ADR"
-BHARTIARTL.NS,BHARTI AIRTEL LTD,Indien,,,,0.0,,,,,False,no candidate
 1810.HK,XIAOMI,China,XIACF,Xiaomi Corporation,OTC,1.0,False,CN,True,True,True,auto
-3988.HK,BANK OF CHINA LTD H,China,,,,0.0,,,,,False,no candidate
-402340.KS,SK SQUARE,Korea,,,,0.0,,,,,False,no candidate
-1120.SR,AL RAJHI BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-2222.SR,SAUDI ARABIAN OIL,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-2318.HK,PING AN INSURANCE (GROUP) CO OF CH,China,,,,0.0,,,,,False,no candidate
-ANG.JO,ANGLOGOLD ASHANTI PLC,Südafrika,AU,AngloGold Ashanti Plc,NYSE,1.0,False,US,False,,False,"profile country US does not match ZA, not flagged ADR"
-009150.KS,SAMSUNG ELECTRO MECHANICS,Korea,,,,0.0,,,,,False,no candidate
 105560.KS,KB FINANCIAL GROUP,Korea,KB,KB Financial Group Inc.,NYSE,1.0,True,KR,True,True,True,auto
 INFY.NS,INFOSYS,Indien,INFY,Infosys Limited,NYSE,1.0,True,IN,True,True,True,auto
 GFI.JO,GOLD FIELDS,Südafrika,GFI,Gold Fields Limited,NYSE,1.0,True,ZA,True,True,True,auto
+6160.HK,BEONE MEDICINES AG,China,ONC,BeOne Medicines AG,NASDAQ,1.0,True,CH,False,True,True,auto
+055550.KS,SHINHAN FINANCIAL GROUP,Korea,SHG,"Shinhan Financial Group Co., Ltd.",NYSE,1.0,True,KR,True,True,True,auto
+FSR.JO,FIRSTRAND,Südafrika,FANDF,FirstRand Limited,OTC,1.0,False,ZA,True,True,True,auto
+SBK.JO,STANDARD BANK GROUP,Südafrika,SBGOF,Standard Bank Group Limited,OTC,1.0,False,ZA,True,True,True,auto
+MTN.JO,MTN GROUP,Südafrika,MTNOF,MTN Group Limited,OTC,1.0,False,ZA,True,True,True,auto
+SBIN.NS,STATE BANK OF INDIA,Indien,SBKFF,State Bank of India,OTC,1.0,False,IN,True,True,True,auto
+0992.HK,LENOVO GROUP,China,LNVGF,Lenovo Group Limited,OTC,1.0,False,HK,True,True,True,auto
+2357.TW,ASUSTEK COMPUTER INC,Taiwan,ASUUY,ASUSTeK Computer Inc.,OTC,1.0,True,TW,True,True,True,auto
+BBCA.JK,BANK CENTRAL ASIA,Indonesien,PBCRF,PT Bank Central Asia Tbk,OTC,1.0,False,ID,True,True,True,auto
+005490.KS,POSCO,Korea,PKX,POSCO Holdings Inc.,NYSE,1.0,True,KR,True,True,True,auto
+9888.HK,BAIDU,China,BIDU,"Baidu, Inc.",NASDAQ,1.0,True,CN,True,True,True,auto
+CIMB.KL,CIMB GROUP HOLDINGS,Malaysia,CIMDF,CIMB Group Holdings Berhad,OTC,1.0,False,MY,True,True,True,auto
+1801.HK,INNOVENT BIOLOGICS,China,IVBXF,"Innovent Biologics, Inc.",OTC,1.0,False,CN,True,True,True,auto
+316140.KS,WOORI FINANCIAL GROUP INC,Korea,WF,Woori Financial Group Inc.,NYSE,1.0,True,KR,True,True,True,auto
+ETE.AT,NATIONAL BANK OF GREECE,Griechenland,NBGIF,National Bank of Greece S.A.,OTC,0.958,False,GR,True,True,True,auto
+2423.HK,KE HOLDINGS,China,BEKE,KE Holdings Inc.,NYSE,1.0,True,CN,True,True,True,auto
+2020.HK,ANTA SPORTS PRODUCTS,China,ANPDY,ANTA Sports Products Limited,OTC,1.0,True,CN,True,True,True,auto
+MAYBANK.KL,MALAYAN BANKING,Malaysia,MLYNF,Malayan Banking Berhad,OTC,1.0,False,MY,True,True,True,auto
+ABG.JO,ABSA GROUP,Südafrika,AGRPF,Absa Group Limited,OTC,1.0,False,ZA,True,True,True,auto
+TPEIR.AT,PIRAEUS BANK,Griechenland,PIRBF,Piraeus Bank S.A.,OTC,0.923,False,GR,True,True,True,auto
+1109.HK,CHINA RESOURCES LAND,China,CRBJY,China Resources Land Limited,OTC,1.0,True,HK,True,True,True,auto
+IMP.JO,IMPALA PLATINUM,Südafrika,IMPUY,Impala Platinum Holdings Limited,OTC,1.0,True,ZA,True,True,True,auto
+CHILE.SN,BANCO DE CHILE,Chile,BCH,Banco de Chile,NYSE,1.0,True,CL,True,True,True,auto
+GRASIM.NS,GRASIM INDUSTRIES,Indien,GRSXY,Grasim Industries Limited,OTC,1.0,True,IN,True,True,True,auto
+1177.HK,SINO BIOPHARMACEUTICAL,China,SBMFF,Sino Biopharmaceutical Limited,OTC,1.0,False,HK,True,True,True,auto
+2319.HK,CHINA MENGNIU DAIRY,China,CIADY,China Mengniu Dairy Company Limited,OTC,1.0,True,HK,True,True,True,auto
+LTM.SN,LATAM AIRLINES GROUP,Chile,LTM,LATAM Airlines Group S.A.,NYSE,0.933,True,CL,True,True,True,auto
+1024.HK,KUAISHOU TECHNOLOGY,China,KUASF,Kuaishou Technology,OTC,1.0,False,CN,True,True,True,auto
+HAR.JO,HARMONY GOLD MINING COMPANY LIMITE,Südafrika,HMY,Harmony Gold Mining Company Limited,NYSE,0.847,True,ZA,True,True,True,auto
+1093.HK,CSPC PHARMACEUTICAL GROUP,China,CHJTF,CSPC Pharmaceutical Group Limited,OTC,1.0,False,CN,True,True,True,auto
+EMBJ3.SA,EMBRAER,Brasilien,EMBJ,Embraer S.A.,NYSE,0.875,True,BR,True,True,True,auto
+SOL.JO,SASOL,Südafrika,SSL,Sasol Limited,NYSE,1.0,True,ZA,True,True,True,auto
+TENAGA.KL,TENAGA NASIONAL,Malaysia,TNABF,Tenaga Nasional Berhad,OTC,1.0,False,MY,True,True,True,auto
+BIMAS.IS,BIM BIRLESIK MAGAZALAR A,Türkei,BMBRF,BIM Birlesik Magazalar A.S.,OTC,0.957,False,TR,True,True,True,auto
+RICHTER.BD,GEDEON RICHTER,Ungarn,GEDSF,Gedeon Richter PLC,OTC,1.0,False,HU,True,True,True,auto
+AC.MX,ARCA CONTINENTAL,Mexiko,EMBVF,"Arca Continental, S.A.B. de C.V.",OTC,0.889,False,MX,True,True,True,auto
+2002.TW,CHINA STEEL CORP,Taiwan,CISXF,China Steel Corporation,OTC,1.0,False,TW,True,True,True,auto
+017670.KS,SK TELECOM,Korea,SKM,"SK Telecom Co.,Ltd",NYSE,1.0,True,KR,True,True,True,auto
+1698.HK,TENCENT MUSIC ENTERTAINMENT GROUP,China,TME,Tencent Music Entertainment Group,NYSE,1.0,True,CN,True,True,True,auto
+1548.HK,GENSCRIPT BIOTECH,China,GNNSF,Genscript Biotech Corporation,OTC,1.0,False,HK,True,True,True,auto
+SSW.JO,SIBANYE STILLWATER,Südafrika,SBSW,Sibanye Stillwater Limited,NYSE,1.0,True,ZA,True,True,True,auto
+9901.HK,NEW ORIENTAL EDUCATION & TECHNOLOG,China,EDU,New Oriental Education & Technology Group Inc.,NYSE,0.986,True,CN,True,True,True,auto
+6618.HK,JD HEALTH INTERNATIONAL,China,JDHIF,JD Health International Inc.,OTC,1.0,False,CN,True,True,True,auto
+WIPRO.NS,WIPRO,Indien,WIT,Wipro Limited,NYSE,1.0,True,IN,True,True,True,auto
+ASII.JK,ASTRA INTERNATIONAL,Indonesien,PTAIF,PT Astra International Tbk,OTC,1.0,False,ID,True,True,True,auto
+DNP.WA,DINO POLSKA,Polen,DNOPY,Dino Polska S.A.,OTC,0.917,True,PL,True,True,True,auto
+1336.HK,NEW CHINA LIFE INSURANCE COMPANY L,China,NWWCF,New China Life Insurance Company Ltd.,OTC,0.96,False,CN,True,True,True,auto
+AMBANK.KL,AMMB HOLDINGS,Malaysia,AMMHF,AMMB Holdings Berhad,OTC,1.0,False,MY,True,True,True,auto
+0135.HK,KUNLUN ENERGY,China,KUNUF,Kunlun Energy Company Limited,OTC,1.0,False,HK,True,True,True,auto
+6869.HK,YANGTZE OPTICAL FIBRE AND CABLE JO,China,YZOFF,Yangtze Optical Fibre And Cable Joint Stock Limited Company,OTC,0.958,False,CN,True,True,True,auto
+2018.HK,AAC TECHNOLOGIES HOLDINGS,China,AACAF,AAC Technologies Holdings Inc.,OTC,1.0,False,CN,True,True,True,auto
+015760.KS,KOREA ELECTRIC POWER,Korea,KEP,Korea Electric Power Corporation,NYSE,1.0,True,KR,True,True,True,auto
+PETGAS.KL,PETRONAS GAS,Malaysia,PNAGF,PETRONAS Gas Berhad,OTC,1.0,False,MY,True,True,True,auto
+OMAB.MX,GRUPO AEROPORTUARIO DEL CENTRO NOR,Mexiko,OMAB,"Grupo Aeroportuario del Centro Norte, S.A.B. de C.V.",NASDAQ,0.919,True,MX,True,True,True,auto
+0148.HK,KINGBOARD HOLDINGS,China,KBDCY,Kingboard Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
+9626.HK,BILIBILI,China,BILI,Bilibili Inc.,NASDAQ,1.0,True,CN,True,True,True,auto
+HTO.AT,HELLENIC TELECOMMUNICATIONS ORGANI,Griechenland,HLTOF,Hellenic Telecommunications Organization S.A.,OTC,0.895,False,GR,True,True,True,auto
+SDG.KL,SD GUTHRIE,Malaysia,SDPNF,SD Guthrie Berhad,OTC,1.0,False,MY,True,True,True,auto
+IHH.KL,IHH HEALTHCARE,Malaysia,IHHHF,IHH Healthcare Berhad,OTC,1.0,False,MY,True,True,True,auto
+1530.HK,3SBIO INC,China,TRSBF,3SBio Inc.,OTC,1.0,False,CN,True,True,True,auto
+1138.HK,COSCO SHIPPING ENERGY TRANSPORTATI,China,CSDXF,"COSCO SHIPPING Energy Transportation Co., Ltd.",OTC,0.971,False,CN,True,True,True,auto
+PINFRA.MX,PROMOTORA Y OPERADORA DE INFRAESTR,Mexiko,PUODY,Promotora y Operadora de Infraestructura S.A. Sponsored ADR,OTC,0.886,True,MX,True,True,True,auto
+3998.HK,BOSIDENG INTERNATIONAL,China,BSDGF,Bosideng International Holdings Limited,OTC,1.0,False,HK,True,True,True,auto
+6862.HK,HAIDILAO INTERNATIONAL HOLDING LTD,China,HDALF,Haidilao International Holding Ltd.,OTC,1.0,False,CN,True,True,True,auto
+IOICORP.KL,IOI CORPORATION,Malaysia,IOIOF,IOI Corporation Berhad,OTC,1.0,False,MY,True,True,True,auto
+PCHEM.KL,PETRONAS CHEMICALS GROUP,Malaysia,PECGF,PETRONAS Chemicals Group Berhad,OTC,1.0,False,MY,True,True,True,auto
+1193.HK,CHINA RESOURCES GAS GROUP,China,CGASY,China Resources Gas Group Limited,OTC,1.0,True,HK,True,True,True,auto
+RENT3.SA,LOCALIZA RENT A CAR,Brasilien,LZRFY,Localiza Rent a Car S.A.,OTC,0.944,True,BR,True,True,True,auto
+BBDC3.SA,BANCO BRADESCO,Brasilien,BBDO,Banco Bradesco S.A.,NYSE,0.933,True,BR,True,True,True,auto
+TCELL.IS,TURKCELL ILETISIM HIZMETLERI A,Türkei,TKC,Turkcell Iletisim Hizmetleri A.S.,NYSE,0.966,True,TR,True,True,True,auto
+0392.HK,BEIJING ENTERPRISES HOLDINGS LTD,China,BJINF,Beijing Enterprises Holdings Ltd.,OTC,1.0,False,HK,True,True,True,auto
+TM.KL,TELEKOM MALAYSIA,Malaysia,MYTEF,Telekom Malaysia Berhad,OTC,1.0,False,MY,True,True,True,auto
+0241.HK,ALIBABA HEALTH INFORMATION TECH,China,ALBHF,Alibaba Health Information Technology Limited,OTC,0.912,False,HK,True,True,True,auto
+6969.HK,SMOORE INTERNATIONAL HOLDINGS,China,SMORF,Smoore International Holdings Limited,OTC,1.0,False,CN,True,True,True,auto
+UNTR.JK,UNITED TRACTORS,Indonesien,PUTKY,PT United Tractors Tbk,OTC,1.0,True,ID,True,True,True,auto
+RADL3.SA,RAIA DROGASIL,Brasilien,RADLY,Raia Drogasil S.A.,OTC,0.929,True,BR,True,True,True,auto
+0151.HK,WANT WANT CHINA HOLDINGS,China,WWNTY,Want Want China Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
+ROP.SW,ROCHE PS PAR AG,Schweiz,RHHBY,Roche Holding AG,OTC,0.62,True,CH,True,,False,review
+NESN.SW,NESTLE SA,Schweiz,,,,0.0,,,,,False,no candidate
+SHOP.TO,SHOPIFY SUBORDINATE VOTING CLASS A,Kanada,SHOP,Shopify Inc.,NASDAQ,0.62,False,CA,True,True,True,auto
+SIE.DE,SIEMENS N AG,Deutschland,SMAWF,Siemens AG,OTC,1.0,False,DE,True,True,True,auto
+BHP.AX,BHP GROUP LTD,Australien,BHP,BHP Group Limited,NYSE,1.0,True,AU,True,True,True,auto
+TD.TO,TORONTO DOMINION,Kanada,TD,The Toronto-Dominion Bank,NYSE,0.865,False,CA,True,True,True,auto
+RR.L,ROLLS-ROYCE HOLDINGS PLC,Vereinigtes Königreich,RYCEY,Rolls-Royce Holdings plc,OTC,1.0,True,GB,True,True,True,auto
+UCG.MI,UNICREDIT,Italien,UNCRY,UniCredit S.p.A.,OTC,0.818,True,IT,True,True,True,auto
+AIR.PA,AIRBUS GROUP,Frankreich,EADSF,Airbus SE,OTC,1.0,False,NL,False,,False,"profile country NL does not match FR, not flagged ADR"
+NOVO-B.CO,NOVO NORDISK CLASS B,Dänemark,NVO,Novo Nordisk A/S,NYSE,0.923,True,DK,True,True,True,auto
+ABBN.SW,ABB LTD,Schweiz,ABB,ABB Ltd,NYSE,1.0,True,CH,True,,False,inactive or fund
+AI.PA,LAIR LIQUIDE SOCIETE ANONYME POUR,Frankreich,,,,0.0,,,,,False,no candidate
+SAF.PA,SAFRAN SA,Frankreich,SAFRY,Safran S.A.,OTC,0.857,True,FR,True,True,True,auto
+SAN.PA,SANOFI SA,Frankreich,SNY,Sanofi,NASDAQ,1.0,True,FR,True,True,True,auto
+OR.PA,LOREAL SA,Frankreich,,,,0.0,,,,,False,no candidate
+BP.L,BP PLC,Vereinigtes Königreich,ABP,Abpro Corporation,NASDAQ,0.571,False,US,False,,False,inactive or fund
+ENR.DE,SIEMENS ENERGY N AG,Deutschland,SMERY,Siemens Energy AG,OTC,1.0,True,DE,True,True,True,auto
+DTE.DE,DEUTSCHE TELEKOM N AG,Deutschland,DTEGF,Deutsche Telekom AG,OTC,1.0,False,DE,True,True,True,auto
+CFR.SW,COMPAGNIE FINANCIERE RICHEMONT SA,Schweiz,,,,0.0,,,,,False,no candidate
+BNP.PA,BNP PARIBAS SA,Frankreich,BNPQY,BNP Paribas S.A.,OTC,0.917,True,FR,True,True,True,auto
+GSK.L,GLAXOSMITHKLINE,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
+MC.PA,LVMH,Frankreich,LVMHF,"LVMH Moët Hennessy - Louis Vuitton, Société Européenne",OTC,0.62,False,FR,True,,False,review
+CNQ.TO,CANADIAN NATURAL RESOURCES LTD,Kanada,CNQ,Canadian Natural Resources Limited,NYSE,1.0,False,CA,True,True,True,auto
+BN.TO,BROOKFIELD CLASS A,Kanada,BN,Brookfield Corporation,NYSE,1.0,False,CA,True,True,True,auto
+CS.PA,AXA SA,Frankreich,,,,0.0,,,,,False,no candidate
+MUV2.DE,MUENCHENER RUECKVERSICHERUNGS-GESE,Deutschland,,,,0.0,,,,,False,no candidate
+ENEL.MI,ENEL,Italien,GNLX,Genelux Corporation,NASDAQ,0.727,False,US,False,,False,"profile country US does not match IT, not flagged ADR"
+WBC.AX,WESTPAC BANKING CORPORATION,Australien,WBK,Westpac Banking Corporation,NYSE,1.0,True,AU,True,,False,inactive or fund
+8031.T,MITSUI LTD,Japan,,,,0.0,,,,,False,no candidate
+INVE-B.ST,INVESTOR CLASS B,Schweden,GBL,"GAMCO Investors, Inc.",NYSE,0.696,False,US,False,,False,inactive or fund
+ITX.MC,INDUSTRIA DE DISENO TEXTIL SA,Spanien,MSM,"MSC Industrial Direct Co., Inc.",NYSE,0.636,False,US,False,,False,"profile country US does not match ES, not flagged ADR"
+ABI.BR,ANHEUSER-BUSCH INBEV SA,Belgien,BUD,Anheuser-Busch InBev SA/NV,NYSE,1.0,True,BE,True,True,True,auto
+LSEG.L,LONDON STOCK EXCHANGE GROUP PLC,Vereinigtes Königreich,LNSTY,London Stock Exchange Group plc,OTC,1.0,True,GB,True,,False,inactive or fund
+DB1.DE,DEUTSCHE BOERSE AG,Deutschland,,,,0.0,,,,,False,no candidate
+O39.SI,OVERSEA-CHINESE BANKING,Singapur,OVCHY,Oversea-Chinese Banking Corporation Limited,OTC,1.0,True,SG,True,True,True,auto
+DG.PA,VINCI SA,Frankreich,VINP,Vinci Compass Investments Ltd.,NASDAQ,0.62,False,BR,False,,False,"profile country BR does not match FR, not flagged ADR"
+MQG.AX,MACQUARIE GROUP LTD DEF,Australien,MGU,Macquarie Global Infrastructure Total Return Fund Inc.,NYSE,0.62,False,US,False,,False,inactive or fund
+NDA-FI.HE,NORDEA BANK,Finnland,NBNKF,Nordea Bank Abp,OTC,0.846,False,FI,True,True,True,auto
+VOLV-B.ST,VOLVO CLASS B,Schweden,VOLAF,AB Volvo,OTC,1.0,False,SE,True,True,True,auto
+GLE.PA,SOCIETE GENERALE SA,Frankreich,,,,0.0,,,,,False,no candidate
+ENGI.PA,ENGIE SA,Frankreich,ENGQF,Engie S.A.,OTC,0.833,False,FR,True,True,True,auto
+EL.PA,ESSILORLUXOTTICA SA,Frankreich,ESLOF,EssilorLuxottica S.A.,OTC,0.941,False,FR,True,True,True,auto
+FNV.TO,FRANCO NEVADA,Kanada,FNV,Franco-Nevada Corporation,NYSE,1.0,False,CA,True,True,True,auto
+ATCO-A.ST,ATLAS COPCO CLASS A,Schweden,ATLPF,Atlas Copco AB,OTC,1.0,False,SE,True,True,True,auto
+BAS.DE,BASF N,Deutschland,BF,BASF SE,OTC,1.0,False,US,False,,False,inactive or fund
+ENI.MI,ENI,Italien,GNS,Genius Group Limited,AMEX,0.667,False,SG,False,,False,"profile country SG does not match IT, not flagged ADR"
+EOAN.DE,E.ON N,Deutschland,CABO,"Cable One, Inc.",NYSE,0.615,False,US,False,,False,"profile country US does not match DE, not flagged ADR"
+6702.T,FUJITSU,Japan,FUISF,Fujitsu Limited,OTC,1.0,False,JP,True,,False,inactive or fund
+ATD.TO,ALIMENTATION COUCHE TARD INC,Kanada,ANCTF,Alimentation Couche-Tard Inc.,OTC,1.0,False,CA,True,True,True,auto
+BN.PA,DANONE SA,Frankreich,DANOY,Danone S.A.,OTC,0.857,True,FR,True,True,True,auto
+GIVN.SW,GIVAUDAN SA,Schweiz,GVDNY,Givaudan S.A.,OTC,0.889,True,CH,True,True,True,auto
+RMS.PA,HERMES INTERNATIONAL,Frankreich,HESAY,Hermes International Societe en commandite par actions Unsponsored ADR,OTC,0.62,True,FR,True,,False,review
+PRX.AS,PROSUS NV CLASS N,Niederlande,PROSY,Prosus N.V.,OTC,0.857,True,NL,True,True,True,auto
+6752.T,PANASONIC HOLDINGS,Japan,PCRFY,Panasonic Holdings Corporation,OTC,1.0,True,JP,True,,False,inactive or fund
+UCB.BR,UCB SA,Belgien,UCBJY,UCB S.A.,OTC,0.75,True,BE,True,True,True,auto
+HOLN.SW,HOLCIM LTD AG,Schweiz,HCMLF,Holcim Ltd,OTC,1.0,False,CH,True,True,True,auto
+8750.T,DAIICHI LIFE GROUP,Japan,DSNKY,"Daiichi Sankyo Company, Limited",OTC,0.62,True,JP,True,,False,review
+GALD.SW,GALDERMA GROUP N AG,Schweiz,,,,0.0,,,,,False,no candidate
+FFH.TO,FAIRFAX FINANCIAL HOLDINGS SUB VOT,Kanada,FRFGF,Fairfax Financial Holdings Limited,OTC,0.81,False,CA,True,,False,inactive or fund
+CABK.MC,CAIXABANK SA,Spanien,CIXPF,"CaixaBank, S.A.",OTC,0.9,False,ES,True,True,True,auto
+DSV.CO,DSV,Dänemark,DSDVF,DSV A/S,OTC,0.75,False,DK,True,True,True,auto
+ALC.SW,ALCON AG,Schweiz,ALC,Alcon Inc.,NYSE,1.0,False,CH,True,True,True,auto
+GMG.AX,GOODMAN GROUP UNITS,Australien,GMGSF,Goodman Group,OTC,1.0,False,AU,True,True,True,auto
+LR.PA,LEGRAND SA,Frankreich,LGRDY,Legrand S.A.,OTC,0.875,True,FR,True,True,True,auto
+RIO.AX,RIO TINTO,Australien,RIO,Rio Tinto Group,NYSE,1.0,True,GB,False,True,False,symbol already taken by RIO.L
+ASSA-B.ST,ASSA ABLOY B,Schweden,ASAZY,ASSA ABLOY AB (publ),OTC,1.0,True,SE,True,True,True,auto
+ORA.PA,ORANGE SA,Frankreich,ORAN,Orange S.A.,NYSE,0.857,True,FR,True,,False,inactive or fund
+IFC.TO,INTACT FINANCIAL,Kanada,INTAF,Intact Financial Corporation,OTC,1.0,False,CA,True,,False,inactive or fund
+III.L,3I GROUP FUND PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
+SGO.PA,COMPAGNIE DE SAINT GOBAIN SA,Frankreich,,,,0.0,,,,,False,no candidate
+4568.T,DAIICHI SANKYO LTD,Japan,DSNKY,"Daiichi Sankyo Company, Limited",OTC,1.0,True,JP,True,True,True,auto
+LUMI.TA,BANK LEUMI LE ISRAEL,Israel,BLMIF,Bank Leumi Le-Israel B.M.,OTC,0.952,False,IL,True,True,True,auto
+FER.MC,FERROVIAL NV,Spanien,FER,Ferrovial N.V.,NASDAQ,0.9,False,NL,False,,False,"profile country NL does not match ES, not flagged ADR"
+ASM.AS,ASM INTERNATIONAL NV,Niederlande,ASMXF,ASM International N.V.,OTC,0.944,False,NL,True,True,True,auto
+MBG.DE,MERCEDES-BENZ GROUP N AG,Deutschland,DDAIF,Mercedes-Benz Group AG,OTC,1.0,False,DE,True,,False,inactive or fund
+7182.T,JAPAN POST BANK LTD,Japan,JPPTY,"JAPAN POST BANK Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
+HO.PA,THALES SA,Frankreich,THLEF,Thales S.A.,OTC,0.857,False,FR,True,True,True,auto
+TCL.AX,TRANSURBAN GROUP STAPLED UNITS,Australien,,,,0.0,,,,,False,no candidate
+PRY.MI,PRYSMIAN,Italien,PRYMF,Prysmian S.p.A.,OTC,0.8,False,IT,True,True,True,auto
+8802.T,MITSUBISHI ESTATE CO LTD,Japan,MITEY,"Mitsubishi Estate Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
+ADS.DE,ADIDAS N AG,Deutschland,ADDDF,adidas AG,OTC,1.0,False,DE,True,True,True,auto
+7751.T,CANON,Japan,CAJ,Canon Inc.,NYSE,1.0,True,JP,True,,False,inactive or fund
+ERIC-B.ST,ERICSSON B,Schweden,,,,0.0,,,,,False,no candidate
+L.TO,LOBLAW COMPANIES LTD,Kanada,LBLCF,Loblaw Companies Limited,OTC,1.0,False,CA,True,True,True,auto
+POLI.TA,BANK HAPOALIM BM,Israel,,,,0.0,,,,,False,no candidate
+SAMPO.HE,SAMPO CLASS A,Finnland,SAXPF,Sampo Oyj,OTC,1.0,False,FI,True,True,True,auto
+MT.AS,ARCELORMITTAL SA,Frankreich,MT,ArcelorMittal S.A.,NYSE,0.929,True,LU,False,True,True,auto
+LDO.MI,LEONARDO FINMECCANICA SPA,Italien,DRS,"Leonardo DRS, Inc.",NASDAQ,0.62,False,US,False,,False,"profile country US does not match IT, not flagged ADR"
+KBC.BR,KBC GROEP,Belgien,,,,0.0,,,,,False,no candidate
+Z74.SI,SINGAPORE TELECOMMUNICATIONS LTD,Singapur,SNGNF,Singapore Telecommunications Limited,OTC,1.0,False,SG,True,True,True,auto
+ATCO-B.ST,ATLAS COPCO CLASS B,Schweden,ATLPF,Atlas Copco AB,OTC,1.0,False,SE,True,True,False,symbol already taken by ATCO-A.ST
+DSFIR.AS,DSM FIRMENICH AG,Niederlande,,,,0.0,,,,,False,no candidate
+VIE.PA,VEOLIA ENVIRON. SA,Frankreich,VEOEF,Veolia Environnement S.A.,OTC,0.778,False,FR,True,True,True,auto
+2388.HK,BOC HONG KONG HOLDINGS LTD,Hongkong,BHKLY,BOC Hong Kong (Holdings) Limited,OTC,1.0,True,HK,True,True,True,auto
+8309.T,SUMITOMO MITSUI TRUST GROUP,Japan,,,,0.0,,,,,False,no candidate
+ABN.AS,ABN AMRO BANK NV,Niederlande,ABMRF,ABN AMRO Bank N.V.,OTC,0.929,False,NL,True,True,True,auto
+NN.AS,NN GROUP,Niederlande,NNBR,"NN, Inc.",NASDAQ,1.0,False,US,False,,False,"profile country US does not match NL, not flagged ADR"
+FRE.DE,FRESENIUS N,Deutschland,FMS,Fresenius Medical Care AG & Co. KGaA,NYSE,0.62,True,DE,True,True,False,symbol already taken by FME.DE
+5803.T,FUJIKURA,Japan,,,,0.0,,,,,False,no candidate
+HEIA.AS,HEINEKEN NV,Niederlande,HEINY,Heineken N.V.,OTC,0.889,True,NL,True,True,True,auto
+DTG.DE,DAIMLER TRUCK HOLDING E AG,Deutschland,DTGHF,Daimler Truck Holding AG,OTC,0.929,False,DE,True,True,True,auto
+6178.T,JAPAN POST HOLDINGS LTD,Japan,JPPHY,"Japan Post Holdings Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
+2802.T,AJINOMOTO,Japan,AJINY,"Ajinomoto Co., Inc.",OTC,1.0,True,JP,True,,False,inactive or fund
+BMPS.MI,BANCA MONTE DEI PASCHI DI SIENA SP,Italien,BMDPF,Banca Monte dei Paschi di Siena S.p.A.,OTC,0.986,False,IT,True,True,True,auto
+QSR.TO,RESTAURANTS BRANDS INTERNATIONAL,Kanada,,,,0.0,,,,,False,no candidate
+BMW.DE,BMW,Deutschland,,,,0.0,,,,,False,no candidate
+AENA.MC,AENA SME SA,Spanien,ANYYY,"Aena S.M.E., S.A.",OTC,0.8,True,ES,True,True,True,auto
+KNEBV.HE,KONE,Finnland,NEWTH,"NewtekOne, Inc.",NASDAQ,0.615,False,US,False,,False,"profile country US does not match FI, not flagged ADR"
+ADYEN.AS,ADYEN,Niederlande,ADYYF,Adyen N.V.,OTC,0.833,False,NL,True,True,True,auto
+NSIS-B.CO,NOVOZYMES B,Dänemark,NVZMY,Novozymes A/S,OTC,0.9,True,DK,True,True,True,auto
+HEXA-B.ST,HEXAGON CLASS B,Schweden,HXGBY,Hexagon AB (publ),OTC,1.0,True,SE,True,True,True,auto
+SAAB-B.ST,SAAB CLASS B,Schweden,SAABY,Saab AB ADR,OTC,1.0,True,SE,True,True,True,auto
+ML.PA,MICHELIN,Frankreich,,,,0.0,,,,,False,no candidate
+SHB-A.ST,SVENSKA HANDELSBANKEN-A SHS,Schweden,SVNLF,Svenska Handelsbanken AB (publ),OTC,1.0,False,SE,True,True,True,auto
+LGEN.L,LEGAL AND GENERAL GROUP PLC,Vereinigtes Königreich,LGGNF,Legal & General Group Plc,OTC,0.875,False,GB,True,True,True,auto
+HBAN.SW,HELVETIA BALOISE HOLDING N AG,Schweiz,HLVTY,Helvetia Holding AG,OTC,0.683,True,CH,True,,False,review
+TECK-B.TO,TECK RESOURCES SUBORDINATE VOTING,Kanada,TECK,Teck Resources Limited,NYSE,0.648,False,CA,True,True,True,auto
+BBD-B.TO,BOMBARDIER CLASS B,Kanada,BOMBF,Bombardier Inc.,OTC,1.0,False,CA,True,True,True,auto
+BAM.TO,BROOKFIELD ASSET MANAGEMENT VOTING,Kanada,BAM,Brookfield Asset Management Ltd.,NYSE,0.885,False,US,True,True,True,auto
+6273.T,SMC (JAPAN) CORP,Japan,,,,0.0,,,,,False,no candidate
+KPN.AS,KONINKLIJKE KPN NV,Niederlande,KKPNF,Koninklijke KPN N.V.,OTC,0.938,False,NL,True,True,True,auto
+IMO.TO,IMPERIAL OIL LTD,Kanada,IMO,Imperial Oil Limited,AMEX,1.0,False,CA,True,True,True,auto
+COL.AX,COLES GROUP LTD,Australien,CLEGF,Coles Group Limited,OTC,1.0,False,AU,True,True,True,auto
+MRK.DE,MERCK,Deutschland,MRK,"Merck & Co., Inc.",NYSE,0.833,False,US,False,,False,"profile country US does not match DE, not flagged ADR"
+0016.HK,SUN HUNG KAI PROPERTIES LTD,Hongkong,SUHJF,Sun Hung Kai Properties Limited,OTC,1.0,False,HK,True,True,True,auto
+NST.AX,NORTHERN STAR RESOURCES LTD,Australien,NESRF,Northern Star Resources Limited,OTC,1.0,False,AU,True,True,True,auto
+BPE.MI,BPER BANCA,Italien,BPXXY,BPER Banca S.p.A.,OTC,0.833,True,IT,True,True,True,auto
+MTX.DE,MTU AERO ENGINES HOLDING AG,Deutschland,MTUAF,MTU Aero Engines AG,OTC,1.0,False,DE,True,True,True,auto
+9104.T,MITSUI OSK LINES LTD,Japan,,,,0.0,,,,,False,no candidate
+GIB-A.TO,CGI INC CLASS A,Kanada,GIB,CGI Inc.,NYSE,1.0,False,CA,True,True,True,auto
+SGSN.SW,SGS AG,Schweiz,SGSOY,SGS S.A.,OTC,0.75,True,CH,True,True,True,auto
+DSY.PA,DASSAULT SYSTEMES,Frankreich,DASTF,Dassault Systèmes SE,OTC,1.0,False,FR,True,True,True,auto
+HNR1.DE,HANNOVER RUECK,Deutschland,HVRRY,Hannover Rück SE,OTC,0.963,True,DE,True,True,True,auto
+BAMI.MI,BANCO BPM,Italien,BNCZF,Banco BPM S.p.A.,OTC,0.818,False,IT,True,True,True,auto
+FPH.NZ,FISHER AND PAYKEL HEALTHCARE CORPO,Neuseeland,FSPKF,Fisher & Paykel Healthcare Corporation Limited,OTC,0.833,False,NZ,True,True,True,auto
+ACA.PA,CREDIT AGRICOLE SA,Frankreich,XSIAX,Voya Credit Income A,NASDAQ,0.667,False,US,False,,False,inactive or fund
+CPU.AX,COMPUTERSHARE LTD,Australien,CMSQY,Computershare Limited,OTC,1.0,True,AU,True,True,True,auto
+4062.T,IBIDEN LTD,Japan,IBIDF,"Ibiden Co.,Ltd.",OTC,1.0,False,JP,True,True,True,auto
+ACS.MC,ACS ACTIVIDADES DE CONSTRUCCION Y,Spanien,,,,0.0,,,,,False,no candidate
+ESSITY-B.ST,ESSITY CLASS B,Schweden,,,,0.0,,,,,False,no candidate
+HEN3.DE,HENKEL & KGAA PREF AG,Deutschland,HENKY,Henkel AG & Co. KGaA,OTC,1.0,True,DE,True,True,True,auto
+EPI-A.ST,EPIROC CLASS A,Schweden,EPOKY,Epiroc AB (publ),OTC,1.0,True,SE,True,,False,inactive or fund
+TEF.MC,TELEFONICA SA,Spanien,,,,0.0,,,,,False,no candidate
+MRU.TO,METRO,Kanada,MILEW,"Metromile, Inc.",NASDAQ,0.714,False,US,True,,False,inactive or fund
+GWO.TO,GREAT WEST LIFECO INC,Kanada,,,,0.0,,,,,False,no candidate
+EDP.LS,EDP ENERGIAS DE PORTUGAL,Portugal,,,,0.0,,,,,False,no candidate
+RCI-B.TO,ROGERS COMMUNICATIONS NON-VOTING I,Kanada,RCI,Rogers Communications Inc.,NYSE,0.764,False,CA,True,True,True,auto
+CCH.L,COCA COLA HBC AG,Vereinigtes Königreich,KO,The Coca-Cola Company,NYSE,0.818,False,US,False,,False,"profile country US does not match GB, not flagged ADR"
+1113.HK,CK ASSET HOLDINGS LTD,Hongkong,CHKGF,CK Asset Holdings Limited,OTC,1.0,False,HK,True,True,True,auto
+4684.T,OBIC LTD,Japan,OBIIF,"OBIC Co.,Ltd.",OTC,1.0,False,JP,True,True,True,auto
+SGRO.L,SEGRO REIT PLC,Vereinigtes Königreich,SEGXF,SEGRO Plc,OTC,0.683,False,GB,True,,False,review
+KNIN.SW,KUEHNE UND NAGEL INTERNATIONAL AG,Schweiz,KHNGY,Kuehne + Nagel International AG,OTC,0.929,True,CH,True,True,True,auto
+MAERSK-B.CO,A P MOLLER MAERSK B,Dänemark,,,,0.0,,,,,False,no candidate
+EQT.ST,EQT,Schweden,EQT,EQT Corporation,NYSE,1.0,False,US,False,,False,"profile country US does not match SE, not flagged ADR"
+9531.T,TOKYO GAS LTD,Japan,TKGSY,"Tokyo Gas Co.,Ltd.",OTC,1.0,True,JP,True,True,True,auto
+VOW3.DE,VOLKSWAGEN NON-VOTING PREF AG,Deutschland,VLKAF,Volkswagen AG,OTC,0.645,False,DE,True,,False,review
+UNI.MI,UNIPOL ASSICURAZIONI SPA,Italien,UFGSY,Unipol Assicurazioni S.p.A.,OTC,0.909,True,IT,True,True,True,auto
+NTGY.MC,NATURGY ENERGY GROUP SA,Spanien,GASNF,"Naturgy Energy Group, S.A.",OTC,0.933,False,ES,True,True,True,auto
+RI.PA,PERNOD RICARD SA,Frankreich,PDRDY,Pernod Ricard S.A.,OTC,0.929,True,FR,True,,False,inactive or fund
+WCP.TO,WHITECAP RESOURCES INC,Kanada,SPGYF,Whitecap Resources Inc.,OTC,1.0,False,CA,True,,False,inactive or fund
+AGS.BR,AGEAS,Belgien,AGESF,ageas SA/NV,OTC,1.0,False,BE,True,,False,inactive or fund
+ASRNL.AS,ASR NEDERLAND,Niederlande,,,,0.0,,,,,False,no candidate
+URW.PA,UNIBAIL RODAMCO WE STAPLED UNITS,Frankreich,UNBLF,Unibail-Rodamco-Westfield SE,OTC,0.863,False,FR,True,True,True,auto
+ELE.MC,ENDESA SA,Spanien,ELEZY,"Endesa, S.A.",OTC,0.857,True,ES,True,True,True,auto
+TEN.MI,TENARIS SA,Italien,TS,Tenaris S.A.,NYSE,0.875,True,LU,False,True,True,auto
+7733.T,OLYMPUS,Japan,,,,0.0,,,,,False,no candidate
+DPLM.L,DIPLOMA PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
+TRN.MI,TERNA RETE ELETTRICA NAZIONALE,Italien,TERRF,Terna - Rete Elettrica Nazionale Società per Azioni,OTC,0.759,False,IT,True,True,True,auto
+SCHP.SW,SCHINDLER HOLDING PAR AG,Schweiz,SHLRF,Schindler Holding AG,OTC,0.818,False,CH,True,True,False,symbol already taken by SCHN.SW
+UPM.HE,UPM-KYMMENE,Finnland,,,,0.0,,,,,False,no candidate
+ENX.PA,EURONEXT NV,Frankreich,ERNXY,Euronext N.V.,OTC,0.889,True,NL,False,True,True,auto
+ERF.PA,EUROFINS SCIENTIFIC,Frankreich,ERFSF,Eurofins Scientific SE,OTC,1.0,False,LU,False,,False,"profile country LU does not match FR, not flagged ADR"
+EVO.ST,EVOLUTION,Schweden,EPM,Evolution Petroleum Corporation,AMEX,0.671,False,US,False,,False,"profile country US does not match SE, not flagged ADR"
+CARL-B.CO,CARLSBERG AS  CL B,Dänemark,CABGY,Carlsberg A/S,OTC,0.87,True,DK,True,True,True,auto
+SN.L,SMITH AND NEPHEW PLC,Vereinigtes Königreich,SNN,Smith & Nephew plc,NYSE,0.867,True,GB,True,True,True,auto
+BVI.PA,BUREAU VERITAS SA,Frankreich,BVRDF,Bureau Veritas S.A.,OTC,0.933,False,FR,True,True,True,auto
+X.TO,TMX GROUP LTD,Kanada,TMXXF,TMX Group Limited,OTC,1.0,False,CA,True,True,True,auto
+METSO.HE,METSO CORPORATION,Finnland,OUKPY,Metso Oyj,OTC,1.0,True,FI,True,True,True,auto
+SRG.MI,SNAM,Italien,SNMRF,Snam S.p.A.,OTC,0.667,False,IT,True,,False,review
+ORSTED.CO,ORSTED A/S,Dänemark,,,,0.0,,,,,False,no candidate
+IAG.TO,IA FINANCIAL INC,Kanada,AF,Astoria Financial Corp.,NYSE,0.828,False,FR,False,,False,inactive or fund
+APA.AX,APA GROUP UNITS,Australien,,,,0.0,,,,,False,no candidate
+AKZA.AS,AKZO NOBEL NV,Niederlande,AKZOY,Akzo Nobel N.V.,OTC,0.909,True,NL,True,True,True,auto
+SOL.AX,WASHINGTON H SOUL PATTINSON & COMP,Australien,WASH,"Washington Trust Bancorp, Inc.",NASDAQ,0.643,False,US,False,,False,"profile country US does not match AU, not flagged ADR"
+MRO.L,MELROSE INDUSTRIES PLC,Vereinigtes Königreich,MLSYY,Melrose Industries PLC,OTC,1.0,True,GB,True,,False,inactive or fund
+GFL.TO,GFL ENVIRONMENTAL SUBORDINATE VOTI,Kanada,,,,0.0,,,,,False,no candidate
+QIA.DE,QIAGEN,Deutschland,QGEN,Qiagen N.V.,NYSE,0.857,False,NL,False,,False,"profile country NL does not match DE, not flagged ADR"
+AGI.TO,ALAMOS GOLD CLASS A,Kanada,AGI,Alamos Gold Inc.,NYSE,1.0,False,CA,True,True,True,auto
+8473.T,SBI HOLDINGS INC,Japan,,,,0.0,,,,,False,no candidate
+ATRL.TO,ATKINSREALIS GROUP INC,Kanada,,,,0.0,,,,,False,no candidate
+KER.PA,KERING SA,Frankreich,PPRUY,Kering S.A.,OTC,0.857,True,FR,True,True,True,auto
+9697.T,CAPCOM LTD,Japan,CCOEY,"Capcom Co., Ltd.",OTC,1.0,True,JP,True,True,True,auto
+BESI.AS,BE SEMICONDUCTOR INDUSTRIES NV,Niederlande,BESIY,BE Semiconductor Industries N.V.,OTC,0.964,True,NL,True,True,True,auto
+ALA.TO,ALTAGAS,Kanada,AGEEF,AltaGas Ltd.,OTC,1.0,False,CA,True,,False,inactive or fund
+DSCT.TA,ISRAEL DISCOUNT BANK LTD,Israel,ISDAF,Israel Discount Bank Limited,OTC,1.0,False,IL,True,True,True,auto
+PHOE.TA,PHOENIX FINANCIAL LTD,Israel,PHOE,Phoenix Asia Holdings Limited Ordinary Shares,NASDAQ,0.759,False,HK,False,,False,"profile country HK does not match IL, not flagged ADR"
+EN.PA,BOUYGUES SA,Frankreich,BOUYY,Bouygues S.A.,OTC,0.889,True,FR,True,True,True,auto
+9502.T,CHUBU ELECTRIC POWER INC,Japan,CHUEF,"Chubu Electric Power Company, Incorporated",OTC,1.0,False,JP,True,True,True,auto
+GALP.LS,GALP ENERGIA SGPS SA CLASS B,Portugal,GLPEY,"Galp Energia, SGPS, S.A.",OTC,0.944,True,PT,True,True,True,auto
+TEL2-B.ST,TELE2 B,Schweden,TLTZF,Tele2 AB (publ),OTC,1.0,False,SE,True,True,True,auto
+AKRBP.OL,AKER BP,Norwegen,DETNF,Aker BP ASA,OTC,1.0,False,NO,True,,False,inactive or fund
+4523.T,EISAI,Japan,ESALY,"Eisai Co., Ltd.",OTC,1.0,True,JP,True,,False,inactive or fund
+TLC.AX,THE LOTTERY CORPORATION LTD,Australien,LTRY,Lottery.com Inc.,NASDAQ,0.778,False,US,False,,False,inactive or fund
+NESTE.HE,NESTE,Finnland,SNES,"SenesTech, Inc.",NASDAQ,0.714,False,US,False,,False,"profile country US does not match FI, not flagged ADR"
+ORNBV.HE,ORION CLASS B,Finnland,ORN,"Orion Group Holdings, Inc.",NYSE,1.0,False,US,False,,False,"profile country US does not match FI, not flagged ADR"
+TREL-B.ST,TRELLEBORG B,Schweden,TBABF,Trelleborg AB (publ),OTC,1.0,False,SE,True,True,True,auto
+LISN.SW,CHOCOLADEFABRIKEN LINDT & SPRUENGL,Schweiz,COCXF,Chocoladefabriken Lindt & Sprüngli AG,OTC,0.971,False,CH,True,,False,inactive or fund
+7272.T,YAMAHA MOTOR,Japan,YAMHY,"Yamaha Motor Co., Ltd.",OTC,1.0,True,JP,True,,False,inactive or fund
+ATZ.TO,ARITZIA SUBORDINATE VOTING,Kanada,ATZAF,Aritzia Inc.,OTC,0.62,False,CA,True,,False,review
+HEIO.AS,HEINEKEN HOLDING NV,Niederlande,HEINY,Heineken N.V.,OTC,0.889,True,NL,True,True,False,symbol already taken by HEIA.AS
+BCP.LS,BANCO COMERCIAL PORTUGUES SA,Portugal,,,,0.0,,,,,False,no candidate
+6479.T,MINEBEA MITSUMI INC,Japan,MNBEY,MINEBEA MITSUMI Inc.,OTC,1.0,True,JP,True,,False,inactive or fund
+SKA-B.ST,SKANSKA B,Schweden,SKBSY,Skanska AB (publ),OTC,1.0,True,SE,True,True,True,auto
+BEAN.SW,BELIMO N AG,Schweiz,BLHWF,BELIMO Holding AG,OTC,1.0,False,CH,True,True,True,auto
+CCL-B.TO,CCL INDUSTRIES CLASS B,Kanada,CCDBF,CCL Industries Inc.,OTC,1.0,False,CA,True,True,True,auto
+SKF-B.ST,SKF B,Schweden,SKFRY,SKF AB Sponsored ADR Class B,OTC,1.0,True,SE,True,True,True,auto
+3659.T,NEXON,Japan,ANNX,"Annexon, Inc.",NASDAQ,0.833,False,US,False,,False,"profile country US does not match JP, not flagged ADR"
+0003.HK,HONG KONG AND CHINA GAS LTD,Hongkong,HOKCF,The Hong Kong and China Gas Company Limited,OTC,1.0,False,HK,True,True,True,auto
+BEP.TO,BROOKFIELD RENEWABLE PARTNERS CLAS,Kanada,BEP,Brookfield Renewable Partners L.P.,NYSE,0.925,False,CA,True,True,True,auto
+BS6.SI,YANGZIJIANG SHIPBUILDING (HOLDINGS,Singapur,YSHLF,Yangzijiang Shipbuilding (Holdings) Ltd.,OTC,1.0,False,CN,False,,False,"profile country CN does not match SG, not flagged ADR"
+AC.PA,ACCOR SA,Frankreich,ACRFF,Accor S.A.,OTC,0.833,False,FR,True,True,True,auto
+LI.PA,KLEPIERRE REIT SA,Frankreich,,,,0.0,,,,,False,no candidate
+EXO.AS,EXOR NV,Niederlande,EXXRF,Exor N.V.,OTC,0.8,False,NL,True,True,True,auto
+ADDT-B.ST,ADDTECH CLASS B,Schweden,,,,0.0,,,,,False,no candidate
+5801.T,FURUKAWA ELECTRIC LTD,Japan,FUWAF,"Furukawa Electric Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
+FGR.PA,EIFFAGE SA,Frankreich,EFGSY,Eiffage S.A.,OTC,0.875,True,FR,True,True,True,auto
+HEN.DE,HENKEL AG,Deutschland,HENKY,Henkel AG & Co. KGaA,OTC,0.632,True,DE,True,,False,review
+TRYG.CO,TRYG,Dänemark,TGVSF,Tryg A/S,OTC,0.8,False,DK,True,True,True,auto
+EMSN.SW,EMS-CHEMIE HOLDING AG,Schweiz,,,,0.0,,,,,False,no candidate
+LISP.SW,CHOCOLADEFABRIKEN LINDT & SPRUENGL,Schweiz,COCXF,Chocoladefabriken Lindt & Sprüngli AG,OTC,0.971,False,CH,True,,False,inactive or fund
+SIG.AX,SIGMA HEALTHCARE,Australien,SGML,Sigma Lithium Corporation,NASDAQ,0.621,False,CA,False,,False,"profile country CA does not match AU, not flagged ADR"
+LIFCO-B.ST,LIFCO CLASS B,Schweden,,,,0.0,,,,,False,no candidate
+COLO-B.CO,COLOPLAST B,Dänemark,CLPBY,Coloplast A/S,OTC,0.9,True,DK,True,True,True,auto
+MONC.MI,MONCLER,Italien,MONRY,Moncler S.p.A.,OTC,0.778,True,IT,True,True,True,auto
+9107.T,KAWASAKI KISEN LTD,Japan,KAKKF,"Kawasaki Kisen Kaisha, Ltd.",OTC,1.0,False,JP,True,True,True,auto
+RXL.PA,REXEL SA,Frankreich,PRXL,PAREXEL Intl Corp.,NASDAQ,0.588,False,,,,False,inactive or fund
+GBLB.BR,GROUPE BRUXELLES LAMBERT NV,Belgien,GBLBY,Groupe Bruxelles Lambert S.A.,OTC,0.96,True,BE,True,True,True,auto
+7911.T,TOPPAN HOLDINGS,Japan,TONPF,Toppan Inc.,OTC,1.0,False,JP,True,True,True,auto
+MAERSK-A.CO,A P MOLLER MAERSK,Dänemark,,,,0.0,,,,,False,no candidate
+ASX.AX,ASX LTD,Australien,ASXFY,ASX Limited,OTC,1.0,True,AU,True,True,True,auto
+AM.PA,DASSAULT AVIATION SA,Frankreich,DUAVF,Dassault Aviation S.A.,OTC,0.944,False,FR,True,True,True,auto
+CTC-A.TO,CANADIAN TIRE LTD CLASS A,Kanada,CDNTF,"Canadian Tire Corporation, Limited",OTC,1.0,False,CA,True,True,True,auto
+CA.PA,CARREFOUR SA,Frankreich,CRERF,Carrefour S.A.,OTC,0.9,False,FR,True,True,True,auto
+KESKOB.HE,KESKO CORP CLASS B,Finnland,KKOYF,Kesko Oyj,OTC,1.0,False,FI,True,True,True,auto
+C6L.SI,SINGAPORE AIRLINES LTD,Singapur,SINGY,Singapore Airlines Limited,OTC,1.0,True,SG,True,True,True,auto
+SRT3.DE,SARTORIUS PREF AG,Deutschland,SARTF,Sartorius AG,OTC,1.0,False,DE,True,True,True,auto
+IAG.MC,INTERNATIONAL AIRLINES GROUP,Spanien,,,,0.0,,,,,False,no candidate
+SYENS.BR,SYENSQO NV,Belgien,,,,0.0,,,,,False,no candidate
+WISE.L,WISE PLC CLASS A,Vereinigtes Königreich,WSE,Wise plc,NASDAQ,1.0,False,GB,True,True,True,auto
+KBX.DE,KNORR BREMSE AG,Deutschland,KNRRY,Knorr-Bremse AG,OTC,1.0,True,DE,True,True,True,auto
+SGH.AX,SGH,Australien,,,,0.0,,,,,False,no candidate
+5019.T,IDEMITSU KOSAN LTD,Japan,IDKOF,"Idemitsu Kosan Co.,Ltd.",OTC,1.0,False,JP,True,True,True,auto
+IFT.NZ,INFRATIL LTD,Neuseeland,IFUUF,Infratil Limited,OTC,1.0,False,NZ,True,True,True,auto
+5016.T,JX ADVANCED METALS CORP,Japan,,,,0.0,,,,,False,no candidate
+INDU-A.ST,INDUSTRIVARDEN A,Schweden,,,,0.0,,,,,False,no candidate
+INDU-C.ST,INDUSTRIVARDEN SERIES,Schweden,,,,0.0,,,,,False,no candidate
+REA.AX,REA GROUP LTD,Australien,RLGY,Realogy Holdings Corp.,NYSE,0.6,False,US,False,,False,inactive or fund
+SECU-B.ST,SECURITAS B,Schweden,SCTBY,Securitas AB (publ),OTC,1.0,True,SE,True,True,True,auto
+HARL.TA,HAREL INSURANCE INVESTMENTS & FINA,Israel,HAHRF,Harel Insurance Investments & Financial Services Ltd,OTC,0.829,False,IL,True,,False,inactive or fund
+INDT.ST,INDUTRADE,Schweden,IDTRY,Indutrade AB (publ),OTC,1.0,True,SE,True,False,False,no statements on FMP
+6823.HK,HKT TRUST AND HKT UNITS,Hongkong,,,,0.0,,,,,False,no candidate
+SW.PA,SODEXO SA,Frankreich,SDXAY,Sodexo S.A.,OTC,0.857,True,FR,True,True,True,auto
+FRES.L,FRESNILLO PLC,Vereinigtes Königreich,FNLPF,Fresnillo plc,OTC,1.0,False,MX,False,,False,"profile country MX does not match GB, not flagged ADR"
+EPI-B.ST,EPIROC CLASS B,Schweden,EPOKY,Epiroc AB (publ),OTC,1.0,True,SE,True,,False,inactive or fund
+4151.T,KYOWA KIRIN LTD,Japan,KYKOF,"Kyowa Kirin Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
+DIM.PA,SARTORIUS STEDIM BIOTECH SA,Frankreich,SDMHF,Sartorius Stedim Biotech S.A.,OTC,0.96,False,FR,True,True,True,auto
+0012.HK,HENDERSON LAND DEVELOPMENT LTD,Hongkong,HLDCY,Henderson Land Development Company Limited,OTC,1.0,True,HK,True,True,True,auto
+IDR.MC,INDRA SISTEMAS SA,Spanien,ISMAF,"Indra Sistemas, S.A.",OTC,0.933,False,ES,True,True,True,auto
+SPX.L,SPIRAX GROUP PLC,Vereinigtes Königreich,SPXSY,Spirax-Sarco Engineering plc,OTC,0.62,True,GB,True,,False,review
+OPCE.TA,OPC ENERGY LTD,Israel,,,,0.0,,,,,False,no candidate
+IG.MI,ITALGAS,Italien,ITGGF,Italgas S.p.A.,OTC,0.778,False,IT,True,True,True,auto
+IPN.PA,IPSEN SA,Frankreich,IPSEY,Ipsen S.A.,OTC,0.833,True,FR,True,True,True,auto
+JMT.LS,JERONIMO MARTINS SA,Portugal,JRONY,"Jeronimo Martins, SGPS S.A. Unsponsored ADR",OTC,0.634,True,PT,True,,False,review
+LAND.L,LAND SECURITIES GROUP REIT PLC,Vereinigtes Königreich,,,,0.0,,,,,False,no candidate
+STLAM.MI,STELLANTIS,Italien,STLA,Stellantis N.V.,NYSE,0.909,False,NL,False,,False,"profile country NL does not match IT, not flagged ADR"
+9602.T,TOHO (TOKYO),Japan,TKCOF,"Toho Co., Ltd.",OTC,0.636,False,JP,True,,False,review
+RNO.PA,RENAULT SA,Frankreich,RNSDF,Renault S.A.,OTC,0.875,False,FR,True,True,True,auto
+SCA-B.ST,SVENSKA CELLULOSA B,Schweden,SVCBF,Svenska Cellulosa Aktiebolaget SCA (publ),OTC,0.683,False,SE,True,,False,review
+AMUN.PA,AMUNDI SA,Frankreich,AMDUF,Amundi S.A.,OTC,0.857,False,FR,True,True,True,auto
+SBRY.L,SAINSBURY(J) PLC,Vereinigtes Königreich,JSNSF,J Sainsbury plc,OTC,0.818,False,GB,True,True,True,auto
+DHE1.DE,DELIVERY HERO V,Deutschland,DLVHF,Delivery Hero SE,OTC,0.929,False,DE,True,True,True,auto
+BEIJ-B.ST,BEIJER REF CLASS B,Schweden,,,,0.0,,,,,False,no candidate
+P911.DE,DR ING HC F PORSCHE PRF AG,Deutschland,,,,0.0,,,,,False,no candidate
+CU.TO,CANADIAN UTILITIES CLASS A,Kanada,CDUTF,Canadian Utilities Limited,OTC,1.0,False,CA,True,,False,inactive or fund
+7735.T,SCREEN HOLDINGS LTD,Japan,DINRF,"SCREEN Holdings Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
+TUB.BR,FINANCIERE DE TUBIZE SA,Belgien,,,,0.0,,,,,False,no candidate
+ABVX.PA,ABIVAX SA,Frankreich,ABVX,Abivax S.A.,NASDAQ,0.857,True,FR,True,False,False,no statements on FMP
+NIBE-B.ST,NIBE INDUSTRIER CLASS B,Schweden,NDRBF,NIBE Industrier AB (publ),OTC,1.0,False,SE,True,True,True,auto
+0083.HK,SINO LAND LTD,Hongkong,SNLAF,Sino Land Company Limited,OTC,1.0,False,HK,True,True,True,auto
+1038.HK,CHEUNG KONG INFRASTRUCTURE HOLDING,Hongkong,,,,0.0,,,,,False,no candidate
+5201.T,AGC,Japan,AGCO,AGCO Corporation,NYSE,0.857,False,US,False,,False,"profile country US does not match JP, not flagged ADR"
+SOF.BR,SOFINA SA,Belgien,SFNXF,Sofina S.A.,OTC,0.857,False,BE,True,True,True,auto
+PAH3.DE,PORSCHE AUTOMOBIL HOLDING PREF,Deutschland,POAHF,Porsche Automobil Holding SE,OTC,1.0,False,DE,True,True,True,auto
+5706.T,MITSUI KINZOKU LIMITED LTD,Japan,XZJCF,"Mitsui Kinzoku Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
+9435.T,HIKARI TSUSHIN INC,Japan,HKTGF,"Hikari Tsushin, Inc.",OTC,1.0,False,JP,True,True,True,auto
+VAR.OL,VAR ENERGI,Norwegen,,,,0.0,,,,,False,no candidate
+EMP-A.TO,EMPIRE CLASS A,Kanada,ERS,Empire Resources Inc.,NASDAQ,0.623,False,,,,False,inactive or fund
+STERV.HE,STORA ENSO CLASS R,Finnland,SEOAY,Stora Enso Oyj,OTC,0.909,True,FI,True,True,True,auto
+7550.T,ZENSHO HOLDINGS,Japan,,,,0.0,,,,,False,no candidate
+9CI.SI,CAPITALAND INVESTMENT LTD,Singapur,CLILF,CapitaLand Investment Limited,OTC,1.0,False,SG,True,True,True,auto
+DIE.BR,DIETEREN (D) SA,Belgien,,,,0.0,,,,,False,no candidate
+LUND-B.ST,LUNDBERGFORETAGEN CLASS B,Schweden,,,,0.0,,,,,False,no candidate
+EDPR.LS,EDP RENEWABLES SA,Portugal,,,,0.0,,,,,False,no candidate
+7181.T,JAPAN POST INSURANCE LTD,Japan,JPPIF,"Japan Post Insurance Co., Ltd.",OTC,1.0,False,JP,True,True,True,auto
+MAP.MC,MAPFRE SA,Spanien,MPFRY,"Mapfre, S.A.",OTC,0.857,True,ES,True,True,True,auto
+AYV.PA,AYVENS SA,Frankreich,,,,0.0,,,,,False,no candidate
+LOTB.BR,LOTUS BAKERIES NV,Belgien,LOTBY,Lotus Bakeries N.V.,OTC,0.933,True,BE,True,True,True,auto
+6525.T,KOKUSAI ELECTRIC,Japan,,,,0.0,,,,,False,no candidate
+CEN.NZ,CONTACT ENERGY LTD,Neuseeland,COENF,Contact Energy Limited,OTC,1.0,False,NZ,True,True,True,auto
+CPR.MI,DAVIDE CAMPARI MILANO NV,Italien,DVCMY,Davide Campari-Milano N.V.,OTC,0.955,True,IT,True,True,True,auto
+BIM.PA,BIOMERIEUX SA,Frankreich,,,,0.0,,,,,False,no candidate
+BZU.MI,BUZZI,Italien,BZZUF,Buzzi S.p.A.,OTC,0.714,False,IT,True,True,True,auto
+BCVN.SW,BC VAUD N,Schweiz,,,,0.0,,,,,False,no candidate
+0019.HK,SWIRE PACIFIC LTD A,Hongkong,SWRBY,Swire Pacific Limited,OTC,1.0,True,HK,True,True,True,auto
+CVC.AS,CVC CAPITAL PARTNERS PLC,Niederlande,,,,0.0,,,,,False,no candidate
+MEL.NZ,MERIDIAN ENERGY LTD,Neuseeland,MDDNF,Meridian Energy Limited,OTC,1.0,False,NZ,True,True,True,auto
+ALO.PA,ALSTOM SA,Frankreich,ALSMY,Alstom S.A.,OTC,0.857,True,FR,True,True,True,auto
+ADP.PA,AEROPORTS DE PARIS SA,Frankreich,AEOXF,Aeroports de Paris S.A.,OTC,0.938,False,FR,True,True,True,auto
+2587.T,SUNTORY BEVERAGE & FOOD LTD,Japan,STBFF,Suntory Beverage & Food Limited,OTC,1.0,False,JP,True,True,True,auto
+IVN.TO,IVANHOE MINES CLASS A,Kanada,IVPAF,Ivanhoe Mines Ltd.,OTC,1.0,False,CA,True,True,True,auto
+RED.MC,REDEIA CORPORACION SA,Spanien,RDEIY,"Redeia Corporación, S.A.",OTC,0.947,True,ES,True,True,True,auto
+005930.KS,SAMSUNG ELECTRONICS LTD,Korea,SSNLF,"Samsung Electronics Co., Ltd.",OTC,1.0,False,KR,True,True,True,auto
+000660.KS,SK HYNIX,Korea,SKHYV,SK hynix Inc.,NASDAQ,1.0,True,KR,True,,False,inactive or fund
+0939.HK,CHINA CONSTRUCTION BANK CORP H,China,CICHF,China Construction Bank Corporation,OTC,1.0,False,CN,True,True,True,auto
+005935.KS,SAMSUNG ELECTRONICS NON VOTING PRE,Korea,,,,0.0,,,,,False,no candidate
+2317.TW,HON HAI PRECISION INDUSTRY LTD,Taiwan,HNHAF,"Hon Hai Precision Industry Co., Ltd.",OTC,1.0,False,TW,True,True,True,auto
+RELIANCE.NS,RELIANCE INDUSTRIES,Indien,RS,Reliance Steel & Aluminum Co.,NYSE,0.62,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
+2308.TW,DELTA ELECTRONICS,Taiwan,DLEGF,Delta Electronics (Thailand) Public Company Limited,OTC,0.69,False,TH,False,,False,"profile country TH does not match TW, not flagged ADR"
+BHARTIARTL.NS,BHARTI AIRTEL LTD,Indien,,,,0.0,,,,,False,no candidate
+3988.HK,BANK OF CHINA LTD H,China,BACHY,Bank of China Limited,OTC,1.0,True,CN,True,True,True,auto
+402340.KS,SK SQUARE,Korea,,,,0.0,,,,,False,no candidate
+1120.SR,AL RAJHI BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
+2222.SR,SAUDI ARABIAN OIL,Saudi-Arabien,,,,0.0,,,,,False,no candidate
+2318.HK,PING AN INSURANCE (GROUP) CO OF CH,China,PNGAY,"Ping An Insurance (Group) Company of China, Ltd.",OTC,0.939,True,CN,True,True,True,auto
+ANG.JO,ANGLOGOLD ASHANTI PLC,Südafrika,AU,AngloGold Ashanti Plc,NYSE,1.0,False,US,False,,False,"profile country US does not match ZA, not flagged ADR"
+009150.KS,SAMSUNG ELECTRO MECHANICS,Korea,,,,0.0,,,,,False,no candidate
 2881.TW,FUBON FINANCIAL HOLDING,Taiwan,FUIZF,"Fubon Financial Holding Co., Ltd. Sponsored GDR RegS",OTC,0.769,False,TW,True,,False,inactive or fund
-AXISBANK.NS,AXIS BANK,Indien,,,,0.0,,,,,False,no candidate
-M&M.NS,MAHINDRA AND MAHINDRA LTD,Indien,,,,0.0,,,,,False,no candidate
+AXISBANK.NS,AXIS BANK,Indien,AXS,AXIS Capital Holdings Limited,NYSE,0.62,False,BM,False,,False,"profile country BM does not match IN, not flagged ADR"
+M&M.NS,MAHINDRA AND MAHINDRA LTD,Indien,MAHMF,Mahindra & Mahindra Limited,OTC,0.9,False,IN,True,True,True,auto
 005380.KS,HYUNDAI MOTOR,Korea,HYMLF,Hyundai Motor Company,OTC,1.0,False,KR,True,,False,inactive or fund
 BAJFINANCE.NS,BAJAJ FINANCE,Indien,,,,0.0,,,,,False,no candidate
-KOTAKBANK.NS,KOTAK MAHINDRA BANK LTD,Indien,,,,0.0,,,,,False,no candidate
-NPN.JO,NASPERS LIMITED CLASS N,Südafrika,,,,0.0,,,,,False,no candidate
+KOTAKBANK.NS,KOTAK MAHINDRA BANK LTD,Indien,INDAX,Kotak India Equity Fund Class Investor,NASDAQ,0.62,False,US,False,,False,inactive or fund
+NPN.JO,NASPERS LIMITED CLASS N,Südafrika,NAPRF,Naspers Limited,OTC,1.0,False,ZA,True,True,True,auto
 2891.TW,CTBC FINANCIAL HOLDING,Taiwan,,,,0.0,,,,,False,no candidate
-LT.NS,LARSEN AND TOUBRO LTD,Indien,,,,0.0,,,,,False,no candidate
-2383.TW,ELITE MATERIAL,Taiwan,,,,0.0,,,,,False,no candidate
+LT.NS,LARSEN AND TOUBRO LTD,Indien,LTOUF,Larsen & Toubro Limited,OTC,0.875,False,IN,True,True,True,auto
+2383.TW,ELITE MATERIAL,Taiwan,ETS,Elite Express Holding Inc.,NASDAQ,0.62,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
 GMEXICOB.MX,GRUPO MEXICO B,Mexiko,,,,0.0,,,,,False,no candidate
 KFH.KW,KUWAIT FINANCE HOUSE,Kuwait,,,,0.0,,,,,False,no candidate
 1180.SR,THE SAUDI NATIONAL BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-1211.HK,BYD H,China,,,,0.0,,,,,False,no candidate
-6160.HK,BEONE MEDICINES AG,China,ONC,BeOne Medicines AG,NASDAQ,1.0,True,CH,False,True,True,auto
+1211.HK,BYD H,China,BYDDY,BYD Company Limited,OTC,1.0,True,CN,True,True,True,auto
 1303.TW,NAN YA PLASTICS CORP,Taiwan,,,,0.0,,,,,False,no candidate
 068270.KS,CELLTRION,Korea,,,,0.0,,,,,False,no candidate
-055550.KS,SHINHAN FINANCIAL GROUP,Korea,SHG,"Shinhan Financial Group Co., Ltd.",NYSE,1.0,True,KR,True,True,True,auto
 2882.TW,CATHAY FINANCIAL HOLDING,Taiwan,CHYFF,"Cathay Financial Holding Co., Ltd.",OTC,1.0,False,TW,True,,False,inactive or fund
 2345.TW,ACCTON TECHNOLOGY,Taiwan,,,,0.0,,,,,False,no candidate
-3968.HK,CHINA MERCHANTS BANK H,China,,,,0.0,,,,,False,no candidate
-0857.HK,PETROCHINA H,China,,,,0.0,,,,,False,no candidate
+3968.HK,CHINA MERCHANTS BANK H,China,CIHHF,"China Merchants Bank Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
+0857.HK,PETROCHINA H,China,PTR,PetroChina Company Limited,NYSE,1.0,True,CN,True,,False,inactive or fund
 FAB.AE,FIRST ABU DHABI BANK,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 3037.TW,UNIMICRON TECHNOLOGY,Taiwan,,,,0.0,,,,,False,no candidate
-OTP.BD,OTP BANK,Ungarn,OTPBF,OTP Bank Nyrt.,OTC,0.781,False,HU,True,,False,review
-FSR.JO,FIRSTRAND,Südafrika,FANDF,FirstRand Limited,OTC,1.0,False,ZA,True,True,True,auto
+OTP.BD,OTP BANK,Ungarn,OTPBF,OTP Bank Nyrt.,OTC,0.781,False,HU,True,True,True,auto
 EMAAR.AE,EMAAR PROPERTIES,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 2382.TW,QUANTA COMPUTER,Taiwan,QUCCF,Quanta Computer Inc.,OTC,1.0,False,TW,True,,False,inactive or fund
-1288.HK,AGRICULTURAL BANK OF CHINA H,China,,,,0.0,,,,,False,no candidate
-9961.HK,TRIP.COM GROUP,China,,,,0.0,,,,,False,no candidate
+1288.HK,AGRICULTURAL BANK OF CHINA H,China,ACGBF,Agricultural Bank of China Limited,OTC,1.0,False,CN,True,True,True,auto
+9961.HK,TRIP.COM GROUP,China,TCOM,Trip.com Group Limited,NASDAQ,1.0,True,SG,False,True,True,auto
 GFNORTEO.MX,GPO FINANCE BANORTE,Mexiko,,,,0.0,,,,,False,no candidate
 ETISALAT.AE,EMIRATES TELECOMMUNICATIONS GROUP,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
-2269.HK,WUXI BIOLOGICS CAYMAN,China,,,,0.0,,,,,False,no candidate
+2269.HK,WUXI BIOLOGICS CAYMAN,China,WXXWY,WuXi Biologics (Cayman) Inc.,OTC,1.0,True,CN,True,True,True,auto
 QNBK.QA,QATAR NATIONAL BANK,Qatar,,,,0.0,,,,,False,no candidate
-086790.KS,HANA FINANCIAL GROUP,Korea,,,,0.0,,,,,False,no candidate
+086790.KS,HANA FINANCIAL GROUP,Korea,HNMUF,Hana Microelectronics Public Company Limited,OTC,0.62,False,TH,False,,False,"profile country TH does not match KR, not flagged ADR"
 3017.TW,ASIA VITAL COMPONENTS,Taiwan,,,,0.0,,,,,False,no candidate
-NBK.KW,NATIONAL BANK OF KUWAIT,Kuwait,,,,0.0,,,,,False,no candidate
-PKO.WA,POWSZECHNA KASA OSZCZEDNOSCI BANK,Polen,PSZKY,Powszechna Kasa Oszczednosci Bank Polski Spólka Akcyjna,OTC,0.75,True,PL,True,,False,review
-CPI.JO,CAPITEC SHS,Südafrika,,,,0.0,,,,,False,no candidate
-2628.HK,CHINA LIFE INSURANCE LTD H,China,,,,0.0,,,,,False,no candidate
-SBK.JO,STANDARD BANK GROUP,Südafrika,SBGOF,Standard Bank Group Limited,OTC,1.0,False,ZA,True,True,True,auto
-MTN.JO,MTN GROUP,Südafrika,MTNOF,MTN Group Limited,OTC,1.0,False,ZA,True,True,True,auto
-2887.TW,TS FINANCIAL HOLDING,Taiwan,,,,0.0,,,,,False,no candidate
+NBK.KW,NATIONAL BANK OF KUWAIT,Kuwait,NTIOF,National Bank of Canada,OTC,0.783,False,CA,False,,False,"profile country CA does not match KW, not flagged ADR"
+PKO.WA,POWSZECHNA KASA OSZCZEDNOSCI BANK,Polen,PSZKY,Powszechna Kasa Oszczednosci Bank Polski Spólka Akcyjna,OTC,0.75,True,PL,True,True,True,auto
+CPI.JO,CAPITEC SHS,Südafrika,CKHGY,Capitec Limited,OTC,1.0,True,ZA,True,True,True,auto
+2628.HK,CHINA LIFE INSURANCE LTD H,China,LFC,China Life Insurance Company Limited,NYSE,1.0,True,CN,True,,False,inactive or fund
+2887.TW,TS FINANCIAL HOLDING,Taiwan,MFGI,"Merchants Financial Group, Inc.",OTC,0.774,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
 TCS.NS,TATA CONSULTANCY SERVICES LTD,Indien,,,,0.0,,,,,False,no candidate
 SUNPHARMA.NS,SUN PHARMACEUTICAL INDUSTRIES,Indien,,,,0.0,,,,,False,no candidate
 006400.KS,SAMSUNG SDI LTD,Korea,,,,0.0,,,,,False,no candidate
 ETERNAL.NS,ETERNAL,Indien,,,,0.0,,,,,False,no candidate
 7010.SR,SAUDI TELECOM,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-SBIN.NS,STATE BANK OF INDIA,Indien,SBKFF,State Bank of India,OTC,1.0,False,IN,True,True,True,auto
 012330.KS,HYUNDAI MOBIS LTD,Korea,,,,0.0,,,,,False,no candidate
-2412.TW,CHUNGHWA TELECOM LTD,Taiwan,,,,0.0,,,,,False,no candidate
-FEMSAUBD.MX,FOMENTO ECONOMICO MEXICANO,Mexiko,,,,0.0,,,,,False,no candidate
+2412.TW,CHUNGHWA TELECOM LTD,Taiwan,CHT,"Chunghwa Telecom Co., Ltd.",NYSE,1.0,True,TW,True,True,True,auto
+FEMSAUBD.MX,FOMENTO ECONOMICO MEXICANO,Mexiko,FMX,"Fomento Económico Mexicano, S.A.B. de C.V.",NYSE,0.929,True,MX,True,True,True,auto
 EMIRATESNBD.AE,EMIRATES NBD,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 ITUB4.SA,ITAU UNIBANCO HOLDING PREF SA,Brasilien,,,,0.0,,,,,False,no candidate
 2885.TW,YUANTA FINANCIAL HOLDING,Taiwan,,,,0.0,,,,,False,no candidate
-AMXB.MX,AMERICA MOVIL B,Mexiko,,,,0.0,,,,,False,no candidate
-2899.HK,ZIJIN MINING GROUP LTD H,China,,,,0.0,,,,,False,no candidate
+AMXB.MX,AMERICA MOVIL B,Mexiko,CRMT,"America's Car-Mart, Inc.",NASDAQ,0.62,False,US,False,,False,inactive or fund
+2899.HK,ZIJIN MINING GROUP LTD H,China,ZIJMF,"Zijin Mining Group Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
 028260.KS,SAMSUNG C&T CORP,Korea,,,,0.0,,,,,False,no candidate
 012450.KS,HANWHA AEROSPACE LTD,Korea,,,,0.0,,,,,False,no candidate
-1088.HK,CHINA SHENHUA ENERGY H,China,,,,0.0,,,,,False,no candidate
-000270.KS,KIA CORPORATION,Korea,NOKFF,Nokia Corporation,OTC,0.75,False,FI,False,,False,inactive or fund
-9987.HK,YUM CHINA HOLDINGS INC,China,,,,0.0,,,,,False,no candidate
-TITAN.NS,TITAN COMPANY LTD,Indien,,,,0.0,,,,,False,no candidate
-0992.HK,LENOVO GROUP,China,LNVGF,Lenovo Group Limited,OTC,1.0,False,HK,True,True,True,auto
+1088.HK,CHINA SHENHUA ENERGY H,China,CUAEF,China Shenhua Energy Company Limited,OTC,1.0,False,CN,True,True,True,auto
+000270.KS,KIA CORPORATION,Korea,NOK,Nokia Oyj,NYSE,0.75,True,FI,False,True,False,symbol already taken by NOKIA.HE
+9987.HK,YUM CHINA HOLDINGS INC,China,YUMC,"Yum China Holdings, Inc.",NYSE,1.0,False,CN,True,True,True,auto
+TITAN.NS,TITAN COMPANY LTD,Indien,TII,Titan Mining Corporation,AMEX,0.644,False,CA,False,,False,"profile country CA does not match IN, not flagged ADR"
 034020.KS,DOOSAN ENERBILITY LTD,Korea,,,,0.0,,,,,False,no candidate
-DELTA.BK,DELTA ELECTRONICS (THAILAND) NON-V,Thailand,,,,0.0,,,,,False,no candidate
+DELTA.BK,DELTA ELECTRONICS (THAILAND) NON-V,Thailand,DAL,"Delta Air Lines, Inc.",NYSE,0.62,False,US,False,,False,"profile country US does not match TH, not flagged ADR"
 PKN.WA,ORLEN,Polen,,,,0.0,,,,,False,no candidate
-VALE3.SA,CIA VALE DO RIO DOCE  SH,Brasilien,,,,0.0,,,,,False,no candidate
+VALE3.SA,CIA VALE DO RIO DOCE  SH,Brasilien,VALE,Vale S.A.,NYSE,0.62,True,BR,True,True,True,auto
 3443.TW,GLOBAL UNICHIP,Taiwan,,,,0.0,,,,,False,no candidate
 PETR4.SA,PETROLEO BRASILEIRO PREF SA,Brasilien,,,,0.0,,,,,False,no candidate
-ALE.WA,ALLEGRO SA,Polen,,,,0.0,,,,,False,no candidate
+ALE.WA,ALLEGRO SA,Polen,ALGM,"Allegro MicroSystems, Inc.",NASDAQ,0.62,False,US,False,,False,"profile country US does not match PL, not flagged ADR"
 DIVISLAB.NS,DIVIS LABORATORIES LTD,Indien,,,,0.0,,,,,False,no candidate
-VAL.JO,VALTERRA PLATINUM LTD,Südafrika,,,,0.0,,,,,False,no candidate
-2357.TW,ASUSTEK COMPUTER INC,Taiwan,ASUUY,ASUSTeK Computer Inc.,OTC,1.0,True,TW,True,True,True,auto
+VAL.JO,VALTERRA PLATINUM LTD,Südafrika,ANGPY,Valterra Platinum Limited Sponsored ADR,OTC,1.0,True,ZA,True,True,True,auto
 1211.SR,SAUDI ARABIAN MINING,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 2884.TW,E.SUN FINANCIAL HOLDING,Taiwan,,,,0.0,,,,,False,no candidate
 ADCB.AE,ABU DHABI COMMERCIAL BANK,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 PETR3.SA,PETROLEO BRASILEIRO SA PETROBRAS,Brasilien,,,,0.0,,,,,False,no candidate
-BBCA.JK,BANK CENTRAL ASIA,Indonesien,PBCRF,PT Bank Central Asia Tbk,OTC,1.0,False,ID,True,True,True,auto
 2327.TW,YAGEO,Taiwan,,,,0.0,,,,,False,no candidate
 035420.KS,NAVER,Korea,NHNCF,NAVER Corporation,OTC,1.0,False,KR,True,,False,inactive or fund
-2328.HK,PICC PROPERTY AND CASUALTY LTD H,China,,,,0.0,,,,,False,no candidate
+2328.HK,PICC PROPERTY AND CASUALTY LTD H,China,PPCCY,PICC Property and Casualty Company Limited,OTC,1.0,True,CN,True,True,True,auto
 MARUTI.NS,MARUTI SUZUKI INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
 HINDUNILVR.NS,HINDUSTAN UNILEVER LTD,Indien,,,,0.0,,,,,False,no candidate
-005490.KS,POSCO,Korea,PKX,POSCO Holdings Inc.,NYSE,1.0,True,KR,True,True,True,auto
 032830.KS,SAMSUNG LIFE LTD,Korea,,,,0.0,,,,,False,no candidate
-PBBANK.KL,PUBLIC BANK,Malaysia,FRC-PM,First Republic Bank,NYSE,0.733,False,US,False,,False,inactive or fund
+PBBANK.KL,PUBLIC BANK,Malaysia,FRC,First Republic Bank,NYSE,0.733,False,US,False,,False,inactive or fund
 BEL.NS,BHARAT ELECTRONICS LTD,Indien,,,,0.0,,,,,False,no candidate
-9888.HK,BAIDU,China,BIDU,"Baidu, Inc.",NASDAQ,1.0,True,CN,True,True,True,auto
-2886.TW,MEGA FINANCIAL HOLDING LTD,Taiwan,,,,0.0,,,,,False,no candidate
+2886.TW,MEGA FINANCIAL HOLDING LTD,Taiwan,MGRT,Mega Fortune Company Limited,NASDAQ,0.62,False,HK,False,,False,"profile country HK does not match TW, not flagged ADR"
 3653.TW,JENTECH PRECISION INDUSTRIAL LTD,Taiwan,,,,0.0,,,,,False,no candidate
-CIMB.KL,CIMB GROUP HOLDINGS,Malaysia,CIMDF,CIMB Group Holdings Berhad,OTC,1.0,False,MY,True,True,True,auto
-1801.HK,INNOVENT BIOLOGICS,China,IVBXF,"Innovent Biologics, Inc.",OTC,1.0,False,CN,True,True,True,auto
-316140.KS,WOORI FINANCIAL GROUP INC,Korea,WF,Woori Financial Group Inc.,NYSE,1.0,True,KR,True,True,True,auto
 6669.TW,WIWYNN CORPORATION,Taiwan,,,,0.0,,,,,False,no candidate
 3231.TW,WISTRON,Taiwan,,,,0.0,,,,,False,no candidate
 2379.TW,REALTEK SEMICONDUCTOR,Taiwan,,,,0.0,,,,,False,no candidate
-ETE.AT,NATIONAL BANK OF GREECE,Griechenland,NBGIF,National Bank of Greece S.A.,OTC,0.958,False,GR,True,True,True,auto
 6446.TW,PHARMAESSENTIA,Taiwan,,,,0.0,,,,,False,no candidate
-034730.KS,SK INC,Korea,,,,0.0,,,,,False,no candidate
+034730.KS,SK INC,Korea,GSK,GSK plc,NYSE,0.8,True,GB,False,True,True,auto
 2883.TW,KGI FINANCIAL HOLDING,Taiwan,,,,0.0,,,,,False,no candidate
 0386.HK,CHINA PETROLEUM AND CHEMICAL H,China,,,,0.0,,,,,False,no candidate
 207940.KS,SAMSUNG BIOLOGICS,Korea,,,,0.0,,,,,False,no candidate
 NTPC.NS,NTPC LTD,Indien,,,,0.0,,,,,False,no candidate
-CEMEXCPO.MX,CEMEX CPO,Mexiko,,,,0.0,,,,,False,no candidate
-ULTRACEMCO.NS,ULTRATECH CEMENT LTD,Indien,,,,0.0,,,,,False,no candidate
+CEMEXCPO.MX,CEMEX CPO,Mexiko,CX,"CEMEX, S.A.B. de C.V.",NYSE,0.667,True,MX,True,True,True,auto
+ULTRACEMCO.NS,ULTRATECH CEMENT LTD,Indien,UCLQF,UltraTech Cement Limited Sponsored GDR RegS,OTC,0.78,False,IN,True,,False,inactive or fund
 HCLTECH.NS,HCL TECHNOLOGIES LTD,Indien,,,,0.0,,,,,False,no candidate
-2301.TW,LITE ON TECHNOLOGY,Taiwan,,,,0.0,,,,,False,no candidate
+2301.TW,LITE ON TECHNOLOGY,Taiwan,LITS,"Lite Strategy, Inc.",NASDAQ,0.62,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
 373220.KS,LG ENERGY SOLUTION LTD,Korea,,,,0.0,,,,,False,no candidate
 SHRIRAMFIN.NS,SHRIRAM FINANCE LTD,Indien,,,,0.0,,,,,False,no candidate
 000810.KS,SAMSUNG FIRE & MARINE INSURANCE LT,Korea,,,,0.0,,,,,False,no candidate
-2423.HK,KE HOLDINGS,China,BEKE,KE Holdings Inc.,NYSE,1.0,True,CN,True,True,True,auto
 2890.TW,SINOPAC FINANCIAL HOLDINGS,Taiwan,,,,0.0,,,,,False,no candidate
 HINDALCO.NS,HINDALCO INDUSTRIES LTD,Indien,,,,0.0,,,,,False,no candidate
 066570.KS,LG ELECTRONICS INC,Korea,,,,0.0,,,,,False,no candidate
 POWERGRID.NS,POWER GRID CORPORATION OF INDIA,Indien,,,,0.0,,,,,False,no candidate
-TATASTEEL.NS,TATA STEEL LTD,Indien,,,,0.0,,,,,False,no candidate
-2020.HK,ANTA SPORTS PRODUCTS,China,ANPDY,ANTA Sports Products Limited,OTC,1.0,True,CN,True,True,True,auto
-EUROB.AT,EUROBANK SA,Griechenland,,,,0.0,,,,,False,no candidate
-2359.HK,WUXI APPTEC H,China,,,,0.0,,,,,False,no candidate
-MAYBANK.KL,MALAYAN BANKING,Malaysia,MLYNF,Malayan Banking Berhad,OTC,1.0,False,MY,True,True,True,auto
-0175.HK,GEELY AUTOMOBILE HOLDINGS LTD,China,,,,0.0,,,,,False,no candidate
-WALMEX.MX,WALMART DE MEXICO V,Mexiko,,,,0.0,,,,,False,no candidate
+TATASTEEL.NS,TATA STEEL LTD,Indien,TATLY,Tata Steel Limited Sponsored GDR,OTC,0.833,True,IN,True,,False,inactive or fund
+EUROB.AT,EUROBANK SA,Griechenland,EURBF,Eurobank S.A.,OTC,0.889,False,GR,True,False,False,no statements on FMP
+2359.HK,WUXI APPTEC H,China,WUXAY,"WuXi AppTec Co., Ltd.",OTC,1.0,True,CN,True,True,True,auto
+0175.HK,GEELY AUTOMOBILE HOLDINGS LTD,China,GELYY,Geely Automobile Holdings Limited,OTC,1.0,True,HK,True,,False,inactive or fund
+WALMEX.MX,WALMART DE MEXICO V,Mexiko,WMT,Walmart Inc.,NASDAQ,0.62,False,US,False,,False,"profile country US does not match MX, not flagged ADR"
 2010.SR,SAUDI BASIC INDUSTRIES,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 EICHERMOT.NS,EICHER MOTORS LTD,Indien,,,,0.0,,,,,False,no candidate
-2892.TW,FIRST FINANCIAL HOLDING LTD,Taiwan,,,,0.0,,,,,False,no candidate
+2892.TW,FIRST FINANCIAL HOLDING LTD,Taiwan,THFF,First Financial Corporation,NASDAQ,1.0,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
 3008.TW,LARGAN PRECISION LTD,Taiwan,,,,0.0,,,,,False,no candidate
 2395.TW,ADVANTECH,Taiwan,,,,0.0,,,,,False,no candidate
 1216.TW,UNI-PRESIDENT ENTERPRISES,Taiwan,,,,0.0,,,,,False,no candidate
-9633.HK,NONGFU SPRING LTD H,China,,,,0.0,,,,,False,no candidate
+9633.HK,NONGFU SPRING LTD H,China,NNFSF,"Nongfu Spring Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
 INDIGO.NS,INTERGLOBE AVIATION LTD,Indien,,,,0.0,,,,,False,no candidate
 033780.KS,KT&G CORP,Korea,,,,0.0,,,,,False,no candidate
 QIBK.QA,QATAR ISLAMIC BANK,Qatar,,,,0.0,,,,,False,no candidate
 PTT.BK,PTT NON-VOTING DR,Thailand,,,,0.0,,,,,False,no candidate
 2408.TW,NANYA TECHNOLOGY CORP,Taiwan,,,,0.0,,,,,False,no candidate
-ABG.JO,ABSA GROUP,Südafrika,AGRPF,Absa Group Limited,OTC,1.0,False,ZA,True,True,True,auto
-2059.TW,KING SLIDE WORKS,Taiwan,,,,0.0,,,,,False,no candidate
+2059.TW,KING SLIDE WORKS,Taiwan,KRFG,"King Resources, Inc",OTC,0.62,False,HK,False,,False,"profile country HK does not match TW, not flagged ADR"
 ADANIPORTS.NS,ADANI PORTS AND SPECIAL ECONOMIC Z,Indien,,,,0.0,,,,,False,no candidate
-TPEIR.AT,PIRAEUS BANK,Griechenland,PIRBF,Piraeus Bank S.A.,OTC,0.923,False,GR,True,True,True,auto
 1010.SR,RIYAD BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-TECHM.NS,TECH MAHINDRA,Indien,,,,0.0,,,,,False,no candidate
-ADVANC.BK,ADVANCED INFO SERVICE NON-VOTING D,Thailand,,,,0.0,,,,,False,no candidate
+TECHM.NS,TECH MAHINDRA,Indien,TETCW,Tech and Energy Transition Corporation,NASDAQ,0.62,False,,,,False,inactive or fund
+ADVANC.BK,ADVANCED INFO SERVICE NON-VOTING D,Thailand,AVIFY,Advanced Info Service Public Company Limited,OTC,0.742,True,TH,True,True,True,auto
 2082.SR,ACWA POWER CO,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 TVSMOTOR.NS,TVS MOTOR COMPANY,Indien,,,,0.0,,,,,False,no candidate
-APOLLOHOSP.NS,APOLLO HOSPITALS ENTERPRISE,Indien,,,,0.0,,,,,False,no candidate
-BBRI.JK,BANK RAKYAT INDONESIA (PERSERO),Indonesien,,,,0.0,,,,,False,no candidate
-2360.TW,CHROMA ATE,Taiwan,,,,0.0,,,,,False,no candidate
+APOLLOHOSP.NS,APOLLO HOSPITALS ENTERPRISE,Indien,APOS,"Apollo Global Management, Inc.",NYSE,0.62,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
+BBRI.JK,BANK RAKYAT INDONESIA (PERSERO),Indonesien,BKRKY,PT Bank Rakyat Indonesia (Persero) Tbk,OTC,1.0,True,ID,True,True,True,auto
+2360.TW,CHROMA ATE,Taiwan,CDXC,ChromaDex Corporation,NASDAQ,0.737,False,US,False,,False,inactive or fund
 PEO.WA,BANK PEKAO SA,Polen,,,,0.0,,,,,False,no candidate
 051910.KS,LG CHEM LTD,Korea,,,,0.0,,,,,False,no candidate
 ASIANPAINT.NS,ASIAN PAINTS,Indien,,,,0.0,,,,,False,no candidate
@@ -871,44 +928,37 @@ LAURUSLABS.NS,LAURUS LABS LTD,Indien,,,,0.0,,,,,False,no candidate
 267260.KS,HD HYUNDAI ELECTRIC,Korea,,,,0.0,,,,,False,no candidate
 ADIB.AE,ABU DHABI ISLAMIC BANK,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 2880.TW,HUA NAN FINANCIAL HOLDINGS,Taiwan,,,,0.0,,,,,False,no candidate
-TRENT.NS,TRENT LTD,Indien,,,,0.0,,,,,False,no candidate
+TRENT.NS,TRENT LTD,Indien,SMRT,"SmartRent, Inc.",NYSE,0.714,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 8299.TWO,PHISON ELECTRONICS CORP,Taiwan,,,,0.0,,,,,False,no candidate
-1109.HK,CHINA RESOURCES LAND,China,CRBJY,China Resources Land Limited,OTC,1.0,True,HK,True,True,True,auto
-SHP.JO,SHOPRITE HOLDINGS LTD,Südafrika,,,,0.0,,,,,False,no candidate
-DSY.JO,DISCOVERY,Südafrika,ABSZX,AB Discovery Value Fund,NASDAQ,0.621,False,US,False,,False,inactive or fund
+SHP.JO,SHOPRITE HOLDINGS LTD,Südafrika,SRGHY,Shoprite Holdings Limited,OTC,1.0,True,ZA,True,True,True,auto
+DSY.JO,DISCOVERY,Südafrika,ABYSX,AB Discovery Value Advisor,NASDAQ,0.62,False,US,False,,False,inactive or fund
 HAL.NS,HINDUSTAN AERONAUTICS LTD,Indien,,,,0.0,,,,,False,no candidate
 2344.TW,WINBOND ELECTRONICS,Taiwan,,,,0.0,,,,,False,no candidate
 3661.TW,ALCHIP TECHNOLOGIES,Taiwan,,,,0.0,,,,,False,no candidate
-2601.HK,CHINA PACIFIC INSURANCE (GROUP) H,China,,,,0.0,,,,,False,no candidate
-ITC.NS,ITC LTD,Indien,,,,0.0,,,,,False,no candidate
-IMP.JO,IMPALA PLATINUM,Südafrika,IMPUY,Impala Platinum Holdings Limited,OTC,1.0,True,ZA,True,True,True,auto
-PFCIBEST.CL,GRUPO CIBEST PREF SA,Kolumbien,,,,0.0,,,,,False,no candidate
-BID.JO,BID CORPORATION,Südafrika,BDDDY,Bid Corporation Limited,OTC,1.0,True,ZA,True,,False,inactive or fund
+2601.HK,CHINA PACIFIC INSURANCE (GROUP) H,China,CHPXF,"China Pacific Insurance (Group) Co., Ltd. Class H",OTC,1.0,False,CN,True,True,True,auto
+ITC.NS,ITC LTD,Indien,SWCH,"Switch, Inc.",NYSE,0.667,False,US,False,,False,inactive or fund
+PFCIBEST.CL,GRUPO CIBEST PREF SA,Kolumbien,CIB,Grupo Cibest S.A.,NYSE,0.923,True,CO,True,True,True,auto
+BID.JO,BID CORPORATION,Südafrika,,,,0.0,,,,,False,no candidate
 9992.HK,POP MART INTERNATIONAL GROUP,China,,,,0.0,,,,,False,no candidate
 JSWSTEEL.NS,JSW STEEL,Indien,,,,0.0,,,,,False,no candidate
 DIB.AE,DB ISLAMIC BANK,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 010120.KS,LS ELECTRIC LTD,Korea,,,,0.0,,,,,False,no candidate
 ALDAR.AE,ALDAR PROPERTIES,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
-0998.HK,CHINA CITIC BANK CORP LTD H,China,,,,0.0,,,,,False,no candidate
+0998.HK,CHINA CITIC BANK CORP LTD H,China,CHBJF,China CITIC Bank Corporation Limited,OTC,1.0,False,CN,True,True,True,auto
 ASELS.IS,ASELSAN ELEKTRONIK SANAYI VE TICAR,Türkei,,,,0.0,,,,,False,no candidate
 009540.KS,HD KOREA SHIPBUILDING & OFFSHORE E,Korea,,,,0.0,,,,,False,no candidate
-SLM.JO,SANLAM LIMITED LTD,Südafrika,,,,0.0,,,,,False,no candidate
+SLM.JO,SANLAM LIMITED LTD,Südafrika,SLMAF,Sanlam Limited,OTC,1.0,False,ZA,True,,False,inactive or fund
 3034.TW,NOVATEK MICROELECTRONICS,Taiwan,,,,0.0,,,,,False,no candidate
-CHILE.SN,BANCO DE CHILE,Chile,BCH,Banco de Chile,NYSE,1.0,True,CL,True,True,True,auto
-GRASIM.NS,GRASIM INDUSTRIES,Indien,GRSXY,Grasim Industries Limited,OTC,1.0,True,IN,True,True,True,auto
 MAXHEALTH.NS,MAX HEALTHCARE INSTITUTE,Indien,,,,0.0,,,,,False,no candidate
 298040.KS,HYOSUNG HEAVY INDUSTRIES CORP,Korea,,,,0.0,,,,,False,no candidate
-5880.TW,TAIWAN COOPERATIVE FINANCIAL HOLDI,Taiwan,,,,0.0,,,,,False,no candidate
+5880.TW,TAIWAN COOPERATIVE FINANCIAL HOLDI,Taiwan,TSM,Taiwan Semiconductor Manufacturing Company Limited,NYSE,0.62,True,TW,True,True,True,auto
 1060.SR,SAUDI AWWAL BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-LPP.WA,LPP SA,Polen,,,,0.0,,,,,False,no candidate
-3328.HK,BANK OF COMMUNICATIONS LTD H,China,,,,0.0,,,,,False,no candidate
+LPP.WA,LPP SA,Polen,LPPSY,LPP S.A.,OTC,0.75,True,PL,True,True,True,auto
+3328.HK,BANK OF COMMUNICATIONS LTD H,China,BKFCF,"Bank of Communications Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
 BSE.NS,BSE LTD,Indien,,,,0.0,,,,,False,no candidate
-1177.HK,SINO BIOPHARMACEUTICAL,China,SBMFF,Sino Biopharmaceutical Limited,OTC,1.0,False,HK,True,True,True,auto
 CPALL.BK,CP ALL NON-VOTING DR,Thailand,,,,0.0,,,,,False,no candidate
-2319.HK,CHINA MENGNIU DAIRY,China,CIADY,China Mengniu Dairy Company Limited,OTC,1.0,True,HK,True,True,True,auto
-CIPLA.NS,CIPLA LTD,Indien,,,,0.0,,,,,False,no candidate
-LTM.SN,LATAM AIRLINES GROUP,Chile,LTM,LATAM Airlines Group S.A.,NYSE,0.933,True,CL,True,True,True,auto
-2603.TW,EVERGREEN MARINE CORP (TAIWAN) LTD,Taiwan,,,,0.0,,,,,False,no candidate
+CIPLA.NS,CIPLA LTD,Indien,SCPL,SciPlay Corporation,NASDAQ,0.833,False,US,False,,False,inactive or fund
+2603.TW,EVERGREEN MARINE CORP (TAIWAN) LTD,Taiwan,EVGRW,Evergreen Corporation,NASDAQ,0.62,False,MY,False,,False,inactive or fund
 NESTLEIND.NS,NESTLE INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
 BMRI.JK,BANK MANDIRI (PERSERO),Indonesien,,,,0.0,,,,,False,no candidate
 010140.KS,SAMSUNG HEAVY INDUSTRIES LTD,Korea,,,,0.0,,,,,False,no candidate
@@ -916,418 +966,375 @@ BMRI.JK,BANK MANDIRI (PERSERO),Indonesien,,,,0.0,,,,,False,no candidate
 INDHOTEL.NS,INDIAN HOTELS,Indien,,,,0.0,,,,,False,no candidate
 SBILIFE.NS,SBI LIFE INSURANCE COMPANY LTD,Indien,,,,0.0,,,,,False,no candidate
 1150.SR,ALINMA BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-1024.HK,KUAISHOU TECHNOLOGY,China,KUASF,Kuaishou Technology,OTC,1.0,False,CN,True,True,True,auto
 CIFC.NS,CHOLAMANDALAM INVESTMENT AND FINAN,Indien,,,,0.0,,,,,False,no candidate
 018260.KS,SAMSUNG SDS,Korea,,,,0.0,,,,,False,no candidate
-HAR.JO,HARMONY GOLD MINING COMPANY LIMITE,Südafrika,HMY,Harmony Gold Mining Company Limited,NYSE,0.847,True,ZA,True,True,True,auto
-GAPB.MX,GRUPO AEROPORTUARIO DEL PACIFICO,Mexiko,,,,0.0,,,,,False,no candidate
-1093.HK,CSPC PHARMACEUTICAL GROUP,China,CHJTF,CSPC Pharmaceutical Group Limited,OTC,1.0,False,CN,True,True,True,auto
-KGH.WA,KGHM POLSKA MIEDZ SA,Polen,,,,0.0,,,,,False,no candidate
+GAPB.MX,GRUPO AEROPORTUARIO DEL PACIFICO,Mexiko,PAC,"Grupo Aeroportuario del Pacífico, S.A.B. de C.V.",NYSE,0.941,True,MX,True,True,True,auto
+KGH.WA,KGHM POLSKA MIEDZ SA,Polen,KGHPF,KGHM Polska Miedz S.A.,OTC,0.944,False,PL,True,True,True,auto
 COFORGE.NS,COFORGE,Indien,,,,0.0,,,,,False,no candidate
-0267.HK,CITIC LTD,China,,,,0.0,,,,,False,no candidate
+0267.HK,CITIC LTD,China,CCAC,CITIC Capital Acquisition Corp.,NYSE,0.62,False,CN,True,,False,inactive or fund
 B3SA3.SA,B3 BRASIL BOLSA BALCAO SA,Brasilien,,,,0.0,,,,,False,no candidate
-2015.HK,LI AUTO CLASS A,China,,,,0.0,,,,,False,no candidate
-EBP.WA,ERSTE BANK POLSKA SA,Polen,,,,0.0,,,,,False,no candidate
+2015.HK,LI AUTO CLASS A,China,LI,Li Auto Inc.,NASDAQ,1.0,True,CN,True,True,True,auto
+EBP.WA,ERSTE BANK POLSKA SA,Polen,BKZHF,Erste Bank Polska S.A.,OTC,0.944,False,PL,True,True,True,auto
 MOTHERSON.NS,SAMVARDHANA MOTHERSON INTERNATIONA,Indien,,,,0.0,,,,,False,no candidate
 BAJAJFINSV.NS,BAJAJ FINSERV LTD,Indien,,,,0.0,,,,,False,no candidate
 196170.KQ,ALTEOGEN,Korea,,,,0.0,,,,,False,no candidate
-TMCV.NS,TATA MOTORS LTD,Indien,,,,0.0,,,,,False,no candidate
+TMCV.NS,TATA MOTORS LTD,Indien,TTM,Tata Motors Limited,NYSE,1.0,True,IN,True,,False,inactive or fund
 ITSA4.SA,ITAUSA INVESTIMENTOS ITAU PREF SA,Brasilien,,,,0.0,,,,,False,no candidate
 035720.KS,KAKAO,Korea,,,,0.0,,,,,False,no candidate
-ALPHA.AT,ALPHA BANK SA,Griechenland,,,,0.0,,,,,False,no candidate
+ALPHA.AT,ALPHA BANK SA,Griechenland,ALBKY,Alpha Bank S.A.,OTC,0.909,True,GR,True,True,True,auto
 PERSISTENT.NS,PERSISTENT SYSTEMS LTD,Indien,,,,0.0,,,,,False,no candidate
-EMBJ3.SA,EMBRAER,Brasilien,EMBJ,Embraer S.A.,NYSE,0.875,True,BR,True,True,True,auto
-6223.TWO,MPI CORP,Taiwan,,,,0.0,,,,,False,no candidate
+6223.TWO,MPI CORP,Taiwan,PI,"Impinj, Inc.",NASDAQ,0.667,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
 DRREDDY.NS,DR REDDYS LABORATORIES,Indien,,,,0.0,,,,,False,no candidate
 003550.KS,LG,Korea,ILG,"ILG, Inc.",NASDAQ,0.8,False,US,False,,False,inactive or fund
-VOD.JO,VODACOM GROUP LTD,Südafrika,,,,0.0,,,,,False,no candidate
-TORNTPHARM.NS,TORRENT PHARMACEUTICALS LTD,Indien,,,,0.0,,,,,False,no candidate
+VOD.JO,VODACOM GROUP LTD,Südafrika,VDMCY,Vodacom Group Limited,OTC,1.0,True,ZA,True,True,True,auto
+TORNTPHARM.NS,TORRENT PHARMACEUTICALS LTD,Indien,TRRPF,Torrent Capital Ltd.,OTC,0.62,False,CA,False,,False,"profile country CA does not match IN, not flagged ADR"
 1326.TW,FORMOSA CHEMICALS & FIBRE CORP,Taiwan,,,,0.0,,,,,False,no candidate
 138040.KS,MERITZ FINANCIAL GROUP INC,Korea,,,,0.0,,,,,False,no candidate
 PAYTM.NS,ONE  COMMUNICATIONS LTD,Indien,,,,0.0,,,,,False,no candidate
-TUPRS.IS,TURKIYE PETROL RAFINERILERI A,Türkei,,,,0.0,,,,,False,no candidate
+TUPRS.IS,TURKIYE PETROL RAFINERILERI A,Türkei,TKGBF,Turkiye Garanti Bankasi A.S.,OTC,0.62,False,TR,True,,False,review
 9926.HK,AKESO INC,China,,,,0.0,,,,,False,no candidate
 2020.SR,SABIC AGRI-NUTRIENTS,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 CEZ.PR,CEZ,Tschechien,CEZYY,"CEZ, a. s.",OTC,0.75,True,CZ,True,,False,inactive or fund
-3750.HK,CONTEMPORARY AMPEREX TECHNOLOGY CL,China,,,,0.0,,,,,False,no candidate
+3750.HK,CONTEMPORARY AMPEREX TECHNOLOGY CL,China,CYATY,"Contemporary Amperex Technology Co., Limited",OTC,0.954,True,CN,True,True,True,auto
 1301.TW,FORMOSA PLASTICS CORP,Taiwan,,,,0.0,,,,,False,no candidate
-SOL.JO,SASOL,Südafrika,SSL,Sasol Limited,NYSE,1.0,True,ZA,True,True,True,auto
-3045.TW,TAIWAN MOBILE,Taiwan,,,,0.0,,,,,False,no candidate
-1378.HK,CHINA HONGQIAO GROUP LTD,China,,,,0.0,,,,,False,no candidate
-HEROMOTOCO.NS,HERO MOTOCORP LTD,Indien,,,,0.0,,,,,False,no candidate
+3045.TW,TAIWAN MOBILE,Taiwan,TLC,"Taiwan Liposome Company, Ltd.",NASDAQ,0.643,True,TW,True,,False,inactive or fund
+1378.HK,CHINA HONGQIAO GROUP LTD,China,CHHQF,China Hongqiao Group Limited,OTC,1.0,False,CN,True,True,True,auto
+HEROMOTOCO.NS,HERO MOTOCORP LTD,Indien,HENC,Hero Technologies Inc.,OTC,0.62,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 3481.TW,INNOLUX CORP,Taiwan,,,,0.0,,,,,False,no candidate
-FEDERALBNK.NS,FEDERAL BANK LTD,Indien,,,,0.0,,,,,False,no candidate
-6690.HK,HAIER SMART HOME CLASS H LTD H,China,,,,0.0,,,,,False,no candidate
+FEDERALBNK.NS,FEDERAL BANK LTD,Indien,FSS,Federal Signal Corporation,NYSE,0.692,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
+6690.HK,HAIER SMART HOME CLASS H LTD H,China,HSHCY,"Haier Smart Home Co., Ltd.",OTC,1.0,True,CN,True,True,True,auto
 ADNOCGAS.AE,ADNOC GAS PLC,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 0300.HK,MIDEA GROUP CLASS H,China,,,,0.0,,,,,False,no candidate
 BAJAJ-AUTO.NS,BAJAJ AUTO,Indien,,,,0.0,,,,,False,no candidate
 329180.KS,HD HYUNDAI HEAVY INDUSTRIES LTD,Korea,,,,0.0,,,,,False,no candidate
-BBDC4.SA,BANCO BRADESCO PREF,Brasilien,,,,0.0,,,,,False,no candidate
-TENAGA.KL,TENAGA NASIONAL,Malaysia,TNABF,Tenaga Nasional Berhad,OTC,1.0,False,MY,True,True,True,auto
-GULF.BK,GULF DEVELOPMENT NON-VOTING DR PCL,Thailand,,,,0.0,,,,,False,no candidate
-SQM-B.SN,SOCIEDAD QUIMICA Y MINERA DE CHILE,Chile,,,,0.0,,,,,False,no candidate
-PPC.AT,PUBLIC POWER CORPORATION SA,Griechenland,,,,0.0,,,,,False,no candidate
-BIMAS.IS,BIM BIRLESIK MAGAZALAR A,Türkei,BMBRF,BIM Birlesik Magazalar A.S.,OTC,0.957,False,TR,True,True,True,auto
+BBDC4.SA,BANCO BRADESCO PREF,Brasilien,BBDO,Banco Bradesco S.A.,NYSE,0.933,True,BR,True,True,False,symbol already taken by BBDC3.SA
+GULF.BK,GULF DEVELOPMENT NON-VOTING DR PCL,Thailand,GURE,"Gulf Resources, Inc.",NASDAQ,0.62,False,CN,False,,False,"profile country CN does not match TH, not flagged ADR"
+SQM-B.SN,SOCIEDAD QUIMICA Y MINERA DE CHILE,Chile,SQM,Sociedad Química y Minera de Chile S.A.,NYSE,0.969,True,CL,True,True,True,auto
+PPC.AT,PUBLIC POWER CORPORATION SA,Griechenland,RPGL,Republic Power Group Limited,NASDAQ,0.923,False,SG,False,,False,"profile country SG does not match GR, not flagged ADR"
 1347.HK,HUA HONG GRACE SEMICONDUCTOR LTD,China,,,,0.0,,,,,False,no candidate
-4958.TW,ZHEN DING TECHNOLOGY HOLDING LTD,Taiwan,,,,0.0,,,,,False,no candidate
-BDMS.BK,BANGKOK DUSIT MEDICAL SERVICES NON,Thailand,,,,0.0,,,,,False,no candidate
+4958.TW,ZHEN DING TECHNOLOGY HOLDING LTD,Taiwan,ZYBT,Zhengye Biotechnology Holding Limited,NASDAQ,0.78,False,CN,False,,False,"profile country CN does not match TW, not flagged ADR"
+BDMS.BK,BANGKOK DUSIT MEDICAL SERVICES NON,Thailand,BDULF,Bangkok Dusit Medical Services Public Company Limited,OTC,0.873,False,TH,True,True,True,auto
 COALINDIA.NS,COAL INDIA,Indien,,,,0.0,,,,,False,no candidate
 INDUSINDBK.NS,INDUSIND BANK,Indien,,,,0.0,,,,,False,no candidate
-WEGE3.SA,WEG,Brasilien,WEGZY,Weg S.a.,OTC,0.75,True,BR,True,,False,review
-NED.JO,NEDBANK GROUP LTD,Südafrika,,,,0.0,,,,,False,no candidate
-ABEV3.SA,AMBEV SA,Brasilien,,,,0.0,,,,,False,no candidate
-2368.TW,GOLD CIRCUIT ELECTRONICS,Taiwan,,,,0.0,,,,,False,no candidate
-1658.HK,POSTAL SAVINGS BANK OF CHINA LTD H,China,,,,0.0,,,,,False,no candidate
-RICHTER.BD,GEDEON RICHTER,Ungarn,GEDSF,Gedeon Richter PLC,OTC,1.0,False,HU,True,True,True,auto
+WEGE3.SA,WEG,Brasilien,,,,0.0,,,,,False,no candidate
+NED.JO,NEDBANK GROUP LTD,Südafrika,NDBKF,Nedbank Group,OTC,1.0,False,ZA,True,True,True,auto
+ABEV3.SA,AMBEV SA,Brasilien,ABEV,Ambev S.A.,NYSE,0.833,True,BR,True,True,True,auto
+2368.TW,GOLD CIRCUIT ELECTRONICS,Taiwan,GOLD,"Gold.com, Inc.",NYSE,0.62,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
+1658.HK,POSTAL SAVINGS BANK OF CHINA LTD H,China,PSTVY,"Postal Savings Bank of China Co., Ltd.",OTC,1.0,True,CN,True,True,True,auto
 086280.KS,HYUNDAI GLOVIS LTD,Korea,,,,0.0,,,,,False,no candidate
-AC.MX,ARCA CONTINENTAL,Mexiko,EMBVF,"Arca Continental, S.A.B. de C.V.",OTC,0.889,False,MX,True,True,True,auto
-PE&OLES.MX,INDUST PENOLES,Mexiko,,,,0.0,,,,,False,no candidate
-CUMMINSIND.NS,CUMMINS INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
+PE&OLES.MX,INDUST PENOLES,Mexiko,CF,"CF Industries Holdings, Inc.",NYSE,0.593,False,US,False,,False,"profile country US does not match MX, not flagged ADR"
+CUMMINSIND.NS,CUMMINS INDIA LTD,Indien,CMI,Cummins Inc.,NYSE,0.7,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 3665.TW,BIZLINK HOLDING INC,Taiwan,,,,0.0,,,,,False,no candidate
 ADANIENT.NS,ADANI ENTERPRISES,Indien,,,,0.0,,,,,False,no candidate
-AOT.BK,AIRPORTS OF THAILAND NON-VOTING DR,Thailand,,,,0.0,,,,,False,no candidate
-2002.TW,CHINA STEEL CORP,Taiwan,CISXF,China Steel Corporation,OTC,1.0,False,TW,True,True,True,auto
+AOT.BK,AIRPORTS OF THAILAND NON-VOTING DR,Thailand,AIPUY,Airports of Thailand Public Company Limited,OTC,0.721,True,TH,True,True,True,auto
 ONGC.NS,OIL AND NATURAL GAS LTD,Indien,,,,0.0,,,,,False,no candidate
-1339.HK,THE PEOPLES INSURANCE CO (GROUP),China,,,,0.0,,,,,False,no candidate
-PMETAL.KL,PRESS METAL ALUMINIUM HOLDINGS,Malaysia,,,,0.0,,,,,False,no candidate
-TATACONSUM.NS,TATA CONSUMER PRODUCTS LTD,Indien,,,,0.0,,,,,False,no candidate
+1339.HK,THE PEOPLES INSURANCE CO (GROUP),China,PEBO,Peoples Bancorp Inc.,NASDAQ,0.688,False,US,False,,False,"profile country US does not match CN, not flagged ADR"
+PMETAL.KL,PRESS METAL ALUMINIUM HOLDINGS,Malaysia,PVEN,"Press Ventures, Inc.",OTC,0.62,False,US,False,,False,inactive or fund
+TATACONSUM.NS,TATA CONSUMER PRODUCTS LTD,Indien,TTAZF,Tata Consumer Products Limited,OTC,1.0,False,IN,True,,False,inactive or fund
 005830.KS,DB INSURANCE LTD,Korea,,,,0.0,,,,,False,no candidate
-1919.HK,COSCO SHIPPING HOLDINGS LTD H,China,,,,0.0,,,,,False,no candidate
+1919.HK,COSCO SHIPPING HOLDINGS LTD H,China,CICOY,"COSCO SHIPPING Holdings Co., Ltd.",OTC,1.0,True,CN,True,True,True,auto
 086520.KQ,ECOPRO LTD,Korea,,,,0.0,,,,,False,no candidate
 VBL.NS,VARUN BEVERAGES,Indien,,,,0.0,,,,,False,no candidate
-HDFCLIFE.NS,HDFC LIFE INSURANCE COMPANY LTD,Indien,,,,0.0,,,,,False,no candidate
-017670.KS,SK TELECOM,Korea,SKM,"SK Telecom Co.,Ltd",NYSE,1.0,True,KR,True,True,True,auto
+HDFCLIFE.NS,HDFC LIFE INSURANCE COMPANY LTD,Indien,HDB,HDFC Bank Limited,NYSE,0.62,True,IN,True,True,False,symbol already taken by HDFCBANK.NS
 7020.SR,ETIHAD ETISALAT,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-1698.HK,TENCENT MUSIC ENTERTAINMENT GROUP,China,TME,Tencent Music Entertainment Group,NYSE,1.0,True,CN,True,True,True,auto
-9868.HK,XPENG CLASS A,China,,,,0.0,,,,,False,no candidate
+9868.HK,XPENG CLASS A,China,XPEV,XPeng Inc.,NYSE,1.0,True,CN,True,True,True,auto
 REM.JO,REMGRO,Südafrika,RMGOF,Remgro Limited,OTC,1.0,False,ZA,True,,False,inactive or fund
 ADANIPOWER.NS,ADANI POWER LTD,Indien,,,,0.0,,,,,False,no candidate
-AXIA3.SA,AXIA ENERGIA SA,Brasilien,,,,0.0,,,,,False,no candidate
+AXIA3.SA,AXIA ENERGIA SA,Brasilien,EBR,AXIA Energia S.A.,NYSE,0.923,True,BR,True,,False,inactive or fund
 BPAC11.SA,BCO BTG PACTUAL UNT SA,Brasilien,,,,0.0,,,,,False,no candidate
-5876.TW,SHANGHAI COMMERCIAL,Taiwan,,,,0.0,,,,,False,no candidate
-1548.HK,GENSCRIPT BIOTECH,China,GNNSF,Genscript Biotech Corporation,OTC,1.0,False,HK,True,True,True,auto
+5876.TW,SHANGHAI COMMERCIAL,Taiwan,SHI,Sinopec Shanghai Petrochemical Company Limited,NYSE,0.571,True,CN,False,,False,inactive or fund
 AUBANK.NS,AU SMALL FINANCE BANK,Indien,,,,0.0,,,,,False,no candidate
-CIBEST.CL,GRUPO CIBEST SA,Kolumbien,,,,0.0,,,,,False,no candidate
-1050.SR,BANQUE SAUDI FRANSI,Saudi-Arabien,,,,0.0,,,,,False,no candidate
+CIBEST.CL,GRUPO CIBEST SA,Kolumbien,CIB,Grupo Cibest S.A.,NYSE,0.923,True,CO,True,True,False,symbol already taken by PFCIBEST.CL
+1050.SR,BANQUE SAUDI FRANSI,Saudi-Arabien,BQCNF,Banque Cantonale Vaudoise,OTC,0.62,False,CH,False,,False,"profile country CH does not match SA, not flagged ADR"
 4904.TW,FAR EASTONE TELECOMMUNICATIONS LTD,Taiwan,,,,0.0,,,,,False,no candidate
 3692.HK,HANSOH PHARMACEUTICAL GROUP,China,,,,0.0,,,,,False,no candidate
-KOFUBL.MX,COCA-COLA FEMSA CLASS UBL UNITS,Mexiko,,,,0.0,,,,,False,no candidate
-278470.KS,APR LTD,Korea,,,,0.0,,,,,False,no candidate
-SSW.JO,SIBANYE STILLWATER,Südafrika,SBSW,Sibanye Stillwater Limited,NYSE,1.0,True,ZA,True,True,True,auto
-SBSP3.SA,COMPANHIA DE SANEAMENTO BASICO DE,Brasilien,,,,0.0,,,,,False,no candidate
-9901.HK,NEW ORIENTAL EDUCATION & TECHNOLOG,China,EDU,New Oriental Education & Technology Group Inc.,NYSE,0.986,True,CN,True,True,True,auto
+KOFUBL.MX,COCA-COLA FEMSA CLASS UBL UNITS,Mexiko,KOF,"Coca-Cola FEMSA, S.A.B. de C.V.",NYSE,0.842,True,MX,True,True,True,auto
+278470.KS,APR LTD,Korea,CPRI,Capri Holdings Limited,NYSE,0.75,False,GB,False,,False,"profile country GB does not match KR, not flagged ADR"
+SBSP3.SA,COMPANHIA DE SANEAMENTO BASICO DE,Brasilien,SBS,Companhia de Saneamento Básico do Estado de São Paulo - SABESP,NYSE,0.667,True,BR,True,True,True,auto
 JIOFIN.NS,JIO FINANCIAL SERVICES,Indien,,,,0.0,,,,,False,no candidate
-0688.HK,CHINA OVERSEAS LAND INVESTMENT,China,,,,0.0,,,,,False,no candidate
+0688.HK,CHINA OVERSEAS LAND INVESTMENT,China,CAOVF,China Overseas Land & Investment Ltd.,OTC,0.968,False,HK,True,True,True,auto
 TMPV.NS,TATA MOTORS PASSENGER VEHICLES LTD,Indien,,,,0.0,,,,,False,no candidate
 042660.KS,HANWHA OCEAN LTD,Korea,,,,0.0,,,,,False,no candidate
 7769.TW,HONPRECISION INC,Taiwan,,,,0.0,,,,,False,no candidate
 4938.TW,PEGATRON,Taiwan,,,,0.0,,,,,False,no candidate
-BRITANNIA.NS,BRITANNIA INDUSTRIES LTD,Indien,,,,0.0,,,,,False,no candidate
-TLKM.JK,TELEKOMUNIKASI INDONESIA,Indonesien,TLK,Perusahaan Perseroan (Persero) PT Telekomunikasi Indonesia Tbk,NYSE,0.623,True,ID,True,,False,review
-HDFCAMC.NS,HDFC ASSET MANAGEMENT COMPANY LTD,Indien,,,,0.0,,,,,False,no candidate
-6618.HK,JD HEALTH INTERNATIONAL,China,JDHIF,JD Health International Inc.,OTC,1.0,False,CN,True,True,True,auto
-DMART.NS,AVENUE SUPERMARTS,Indien,,,,0.0,,,,,False,no candidate
-2449.TW,KING YUAN ELECTRONICS,Taiwan,,,,0.0,,,,,False,no candidate
+BRITANNIA.NS,BRITANNIA INDUSTRIES LTD,Indien,BBLKF,"Britannia Bulk Holdings, Inc.",OTC,0.647,False,GB,False,,False,inactive or fund
+TLKM.JK,TELEKOMUNIKASI INDONESIA,Indonesien,TLK,Perusahaan Perseroan (Persero) PT Telekomunikasi Indonesia Tbk,NYSE,0.623,True,ID,True,True,True,auto
+HDFCAMC.NS,HDFC ASSET MANAGEMENT COMPANY LTD,Indien,HDB,HDFC Bank Limited,NYSE,0.62,True,IN,True,True,False,symbol already taken by HDFCBANK.NS
+DMART.NS,AVENUE SUPERMARTS,Indien,ENFAU,"890 5th Avenue Partners, Inc.",NASDAQ,0.6,False,US,False,,False,inactive or fund
+2449.TW,KING YUAN ELECTRONICS,Taiwan,KRFG,"King Resources, Inc",OTC,0.62,False,HK,False,,False,"profile country HK does not match TW, not flagged ADR"
 2280.SR,ALMARAI,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-1171.HK,YANKUANG ENERGY GROUP COMPANY H,China,,,,0.0,,,,,False,no candidate
+1171.HK,YANKUANG ENERGY GROUP COMPANY H,China,YZCHF,Yankuang Energy Group Company Limited,OTC,1.0,False,CN,True,True,True,auto
 LUPIN.NS,LUPIN,Indien,,,,0.0,,,,,False,no candidate
-FUNO11.MX,FIBRA UNO ADMINISTRACION REIT,Mexiko,,,,0.0,,,,,False,no candidate
+FUNO11.MX,FIBRA UNO ADMINISTRACION REIT,Mexiko,FBASF,Fibra UNO,OTC,0.62,False,MX,True,,False,review
 AUROPHARMA.NS,AUROBINDO PHARMA,Indien,,,,0.0,,,,,False,no candidate
 TATAPOWER.NS,TATA POWER LTD,Indien,,,,0.0,,,,,False,no candidate
-2688.HK,ENN ENERGY HOLDINGS LTD,China,,,,0.0,,,,,False,no candidate
+2688.HK,ENN ENERGY HOLDINGS LTD,China,XNGSY,ENN Energy Holdings Limited,OTC,1.0,True,CN,True,True,True,auto
 MOL.BD,MOL HUNGARIAN OIL AND GAS,Ungarn,,,,0.0,,,,,False,no candidate
 GVT&D.NS,GE VERNOVA T&D INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
-PHOENIXLTD.NS,PHOENIX MILLS,Indien,,,,0.0,,,,,False,no candidate
-NPH.JO,NORTHAM PLATINUM HLDGS LTD,Südafrika,,,,0.0,,,,,False,no candidate
+PHOENIXLTD.NS,PHOENIX MILLS,Indien,PNX,"Phoenix Companies, Inc. (The)",NYSE,0.733,False,US,False,,False,inactive or fund
+NPH.JO,NORTHAM PLATINUM HLDGS LTD,Südafrika,NMPNF,Northam Platinum Holdings Limited,OTC,0.842,False,ZA,True,,False,inactive or fund
 000720.KS,HYUNDAI ENGINEERING & CONSTRUCTION,Korea,,,,0.0,,,,,False,no candidate
-2338.HK,WEICHAI POWER LTD H,China,,,,0.0,,,,,False,no candidate
+2338.HK,WEICHAI POWER LTD H,China,WEICY,"Weichai Power Co., Ltd.",OTC,1.0,True,CN,True,,False,inactive or fund
 096770.KS,SK INNOVATION,Korea,,,,0.0,,,,,False,no candidate
 DU.AE,EMIRATES INTEGRATED TELECOMMUNICAT,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 LENSKART.NS,LENSKART SOLUTIONS LTD,Indien,,,,0.0,,,,,False,no candidate
 DLF.NS,DLF LTD,Indien,,,,0.0,,,,,False,no candidate
-INDUSTOWER.NS,INDUS TOWERS LTD,Indien,,,,0.0,,,,,False,no candidate
+INDUSTOWER.NS,INDUS TOWERS LTD,Indien,CF,"CF Industries Holdings, Inc.",NYSE,0.64,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 1080.SR,ARAB NATIONAL BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 2801.TW,CHANG HWA COMMERCIAL BANK LTD,Taiwan,,,,0.0,,,,,False,no candidate
-WIPRO.NS,WIPRO,Indien,WIT,Wipro Limited,NYSE,1.0,True,IN,True,True,True,auto
-BIMBOA.MX,GRUPO BIMBO A,Mexiko,,,,0.0,,,,,False,no candidate
+BIMBOA.MX,GRUPO BIMBO A,Mexiko,BMBOY,"Grupo Bimbo, S.A.B. de C.V.",OTC,0.846,True,MX,True,True,True,auto
 BHEL.NS,BHARAT HEAVY ELECTRICALS LTD,Indien,,,,0.0,,,,,False,no candidate
-PTTEP.BK,PTT EXPLORATION AND PRODUCTION NON,Thailand,,,,0.0,,,,,False,no candidate
-3993.HK,CMOC GROUP H,China,,,,0.0,,,,,False,no candidate
-003670.KS,POSCO FUTURE M LTD,Korea,,,,0.0,,,,,False,no candidate
+PTTEP.BK,PTT EXPLORATION AND PRODUCTION NON,Thailand,PTXLF,PTT Exploration and Production Public Company Limited,OTC,0.873,False,TH,True,True,True,auto
+3993.HK,CMOC GROUP H,China,CMCLF,CMOC Group Limited,OTC,1.0,False,CN,True,True,True,auto
+003670.KS,POSCO FUTURE M LTD,Korea,PKX,POSCO Holdings Inc.,NYSE,0.62,True,KR,True,True,False,symbol already taken by 005490.KS
 CDR.WA,CD PROJEKT RED,Polen,,,,0.0,,,,,False,no candidate
-0836.HK,CHINA RESOURCES POWER LTD,China,,,,0.0,,,,,False,no candidate
-0788.HK,CHINA TOWER CORP LTD H,China,,,,0.0,,,,,False,no candidate
-SOLARINDS.NS,SOLAR INDUSTRIES INDIA,Indien,,,,0.0,,,,,False,no candidate
+0836.HK,CHINA RESOURCES POWER LTD,China,CRPJF,China Resources Power Holdings Company Limited,OTC,1.0,False,HK,True,,False,inactive or fund
+0788.HK,CHINA TOWER CORP LTD H,China,CHWRF,China Tower Corporation Limited,OTC,1.0,False,CN,True,True,True,auto
+SOLARINDS.NS,SOLAR INDUSTRIES INDIA,Indien,SWI,SolarWinds Corporation,NYSE,0.562,False,US,False,,False,inactive or fund
 LICI.NS,LIFE INSURANCE CORPORATION OF INDI,Indien,,,,0.0,,,,,False,no candidate
 DEWA.AE,DUBAI ELECTRICITY AND WATER AUTHOR,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 CGPOWER.NS,CG POWER AND INDUSTRIAL SOLUTIONS,Indien,,,,0.0,,,,,False,no candidate
-ASII.JK,ASTRA INTERNATIONAL,Indonesien,PTAIF,PT Astra International Tbk,OTC,1.0,False,ID,True,True,True,auto
 GCARSOA1.MX,GRUPO CARSO SERIES A1,Mexiko,,,,0.0,,,,,False,no candidate
-2259.HK,ZIJIN GOLD INTERNATIONAL LTD,China,,,,0.0,,,,,False,no candidate
+2259.HK,ZIJIN GOLD INTERNATIONAL LTD,China,ZIJMF,"Zijin Mining Group Co., Ltd.",OTC,0.62,False,CN,True,,False,review
 047810.KS,KOREA AEROSPACE INDUSTRIES,Korea,,,,0.0,,,,,False,no candidate
 NYKAA.NS,FSN E-COMMERCE VENTURES,Indien,,,,0.0,,,,,False,no candidate
 ADNOCLS.AE,ADNOC LOGISTICS & SERVICES PLC,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
-534091.BO,MULTI COMMODITY EXCHANGE OF INDIA,Indien,,,,0.0,,,,,False,no candidate
-SCC.BK,SIAM CEMENT NON-VOTING DR PCL,Thailand,,,,0.0,,,,,False,no candidate
-PRIO3.SA,PETRO RIO,Brasilien,,,,0.0,,,,,False,no candidate
+534091.BO,MULTI COMMODITY EXCHANGE OF INDIA,Indien,MDIV,Multi-Asset Diversified Income Index Fund,NASDAQ,0.62,False,US,False,,False,inactive or fund
+SCC.BK,SIAM CEMENT NON-VOTING DR PCL,Thailand,SCVPY,Siam Cement Public Co. Ltd. Unsponsored ADR,OTC,0.62,True,TH,True,,False,review
+PRIO3.SA,PETRO RIO,Brasilien,PTR,PetroChina Company Limited,NYSE,0.632,True,CN,False,,False,inactive or fund
 BSANTANDER.SN,BANCO SANTANDER CHILE,Chile,,,,0.0,,,,,False,no candidate
 247540.KQ,ECOPRO BM,Korea,,,,0.0,,,,,False,no candidate
 GAMUDA.KL,GAMUDA,Malaysia,,,,0.0,,,,,False,no candidate
-3606.HK,FUYAO GLASS INDUSTRY GROUP LTD H,China,,,,0.0,,,,,False,no candidate
-042700.KS,HANMI SEMICONDUCTOR,Korea,,,,0.0,,,,,False,no candidate
+3606.HK,FUYAO GLASS INDUSTRY GROUP LTD H,China,FYGGY,"Fuyao Glass Industry Group Co., Ltd.",OTC,1.0,True,CN,True,True,True,auto
+042700.KS,HANMI SEMICONDUCTOR,Korea,HAFC,Hanmi Financial Corporation,NASDAQ,0.62,False,US,False,,False,"profile country US does not match KR, not flagged ADR"
 267250.KS,HD HYUNDAI LTD,Korea,,,,0.0,,,,,False,no candidate
 POLICYBZR.NS,PB FINTECH,Indien,,,,0.0,,,,,False,no candidate
-9866.HK,NIO CLASS A,China,,,,0.0,,,,,False,no candidate
+9866.HK,NIO CLASS A,China,NIO,NIO Inc.,NYSE,1.0,True,CN,True,True,True,auto
 272210.KS,HANWHA SYSTEMS LTD,Korea,,,,0.0,,,,,False,no candidate
 MARICO.NS,MARICO,Indien,,,,0.0,,,,,False,no candidate
-FORTIS.NS,FORTIS HEALTHCARE LTD,Indien,,,,0.0,,,,,False,no candidate
-FIBRAPL14.MX,PROLOGIS PROPERTY MEXICO REIT,Mexiko,,,,0.0,,,,,False,no candidate
+FORTIS.NS,FORTIS HEALTHCARE LTD,Indien,FTS,Fortis Inc.,NYSE,0.62,False,CA,False,,False,"profile country CA does not match IN, not flagged ADR"
+FIBRAPL14.MX,PROLOGIS PROPERTY MEXICO REIT,Mexiko,FBBPF,"Prologis Property Mexico, S.A. de C.V.",OTC,0.877,False,MX,True,True,True,auto
 2376.TW,GIGABYTE TECHNOLOGY LTD,Taiwan,,,,0.0,,,,,False,no candidate
-0291.HK,CHINA RESOURCES BEER HOLDINGS LTD,China,,,,0.0,,,,,False,no candidate
-1816.HK,CGN POWER LTD H,China,,,,0.0,,,,,False,no candidate
+0291.HK,CHINA RESOURCES BEER HOLDINGS LTD,China,CRHKF,China Resources Beer (Holdings) Company Limited,OTC,1.0,False,HK,True,True,True,auto
+1816.HK,CGN POWER LTD H,China,CGNWF,"CGN Power Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
 IQCD.QA,INDUSTRIES QATAR,Qatar,,,,0.0,,,,,False,no candidate
 6488.TWO,GLOBALWAFERS LTD,Taiwan,,,,0.0,,,,,False,no candidate
 PIDILITIND.NS,PIDILITE INDUSTRIES LTD,Indien,,,,0.0,,,,,False,no candidate
 071050.KS,KOREA INVESTMENT HOLDINGS LTD,Korea,,,,0.0,,,,,False,no candidate
 NRP.JO,NEPI ROCKCASTLE,Südafrika,,,,0.0,,,,,False,no candidate
 IOC.NS,INDIAN OIL CORP,Indien,,,,0.0,,,,,False,no candidate
-DNP.WA,DINO POLSKA,Polen,DNOPY,Dino Polska S.A.,OTC,0.917,True,PL,True,True,True,auto
 BCI.SN,BANCO DE CREDITO E INVERSION,Chile,,,,0.0,,,,,False,no candidate
 4013.SR,DR SULAIMAN AL HABIB MEDICAL GRP,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 259960.KS,KRAFTON,Korea,,,,0.0,,,,,False,no candidate
 2313.HK,SHENZHOU INTERNATIONAL GROUP,China,SZHIF,Shenzhou International Group Holdings Limited,OTC,1.0,False,HK,True,,False,inactive or fund
-GAIL.NS,GAIL INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
+GAIL.NS,GAIL INDIA LTD,Indien,GAILF,GAIL (India) Limited,OTC,1.0,False,IN,True,True,True,auto
 BHARATFORG.NS,BHARAT FORGE,Indien,,,,0.0,,,,,False,no candidate
 079550.KS,LIG DEFENSE&AEROSPACE LTD,Korea,,,,0.0,,,,,False,no candidate
 BOSCHLTD.NS,BOSCH LTD,Indien,,,,0.0,,,,,False,no candidate
-MBK.WA,MBANK SA,Polen,,,,0.0,,,,,False,no candidate
+MBK.WA,MBANK SA,Polen,OPHC,"OptimumBank Holdings, Inc.",AMEX,0.625,False,US,False,,False,"profile country US does not match PL, not flagged ADR"
 BVT.JO,BIDVEST GROUP,Südafrika,BDVSF,The Bidvest Group Limited,OTC,1.0,False,ZA,True,,False,inactive or fund
 DIXON.NS,DIXON TECHNOLOGIES (INDIA) LTD,Indien,,,,0.0,,,,,False,no candidate
 BPCL.NS,BHARAT PETROLEUM,Indien,,,,0.0,,,,,False,no candidate
 003490.KS,KOREAN AIR LINES,Korea,,,,0.0,,,,,False,no candidate
-VAML.NS,VEDANTA ALUMINIUM METAL,Indien,,,,0.0,,,,,False,no candidate
+VAML.NS,VEDANTA ALUMINIUM METAL,Indien,VEDL,Vedanta Limited,NYSE,0.62,True,IN,True,,False,inactive or fund
 ADNOCDRILL.AE,ADNOC DRILLING COMPANY,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
-ICICIGI.NS,ICICI LOMBARD GENERAL INSURANCE CO,Indien,,,,0.0,,,,,False,no candidate
-ASURB.MX,GRUPO AEROPORTUARIO DEL SURESTE B,Mexiko,,,,0.0,,,,,False,no candidate
-KBANK.BK,KASIKORNBANK PUBLIC NON-VOTING DR,Thailand,,,,0.0,,,,,False,no candidate
-1336.HK,NEW CHINA LIFE INSURANCE COMPANY L,China,NWWCF,New China Life Insurance Company Ltd.,OTC,0.96,False,CN,True,True,True,auto
+ICICIGI.NS,ICICI LOMBARD GENERAL INSURANCE CO,Indien,IBN,ICICI Bank Limited,NYSE,0.62,True,IN,True,True,False,symbol already taken by ICICIBANK.NS
+ASURB.MX,GRUPO AEROPORTUARIO DEL SURESTE B,Mexiko,ASR,"Grupo Aeroportuario del Sureste, S. A. B. de C. V.",NYSE,0.939,True,MX,True,True,True,auto
+KBANK.BK,KASIKORNBANK PUBLIC NON-VOTING DR,Thailand,KPCPF,Kasikornbank Public Company Limited,OTC,0.731,False,TH,True,True,True,auto
 PFC.NS,POWER FINANCE CORPORATION LTD,Indien,,,,0.0,,,,,False,no candidate
 1590.TW,AIRTAC INTERNATIONAL GROUP,Taiwan,,,,0.0,,,,,False,no candidate
-KTB.BK,KRUNG THAI BANK PUBLIC NON-VOTING,Thailand,,,,0.0,,,,,False,no candidate
+KTB.BK,KRUNG THAI BANK PUBLIC NON-VOTING,Thailand,KGTFF,Krung Thai Bank Public Company Limited,OTC,0.8,False,TH,True,True,True,auto
 ASHOKLEY.NS,ASHOK LEYLAND,Indien,,,,0.0,,,,,False,no candidate
-COMI.CA,COMMERCIAL INTERNATIONAL BANK EGYP,Ägypten,,,,0.0,,,,,False,no candidate
+COMI.CA,COMMERCIAL INTERNATIONAL BANK EGYP,Ägypten,CMGGF,Commercial International Bank (Egypt) S.A.E,OTC,0.932,False,EG,True,True,True,auto
 064350.KS,HYUNDAI-ROTEM,Korea,,,,0.0,,,,,False,no candidate
-POWERINDIA.NS,HITACHI ENERGY INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
+POWERINDIA.NS,HITACHI ENERGY INDIA LTD,Indien,HTHIF,"Hitachi, Ltd.",OTC,0.62,False,JP,False,,False,"profile country JP does not match IN, not flagged ADR"
 HINDPETRO.NS,HINDUSTAN PETROLEUM CORP LTD,Indien,,,,0.0,,,,,False,no candidate
-006800.KS,MIRAE ASSET SECURITIES CO LTD,Korea,,,,0.0,,,,,False,no candidate
-5347.TWO,VANGUARD INTERNATIONAL SEMICONDUCT,Taiwan,,,,0.0,,,,,False,no candidate
-JINDALSTEL.NS,JINDAL STEEL LTD,Indien,,,,0.0,,,,,False,no candidate
-6274.TWO,TAIWAN UNION TECHNOLOGY,Taiwan,,,,0.0,,,,,False,no candidate
+006800.KS,MIRAE ASSET SECURITIES CO LTD,Korea,MICGX,Mirae Asset Discovery Fds Emerging Markets Great Consumer Fd Cl I,NASDAQ,0.62,False,,,,False,inactive or fund
+5347.TWO,VANGUARD INTERNATIONAL SEMICONDUCT,Taiwan,VTRIX,Vanguard International Value Fund,NASDAQ,0.776,False,US,False,,False,inactive or fund
+JINDALSTEL.NS,JINDAL STEEL LTD,Indien,JNDAF,Jindalee Lithium Limited,OTC,0.643,False,AU,False,,False,"profile country AU does not match IN, not flagged ADR"
+6274.TWO,TAIWAN UNION TECHNOLOGY,Taiwan,TSM,Taiwan Semiconductor Manufacturing Company Limited,NYSE,0.62,True,TW,True,True,False,symbol already taken by 5880.TW
 FALABELLA.SN,FALABELLA SACI,Chile,,,,0.0,,,,,False,no candidate
 UNITDSPR.NS,UNITED SPIRITS,Indien,,,,0.0,,,,,False,no candidate
 005387.KS,HYUNDAI MOTOR S2 PREF,Korea,,,,0.0,,,,,False,no candidate
-TRUE.BK,TRUE CORPORATION NON-VOTING DR,Thailand,,,,0.0,,,,,False,no candidate
-AMBANK.KL,AMMB HOLDINGS,Malaysia,AMMHF,AMMB Holdings Berhad,OTC,1.0,False,MY,True,True,True,auto
+TRUE.BK,TRUE CORPORATION NON-VOTING DR,Thailand,TNEN,True North Energy Corp.,OTC,0.62,False,US,False,,False,"profile country US does not match TH, not flagged ADR"
 SCB.BK,SCB X PUBLIC COMPANY LIMITED NON-V,Thailand,,,,0.0,,,,,False,no candidate
 1140.SR,BANK ALBILAD,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 7203.SR,AL-ELM INFORMATION SECURITY COMPAN,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 OUT.JO,OUTSURANCE GROUP,Südafrika,RMRHF,OUTsurance Group Limited,OTC,1.0,False,ZA,True,,False,inactive or fund
-NAUKRI.NS,INFO EDGE INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
-0135.HK,KUNLUN ENERGY,China,KUNUF,Kunlun Energy Company Limited,OTC,1.0,False,HK,True,True,True,auto
+NAUKRI.NS,INFO EDGE INDIA LTD,Indien,ISHM,"InfoSearch Media, Inc.",OTC,0.581,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 2207.TW,HOTAI MOTOR LTD,Taiwan,,,,0.0,,,,,False,no candidate
 2618.TW,EVA AIRWAYS,Taiwan,,,,0.0,,,,,False,no candidate
-3808.HK,SINOTRUK (HONG KONG) LTD,China,,,,0.0,,,,,False,no candidate
+3808.HK,SINOTRUK (HONG KONG) LTD,China,SHKLY,Sinotruk (Hong Kong) Limited,OTC,1.0,True,CN,True,True,True,auto
 LODHA.NS,LODHA DEVELOPERS LTD,Indien,,,,0.0,,,,,False,no candidate
-CBQK.QA,COMMERCIAL BANK OF QATAR,Qatar,,,,0.0,,,,,False,no candidate
+CBQK.QA,COMMERCIAL BANK OF QATAR,Qatar,IDCBY,Industrial & Commercial Bank of China Ltd.,OTC,0.656,True,CN,False,,False,review
 ABB.NS,ABB INDIA,Indien,,,,0.0,,,,,False,no candidate
-SIGMAFA.MX,ALFA A,Mexiko,,,,0.0,,,,,False,no candidate
+SIGMAFA.MX,ALFA A,Mexiko,ALFVY,Alfa Laval AB (publ),OTC,0.636,True,SE,False,,False,review
 POLYCAB.NS,POLYCAB INDIA,Indien,,,,0.0,,,,,False,no candidate
 GODREJCP.NS,GODREJ CONSUMER PRODUCTS LTD,Indien,,,,0.0,,,,,False,no candidate
 GROWW.NS,BILLIONBRAINS GARAGE VENTURES LTD,Indien,,,,0.0,,,,,False,no candidate
-0144.HK,CHINA MERCHANTS PORT HOLDINGS LTD,China,,,,0.0,,,,,False,no candidate
-6869.HK,YANGTZE OPTICAL FIBRE AND CABLE JO,China,YZOFF,Yangtze Optical Fibre And Cable Joint Stock Limited Company,OTC,0.958,False,CN,True,True,True,auto
+0144.HK,CHINA MERCHANTS PORT HOLDINGS LTD,China,CMHHY,China Merchants Port Holdings Company Limited,OTC,1.0,True,HK,True,True,True,auto
 1209.HK,CHINA RESOURCES MIXC LIFESTYLE SER,China,,,,0.0,,,,,False,no candidate
 011200.KS,HMM LTD,Korea,,,,0.0,,,,,False,no candidate
 2099.HK,CHINA GOLD INTERNATIONAL RESOURCES,China,JINFF,China Gold International Resources Corp. Ltd.,OTC,1.0,False,CA,False,,False,"profile country CA does not match CN, not flagged ADR"
-THYAO.IS,TURK HAVA YOLLARI AO A,Türkei,,,,0.0,,,,,False,no candidate
+THYAO.IS,TURK HAVA YOLLARI AO A,Türkei,KOZAY,Turk Altin Isletmeleri A.S.,OTC,0.62,True,TR,True,,False,review
 011070.KS,LG INNOTEK LTD,Korea,,,,0.0,,,,,False,no candidate
-2018.HK,AAC TECHNOLOGIES HOLDINGS,China,AACAF,AAC Technologies Holdings Inc.,OTC,1.0,False,CN,True,True,True,auto
 000150.KS,DOOSAN CORP,Korea,,,,0.0,,,,,False,no candidate
-2331.HK,LI NING LTD,China,,,,0.0,,,,,False,no candidate
-AKBNK.IS,AKBANK A,Türkei,,,,0.0,,,,,False,no candidate
+2331.HK,LI NING LTD,China,LNNGY,Li Ning Company Limited,OTC,1.0,True,CN,True,True,True,auto
+AKBNK.IS,AKBANK A,Türkei,AKBTY,Akbank T.A.S.,OTC,0.75,True,TR,True,True,True,auto
 ADNOCDIST.AE,ABU DHABI NATIONAL OIL COMPANY FOR,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
-PGE.WA,PGE POLSKA GRUPA ENERGETYCZNA SA,Polen,,,,0.0,,,,,False,no candidate
+PGE.WA,PGE POLSKA GRUPA ENERGETYCZNA SA,Polen,PGPKY,PGE Polska Grupa Energetyczna S.A.,OTC,0.967,True,PL,True,True,True,auto
 BAJAJHLDNG.NS,BAJAJ HOLDINGS AND INVESTMENT LTD,Indien,,,,0.0,,,,,False,no candidate
 MEESHO.NS,MEESHO,Indien,,,,0.0,,,,,False,no candidate
 SRF.NS,SRF LTD,Indien,,,,0.0,,,,,False,no candidate
-2912.TW,PRESIDENT CHAIN STORE CORP,Taiwan,,,,0.0,,,,,False,no candidate
-BELA.AT,JUMBO,Griechenland,JUMSY,Jumbo S.A.,OTC,0.833,True,GR,True,,False,review
-6990.HK,SICHUAN KELUN-BIOTECH BIOPHARM LTD,China,,,,0.0,,,,,False,no candidate
-ZAIN.KW,MOBILE TEL,Kuwait,,,,0.0,,,,,False,no candidate
+2912.TW,PRESIDENT CHAIN STORE CORP,Taiwan,UNPSF,Uni-President China Holdings Ltd,OTC,0.7,False,CN,False,,False,"profile country CN does not match TW, not flagged ADR"
+BELA.AT,JUMBO,Griechenland,JUMSY,Jumbo S.A.,OTC,0.833,True,GR,True,True,True,auto
+6990.HK,SICHUAN KELUN-BIOTECH BIOPHARM LTD,China,SEXHF,Sichuan Expressway Company Limited,OTC,0.62,False,CN,True,,False,review
+ZAIN.KW,MOBILE TEL,Kuwait,MBT,Mobile TeleSystems Public Joint Stock Company,NYSE,0.62,True,RU,False,,False,inactive or fund
 MOH.AT,MOTOR OIL (HELLAS) CORINTH REFINER,Griechenland,,,,0.0,,,,,False,no candidate
 ISA.CL,INTERCONEXION ELECTRICA SA,Kolumbien,,,,0.0,,,,,False,no candidate
-015760.KS,KOREA ELECTRIC POWER,Korea,KEP,Korea Electric Power Corporation,NYSE,1.0,True,KR,True,True,True,auto
-RECLTD.NS,REC,Indien,,,,0.0,,,,,False,no candidate
+RECLTD.NS,REC,Indien,BCEL,"Atreca, Inc.",NASDAQ,0.667,False,US,False,,False,inactive or fund
 BOUBYAN.KW,BOUBYAN BANK,Kuwait,,,,0.0,,,,,False,no candidate
-PETGAS.KL,PETRONAS GAS,Malaysia,PNAGF,PETRONAS Gas Berhad,OTC,1.0,False,MY,True,True,True,auto
 PNB.NS,PUNJAB NATIONAL BANK,Indien,,,,0.0,,,,,False,no candidate
 2356.TW,INVENTEC,Taiwan,,,,0.0,,,,,False,no candidate
-EQTL3.SA,EQUATORIAL SA,Brasilien,,,,0.0,,,,,False,no candidate
+EQTL3.SA,EQUATORIAL SA,Brasilien,EQUEY,Equatorial S.A.,OTC,0.909,True,BR,True,True,True,auto
 QGTS.QA,QATAR GAS TRANSPORT COMPANY LTD,Qatar,,,,0.0,,,,,False,no candidate
 8046.TW,NAN YA PRINTED CIRCUIT BOARD CORP,Taiwan,,,,0.0,,,,,False,no candidate
-OMAB.MX,GRUPO AEROPORTUARIO DEL CENTRO NOR,Mexiko,OMAB,"Grupo Aeroportuario del Centro Norte, S.A.B. de C.V.",NASDAQ,0.919,True,MX,True,True,True,auto
-GFINBURO.MX,GRUPO FINANCIERO INBURSA SRIES O,Mexiko,,,,0.0,,,,,False,no candidate
-0322.HK,TINGYI (CAYMAN ISLANDS) HOLDINGS,China,,,,0.0,,,,,False,no candidate
+GFINBURO.MX,GRUPO FINANCIERO INBURSA SRIES O,Mexiko,GPFOF,"Grupo Financiero Inbursa, S.A.B. de C.V.",OTC,0.9,False,MX,True,True,True,auto
+0322.HK,TINGYI (CAYMAN ISLANDS) HOLDINGS,China,TCYMF,Tingyi (Cayman Islands) Holding Corp.,OTC,1.0,False,CN,True,True,True,auto
 YESBANK.NS,YES BANK,Indien,,,,0.0,,,,,False,no candidate
-0966.HK,CHINA TAIPING INSURANCE HLDGS LTD,China,,,,0.0,,,,,False,no candidate
-1818.HK,ZHAOJIN MINING INDUSTRY LTD H,China,,,,0.0,,,,,False,no candidate
-1208.HK,MMG LTD,China,,,,0.0,,,,,False,no candidate
-3908.HK,CHINA INTERNATIONAL CAPITAL H,China,,,,0.0,,,,,False,no candidate
+0966.HK,CHINA TAIPING INSURANCE HLDGS LTD,China,CINSF,China Taiping Insurance Holdings Company Limited,OTC,0.885,False,HK,True,True,True,auto
+1818.HK,ZHAOJIN MINING INDUSTRY LTD H,China,ZHAOF,Zhaojin Mining Industry Company Limited,OTC,1.0,False,CN,True,True,True,auto
+1208.HK,MMG LTD,China,MMLTF,MMG Limited,OTC,1.0,False,AU,False,,False,"profile country AU does not match CN, not flagged ADR"
+3908.HK,CHINA INTERNATIONAL CAPITAL H,China,CNICF,China International Capital Corporation Limited,OTC,1.0,False,CN,True,,False,inactive or fund
 8210.SR,BUPA ARABIA,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-ACP.WA,ASSECO POLAND SA,Polen,,,,0.0,,,,,False,no candidate
+ACP.WA,ASSECO POLAND SA,Polen,ASOZY,Asseco Poland S.A.,OTC,0.929,True,PL,True,True,True,auto
 IDFCFIRSTB.NS,IDFC FIRST BANK LTD,Indien,,,,0.0,,,,,False,no candidate
 5110.SR,SAUDI ENERGY,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-0148.HK,KINGBOARD HOLDINGS,China,KBDCY,Kingboard Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
 CPN.BK,CENTRAL PATTANA NON-VOTING DR PCL,Thailand,,,,0.0,,,,,False,no candidate
 352820.KS,HYBE,Korea,,,,0.0,,,,,False,no candidate
-6030.HK,CITIC SECURITIES COMPANY H,China,,,,0.0,,,,,False,no candidate
-2513.HK,Z AI CO H,China,,,,0.0,,,,,False,no candidate
+6030.HK,CITIC SECURITIES COMPANY H,China,CIIHF,CITIC Securities Company Limited,OTC,1.0,False,CN,True,True,True,auto
+2513.HK,Z AI CO H,China,KIDZ,KIDZ AI Inc.,NASDAQ,0.727,False,US,False,,False,"profile country US does not match CN, not flagged ADR"
 SALIK.AE,SALIK COMPANY P.J.S.C,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 003230.KS,SAM YANG FOODS INC,Korea,,,,0.0,,,,,False,no candidate
-RNI.JO,REINET INVESTMENTS S.C.A.,Südafrika,,,,0.0,,,,,False,no candidate
+RNI.JO,REINET INVESTMENTS S.C.A.,Südafrika,REVNF,Reinet Investments S.C.A.,OTC,1.0,False,LU,False,,False,inactive or fund
 000100.KS,YUHAN,Korea,,,,0.0,,,,,False,no candidate
-ENRIN.NS,SIEMENS ENERGY INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
+ENRIN.NS,SIEMENS ENERGY INDIA LTD,Indien,SMERY,Siemens Energy AG,OTC,0.824,True,DE,False,True,False,symbol already taken by ENR.DE
 SUZLON.NS,SUZLON ENERGY,Indien,,,,0.0,,,,,False,no candidate
-9660.HK,HORIZON ROBOTICS,China,,,,0.0,,,,,False,no candidate
-9626.HK,BILIBILI,China,BILI,Bilibili Inc.,NASDAQ,1.0,True,CN,True,True,True,auto
-2611.HK,GUOTAI HAITONG SECURITIES CO LTD H,China,,,,0.0,,,,,False,no candidate
-UNIONBANK.NS,UNION BANK OF INDIA,Indien,,,,0.0,,,,,False,no candidate
+9660.HK,HORIZON ROBOTICS,China,HTFC,Horizon Technology Finance Corp,NYSE,0.62,False,US,False,,False,"profile country US does not match CN, not flagged ADR"
+2611.HK,GUOTAI HAITONG SECURITIES CO LTD H,China,GUOSF,"Guotai Junan Securities Co., Ltd.",OTC,0.833,False,CN,True,True,True,auto
+UNIONBANK.NS,UNION BANK OF INDIA,Indien,UNB,"Union Bankshares, Inc.",NASDAQ,0.629,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 0020.HK,SENSETIME GROUP CLASS B INC,China,,,,0.0,,,,,False,no candidate
 QIIK.QA,QATAR INTERNATIONAL ISLAMIC BANK,Qatar,,,,0.0,,,,,False,no candidate
 MIL.WA,BANK MILLENNIUM SA,Polen,,,,0.0,,,,,False,no candidate
-PRESTIGE.NS,PRESTIGE ESTATES PROJECTS,Indien,,,,0.0,,,,,False,no candidate
+PRESTIGE.NS,PRESTIGE ESTATES PROJECTS,Indien,PBH,Prestige Consumer Healthcare Inc.,NYSE,0.62,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 RHBBANK.KL,RHB BANK,Malaysia,RHBAF,RHB Bank Bhd.,OTC,1.0,False,MY,True,,False,inactive or fund
-BH.BK,BUMRUNGRAD HOSPITAL NON-VOTING DR,Thailand,,,,0.0,,,,,False,no candidate
+BH.BK,BUMRUNGRAD HOSPITAL NON-VOTING DR,Thailand,BUGDF,Bumrungrad Hospital Public Company Limited,OTC,0.712,False,TH,True,,False,inactive or fund
 AIRARABIA.AE,AIR ARABIA,Ver. Arabische Emirate,,,,0.0,,,,,False,no candidate
 090430.KS,AMOREPACIFIC,Korea,,,,0.0,,,,,False,no candidate
-HTO.AT,HELLENIC TELECOMMUNICATIONS ORGANI,Griechenland,HLTOF,Hellenic Telecommunications Organization S.A.,OTC,0.895,False,GR,True,True,True,auto
-0902.HK,HUANENG POWER INTERNATIONAL INC H,China,,,,0.0,,,,,False,no candidate
+0902.HK,HUANENG POWER INTERNATIONAL INC H,China,HNP,"Huaneng Power International, Inc.",NYSE,1.0,True,CN,True,,False,inactive or fund
 ORDS.QA,OOREDOO,Qatar,,,,0.0,,,,,False,no candidate
-2268.HK,WUXI XDC CAYMAN INC,China,,,,0.0,,,,,False,no candidate
-SDG.KL,SD GUTHRIE,Malaysia,SDPNF,SD Guthrie Berhad,OTC,1.0,False,MY,True,True,True,auto
-VBBR3.SA,VIBRA ENERGIA SA,Brasilien,,,,0.0,,,,,False,no candidate
+2268.HK,WUXI XDC CAYMAN INC,China,WXXWY,WuXi Biologics (Cayman) Inc.,OTC,0.722,True,CN,True,True,False,symbol already taken by 2269.HK
+VBBR3.SA,VIBRA ENERGIA SA,Brasilien,PETRY,Vibra Energia S.A.,OTC,0.929,True,BR,True,,False,inactive or fund
 1766.HK,CRRC H,China,,,,0.0,,,,,False,no candidate
-0168.HK,TSINGTAO BREWERY COMPANY LTD H,China,,,,0.0,,,,,False,no candidate
-1888.HK,KINGBOARD LAMINATES HOLDINGS LTD,China,,,,0.0,,,,,False,no candidate
+0168.HK,TSINGTAO BREWERY COMPANY LTD H,China,TSGTF,Tsingtao Brewery Company Limited,OTC,1.0,False,CN,True,True,True,auto
+1888.HK,KINGBOARD LAMINATES HOLDINGS LTD,China,KGBLY,Kingboard Laminates Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
 SUNDARMFIN.NS,SUNDARAM FINANCE LTD,Indien,,,,0.0,,,,,False,no candidate
 323410.KS,KAKAOBANK,Korea,,,,0.0,,,,,False,no candidate
-IHH.KL,IHH HEALTHCARE,Malaysia,IHHHF,IHH Healthcare Berhad,OTC,1.0,False,MY,True,True,True,auto
 KOMB.PR,KOMERCNI BANK,Tschechien,,,,0.0,,,,,False,no candidate
 BANKBARODA.NS,BANK OF BARODA,Indien,,,,0.0,,,,,False,no candidate
-VEDL.NS,VEDANTA LTD,Indien,,,,0.0,,,,,False,no candidate
+VEDL.NS,VEDANTA LTD,Indien,VEDL,Vedanta Limited,NYSE,1.0,True,IN,True,,False,inactive or fund
 4300.SR,DAR AL ARKAN REAL ESTATE DEVELOPME,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 APLAPOLLO.NS,APL APOLLO TUBES LTD,Indien,,,,0.0,,,,,False,no candidate
 MANKIND.NS,MANKIND PHARMA LTD,Indien,,,,0.0,,,,,False,no candidate
-SIEMENS.NS,SIEMENS LTD,Indien,,,,0.0,,,,,False,no candidate
+SIEMENS.NS,SIEMENS LTD,Indien,SMAWF,Siemens AG,OTC,1.0,False,DE,False,,False,"profile country DE does not match IN, not flagged ADR"
 024110.KS,INDUSTRIAL BANK OF KOREA,Korea,,,,0.0,,,,,False,no candidate
-0914.HK,ANHUI CONCH CEMENT H,China,,,,0.0,,,,,False,no candidate
+0914.HK,ANHUI CONCH CEMENT H,China,AHCHY,Anhui Conch Cement Company Limited,OTC,1.0,True,CN,True,True,True,auto
 HLBANK.KL,HONG LEONG BANK,Malaysia,,,,0.0,,,,,False,no candidate
-1530.HK,3SBIO INC,China,TRSBF,3SBio Inc.,OTC,1.0,False,CN,True,True,True,auto
 MARK.QA,MASRAF AL RAYAN,Qatar,,,,0.0,,,,,False,no candidate
 005940.KS,NH INVESTMENT & SECURITIES,Korea,,,,0.0,,,,,False,no candidate
-KIMBERA.MX,KIMBERLY-CLARK DE MEXICO CLASS A,Mexiko,,,,0.0,,,,,False,no candidate
+KIMBERA.MX,KIMBERLY-CLARK DE MEXICO CLASS A,Mexiko,KMB,Kimberly-Clark Corporation,NASDAQ,0.8,False,US,False,,False,"profile country US does not match MX, not flagged ADR"
 161390.KS,HANKOOK TIRE & TECHNOLOGY LTD,Korea,,,,0.0,,,,,False,no candidate
-1138.HK,COSCO SHIPPING ENERGY TRANSPORTATI,China,CSDXF,"COSCO SHIPPING Energy Transportation Co., Ltd.",OTC,0.971,False,CN,True,True,True,auto
 ZYDUSLIFE.NS,ZYDUS LIFESCIENCES,Indien,,,,0.0,,,,,False,no candidate
 PETRONET.NS,PETRONET LNG,Indien,,,,0.0,,,,,False,no candidate
-900948.SS,INNER MONGOLIA YITAI COAL LTD B,China,,,,0.0,,,,,False,no candidate
+900948.SS,INNER MONGOLIA YITAI COAL LTD B,China,IMYCF,"Inner Mongolia Yitai Coal Co.,Ltd",OTC,1.0,False,CN,True,,False,inactive or fund
 MRF.NS,MRF LTD,Indien,,,,0.0,,,,,False,no candidate
-6881.HK,CHINA GALAXY SECURITIES LTD H,China,,,,0.0,,,,,False,no candidate
+6881.HK,CHINA GALAXY SECURITIES LTD H,China,CGXYY,"China Galaxy Securities Co., Ltd.",OTC,1.0,True,CN,True,True,True,auto
 MUTHOOTFIN.NS,MUTHOOT FINANCE LTD,Indien,,,,0.0,,,,,False,no candidate
 ADANIGREEN.NS,ADANI GREEN ENERGY LTD,Indien,,,,0.0,,,,,False,no candidate
 4250.SR,JABAL OMAR DEVELOPMENT,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-1988.HK,CHINA MINSHENG BANKING H,China,,,,0.0,,,,,False,no candidate
+1988.HK,CHINA MINSHENG BANKING H,China,CGMBF,"China Minsheng Banking Corp., Ltd.",OTC,1.0,False,CN,True,True,True,auto
 ABCAPITAL.NS,ADITYA BIRLA CAPITAL,Indien,,,,0.0,,,,,False,no candidate
 005385.KS,HYUNDAI MOTOR S1 PREF,Korea,,,,0.0,,,,,False,no candidate
 8010.SR,THE COOPERATIVE INSURANCE,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-010950.KS,S-OIL,Korea,RTSO,"RTS Oil Holdings, Inc.",OTC,0.833,False,US,False,,False,"profile country US does not match KR, not flagged ADR"
-PINFRA.MX,PROMOTORA Y OPERADORA DE INFRAESTR,Mexiko,PUODY,Promotora y Operadora de Infraestructura S.A. Sponsored ADR,OTC,0.886,True,MX,True,True,True,auto
-1099.HK,SINOPHARM GROUP LTD H,China,,,,0.0,,,,,False,no candidate
+010950.KS,S-OIL,Korea,,,,0.0,,,,,False,no candidate
+1099.HK,SINOPHARM GROUP LTD H,China,SHTDY,Sinopharm Group Co. Ltd.,OTC,1.0,True,CN,True,True,True,auto
 ADANIENSOL.NS,ADANI ENERGY SOLUTIONS LTD,Indien,,,,0.0,,,,,False,no candidate
 GEKTERNA.AT,GEK TERNA,Griechenland,,,,0.0,,,,,False,no candidate
 MPHASIS.NS,MPHASIS LTD,Indien,,,,0.0,,,,,False,no candidate
-CPLE3.SA,CIA PARANAENSE DE ENERGIA COPEL,Brasilien,,,,0.0,,,,,False,no candidate
-IDEA.NS,VODAFONE IDEA LTD,Indien,,,,0.0,,,,,False,no candidate
+CPLE3.SA,CIA PARANAENSE DE ENERGIA COPEL,Brasilien,ELP,Companhia Paranaense de Energia - COPEL,NYSE,0.828,True,BR,True,,False,inactive or fund
+IDEA.NS,VODAFONE IDEA LTD,Indien,VOD,Vodafone Group Public Limited Company,NASDAQ,0.714,True,GB,False,True,True,auto
 GMRAIRPORT.NS,GMR AIRPORTS LTD,Indien,,,,0.0,,,,,False,no candidate
 LTM.NS,LTM,Indien,,,,0.0,,,,,False,no candidate
-1898.HK,CHINA COAL ENERGY LTD H,China,,,,0.0,,,,,False,no candidate
-GRUMAB.MX,GRUMA,Mexiko,GPAGF,"Gruma, S.A.B. de C.V.",OTC,0.714,False,MX,True,,False,review
+1898.HK,CHINA COAL ENERGY LTD H,China,CCOZY,China Coal Energy Company Limited,OTC,1.0,True,CN,True,True,True,auto
+GRUMAB.MX,GRUMA,Mexiko,GPAGF,"Gruma, S.A.B. de C.V.",OTC,0.714,False,MX,True,True,True,auto
 COROMANDEL.NS,COROMANDEL INTERNATIONAL LTD,Indien,,,,0.0,,,,,False,no candidate
-SUZB3.SA,SUZANO SA,Brasilien,,,,0.0,,,,,False,no candidate
-2600.HK,ALUMINUM CORPORATION OF CHINA LTD,China,,,,0.0,,,,,False,no candidate
+SUZB3.SA,SUZANO SA,Brasilien,SUZ,Suzano S.A.,NYSE,0.857,True,BR,True,True,True,auto
+2600.HK,ALUMINUM CORPORATION OF CHINA LTD,China,ACHHY,Aluminum Corporation of China Limited,OTC,1.0,True,CN,True,,False,inactive or fund
 YTLPOWR.KL,YTL POWER INTERNATIONAL,Malaysia,,,,0.0,,,,,False,no candidate
 1519.HK,J&T GLOBAL EXPRESS,China,,,,0.0,,,,,False,no candidate
 NHPC.NS,NHPC LTD,Indien,,,,0.0,,,,,False,no candidate
-3998.HK,BOSIDENG INTERNATIONAL,China,BSDGF,Bosideng International Holdings Limited,OTC,1.0,False,HK,True,True,True,auto
-MALLPLAZA.SN,PLAZA SA,Chile,,,,0.0,,,,,False,no candidate
+MALLPLAZA.SN,PLAZA SA,Chile,PAZRF,Plaza Retail REIT,OTC,0.62,False,CA,False,,False,"profile country CA does not match CL, not flagged ADR"
 VOLTAS.NS,VOLTAS LTD,Indien,,,,0.0,,,,,False,no candidate
 CANBK.BO,CANARA BANK LTD,Indien,,,,0.0,,,,,False,no candidate
-0358.HK,JIANGXI COPPER LTD H,China,,,,0.0,,,,,False,no candidate
-GGBR4.SA,GERDAU PREF SA,Brasilien,,,,0.0,,,,,False,no candidate
+0358.HK,JIANGXI COPPER LTD H,China,JIAXF,Jiangxi Copper Company Limited,OTC,1.0,False,CN,True,True,True,auto
+GGBR4.SA,GERDAU PREF SA,Brasilien,GGB,Gerdau S.A.,NYSE,0.857,True,BR,True,True,True,auto
 MABANEE.KW,MABANEE COMPANY,Kuwait,,,,0.0,,,,,False,no candidate
-6862.HK,HAIDILAO INTERNATIONAL HOLDING LTD,China,HDALF,Haidilao International Holding Ltd.,OTC,1.0,False,CN,True,True,True,auto
-6886.HK,HUATAI SECURITIES H,China,,,,0.0,,,,,False,no candidate
-JSL.NS,JINDAL STAINLESS LTD,Indien,,,,0.0,,,,,False,no candidate
+6886.HK,HUATAI SECURITIES H,China,HUATF,"Huatai Securities Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
+JSL.NS,JINDAL STAINLESS LTD,Indien,JNDAF,Jindalee Lithium Limited,OTC,0.562,False,AU,False,,False,"profile country AU does not match IN, not flagged ADR"
 SWB.KL,SUNWAY BHD,Malaysia,,,,0.0,,,,,False,no candidate
 HAVELLS.NS,HAVELLS INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
 KLK.KL,KUALA LUMPUR KEPONG,Malaysia,KLKBF,Kuala Lumpur Kepong Bhd.,OTC,1.0,False,MY,True,,False,inactive or fund
-BBAS3.SA,BANCO DO BRASIL SA,Brasilien,,,,0.0,,,,,False,no candidate
-ENELCHILE.SN,ENEL CHILE SA,Chile,,,,0.0,,,,,False,no candidate
+BBAS3.SA,BANCO DO BRASIL SA,Brasilien,BDORY,Banco do Brasil S.A.,OTC,0.938,True,BR,True,True,True,auto
+ENELCHILE.SN,ENEL CHILE SA,Chile,ENIC,Enel Chile S.A.,NYSE,0.909,True,CL,True,True,True,auto
 TIINDIA.NS,TUBE INVESTMENTS OF INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
 ALKEM.NS,ALKEM LABORATORIES LTD,Indien,,,,0.0,,,,,False,no candidate
-ISCTR.IS,TURKIYE IS BANKASI C,Türkei,,,,0.0,,,,,False,no candidate
+ISCTR.IS,TURKIYE IS BANKASI C,Türkei,TKGBF,Turkiye Garanti Bankasi A.S.,OTC,0.791,False,TR,True,True,True,auto
 OBEROIRLTY.NS,OBEROI REALTY,Indien,,,,0.0,,,,,False,no candidate
 INDIANB.NS,INDIAN BANK,Indien,,,,0.0,,,,,False,no candidate
 NATIONALUM.NS,NATIONAL ALUMINIUM CO LTD,Indien,,,,0.0,,,,,False,no candidate
-CPF.BK,CHAROEN POKPHAND FOODS NON-VOTING,Thailand,,,,0.0,,,,,False,no candidate
-UGPA3.SA,ULTRAPAR PARTICIPOES SA,Brasilien,,,,0.0,,,,,False,no candidate
-1929.HK,CHOW TAI FOOK JEWELLERY GROUP LTD,China,,,,0.0,,,,,False,no candidate
-BBSE3.SA,BB SEGURIDADE SA,Brasilien,,,,0.0,,,,,False,no candidate
+CPF.BK,CHAROEN POKPHAND FOODS NON-VOTING,Thailand,CPOUF,Charoen Pokphand Foods Public Company Limited,OTC,0.774,False,TH,True,True,True,auto
+UGPA3.SA,ULTRAPAR PARTICIPOES SA,Brasilien,UGP,Ultrapar Participações S.A.,NYSE,0.909,True,BR,True,True,True,auto
+1929.HK,CHOW TAI FOOK JEWELLERY GROUP LTD,China,CJEWY,Chow Tai Fook Jewellery Group Limited,OTC,1.0,True,HK,True,True,True,auto
+BBSE3.SA,BB SEGURIDADE SA,Brasilien,BBSEY,BB Seguridade Participações S.A.,OTC,0.66,True,BR,True,,False,review
 JSWENERGY.NS,JSW ENERGY LTD,Indien,,,,0.0,,,,,False,no candidate
 BDX.WA,BUDIMEX SA,Polen,,,,0.0,,,,,False,no candidate
 MAXIS.KL,MAXIS,Malaysia,MAXSF,Maxis Berhad,OTC,1.0,False,MY,True,,False,inactive or fund
-1519.TW,FORTUNE ELECTRIC,Taiwan,,,,0.0,,,,,False,no candidate
+1519.TW,FORTUNE ELECTRIC,Taiwan,FBIN,"Fortune Brands Innovations, Inc.",NYSE,0.62,False,US,False,,False,"profile country US does not match TW, not flagged ADR"
 LTF.NS,L&T FINANCE LTD,Indien,,,,0.0,,,,,False,no candidate
 UPL.NS,UPL,Indien,,,,0.0,,,,,False,no candidate
 MISC.KL,MISC,Malaysia,MIHDF,MISC Berhad,OTC,1.0,False,MY,True,,False,inactive or fund
 RDOR3.SA,REDE DOR SAO LUIZ SA,Brasilien,,,,0.0,,,,,False,no candidate
 SHREECEM.NS,SHREE CEMENT LTD,Indien,,,,0.0,,,,,False,no candidate
 YKBNK.IS,YAPI VE KREDI BANKASI A,Türkei,,,,0.0,,,,,False,no candidate
-EREGL.IS,EREGLI DEMIR VE CELIK FABRIKALARI,Türkei,,,,0.0,,,,,False,no candidate
-3888.HK,KINGSOFT LTD,China,,,,0.0,,,,,False,no candidate
-0316.HK,ORIENT OVERSEAS (INTERNATIONAL) LT,China,,,,0.0,,,,,False,no candidate
+EREGL.IS,EREGLI DEMIR VE CELIK FABRIKALARI,Türkei,ERELY,Eregli Demir ve Çelik Fabrikalari T.A.S.,OTC,0.943,True,TR,True,True,True,auto
+3888.HK,KINGSOFT LTD,China,KC,Kingsoft Cloud Holdings Limited,NASDAQ,0.727,True,CN,True,True,True,auto
+0316.HK,ORIENT OVERSEAS (INTERNATIONAL) LT,China,OROVY,Orient Overseas (International) Limited,OTC,0.951,True,HK,True,True,True,auto
 2290.SR,YANBU NATIONAL PETROCHEMICALS,Saudi-Arabien,,,,0.0,,,,,False,no candidate
 VIVT3.SA,TELEFONICA BRASIL SA,Brasilien,,,,0.0,,,,,False,no candidate
-0270.HK,GUANGDONG INVESTMENT LTD,China,,,,0.0,,,,,False,no candidate
+0270.HK,GUANGDONG INVESTMENT LTD,China,GGDVF,Guangdong Investment Limited,OTC,1.0,False,HK,True,True,True,auto
 AMBUJACEM.NS,AMBUJA CEMENTS LTD,Indien,,,,0.0,,,,,False,no candidate
 COPEC.SN,EMPRESAS COPEC SA,Chile,,,,0.0,,,,,False,no candidate
-BBNI.JK,BANK NEGARA INDONESIA,Indonesien,PTBRY,PT Bank Negara Indonesia (Persero) Tbk,OTC,0.845,True,ID,True,,False,review
-OFSS.NS,ORACLE FINANCIAL SERVICES SOFTWARE,Indien,,,,0.0,,,,,False,no candidate
-IOICORP.KL,IOI CORPORATION,Malaysia,IOIOF,IOI Corporation Berhad,OTC,1.0,False,MY,True,True,True,auto
+BBNI.JK,BANK NEGARA INDONESIA,Indonesien,PTBRY,PT Bank Negara Indonesia (Persero) Tbk,OTC,0.845,True,ID,True,True,True,auto
+OFSS.NS,ORACLE FINANCIAL SERVICES SOFTWARE,Indien,ORCL,Oracle Corporation,NYSE,0.62,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 GODREJPROP.NS,GODREJ PROPERTIES LTD,Indien,,,,0.0,,,,,False,no candidate
-TORNTPOWER.NS,TORRENT POWER LTD,Indien,,,,0.0,,,,,False,no candidate
-PAGEIND.NS,PAGE INDUSTRIES,Indien,,,,0.0,,,,,False,no candidate
-PCHEM.KL,PETRONAS CHEMICALS GROUP,Malaysia,PECGF,PETRONAS Chemicals Group Berhad,OTC,1.0,False,MY,True,True,True,auto
-1193.HK,CHINA RESOURCES GAS GROUP,China,CGASY,China Resources Gas Group Limited,OTC,1.0,True,HK,True,True,True,auto
+TORNTPOWER.NS,TORRENT POWER LTD,Indien,TRRPF,Torrent Capital Ltd.,OTC,0.643,False,CA,False,,False,"profile country CA does not match IN, not flagged ADR"
+PAGEIND.NS,PAGE INDUSTRIES,Indien,PD,"PagerDuty, Inc.",NYSE,0.583,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
 TATACOMM.NS,TATA COMMUNICATIONS LTD,Indien,,,,0.0,,,,,False,no candidate
-RENT3.SA,LOCALIZA RENT A CAR,Brasilien,LZRFY,Localiza Rent a Car S.A.,OTC,0.944,True,BR,True,True,True,auto
-BBDC3.SA,BANCO BRADESCO,Brasilien,BBDO,Banco Bradesco S.A.,NYSE,0.933,True,BR,True,True,True,auto
-TTB.BK,TMBTHANACHART BANK NON-VOTING DR P,Thailand,,,,0.0,,,,,False,no candidate
-GBK.KW,GULF BANK,Kuwait,,,,0.0,,,,,False,no candidate
-TCELL.IS,TURKCELL ILETISIM HIZMETLERI A,Türkei,TKC,Turkcell Iletisim Hizmetleri A.S.,NYSE,0.966,True,TR,True,True,True,auto
+TTB.BK,TMBTHANACHART BANK NON-VOTING DR P,Thailand,TMBBY,TMBThanachart Bank Public Company Limited,OTC,0.678,True,TH,True,,False,inactive or fund
+GBK.KW,GULF BANK,Kuwait,GURE,"Gulf Resources, Inc.",NASDAQ,0.62,False,CN,False,,False,"profile country CN does not match KW, not flagged ADR"
 SUPREMEIND.NS,SUPREME INDUSTRIES LTD,Indien,,,,0.0,,,,,False,no candidate
 ITUB3.SA,ITAU UNIBANCO HOLDING SA,Brasilien,,,,0.0,,,,,False,no candidate
-2588.HK,BOC AVIATION LTD,China,,,,0.0,,,,,False,no candidate
+2588.HK,BOC AVIATION LTD,China,BCVVF,BOC Aviation Limited,OTC,1.0,False,SG,False,,False,"profile country SG does not match CN, not flagged ADR"
 KCHOL.IS,KOC HOLDING A,Türkei,,,,0.0,,,,,False,no candidate
 ENEV3.SA,ENEVA,Brasilien,,,,0.0,,,,,False,no candidate
 NMDC.NS,NMDC LTD,Indien,,,,0.0,,,,,False,no candidate
@@ -1335,52 +1342,45 @@ NMDC.NS,NMDC LTD,Indien,,,,0.0,,,,,False,no candidate
 CENCOSUD.SN,CENCOSUD,Chile,,,,0.0,,,,,False,no candidate
 CDB.KL,CELCOMDIGI,Malaysia,DIGBF,CelcomDigi Berhad,OTC,1.0,False,MY,True,,False,inactive or fund
 VMM.NS,VISHAL MEGA MART,Indien,,,,0.0,,,,,False,no candidate
-0392.HK,BEIJING ENTERPRISES HOLDINGS LTD,China,BJINF,Beijing Enterprises Holdings Ltd.,OTC,1.0,False,HK,True,True,True,auto
-RAIL3.SA,RUMO SA,Brasilien,,,,0.0,,,,,False,no candidate
+RAIL3.SA,RUMO SA,Brasilien,RUMOF,Rumo S.A.,OTC,0.8,False,BR,True,True,True,auto
 0285.HK,BYD ELECTRONIC (INTERNATIONAL) LTD,China,,,,0.0,,,,,False,no candidate
 1030.SR,SAUDI INVESTMENT BANK,Saudi-Arabien,,,,0.0,,,,,False,no candidate
-2618.HK,JD LOGISTICS INC,China,,,,0.0,,,,,False,no candidate
-TM.KL,TELEKOM MALAYSIA,Malaysia,MYTEF,Telekom Malaysia Berhad,OTC,1.0,False,MY,True,True,True,auto
+2618.HK,JD LOGISTICS INC,China,JDLGF,"JD Logistics, Inc.",OTC,1.0,False,CN,True,True,True,auto
 3308.HK,ZHONGJI INNOLIGHT CLASS H,China,,,,0.0,,,,,False,no candidate
-1787.HK,SHANDONG GOLD MINING LTD H,China,,,,0.0,,,,,False,no candidate
-0241.HK,ALIBABA HEALTH INFORMATION TECH,China,ALBHF,Alibaba Health Information Technology Limited,OTC,0.912,False,HK,True,True,True,auto
-0763.HK,ZTE CORP H,China,,,,0.0,,,,,False,no candidate
-COLPAL.NS,COLGATE PALMOLIVE INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
-MONET.PR,MONETA MONEY BNK,Tschechien,,,,0.0,,,,,False,no candidate
-2333.HK,GREAT WALL MOTOR COMPANY LTD H,China,,,,0.0,,,,,False,no candidate
+1787.HK,SHANDONG GOLD MINING LTD H,China,SHANF,Shandong Molong Petroleum Machinery Company Limited,OTC,0.62,False,CN,True,,False,review
+0763.HK,ZTE CORP H,China,ZTCOY,ZTE Corporation,OTC,1.0,False,CN,True,,False,inactive or fund
+COLPAL.NS,COLGATE PALMOLIVE INDIA LTD,Indien,CL,Colgate-Palmolive Company,NYSE,0.85,False,US,False,,False,"profile country US does not match IN, not flagged ADR"
+MONET.PR,MONETA MONEY BNK,Tschechien,MEAUF,Moneta Gold Inc.,OTC,0.62,False,CA,False,,False,inactive or fund
+2333.HK,GREAT WALL MOTOR COMPANY LTD H,China,GWLLF,Great Wall Motor Company Limited,OTC,1.0,False,CN,True,True,True,auto
 WAAREEENER.NS,WAAREE ENERGIES LTD,Indien,,,,0.0,,,,,False,no candidate
-9863.HK,ZHEJIANG LEAPMOTOR TECHNOLOGY LTD,China,,,,0.0,,,,,False,no candidate
-2883.HK,CHINA OILFIELD SERVICES LTD H,China,,,,0.0,,,,,False,no candidate
-0916.HK,CHINA LONGYUAN POWER GROUP H,China,,,,0.0,,,,,False,no candidate
-3618.HK,CHONGQING RURAL COMMERCIAL BANK LT,China,,,,0.0,,,,,False,no candidate
-MINT.BK,MINOR INTERNATIONAL PUBLIC NON-VOT,Thailand,,,,0.0,,,,,False,no candidate
-9698.HK,GDS HOLDINGS CLASS A,China,,,,0.0,,,,,False,no candidate
+9863.HK,ZHEJIANG LEAPMOTOR TECHNOLOGY LTD,China,ZHEXF,"Zhejiang Expressway Co., Ltd.",OTC,0.62,False,CN,True,,False,review
+2883.HK,CHINA OILFIELD SERVICES LTD H,China,CHOLF,China Oilfield Services Limited,OTC,1.0,False,CN,True,True,True,auto
+0916.HK,CHINA LONGYUAN POWER GROUP H,China,CLPXF,China Longyuan Power Group Corporation Limited,OTC,1.0,False,CN,True,True,True,auto
+3618.HK,CHONGQING RURAL COMMERCIAL BANK LT,China,CRCBY,"Chongqing Rural Commercial Bank Co., Ltd.",OTC,0.954,True,CN,True,True,True,auto
+MINT.BK,MINOR INTERNATIONAL PUBLIC NON-VOT,Thailand,MINOF,Minor International Public Company Limited,OTC,0.867,False,TH,True,True,True,auto
+9698.HK,GDS HOLDINGS CLASS A,China,GDS,GDS Holdings Limited,NASDAQ,1.0,True,CN,True,True,True,auto
 OIL.NS,OIL INDIA LTD,Indien,,,,0.0,,,,,False,no candidate
 ALWN.AT,ALLWYN AG,Griechenland,GRKZF,Allwyn AG,OTC,1.0,False,LU,False,,False,inactive or fund
-6969.HK,SMOORE INTERNATIONAL HOLDINGS,China,SMORF,Smoore International Holdings Limited,OTC,1.0,False,CN,True,True,True,auto
-ICICILIFE.NS,ICICI LIFE INSURANCE LTD,Indien,,,,0.0,,,,,False,no candidate
+ICICILIFE.NS,ICICI LIFE INSURANCE LTD,Indien,IBN,ICICI Bank Limited,NYSE,0.62,True,IN,True,True,False,symbol already taken by ICICIBANK.NS
 9880.HK,UBTECH ROBOTICS CORP LTD H,China,,,,0.0,,,,,False,no candidate
 1776.HK,GF SECURITIES H,China,,,,0.0,,,,,False,no candidate
-UNTR.JK,UNITED TRACTORS,Indonesien,PUTKY,PT United Tractors Tbk,OTC,1.0,True,ID,True,True,True,auto
 MOTV3.SA,MOTIVA INFRAESTRUTURA DE MOBILIDAD,Brasilien,,,,0.0,,,,,False,no candidate
 DUBK.QA,DUKHAN BANK,Qatar,,,,0.0,,,,,False,no candidate
-TIMS3.SA,TIM,Brasilien,TIMB,TIM S.A.,NYSE,0.75,True,BR,True,,False,review
-RADL3.SA,RAIA DROGASIL,Brasilien,RADLY,Raia Drogasil S.A.,OTC,0.929,True,BR,True,True,True,auto
+TIMS3.SA,TIM,Brasilien,TIMB,TIM S.A.,NYSE,0.75,True,BR,True,True,True,auto
 DABUR.NS,DABUR INDIA,Indien,,,,0.0,,,,,False,no candidate
-0390.HK,CHINA RAILWAY GROUP LTD H,China,,,,0.0,,,,,False,no candidate
+0390.HK,CHINA RAILWAY GROUP LTD H,China,CRWOF,China Railway Group Limited,OTC,1.0,False,CN,True,True,True,auto
 1258.HK,CHINA NONFERROUS MINING CORPORATIO,China,,,,0.0,,,,,False,no candidate
-0151.HK,WANT WANT CHINA HOLDINGS,China,WWNTY,Want Want China Holdings Limited,OTC,1.0,True,HK,True,True,True,auto
 CMIG4.SA,CIA ENERGETICA DE MINAS GERAIS PRE,Brasilien,,,,0.0,,,,,False,no candidate
 ENGI11.SA,ENERGISA UNITS,Brasilien,,,,0.0,,,,,False,no candidate
 032640.KS,LG UPLUS,Korea,,,,0.0,,,,,False,no candidate
 CXSE3.SA,CAIXA SEGURIDADE PARTICIPACOES SA,Brasilien,,,,0.0,,,,,False,no candidate
-9995.HK,REMEGEN H,China,,,,0.0,,,,,False,no candidate
-KLBN11.SA,KLABIN UNITS SA,Brasilien,,,,0.0,,,,,False,no candidate
+9995.HK,REMEGEN H,China,REGMF,"RemeGen Co., Ltd.",OTC,1.0,False,CN,True,True,True,auto
+KLBN11.SA,KLABIN UNITS SA,Brasilien,KLBAY,Klabin S.A.,OTC,0.857,True,BR,True,True,True,auto
 6181.HK,LAOPU GOLD H,China,,,,0.0,,,,,False,no candidate
-MBRF3.SA,MARFRIG GLOBAL FOODS SA,Brasilien,,,,0.0,,,,,False,no candidate
+MBRF3.SA,MARFRIG GLOBAL FOODS SA,Brasilien,MRRTY,Marfrig Global Foods S.A.,OTC,0.952,True,BR,True,,False,inactive or fund
 CPFE3.SA,CPFL ENERGIA,Brasilien,,,,0.0,,,,,False,no candidate
-PSSA3.SA,PORTO SEGURO SA,Brasilien,,,,0.0,,,,,False,no candidate
-EGIE3.SA,ENGIE BRASIL ENERGIA SA,Brasilien,,,,0.0,,,,,False,no candidate
+PSSA3.SA,PORTO SEGURO SA,Brasilien,PNRXF,Porto Energy Corp.,OTC,0.667,False,US,False,,False,"profile country US does not match BR, not flagged ADR"
+EGIE3.SA,ENGIE BRASIL ENERGIA SA,Brasilien,EGIEY,Engie Brasil Energia S.A.,OTC,0.952,True,BR,True,True,True,auto
 TMGH.CA,TALAAT MOUSTAFA GROUP,Ägypten,,,,0.0,,,,,False,no candidate
 ETEL.CA,TELECOM EGYPT,Ägypten,,,,0.0,,,,,False,no candidate
 PHOR.L,PJSC PHOSAGRO GDR,Russland,,,,0.0,,,,,False,no candidate
