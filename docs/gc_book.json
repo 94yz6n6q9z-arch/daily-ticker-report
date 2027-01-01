@@ -1,0 +1,486 @@
+{
+ "version": "1.0.0",
+ "rule": "G15.Q75.G67",
+ "confirm_days": 5,
+ "start": "2026-10-30",
+ "as_of": "2026-12-31",
+ "value": 0.9700006592423999,
+ "positions": {
+  "PLTR": {
+   "entry": "2026-10-30",
+   "entry_close": 184.11000061035156,
+   "weight": 0.14285714285714285
+  },
+  "IOT": {
+   "entry": "2026-10-30",
+   "entry_close": 42.06999969482422,
+   "weight": 0.14285714285714285
+  },
+  "CRWD": {
+   "entry": "2026-10-30",
+   "entry_close": 250.42999267578125,
+   "weight": 0.14285714285714285
+  },
+  "NET": {
+   "entry": "2026-11-18",
+   "entry_close": 300.9100036621094,
+   "weight": 0.14285714285714285
+  },
+  "PANW": {
+   "entry": "2026-11-24",
+   "entry_close": 352.989990234375,
+   "weight": 0.14285714285714285
+  },
+  "ZS": {
+   "entry": "2026-11-30",
+   "entry_close": 260.4599914550781,
+   "weight": 0.14285714285714285
+  },
+  "ANET": {
+   "entry": "2026-12-07",
+   "entry_close": 191.1999969482422,
+   "weight": 0.14285714285714285
+  }
+ },
+ "list": {
+  "locked_on": "2026-12-31",
+  "names": [
+   "ALAB",
+   "SPCX",
+   "FUTU",
+   "AVGO",
+   "APP",
+   "ANET",
+   "LITE",
+   "MPWR",
+   "CRCL",
+   "MRVL",
+   "SNOW",
+   "LRCX",
+   "NET",
+   "STX",
+   "VRT",
+   "CRWD",
+   "MU",
+   "PLTR",
+   "IOT",
+   "KEYS",
+   "ADI",
+   "APH",
+   "AFRM",
+   "RDDT",
+   "DDOG",
+   "FIX",
+   "MELI",
+   "DASH",
+   "SE",
+   "BE",
+   "AMD",
+   "ORCL",
+   "LLY"
+  ]
+ },
+ "curve": [
+  {
+   "date": "2026-10-30",
+   "value": 1.0,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-02",
+   "value": 0.963265,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-03",
+   "value": 0.964536,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-04",
+   "value": 0.966412,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-05",
+   "value": 0.869403,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-06",
+   "value": 0.891728,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-09",
+   "value": 0.94949,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-10",
+   "value": 0.943267,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-11",
+   "value": 0.972913,
+   "n": 5,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-12",
+   "value": 0.974677,
+   "n": 4,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-13",
+   "value": 0.942182,
+   "n": 4,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-16",
+   "value": 0.911421,
+   "n": 4,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-17",
+   "value": 0.89321,
+   "n": 4,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-18",
+   "value": 0.926842,
+   "n": 6,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-19",
+   "value": 0.907402,
+   "n": 6,
+   "exposure": 1.0
+  },
+  {
+   "date": "2026-11-20",
+   "value": 0.832617,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-23",
+   "value": 0.848552,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-24",
+   "value": 0.840039,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-25",
+   "value": 0.836719,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-27",
+   "value": 0.855099,
+   "n": 5,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-11-30",
+   "value": 0.879459,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-01",
+   "value": 0.882346,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-02",
+   "value": 0.889785,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-03",
+   "value": 0.930217,
+   "n": 6,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-04",
+   "value": 0.930842,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-07",
+   "value": 0.910399,
+   "n": 8,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-08",
+   "value": 0.925217,
+   "n": 8,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-09",
+   "value": 0.913963,
+   "n": 8,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-10",
+   "value": 0.894882,
+   "n": 8,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "value": 0.890959,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-14",
+   "value": 0.885902,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-15",
+   "value": 0.898174,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-16",
+   "value": 0.908356,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-17",
+   "value": 0.929536,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-18",
+   "value": 0.947882,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-21",
+   "value": 0.955097,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-22",
+   "value": 0.950659,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-23",
+   "value": 0.956121,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-24",
+   "value": 0.959718,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-28",
+   "value": 0.958849,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-29",
+   "value": 0.962673,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-30",
+   "value": 0.976009,
+   "n": 7,
+   "exposure": 0.5
+  },
+  {
+   "date": "2026-12-31",
+   "value": 0.970001,
+   "n": 7,
+   "exposure": 0.5
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-10-30",
+   "action": "LIST",
+   "ticker": "",
+   "detail": "first list locked: 33 names"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "PLTR",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "AMD",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "IOT",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "CRWD",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-10-30",
+   "action": "BUY",
+   "ticker": "PANW",
+   "detail": "initial fill: in a buy state for 5+ sessions at the start"
+  },
+  {
+   "date": "2026-11-12",
+   "action": "SELL",
+   "ticker": "PANW",
+   "detail": "5th session in Caution; -11.8% since 2026-10-30"
+  },
+  {
+   "date": "2026-11-18",
+   "action": "BUY",
+   "ticker": "ANET",
+   "detail": "5th session in a buy state (Confirmed trend); 1/6 of the book"
+  },
+  {
+   "date": "2026-11-18",
+   "action": "BUY",
+   "ticker": "NET",
+   "detail": "5th session in a buy state (Confirmed trend); 1/6 of the book"
+  },
+  {
+   "date": "2026-11-20",
+   "action": "EXPOSURE",
+   "ticker": "",
+   "detail": "storm exposure 1 → 0.5"
+  },
+  {
+   "date": "2026-11-24",
+   "action": "BUY",
+   "ticker": "PANW",
+   "detail": "5th session in a buy state (Confirmed trend); 1/7 of the book"
+  },
+  {
+   "date": "2026-11-25",
+   "action": "SELL",
+   "ticker": "AMD",
+   "detail": "5th session in Exit; -19.6% since 2026-10-30"
+  },
+  {
+   "date": "2026-11-27",
+   "action": "SELL",
+   "ticker": "ANET",
+   "detail": "5th session in Caution; -9.9% since 2026-11-18"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "BUY",
+   "ticker": "ZS",
+   "detail": "5th session in a buy state (Confirmed trend); 1/6 of the book"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "REBALANCE",
+   "ticker": "",
+   "detail": "month-end: 6 names to equal weight"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "LIST",
+   "ticker": "",
+   "detail": "33 names; in: BE, DASH, FIX, KEYS, SNPS; out: AMD, AXON, NVDA, PANW, ZS"
+  },
+  {
+   "date": "2026-12-04",
+   "action": "BUY",
+   "ticker": "APH",
+   "detail": "5th session in a buy state (Confirmed trend); 1/7 of the book"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "BUY",
+   "ticker": "ANET",
+   "detail": "5th session in a buy state (Confirmed trend); 1/8 of the book"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "SELL",
+   "ticker": "APH",
+   "detail": "5th session in Caution; -6.0% since 2026-12-04"
+  },
+  {
+   "date": "2026-12-31",
+   "action": "REBALANCE",
+   "ticker": "",
+   "detail": "month-end: 7 names to equal weight"
+  },
+  {
+   "date": "2026-12-31",
+   "action": "LIST",
+   "ticker": "",
+   "detail": "33 names; in: AMD, LLY, ORCL; out: CIEN, MDB, SNPS"
+  }
+ ],
+ "today": {
+  "date": "2026-12-31",
+  "actions": [
+   {
+    "action": "REBALANCE",
+    "ticker": "",
+    "detail": "month-end: reset 7 names to equal weight (14.3% each)"
+   },
+   {
+    "action": "LIST",
+    "ticker": "",
+    "detail": "new month-end list — 33 names; in: AMD, LLY, ORCL; out: CIEN, MDB, SNPS"
+   }
+  ]
+ }
+}
