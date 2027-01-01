@@ -327,7 +327,11 @@ ADR_MAP: dict = {
     # ── China A-shares ─────────────────────────────────────────────────────
     # A-shares (.SS/.SZ) generally have no US ADR; omitted.
     # Exceptions handled via HK dual-listings if applicable.
-    # ── Hand-written supplements (1 Jan 2027) for names the automatic discovery (config/adr_map_auto.csv) could not match ──
+}
+
+# Hand-written supplements (1 Jan 2027) for names the automatic discovery (config/adr_map_auto.csv) could not match; merged with
+# the automatic ones (GC_ADR_AUTO=0 keeps the original 24 above only, for controlled comparisons)
+ADR_MAP_SUPPLEMENT: dict = {
     "NESN.SW": "NSRGY",      # Nestlé → OTC ADR
     "OR.PA": "LRLCY",        # L'Oréal → OTC ADR
     "ERIC-B.ST": "ERIC",     # Ericsson → NASDAQ ADR
@@ -353,7 +357,11 @@ def _merge_auto_adr_map() -> None:
     import csv as _csv
     from pathlib import Path as _Path
     auto = _Path(__file__).resolve().parent / "config" / "adr_map_auto.csv"
-    if not auto.exists() or os.environ.get("GC_ADR_AUTO", "1") in ("0", "false", "no"):   # GC_ADR_AUTO=0: the 24 hand-written mappings only
+    if os.environ.get("GC_ADR_AUTO", "1") in ("0", "false", "no"):   # GC_ADR_AUTO=0: the original 24 hand-written mappings only
+        return
+    for k, v in ADR_MAP_SUPPLEMENT.items():
+        ADR_MAP.setdefault(k, v)
+    if not auto.exists():
         return
     try:
         with auto.open(encoding="utf-8", newline="") as f:
