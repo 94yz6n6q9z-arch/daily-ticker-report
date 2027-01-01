@@ -1022,20 +1022,23 @@ def current_lists(p: pd.DataFrame, specs: List[str], out: Path) -> List[str]:
           "Percentiles are within the scored core universe at that date; a later stage re-ranks among the survivors of the previous one. "
           "'Positions' = the list's names that were in a buy state at that close (the daily engine then buys once the state has held five sessions).\n"]
     flags = {}
+    extra = {c: pd.to_numeric(sc[c], errors="coerce").values.astype(float) if c in sc.columns else None for c in selection.EXTRA_COLS}
+    names = {"G": "growth", "Q": "quality", "B": "30/30/25/5/5 blend", "M": "momentum", "V": "cheapness (EV/Sales)", "C": "cash conversion",
+             "P": "gross-profit growth", "R": "revisions proxy", "H": "revision-boosted growth", "E": "growth incl. GP growth", "K": "quality w/ cash conversion", "S": "revisions, strong bonus"}
     for spec in specs:
         r = selection.parse(spec)
         keep = np.ones(len(sc), dtype=bool)
         stages = []
         if r["kind"] == "blend":
-            keep = selection.member_mask(S, dc, spec)
+            keep = selection.member_mask(S, dc, spec, extra)
             stages.append(f"top decile of the {spec} blend → {keep.sum()}")
         elif r["op"] == "+":
-            keep = selection.member_mask(S, dc, spec)
+            keep = selection.member_mask(S, dc, spec, extra)
             stages.append(f"intersection → {keep.sum()}")
         else:
             for metric, pct in r["stages"]:
-                name = {"G": "growth", "Q": "quality", "B": "30/30/25/5/5 blend"}[metric]
-                c = selection.composite(S0, A, selection.METRICS[metric])
+                name = names.get(metric, metric)
+                c = selection.metric_values(metric, S0, A, dc, extra)
                 pc = np.full(len(c), np.nan)
                 idx = np.flatnonzero(keep)
                 pc[idx] = pd.Series(c[idx]).rank(pct=True).values * 100.0
@@ -1097,6 +1100,7 @@ def crash_recovery(p: pd.DataFrame, m: Mats, vectors: Dict[str, np.ndarray], out
     A = np.isfinite(S)
     S0 = np.where(A, S, 0.0)
     date_codes, date_uniques = pd.factorize(sc["date"], sort=True)
+    extra_cr = {c: pd.to_numeric(sc[c], errors="coerce").values.astype(float) if c in sc.columns else None for c in selection.EXTRA_COLS}
     new_buy = sc["buy"] & sc["prev_known"] & ~sc["prev_buy"]
     rows_stock, rows_port = [], []
     ep_labels = []
@@ -1112,7 +1116,7 @@ def crash_recovery(p: pd.DataFrame, m: Mats, vectors: Dict[str, np.ndarray], out
         spx_fall = (1 + spx.iloc[i0:i1]).prod() - 1 if i1 > i0 else np.nan
         spx_12 = spx12.get(tr_me, np.nan)
         for vname, w in vectors.items():
-            topmask = pd.Series(selection.member_mask(S, date_codes, vname), index=sc.index)   # blend (top decile) or gated screen
+            topmask = pd.Series(selection.member_mask(S, date_codes, vname, extra_cr), index=sc.index)   # blend (top decile) or gated screen
             held = sc.index[topmask & (sc["date"] == pre_me)]
             tick = sc.loc[held, "ticker"].unique().tolist()
             tick = [t for t in tick if t in fwd1.columns]

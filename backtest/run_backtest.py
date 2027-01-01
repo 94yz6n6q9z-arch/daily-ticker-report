@@ -282,6 +282,111 @@ def fetch_fundamentals(symbols: List[str], api_key: str, skip_download: bool = F
     return out
 
 
+REV_DIR = CACHE / "fmp_rev"
+
+
+def fetch_revisions(symbols: List[str], api_key: str, skip_download: bool = False) -> Dict[str, Dict[str, Any]]:
+    """Point-in-time analyst actions from FMP: every upgrade/downgrade/maintain (/grades, since 2012) and every dated
+    price-target change (/price-target-news). Cached per symbol in backtest/cache/fmp_rev/. The proxy for estimate
+    revisions in the backtest (Raul, 31 Dec 2026): targets are built from estimates and move with them."""
+    REV_DIR.mkdir(parents=True, exist_ok=True)
+    out: Dict[str, Dict[str, Any]] = {}
+    todo = []
+    for s in symbols:
+        pth = REV_DIR / f"{s}.json"
+        if pth.exists():
+            try:
+                out[s] = json.loads(pth.read_text()); continue
+            except Exception:
+                pass
+        todo.append(s)
+    if skip_download or not api_key:
+        print(f"[fmp-rev] {len(out)} cached; skipping {len(todo)}")
+        return out
+    fmp = FMP(api_key)
+    t0 = time.time()
+    print(f"[fmp-rev] {len(out)} cached, fetching {len(todo)} symbols x 2 endpoints")
+    for i, s in enumerate(todo):
+        rec = {"symbol": s, "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+        rec["grades"] = fmp.get("/grades", {"symbol": s, "limit": 2000})
+        pts = []
+        for page in range(6):                                   # up to 6 x 500 target changes per symbol
+            chunk = fmp.get("/price-target-news", {"symbol": s, "limit": 500, "page": page})
+            if not isinstance(chunk, list) or not chunk:
+                break
+            pts.extend(chunk)
+            if len(chunk) < 500:
+                break
+        rec["targets"] = pts
+        (REV_DIR / f"{s}.json").write_text(json.dumps(rec))
+        out[s] = rec
+        if (i + 1) % 50 == 0:
+            print(f"[fmp-rev] {i + 1}/{len(todo)} | calls {fmp.calls} | {time.time() - t0:.0f}s")
+    return out
+
+
+def revision_features(rev_raw: Dict[str, Dict[str, Any]], sym_of: Dict[str, str], dates: List[pd.Timestamp]) -> pd.DataFrame:
+    """Per (date, ticker): pt_rev_90 = change in the average adjusted price target of the trailing 90 days vs the 90 days
+    before (the size of the revision), pt_n_90 = targets in the window, grade_breadth_90 = (upgrades − downgrades) /
+    actions over 90 days, rev_strong = pt_rev_90 >= +5% in each of the last two 90-day windows (two quarters in a row)."""
+    rows = []
+    d_idx = pd.DatetimeIndex(dates)
+    for t, s in sym_of.items():
+        rec = rev_raw.get(s)
+        if not rec:
+            continue
+        g = pd.DataFrame([r for r in (rec.get("grades") or []) if isinstance(r, dict)])
+        pt = pd.DataFrame([r for r in (rec.get("targets") or []) if isinstance(r, dict)])
+        if len(g):
+            g["date"] = pd.to_datetime(g["date"], errors="coerce"); g = g.dropna(subset=["date"]).sort_values("date")
+            act = g["action"].astype(str).str.lower()
+            g["up"] = act.eq("upgrade").astype(int); g["down"] = act.eq("downgrade").astype(int); g["n"] = 1
+        if len(pt):
+            pt["date"] = pd.to_datetime(pt["publishedDate"], errors="coerce").dt.tz_localize(None); pt = pt.dropna(subset=["date"]).sort_values("date")
+            pt["tgt"] = pd.to_numeric(pt.get("adjPriceTarget", pt.get("priceTarget")), errors="coerce")
+            pt = pt.dropna(subset=["tgt"])
+        for d in d_idx:
+            r = {"date": d, "ticker": t}
+            if len(pt):
+                w1 = pt[(pt["date"] > d - pd.Timedelta(days=90)) & (pt["date"] <= d)]
+                w2 = pt[(pt["date"] > d - pd.Timedelta(days=180)) & (pt["date"] <= d - pd.Timedelta(days=90))]
+                w3 = pt[(pt["date"] > d - pd.Timedelta(days=270)) & (pt["date"] <= d - pd.Timedelta(days=180))]
+                r["pt_n_90"] = len(w1)
+                if len(w1) >= 2 and len(w2) >= 2:
+                    r["pt_rev_90"] = w1["tgt"].mean() / w2["tgt"].mean() - 1.0
+                    if len(w3) >= 2:
+                        prev = w2["tgt"].mean() / w3["tgt"].mean() - 1.0
+                        r["rev_strong"] = bool(r["pt_rev_90"] >= 0.05 and prev >= 0.05)
+            if len(g):
+                wg = g[(g["date"] > d - pd.Timedelta(days=90)) & (g["date"] <= d)]
+                if len(wg) >= 2:
+                    r["grade_n_90"] = len(wg)
+                    r["grade_breadth_90"] = (wg["up"].sum() - wg["down"].sum()) / len(wg)
+            rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def extra_features(qs: List[Dict[str, Any]], asof: dt.date, close: float) -> Dict[str, float]:
+    """Trailing gross-profit growth, cash conversion (TTM FCF / TTM net income) and EV/Sales at the month-end close,
+    from the quarters visible on `asof`."""
+    vis = gs._visible(qs, asof)
+    out = {"gp_growth": np.nan, "cash_conv": np.nan, "ev_sales": np.nan}
+    if len(vis) < 4:
+        return out
+    gp = [q.get("gross_profit") for q in vis]
+    if len(vis) >= 8 and all(isinstance(v, (int, float)) for v in gp[-8:]) and sum(gp[-8:-4]) > 0:
+        out["gp_growth"] = sum(gp[-4:]) / sum(gp[-8:-4]) - 1.0
+    fcf = [q.get("fcf") for q in vis[-4:]]; ni = [q.get("net_income") for q in vis[-4:]]
+    if all(isinstance(v, (int, float)) for v in fcf) and all(isinstance(v, (int, float)) for v in ni) and sum(ni) > 0:
+        out["cash_conv"] = float(np.clip(sum(fcf) / sum(ni), -3.0, 3.0))
+    rev = [q.get("revenue") for q in vis[-4:]]
+    sh = vis[-1].get("shares_diluted"); nd = vis[-1].get("net_debt")
+    if all(isinstance(v, (int, float)) for v in rev) and sum(rev) > 0 and isinstance(sh, (int, float)) and sh > 0 and np.isfinite(close):
+        ev = sh * close + (nd if isinstance(nd, (int, float)) else 0.0)
+        out["ev_sales"] = ev / sum(rev)
+    return out
+
+
 def _median_str(s: pd.Series):
     v = sorted(x for x in s.dropna().tolist() if x)
     return v[len(v) // 2] if v else None
@@ -345,9 +450,9 @@ STATE_CODE = {"Base": 0, "Confirmed trend": 1, "Breakout": 2, "Pullback-buy": 3,
 import selection  # noqa: E402  (backtest/selection.py: flat blends and gated screens)
 
 SUBS6 = ["growth_level", "growth_durability", "profitability", "returns_on_capital", "earnings_quality", "balance_sheet"]
-DEFAULT_DAILY_VECTORS = ("20/15/15/10/15/10,50/50/0/0/0/0,30/30/25/5/5/0,30/30/20/10/10/0,35/35/25/2.5/2.5/0,22/35/24/6/7/6,"
-                         "G20.Q50,G15.Q50,G10.Q50,G20.Q33,G20+Q50,Q30.G33,G20,G20.Q50.G50,G25.Q50.G50,G20.Q50.B50,"
-                         "G10.Q75,G10.Q67,G15.Q75,G15.Q67,G20.Q75.G50,G15.Q75.G67,G15.Q75.G50")   # gated screens (Raul, 31 Dec 2026): selection.py; the last six = loose quality gate ("remove the junk")
+DEFAULT_DAILY_VECTORS = ("G15.Q75.G67,50/50/0/0/0/0,20/15/15/10/15/10,"                       # the chosen rule (B), the flat decile, the current weights
+                         "G15.Q75.M67,H15.Q75.H67,G15.Q75.H67,G15.Q75.R67,G15.Q75.S67,"             # momentum / revisions-boosted growth / revisions as the last stage
+                         "G15.K75.G67,E15.Q75.E67,G15.Q75.G67.V75,G15.Q75.G67.V67")                 # cash-conversion quality, GP growth, EV/Sales guardrail (factor tests, 1 Jan 2027)
 
 
 def _dstats(r: pd.Series) -> Dict[str, float]:
@@ -424,8 +529,8 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
     return pd.Series(m, index=close.index)
 
 
-HEADLINE_SPECS = ("50/50/0/0/0/0", "G10.Q75", "G15.Q75.G67", "G15.Q75.G50", "G20.Q75.G50", "20/15/15/10/15/10")
-V_SPECS = ("G15.Q75.G67", "G15.Q75.G50", "G10.Q75", "50/50/0/0/0/0")          # rules that get the stock-level V-shape channel
+HEADLINE_SPECS = ("G15.Q75.G67",)                                              # rules that get the ladder / leverage variants
+V_SPECS = ("G15.Q75.G67",)                                                     # rules that get the stock-level V-shape channel
 V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0, 1.0), "storm + V 2x all": (2.0, 2.0),
               "storm + V 3x top-quartile": (3.0, 1.0), "storm + V 3x top-quartile, 2x rest": (3.0, 2.0), "storm + V stop-sized all": (None, None),
               # stock-level entries and stops, but the trade runs until the INDEX is back at its pre-crash peak (the storm rule's exit)
@@ -716,6 +821,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     core = panel[(panel["status"] == "scored") & (panel["lane"] == "core")]
     S = core[SUBS6].values.astype(float)
     dcodes, duniq = pd.factorize(core["date"], sort=True)
+    extra_cols = {c: pd.to_numeric(core[c], errors="coerce").values.astype(float) if c in core.columns else None for c in selection.EXTRA_COLS}
     # quality percentile (universe level, at each month-end) per name, forward-filled by day: for the V-shape leverage variants
     qcomp = selection.composite(np.where(np.isfinite(S), S, 0.0), np.isfinite(S), selection.QUALITY_W)
     qpct = pd.Series(qcomp).groupby(dcodes).rank(pct=True).values * 100.0
@@ -752,7 +858,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     crashes = _crash_episodes_from_series(bench_ndx.reindex(cal).ffill(), -0.18) if bench_ndx is not None else _crash_episodes_from_series(spx_al.reindex(cal).ffill(), -0.15)
     crashes = [c for c in crashes if c["trough"] >= sim_start]
     for spec in [x.strip() for x in vectors_spec.split(",") if x.strip()]:
-        mm = selection.member_mask(S, dcodes, spec)                       # flat blend (top decile) or gated screen
+        mm = selection.member_mask(S, dcodes, spec, extra_cols)           # flat blend (top decile) or gated screen
         mem = core.assign(_m=mm.astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
         mem = mem.reindex(index=cal, columns=tickers).ffill().fillna(0).astype(bool)      # membership from the month-end onwards
         # confirmation filters for the daily cadence
@@ -992,6 +1098,54 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         seg = spx_d.loc[c["trough"] + pd.Timedelta(days=1): c["trough"] + pd.Timedelta(days=365)]
         vals.append((1 + seg).prod() - 1 if (spx_d.index[-1] - c["trough"]).days >= 300 else np.nan)
     md.append("| S&P 500 | | | | " + " | ".join("" if np.isnan(v) else f"{v * 100:+.1f}%" for v in vals) + f" | {np.nanmean(vals) * 100:+.1f}% |")
+    # Mega-winner capture (Raul, 31 Dec 20:51 MTY): do the exit / re-entry rules lose the +1,000% names?
+    cap_key = (V_SPECS[0], "daily, 5-day confirmation", "Caution/Exit", "monthly EW", "storm")
+    if cap_key in trade_logs and len(trade_logs[cap_key]):
+        tr = trade_logs[cap_key].copy()
+        tr["exit_f"] = pd.to_datetime(tr["exit"]).fillna(pd.Timestamp(cal[-1]))
+        px_all = closes_ff[tickers].reindex(cal)
+        rows = []
+        for t, g in tr.groupby("ticker"):
+            g = g.sort_values("entry")
+            first, last = pd.Timestamp(g["entry"].min()), pd.Timestamp(g["exit_f"].max())
+            px = px_all[t].loc[first:last].dropna()
+            if len(px) < 120:
+                continue
+            bh = px.iloc[-1] / px.iloc[0] - 1.0
+            strat = float(np.prod(1.0 + g["ret"].values) - 1.0)
+            span = max((last - first).days, 1)
+            held = int(g["days"].sum())
+            # re-entries: the next entry price vs the previous exit price
+            reb = []
+            ent_px = px_all[t].reindex(pd.to_datetime(g["entry"])).values
+            ex_px = px_all[t].reindex(g["exit_f"]).values
+            for k in range(1, len(g)):
+                if np.isfinite(ent_px[k]) and np.isfinite(ex_px[k - 1]) and ex_px[k - 1] > 0:
+                    reb.append(ent_px[k] / ex_px[k - 1] - 1.0)
+            rows.append({"ticker": t, "first_entry": first.date(), "last_exit": last.date(), "span_years": span / 365.25, "trades": len(g),
+                         "share_of_time_held": held / span, "buy_and_hold": bh, "strategy_compounded": strat,
+                         "capture": (np.log1p(strat) / np.log1p(bh)) if bh > 0 and strat > -1 else np.nan,
+                         "stock_max_dd": float((px / px.cummax() - 1.0).min()), "worst_trade": float(g["ret"].min()), "best_trade": float(g["ret"].max()),
+                         "median_rebuy_vs_exit": float(np.median(reb)) if reb else np.nan, "rebuys_higher": float(np.mean(np.array(reb) > 0)) if reb else np.nan})
+        cap = pd.DataFrame(rows).sort_values("buy_and_hold", ascending=False)
+        if len(cap):
+            cap.to_csv(RESULTS / f"capture_{selection.slug(V_SPECS[0])}.csv", index=False)
+            big = cap[cap["buy_and_hold"] >= 5.0]
+            md.append(f"\n**Mega-winner capture — {V_SPECS[0]}, 5-day confirmation, exits on Caution/Exit (5 sessions), re-entry on the next buy state held 5 sessions.** "
+                      f"Buy-and-hold = the stock from the rule's first entry to its last exit; strategy = the rule's trades in that name compounded; capture = "
+                      f"log-return share. Names with buy-and-hold ≥ +500% over their span: {len(big)}; median capture {big['capture'].median() * 100:.0f}%, "
+                      f"median share of time held {big['share_of_time_held'].median() * 100:.0f}%, median round trips {big['trades'].median():.0f}, "
+                      f"median re-buy price vs the previous exit {big['median_rebuy_vs_exit'].median() * 100:+.1f}% "
+                      f"({big['rebuys_higher'].median() * 100:.0f}% of re-entries above the exit price), median worst stock drawdown in the span "
+                      f"{big['stock_max_dd'].median() * 100:.0f}% vs median worst trade {big['worst_trade'].median() * 100:.0f}%.\n")
+            _pc = lambda v: "" if pd.isna(v) else f"{v * 100:.0f}%"      # noqa: E731
+            _pcs = lambda v: "" if pd.isna(v) else f"{v * 100:+.0f}%"    # noqa: E731
+            md.append("| Ticker | Span | Years | Trades | Time held | Buy & hold | Strategy (compounded) | Capture | Stock max DD | Worst trade | Best trade | Re-buy vs exit (median) |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+            for _, x in cap.head(30).iterrows():
+                md.append(f"| {x['ticker']} | {x['first_entry']} → {x['last_exit']} | {x['span_years']:.1f} | {x['trades']} | {x['share_of_time_held'] * 100:.0f}% | "
+                          f"{x['buy_and_hold'] * 100:+.0f}% | {x['strategy_compounded'] * 100:+.0f}% | {_pc(x['capture'])} | "
+                          f"{x['stock_max_dd'] * 100:.0f}% | {x['worst_trade'] * 100:+.0f}% | {x['best_trade'] * 100:+.0f}% | "
+                          f"{_pcs(x['median_rebuy_vs_exit'])} |")
     # V-shape channel: the trades, episode by episode (the example Raul asked for), and the log
     if v_log:
         allv = pd.concat([df.assign(config=k) for k, df in v_log.items() if len(df)], ignore_index=True) if any(len(df) for df in v_log.values()) else pd.DataFrame()
@@ -1052,6 +1206,7 @@ def run(args) -> None:
         from gc_engine import _yahoo_to_fmp
         fmp_syms = sorted(set(fmp_syms) | {_yahoo_to_fmp(t) for t in tickers})
     fund_raw = fetch_fundamentals(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download)
+    rev_raw = fetch_revisions(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download) if not args.no_revisions else {}
     cov = fundamentals_coverage(fund_raw)
     cov.to_csv(RESULTS / "fundamentals_coverage.csv", index=False)
     print("[fmp] coverage: symbols", len(cov), "| with >=8 quarters:", int((cov.n_income_q >= 8).sum()),
@@ -1153,6 +1308,13 @@ def run(args) -> None:
     industry_map = dict(zip(uni["Ticker"], uni["industry"]))
     name_map = dict(zip(uni["Ticker"], uni["Company"]))
 
+    # revisions proxy per (date, ticker)
+    sym_of = {r["Ticker"]: r["fmp_symbol"] for _, r in uni.iterrows() if r["fmp_symbol"] in rev_raw}
+    t_r = time.time()
+    revf = revision_features(rev_raw, sym_of, dates) if rev_raw else pd.DataFrame(columns=["date", "ticker"])
+    revf = revf.set_index(["date", "ticker"]) if len(revf) else revf
+    print(f"[fmp-rev] revision features for {len(sym_of)} tickers in {time.time() - t_r:.0f}s; "
+          f"{(revf['pt_rev_90'].notna().mean() * 100 if len(revf) and 'pt_rev_90' in revf else 0):.0f}% of rows with a target revision")
     panel_rows = []
     t0 = time.time()
     for di, d in enumerate(dates):
@@ -1216,6 +1378,11 @@ def run(args) -> None:
                             "n_rev_quarters": s.get("n_rev_quarters", np.nan),
                             "gm_ttm": s.get("gm_ttm", np.nan), "roic": s.get("roic", np.nan),
                             "ttm_revenue": s.get("ttm_revenue", np.nan)})
+                rec.update(extra_features(quarters[t], asof, float(row["close"])) if t in quarters else {})
+                if len(revf) and (d, t) in revf.index:
+                    rv = revf.loc[(d, t)]
+                    rec.update({"pt_rev_90": rv.get("pt_rev_90", np.nan), "pt_n_90": rv.get("pt_n_90", np.nan),
+                                "grade_breadth_90": rv.get("grade_breadth_90", np.nan), "rev_strong": bool(rv.get("rev_strong", False)) if pd.notna(rv.get("rev_strong", np.nan)) else False})
                 if len(scored_nx) and t in scored_nx.index:
                     sx = scored_nx.loc[t]
                     rec.update({"score_nx": sx["compounder_score"], "score_pct_nx": sx["score_pct"], "status_nx": sx["status"],
@@ -1716,6 +1883,7 @@ if __name__ == "__main__":
     ap.add_argument("--results-dir", default=str(RESULTS), help="where summary.md / CSVs / PNGs go")
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
+    ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
     args = ap.parse_args()
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
