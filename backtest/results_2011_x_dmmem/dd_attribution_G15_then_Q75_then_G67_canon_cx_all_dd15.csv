@@ -1,0 +1,27 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MRVL,Semiconductors,True,True,-0.036976899951696396,20
+BE,Electrical Equipment & Parts,False,False,-0.028829874470829964,18
+AMD,Semiconductors,True,True,-0.028600171208381653,43
+PLTR,Software - Infrastructure,False,False,-0.027772413566708565,18
+VRT,Electrical Equipment & Parts,False,False,-0.024478759616613388,28
+DDOG,Software - Application,False,False,-0.023989461362361908,85
+MU,Semiconductors,True,True,-0.022752705961465836,98
+000660.KS,Semiconductors,True,True,-0.020901963114738464,21
+SNOW,Software - Application,False,False,-0.0170259028673172,76
+APH,Electronic Components,True,False,-0.0159378033131361,77
+CRDO,Semiconductors,True,True,-0.015220044180750847,29
+CLS.TO,Electronic Components,True,False,-0.013570815324783325,18
+RKLB,Aerospace & Defense,False,False,-0.011917871423065662,5
+AFRM,Credit Services,False,False,-0.01108282245695591,61
+LITE,Communication Equipment,False,False,-0.011082150973379612,20
+NVDA,Semiconductors,True,True,-0.008690714836120605,97
+FIX,Engineering & Construction,False,False,-0.008362027816474438,34
+IHG.L,Lodging,False,False,-0.007266298867762089,66
+TEAM,Software - Application,False,False,-0.006735621020197868,63
+AVGO,Semiconductors,True,True,-0.0065990411676466465,43
+ALAB,Semiconductors,True,True,-0.006139865145087242,22
+IOT,Software - Infrastructure,False,False,-0.004437671042978764,38
+ARGX.BR,Biotechnology,False,False,0.00023789051920175552,78
+ANET,Computer Hardware,True,False,0.005373667925596237,108
+LLY,Drug Manufacturers - General,False,False,0.00827749166637659,101
+CRWD,Software - Infrastructure,False,False,0.02587500959634781,87
