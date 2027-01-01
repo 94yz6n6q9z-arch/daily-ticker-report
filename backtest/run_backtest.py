@@ -686,18 +686,25 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 if vmult is not None:
                     vx = (vm > 0) & (v_exit_i == i)
                     if vx.any():
+                        sell = np.zeros(n_t, dtype=bool)
                         for j in np.flatnonzero(vx):
                             tr = v_open.pop(j)
-                            vlog.append({**tr, "mult": vm[j], "spec": spec})
-                            e = entry_day[j]
-                            seg = R[e + 1:i + 1, j]
-                            trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
-                                           "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1), "channel": "V"})
-                        wts[vx] = 0.0
+                            # at the stock's peak (or the time limit) a name in a buy state stays on as an ordinary 1x position;
+                            # a stop-out, or a name not in a buy state, is sold
+                            keep = tr["reason"] in ("peak", "time") and bool(buy.values[i, j])
+                            vlog.append({**tr, "mult": vm[j], "spec": spec, "after": "kept 1x" if keep else "sold"})
+                            if not keep:
+                                sell[j] = True
+                                e = entry_day[j]
+                                seg = R[e + 1:i + 1, j]
+                                trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
+                                               "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1), "channel": "V"})
                         vm[vx] = 0.0
-                        tot = wts.sum()
-                        if tot > 0:
-                            wts /= tot
+                        if sell.any():
+                            wts[sell] = 0.0
+                            tot = wts.sum()
+                            if tot > 0:
+                                wts /= tot
                 xo = pos & ex[i] & (vm <= 0)
                 if xo.any():
                     for j in np.flatnonzero(xo):
@@ -866,12 +873,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             if ex_key is not None and len(v_log[ex_key]):
                 d0 = v_log[ex_key].copy()
                 md.append(f"Episodes for {V_SPECS[0]} (names on the list at entry; returns unlevered, per trade):\n")
-                md.append("| Episode (index peak) | Trades | via third / double bottom | Median fall | Median stop gap | Win rate | Avg return | Median return | Stopped | Exit at peak | Top-quartile names | Median days |\n|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+                md.append("| Episode (index peak) | Trades | via third / double bottom | Median fall | Median stop gap | Win rate | Avg return | Median return | Stopped | Exit at peak | Kept on at 1x after | Top-quartile names | Median days |\n|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
                 for ep, g in d0.groupby("episode"):
                     days = (pd.to_datetime(g["exit"]).fillna(pd.Timestamp(cal[-1])) - pd.to_datetime(g["entry"])).dt.days
                     md.append(f"| {ep} | {len(g)} | {(g['via'] == 'third').sum()} / {(g['via'] == 'db').sum()} | {g['fall'].median() * 100:.0f}% | {g['stop_gap'].median() * 100:.1f}% | "
                               f"{(g['ret'] > 0).mean() * 100:.0f}% | {g['ret'].mean() * 100:+.1f}% | {g['ret'].median() * 100:+.1f}% | {(g['reason'] == 'stop').sum()} | {(g['reason'] == 'peak').sum()} | "
-                              f"{int(g['top_quartile'].sum())} | {days.median():.0f} |")
+                              f"{(g.get('after', pd.Series(dtype=object)) == 'kept 1x').sum()} | {int(g['top_quartile'].sum())} | {days.median():.0f} |")
                 md.append(f"\nThe trades, {V_SPECS[0]} (multiplier under '2x top-quartile'):\n")
                 md.append("| Episode | Ticker | Stock peak (date) | Low (date) | Fall | Via | Entry (date, price) | Stop gap | Exit (date, price) | Reason | Return | Top quartile | Mult |\n|---|---|---|---|---:|---|---|---:|---|---|---:|---|---:|")
                 for _, x in d0.sort_values(["episode", "entry"]).iterrows():
