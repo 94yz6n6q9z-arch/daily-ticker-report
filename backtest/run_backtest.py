@@ -937,6 +937,21 @@ CYC_VARIANTS = {
     "Caution/Exit; lane PCB local + re-entries + cap max(4, 25%) [attributed]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "attrib": "lane"},
     "Caution/Exit; lane PCB local + re-entries; complex cap 40% [attributed]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.40, "cap_complex_min": 4, "attrib": "lane complex cap 40"},
     "Caution/Exit; lane PCB local + re-entries; complex cap 30% [attributed]": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_complex": 0.30, "cap_complex_min": 4, "attrib": "lane complex cap 30"},
+    # round 14: the drawdown is the up-cycle gate feeding 27 semis names into a falling complex (dd_attribution) — a complex-level breaker on entries
+    "Caution/Exit; lane; no lane entries while the complex is 10% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "lane", "rule": "dd10"}},
+    "Caution/Exit; lane; no lane entries while the complex is 15% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "lane", "rule": "dd15"}},
+    "Caution/Exit; lane; no lane entries while the complex is 20% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "lane", "rule": "dd20"}},
+    "Caution/Exit; lane; no lane entries while the complex is under its 150-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "lane", "rule": "ma150"}},
+    "Caution/Exit; lane; no cyclical entries while the complex is 10% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd10"}, "attrib": "lane cx all dd10"},
+    "Caution/Exit; lane; no cyclical entries while the complex is 15% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd15"}, "attrib": "lane cx all dd15"},
+    "Caution/Exit; lane; no cyclical entries while the complex is 20% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd20"}},
+    "Caution/Exit; lane; no cyclical entries while the complex is 25% under its high": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd25"}},
+    "Caution/Exit; lane; no cyclical entries while the complex is under its 150-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "ma150"}, "attrib": "lane cx all ma150"},
+    "Caution/Exit; lane; no cyclical entries while the complex is 15% under its high and under its 150-day": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "cx_block": {"scope": "all", "rule": "dd15_or_ma150"}},
+    "Caution/Exit; lane; no cyclical entries for 126 sessions after 2 PCB exits in 20 sessions": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "pcb_lock": {"n": 2, "window": 20, "days": 126}, "attrib": "lane pcb lock 126"},
+    "Caution/Exit; lane; no cyclical entries for 252 sessions after 2 PCB exits in 20 sessions": {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True}, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25, "pcb_lock": {"n": 2, "window": 20, "days": 252}},
+    "Caution/Exit; no cyclical entries while the complex is 15% under its high (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "dd15"}, "attrib": "canon cx all dd15"},
+    "Caution/Exit; no cyclical entries while the complex is under its 150-day (no lane)": {"entry": "none", "cx_block": {"scope": "all", "rule": "ma150"}},
 }
 
 
@@ -1079,6 +1094,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     exitm = code.isin([5, 6])
     new_buy = buy & ~buy.shift(1).fillna(False)
     rets = closes_ff[tickers].reindex(cal).pct_change().astype("float32")      # close to close across US trading days
+    # the cyclical complex as one index (Raul, 1 Jan 2027: "memory crashes 50-60% — predictable, just not when"): equal weight of every
+    # cyclical name that has a price that day; its fall from the 250-session high and its 150-day line gate new cyclical entries
+    _cx_r = rets.loc[:, cyc].where(np.isfinite(rets.loc[:, cyc])).mean(axis=1, skipna=True).fillna(0.0) if cyc.any() else pd.Series(0.0, index=cal)
+    cx_idx = (1.0 + _cx_r).cumprod()
+    cx_dd = (cx_idx / cx_idx.rolling(250, min_periods=60).max() - 1.0).fillna(0.0)
+    cx_ma150 = cx_idx.rolling(150, min_periods=100).mean()
+    cx_ok_by = {"dd10": (cx_dd > -0.10).values, "dd15": (cx_dd > -0.15).values, "dd20": (cx_dd > -0.20).values, "dd25": (cx_dd > -0.25).values,
+                "ma150": (cx_idx >= cx_ma150.fillna(0.0)).values,
+                "dd15_or_ma150": ((cx_dd > -0.15) | (cx_idx >= cx_ma150.fillna(0.0))).values}
     rets = rets.where(np.isfinite(rets), 0.0)
     expo = regimes.get("ndxsw")
     expo_d = (expo.reindex(cal).ffill().fillna(1.0) if expo is not None else pd.Series(1.0, index=cal))
@@ -1357,6 +1381,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
             attrib = np.zeros((n_d, n_t), dtype="float32") if (cyc_rule and cyc_rule.get("attrib")) else None   # per-name contribution by day
+            pcb_lock = cyc_rule.get("pcb_lock") if cyc_rule else None      # {"n": 2, "window": 20, "days": 126}
+            pcb_exit_days: List[int] = []
+            lock_until = -1
             trim_mult = float(cyc_rule["trim_mult"]) if (cyc_rule and cyc_rule.get("trim_mult")) else None
             trim_scope = (cyc if (cyc_rule and cyc_rule.get("trim_scope") == "cyclicals") else None) if trim_mult is not None else None
             n_trims = 0
@@ -1496,6 +1523,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                 cyc_spent[hit] = True
                                 cyc_exit_peak[hit] = cyc_peak_px[hit]
                                 pcb_run_high[hit] = cyc_peak_px[hit]; pcb_run_high_i[hit] = pcb_high_i[hit]
+                                if pcb_lock is not None:
+                                    pcb_exit_days.extend([i] * int((hit & ~xo).sum()))
+                                    recent = [d_ for d_ in pcb_exit_days if i - d_ <= int(pcb_lock.get("window", 20))]
+                                    if len(recent) >= int(pcb_lock.get("n", 2)):
+                                        lock_until = max(lock_until, i + int(pcb_lock.get("days", 126)))
                                 para_hit = hit & ~xo
                                 xo = xo | hit
                         elif arm.any():
@@ -1560,6 +1592,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     if tot > 0:
                         wts /= tot                             # proceeds re-spread over the remaining names
                 eo = ent[i] & (wts <= 0) & ~ex[i]
+                if pcb_lock is not None and i <= lock_until:
+                    eo = eo & ~cyc                                       # the parabola broke: no new cyclical entries for the lock period
                 if cyc_k is not None:
                     eo = eo & ~cyc_spent
                     if pcb is not None and (shock_reenter or cyc_reenter_high):
@@ -1704,12 +1738,17 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     elif cv.get("entry") == "turn only":
                         entm = (entm & ~cyc[None, :]) | (ent_raw & cyc_enter_m)
                     elif cv.get("entry") == "upcycle add-on":
-                        entm = entm | (ent_raw & cyc_upcycle_by_proven.get(cv.get("proven", 0.20), cyc_upcycle_m))
+                        lane_ent = ent_raw & cyc_upcycle_by_proven.get(cv.get("proven", 0.20), cyc_upcycle_m)
+                        if cv.get("cx_block"):
+                            lane_ent = lane_ent & cx_ok_by[cv["cx_block"]["rule"]][:, None]      # no lane entries while the complex is broken
+                        entm = entm | lane_ent
                     elif cv.get("entry") == "upcycle only":
                         entm = (entm & ~cyc[None, :]) | (ent_raw & cyc_upcycle_m)
                     if cv.get("peak_exit"):
                         ex = ex | (cyc_peak_m & cyc[None, :])
                         entm = entm & ~(cyc_peak_m & cyc[None, :])
+                    if cv.get("cx_block") and cv["cx_block"].get("scope") == "all":
+                        entm = entm & ~(cyc[None, :] & ~cx_ok_by[cv["cx_block"]["rule"]][:, None])   # ...and no cyclical entries from the list either
                     if cv.get("all_exit") == "tcb3":
                         ex = ex | (tcb.values >= 3)
                     if cv.get("cyc_exit"):
@@ -1726,7 +1765,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         ex = ex | (extra & cyc[None, :])
                     ent_use = entm
                     if cv.get("stop_k"):
-                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit")}
+                        cyc_use = {k: v for k, v in cv.items() if k not in ("entry", "peak_exit", "cap_industry", "cap_share", "cap_complex", "cap_complex_min", "cyc_exit", "all_exit", "cx_block")}
                         if cv.get("mode") in ("trail_idio", "p5c") and "stop_pct" not in cv:
                             cyc_use["stop_pct"] = 0.20
                     elif cv.get("trim_mult") or cv.get("attrib"):
