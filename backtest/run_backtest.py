@@ -967,10 +967,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             "daily": ((new_buy & mem).values, exitm.values),
             "daily, 3-day confirmation": (((buy_run == 3) & mem).values, (ex_run >= 3).values),
             "daily, 5-day confirmation": (((buy_run == 5) & mem).values, (ex_run >= 5).values),
+            # variant (1 Jan 2027): a name already 5+ sessions into a buy state enters the day it joins the list, not at the next fresh run
+            "daily, 5-day confirmation, list join": (((buy_run >= 5) & mem).values, (ex_run >= 5).values),
             "daily, Breakout/Pullback/Ignition events only": ((event_only & mem).values, (ex_run >= 3).values),
             "month-end": ((buy & mem & is_me.values[:, None]).values, (exitm & is_me.values[:, None]).values),
         }
         ent_raw_by = {"daily": new_buy.values, "daily, 3-day confirmation": (buy_run == 3).values, "daily, 5-day confirmation": (buy_run == 5).values,
+                      "daily, 5-day confirmation, list join": (buy_run >= 5).values,
                       "daily, Breakout/Pullback/Ignition events only": event_only.values, "month-end": (buy & is_me.values[:, None]).values}
         n_d, n_t = rets.shape
         R = rets.values
@@ -1105,6 +1108,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 configs += [("Caution/Exit", "monthly EW", f"storm, franchise core {k}") for k in fr_daily]
             if cadence in ("daily, 5-day confirmation", "month-end"):
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + trend half", "storm + trend out", "trend half", "none")]
+            if cadence == "daily, 5-day confirmation, list join" and spec in HEADLINE_SPECS:
+                configs += [("Caution/Exit", "monthly EW", b) for b in ("none", "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed")]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
@@ -1309,7 +1314,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     pd.DataFrame({f"{spec} | {cad} | {exn} | {reb} | {brk}": r for (spec, cad, exn, reb, brk), r in curves.items()}).to_csv(RESULTS / "daily_curves.csv")
     for (spec, cad, exn, reb, brk), tr in trade_logs.items():
         if exn == "Caution/Exit" and reb == "drift" and brk == "storm" and len(tr):      # trades do not depend on how weights are held
-            slug = {"daily": "daily", "daily, 3-day confirmation": "conf3", "daily, 5-day confirmation": "conf5",
+            slug = {"daily": "daily", "daily, 3-day confirmation": "conf3", "daily, 5-day confirmation": "conf5", "daily, 5-day confirmation, list join": "conf5join",
                     "daily, Breakout/Pullback/Ignition events only": "events", "month-end": "monthend"}[cad]
             tr.to_csv(RESULTS / f"daily_trades_{selection.slug(spec)}_{slug}.csv", index=False)
     pd.DataFrame([{"weights": k[0], "cadence": k[1], "exit": k[2], "weights_held": k[3], "breaker": k[4], **v} for k, v in results.items()]).to_csv(RESULTS / "daily_sims.csv", index=False)
