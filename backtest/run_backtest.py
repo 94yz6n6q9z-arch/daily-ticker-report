@@ -529,7 +529,7 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
     return pd.Series(m, index=close.index)
 
 
-def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int = 9, window: int = 12) -> pd.DataFrame:
+def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int = 9, window: int = 12, mode: str = "quality") -> pd.DataFrame:
     """Raul's "way better than anybody else" test (1 Jan 2027), measured at each month-end within the scored core lane:
     c1 outgrowth — TTM revenue growth >= 10% and >= the sector median + 5 points; c2 pricing power — gross margin in the
     sector's top quartile; c3 returns — ROIC in the sector's top quartile; c4 execution — beat on both revenue and EPS in
@@ -546,7 +546,20 @@ def franchise_flags(panel: pd.DataFrame, min_conditions: int = 3, persist: int =
     c2 = sc["gm_ttm"] >= gm_p75
     c3 = sc["roic"] >= roic_p75
     c4 = sc["dual4"] >= 0.75 if "dual4" in sc.columns else pd.Series(False, index=sc.index)
-    sc["fr_now"] = (c1.fillna(False).astype(int) + c2.fillna(False).astype(int) + c3.fillna(False).astype(int) + c4.fillna(False).astype(int)) >= min_conditions
+    if mode == "quality":
+        sc["fr_now"] = (c1.fillna(False).astype(int) + c2.fillna(False).astype(int) + c3.fillna(False).astype(int) + c4.fillna(False).astype(int)) >= min_conditions
+    else:
+        # Raul (21:50 MTY): "way better than anybody else" = growth relative to peers and the market rewarding it — relative strength
+        # mandatory, ROIC not required. r1 outgrowth vs sector (as c1); r2 3-year revenue CAGR in the sector's top quartile;
+        # r3 2-year total return in the top quartile of the universe; r4 gross margin at or above the sector median.
+        g3 = sc["g_3y"] if "g_3y" in sc.columns else pd.Series(np.nan, index=sc.index)
+        g3_p75 = sc.assign(_g3=g3).groupby(["date", "sector"])["_g3"].transform(lambda x: x.quantile(0.75))
+        r2 = g3 >= g3_p75
+        r3 = sc["ret504"] >= sc.groupby("date")["ret504"].transform(lambda x: x.quantile(0.75)) if "ret504" in sc.columns else pd.Series(False, index=sc.index)
+        gm_med = grp["gm_ttm"].transform("median")
+        r4 = sc["gm_ttm"] >= gm_med
+        others = c1.fillna(False).astype(int) + r2.fillna(False).astype(int) + r4.fillna(False).astype(int)
+        sc["fr_now"] = r3.fillna(False) & (others >= max(min_conditions - 1, 1))
     now = sc.pivot_table(index="date", columns="ticker", values="fr_now", aggfunc="max").fillna(0.0)
     cnt = now.rolling(window, min_periods=window).sum()
     return cnt >= persist
@@ -1064,7 +1077,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
                 sticky = brk.split("sticky re-entry ")[1] if "sticky re-entry" in brk else None
-                core = brk.split("franchise core ")[1] if "franchise core" in brk else None
+                core_key = brk.split("franchise core ")[1] if "franchise core" in brk else None
                 if brk == "storm + book ladder -15/-20":
                     ref = curves.get((spec, cadence, "Caution/Exit", "monthly EW", "storm"))
                     if ref is None:
@@ -1074,12 +1087,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     expo_prev = expo_prev_by["storm"] * mult
                 elif brk.startswith("storm 2x V windows"):
                     expo_prev = expo_prev_by["storm, 2x in V windows"]             # market-level 2x in the V windows, plus the bear rule
-                elif lever is not None or vmult is not None or fresh2x is not None or sticky is not None or core is not None:
+                elif lever is not None or vmult is not None or fresh2x is not None or sticky is not None or core_key is not None:
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core)
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key)
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -1393,6 +1406,7 @@ def run(args) -> None:
     revf = revf.set_index(["date", "ticker"]) if len(revf) else revf
     print(f"[fmp-rev] revision features for {len(sym_of)} tickers in {time.time() - t_r:.0f}s; "
           f"{(revf['pt_rev_90'].notna().mean() * 100 if len(revf) and 'pt_rev_90' in revf else 0):.0f}% of rows with a target revision")
+    ret504 = (closes_ff / closes_ff.shift(504) - 1.0).reindex(pd.DatetimeIndex(dates), method="ffill")   # 2-year return at each month-end
     panel_rows = []
     t0 = time.time()
     for di, d in enumerate(dates):
@@ -1431,6 +1445,7 @@ def run(args) -> None:
                 continue
             rec = {"date": d, "ticker": t, "state": row["state"], "extended": bool(row["extended"]),
                    "mom12_1": row["mom12_1"], "rs63": row["rs63"], "dd252": row["dd252"],
+                   "ret504": (ret504.at[d, t] if (t in ret504.columns and d in ret504.index) else np.nan),
                    "close": row["close"], "tcb": int(row.get("tcb", 0)),
                    "spx_tcb": int(spx_tcb.get(d, 0)), "spx_above200": bool(spx_above200.get(d, True)),
                    "sector": ysector_map.get(t) or sector_map.get(t), "industry": industry_map.get(t)}
@@ -1451,7 +1466,7 @@ def run(args) -> None:
                             "profitability": s["profitability"], "growth_durability": s["growth_durability"],
                             "returns_on_capital": s.get("returns_on_capital", np.nan),
                             "balance_sheet": s.get("balance_sheet", np.nan),
-                            "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "accel": s.get("accel", np.nan),
+                            "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "g_3y": s.get("g_3y", np.nan), "accel": s.get("accel", np.nan),
                             "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan), "dual4": s.get("dual4", np.nan),
                             "n_rev_quarters": s.get("n_rev_quarters", np.nan),
                             "gm_ttm": s.get("gm_ttm", np.nan), "roic": s.get("roic", np.nan),
@@ -1507,7 +1522,9 @@ def run(args) -> None:
         if rf.exists():
             rr = pd.read_csv(rf, parse_dates=["date"]).set_index("date").sort_index()
             ndx_series = pd.to_numeric(rr["ndx"], errors="coerce")
-        franchise = {"3 of 4": franchise_flags(panel, 3, 9, 12), "2 of 4": franchise_flags(panel, 2, 9, 12), "3 of 4 strict 12 of 12": franchise_flags(panel, 3, 12, 12)}
+        franchise = {"quality 3 of 4": franchise_flags(panel, 3, 9, 12), "quality 2 of 4": franchise_flags(panel, 2, 9, 12),
+                     "relative strength + 2 of 3": franchise_flags(panel, 3, 9, 12, mode="relative"),
+                     "relative strength + 1 of 3": franchise_flags(panel, 2, 9, 12, mode="relative")}
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series,
