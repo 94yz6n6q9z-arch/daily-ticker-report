@@ -7615,6 +7615,14 @@ def main():
                 _ax = [pd.Timestamp(d.index[-1]).date() for d in ohlcv.values() if d is not None and not d.empty]
                 _last_close_b = max(_ax) if _ax else dt.date.today()
             _earn_b: Dict[str, dt.date] = {}
+            for _t, _e in _ec_b.items():                      # next reported earnings date per name, from the data layer
+                try:
+                    _fut = sorted(dt.date.fromisoformat(str(x.get("date"))[:10]) for x in (_e.get("earnings_dates") or [])
+                                  if x.get("date") and dt.date.fromisoformat(str(x.get("date"))[:10]) >= _last_close_b)
+                    if _fut:
+                        _earn_b[_t] = _fut[0]
+                except Exception:
+                    continue
             _book = _gcb.build_sections(_ec_b, _meta_b, ohlcv, _spx_b, _last_close_b, company_name_for_ticker, earnings_dates=_earn_b,
                                         html_table=_gcr._html_table)
             _book_universe = list(_book.get("universe") or [])
