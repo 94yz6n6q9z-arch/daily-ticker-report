@@ -115,6 +115,8 @@ jobs:
 
       - name: Run an analysis script on the cache (mode = tool; the command line after "python" in extra_args)
         if: ${{ inputs.mode == 'tool' }}
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: |
           mkdir -p "${{ inputs.results_dir }}"
           python ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/tool.log"

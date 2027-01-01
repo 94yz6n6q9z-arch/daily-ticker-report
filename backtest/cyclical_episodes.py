@@ -37,6 +37,9 @@ def closes(t: str) -> pd.Series | None:
 def episodes(c: pd.Series, arm: str, k: float, start_year: int) -> list[dict]:
     if arm == "x150":
         ratio = c / c.rolling(150).mean()
+    elif arm == "pcb":
+        # the memory project's brand: 4x in 126 sessions while within 5% of the 3-year high (Raul's definition of parabolic)
+        ratio = (c / c.shift(126)).where(c >= 0.95 * c.rolling(756, min_periods=252).max())
     else:
         n = {"m63": 63, "m126": 126, "m252": 252}[arm]
         ratio = c / c.shift(n)
@@ -73,7 +76,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results-dir", required=True)
     ap.add_argument("--pattern", default="cyc_trades_*SAR_1_8x150d__re_entry*.csv")
-    ap.add_argument("--arm", default="x150", choices=["x150", "m63", "m126", "m252"])
+    ap.add_argument("--arm", default="x150", choices=["x150", "m63", "m126", "m252", "pcb"])
     ap.add_argument("--arm-k", type=float, default=1.8)
     ap.add_argument("--start-year", type=int, default=2008)
     ap.add_argument("--names", default="", help="comma-separated tickers to restrict the table to (e.g. the memory names)")
@@ -135,7 +138,7 @@ def main() -> None:
     inb = big[big.status == "in before"]
     dur = big[big.status == "entered during"]
     mis = big[big.status == "missed"]
-    md = [f"# Cyclicals, episode by episode ({Path(files[0]).name}; parabolic = close >= {args.arm_k}x {'the 150-day average' if args.arm == 'x150' else 'its level ' + args.arm[1:] + ' sessions earlier'})\n",
+    md = [f"# Cyclicals, episode by episode ({Path(files[0]).name}; parabolic = {'close >= ' + str(args.arm_k) + 'x the 150-day average' if args.arm == 'x150' else ('the PCB brand: 4x in 126 sessions within 5% of the 3-year high' if args.arm == 'pcb' else 'close >= ' + str(args.arm_k) + 'x its level ' + args.arm[1:] + ' sessions earlier')})\n",
           f"{len(ep)} episodes on {ep.ticker.nunique()} names since {args.start_year}; {len(big)} with a leg of +50% or more from the arming day "
           f"(median leg {big.leg.median() * 100:+.0f}%, median {big.days_start_to_peak.median():.0f} days from arming to peak, median fall from the peak within a year {big.fall_from_peak_1y.median() * 100:.0f}%).\n",
           f"**Were we in before the parabola?** In before: {len(inb)} ({len(inb) / max(1, len(big)) * 100:.0f}%), entered during: {len(dur)}, missed: {len(mis)} "
