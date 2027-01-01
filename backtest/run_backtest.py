@@ -427,13 +427,16 @@ def drawdown_ladder(close: pd.Series, l1: float, l2: float, window: int = 250) -
 HEADLINE_SPECS = ("50/50/0/0/0/0", "G10.Q75", "G15.Q75.G67", "G15.Q75.G50", "G20.Q75.G50", "20/15/15/10/15/10")
 V_SPECS = ("G15.Q75.G67", "G15.Q75.G50", "G10.Q75", "50/50/0/0/0/0")          # rules that get the stock-level V-shape channel
 V_VARIANTS = {"storm + V 1x all": (1.0, 1.0), "storm + V 2x top-quartile": (2.0, 1.0), "storm + V 2x all": (2.0, 2.0),
-              "storm + V 3x top-quartile": (3.0, 1.0), "storm + V 3x top-quartile, 2x rest": (3.0, 2.0), "storm + V stop-sized all": (None, None)}
+              "storm + V 3x top-quartile": (3.0, 1.0), "storm + V 3x top-quartile, 2x rest": (3.0, 2.0), "storm + V stop-sized all": (None, None),
+              # stock-level entries and stops, but the trade runs until the INDEX is back at its pre-crash peak (the storm rule's exit)
+              "storm + V 2x top-quartile, index exit": (2.0, 1.0), "storm + V 2x all, index exit": (2.0, 2.0),
+              "storm + V 3x top-quartile, 2x rest, index exit": (3.0, 2.0), "storm + V stop-sized all, index exit": (None, None)}
 
 
 def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
                          hold_n: int = 2, ma_n: int = 20, calm: float = 0.05, hywin: int = 21, shock: float = 1.5, lev_gap: float = 0.05,
                          db_bounce: float = 0.05, db_dip: float = 0.03, db_near: float = 0.05, db_turn: float = 0.03, db_regain: float = 0.25,
-                         max_hold: int = 252, calm_ref: str = "episode") -> List[Dict[str, Any]]:
+                         max_hold: int = 252, calm_ref: str = "episode", exit_ref: str = "stock") -> List[Dict[str, Any]]:
     """The NDX storm-warning V-shape rule (v1opt.vrule_windows, PR 24) ported stock by stock. Market-level, as in the storm rule:
     the episode opens when the NASDAQ-100 is `depth` below its 2-year high without a structural short (no −1x leg since its peak),
     and buys need a credit shock (HY OAS at some point since the index peak ≥ 1.5 points above its level that day) that is easing
@@ -531,8 +534,9 @@ def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, h
                         break                                           # recovered before any buy
                 else:
                     hit = c < tr["stop"]
-                    if c >= Ps or hit or j - entry >= max_hold:
-                        tr.update({"exit_i": j, "exit": cal[j], "exit_px": c, "reason": "stop" if hit else ("peak" if c >= Ps else "time"),
+                    at_peak = (c >= Ps) if exit_ref == "stock" else (nd[j] >= P)      # the stock's own peak, or the index back at its peak
+                    if at_peak or hit or j - entry >= max_hold:
+                        tr.update({"exit_i": j, "exit": cal[j], "exit_px": c, "reason": "stop" if hit else ("peak" if at_peak else "time"),
                                    "ret": c / tr["entry_px"] - 1.0})
                         trades.append(tr)
                         entry = None
@@ -620,11 +624,16 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         hy_ser = pd.read_csv(hyf, parse_dates=["date"]).set_index("date").iloc[:, 0]
         t_v = time.time()
         v_trades = vshape_stock_signals(closes_ff[tickers].reindex(cal), bench_ndx, lev_raw, pd.to_numeric(hy_ser, errors="coerce"))
-        print(f"[daily] V-shape stock signals: {len(v_trades)} candidate trades in {time.time() - t_v:.0f}s")
+        v_trades_ix = vshape_stock_signals(closes_ff[tickers].reindex(cal), bench_ndx, lev_raw, pd.to_numeric(hy_ser, errors="coerce"), exit_ref="index")
+        print(f"[daily] V-shape stock signals: {len(v_trades)} candidate trades ({len(v_trades_ix)} with the index exit) in {time.time() - t_v:.0f}s")
+    else:
+        v_trades_ix = []
     tix = {t: k for k, t in enumerate(tickers)}
-    v_by_day: Dict[int, List[Dict[str, Any]]] = {}
+    v_by_day_sets: Dict[str, Dict[int, List[Dict[str, Any]]]] = {"stock": {}, "index": {}}
     for tr in v_trades:
-        v_by_day.setdefault(int(tr["entry_i"]), []).append(tr)
+        v_by_day_sets["stock"].setdefault(int(tr["entry_i"]), []).append(tr)
+    for tr in v_trades_ix:
+        v_by_day_sets["index"].setdefault(int(tr["entry_i"]), []).append(tr)
     v_log: Dict[str, pd.DataFrame] = {}
     results = {}
     curves = {}
@@ -659,7 +668,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         n_d, n_t = rets.shape
         R = rets.values
 
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None):
             """vmult = (m_top, m_rest) turns the stock-level V-shape channel on: V positions carry multiplier m (None = stop-sized),
             are exempt from the storm scaling, ignore the state machine and exit by their own stop / peak rule."""
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
@@ -789,7 +798,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     expo_prev = expo_prev_by["storm"]
                 else:
                     expo_prev = expo_prev_by[brk]
-                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult)
+                r, tr, npos = simulate(ent, ex, expo_prev, rebal, lever, vmult, v_by_day_sets["index" if brk.endswith("index exit") else "stock"])
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
