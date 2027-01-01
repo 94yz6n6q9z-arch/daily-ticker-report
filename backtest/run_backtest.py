@@ -869,6 +869,15 @@ CYC_VARIANTS = {
     "Caution/Exit; lane: upcycle + slow SAR (AF max 0.10) + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "af_max": 0.10, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle + SAR, re-entry on a new high + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
     "Caution/Exit; lane: upcycle + SAR 1.5x + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.5, "mode": "sar", "cap_industry": 4, "cap_share": 0.25},
+    # round 6 (Raul, 10:09 MTY): "parabolic" defined as a multiple of the price 3 / 6 / 12 months ago, with the recommended lane
+    "Caution/Exit; lane: upcycle + SAR armed at 2x in 6 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 2.0, "arm": "m126", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR armed at 2.5x in 6 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 2.5, "arm": "m126", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR armed at 3x in 6 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 3.0, "arm": "m126", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR armed at 4x in 6 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 4.0, "arm": "m126", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR armed at 3x in 12 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 3.0, "arm": "m252", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR armed at 1.6x in 3 months, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.6, "arm": "m63", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "arm": "x150", "mode": "sar", "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
+    "Caution/Exit; lane: upcycle + slow SAR 1.8x150d, re-entry + cap max(4, 25%)": {"entry": "upcycle add-on", "stop_k": 1.8, "arm": "x150", "mode": "sar", "af_max": 0.10, "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25},
 }
 
 
@@ -944,6 +953,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     hi90_age_d = _idx.fillna(0).values
     _spx_lvl = spx_al.reindex(cal).ffill()
     spx_dd60 = (_spx_lvl / _spx_lvl.rolling(60, min_periods=10).max() - 1.0).fillna(0.0).values
+    # alternative "parabolic" definitions: the close as a multiple of its own level 3 / 6 / 12 months ago
+    arm_ratios = {"x150": stretch.values,
+                  "m63": (_px / _px.shift(63)).values, "m126": (_px / _px.shift(126)).values, "m252": (_px / _px.shift(252)).values}
     atr_d = pd.DataFrame({t: tech[t]["atr"].reindex(cal).ffill() if "atr" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     print(f"[daily] cyclicals lane: {int(cyc.sum())} cyclical names; turn-gate open on {int(cyc_enter_m.any(axis=0).sum())} of them at some point; "
           f"peak signature seen on {int(cyc_peak_m.any(axis=0).sum())}")
@@ -1203,6 +1215,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             cyc_macro_pct = float(cyc_rule.get("macro_pct", 0.30)) if cyc_rule else 0.30
             cyc_reenter_high = bool(cyc_rule.get("reenter_on_new_high")) if cyc_rule else False
             cyc_exit_peak = np.zeros(n_t)                           # the highest close before a parabolic exit (re-entry on a new high)
+            cyc_arm_mat = arm_ratios.get(cyc_rule.get("arm", "x150"), arm_ratios["x150"]) if cyc_rule else arm_ratios["x150"]
+            cyc_high_day = np.full(n_t, -10**6)                     # day the new-high rule lifted the spent flag
+            entry_channel = np.full(n_t, None, dtype=object)
             cyc_scope = cyc if not (cyc_rule and cyc_rule.get("all_names")) else np.ones(n_t, dtype=bool)
             cyc_armed = np.zeros(n_t, dtype=bool)
             cyc_peak_px = np.zeros(n_t)
@@ -1268,10 +1283,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     st_i = stretch.values[i]
                     cyc_spent &= ~(st_i <= 1.2)                          # the episode is over once the close is back within 20% of the 150-day
                     if cyc_reenter_high:
-                        cyc_spent &= ~(px_d[i] > 1.02 * cyc_exit_peak)   # ...or once the parabola resumes above its pre-exit high
+                        lifted = cyc_spent & (px_d[i] > 1.02 * cyc_exit_peak)
+                        cyc_high_day[lifted] = i
+                        cyc_spent &= ~lifted                              # ...or once the parabola resumes above its pre-exit high
                     held_c = pos & cyc_scope
                     if held_c.any():
-                        newly = held_c & ~cyc_armed & (st_i >= cyc_k)
+                        arm_i = cyc_arm_mat[i]
+                        newly = held_c & ~cyc_armed & (arm_i >= cyc_k)
                         cyc_armed[newly] = True
                         cyc_peak_px[newly] = px_d[i, newly]
                         cyc_below[newly] = 0
@@ -1331,7 +1349,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         seg = R[e + 1:i + 1, j]
                         trades.append({"ticker": tickers[j], "entry": cal[e], "exit": cal[i], "days": (cal[i] - cal[e]).days,
                                        "ret": float(np.prod(1 + seg) - 1), "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:i + 1]) - 1),
-                                       "channel": "parabolic" if para_hit[j] else ("armed" if (cyc_k is not None and cyc_armed[j]) else None)})
+                                       "channel": "parabolic" if para_hit[j] else ("armed" if (cyc_k is not None and cyc_armed[j]) else None),
+                                       "entry_channel": entry_channel[j]})
                     wts[xo] = 0.0
                     last_exit[xo] = i
                     cyc_armed[xo] = False
@@ -1365,6 +1384,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         wts[wts > 0] *= n_old / (n_old + n_new)
                     wts[eo] = 1.0 / (n_old + n_new)
                     entry_day[eo] = i
+                    if cyc_k is not None:
+                        for j in np.flatnonzero(eo):
+                            entry_channel[j] = "re-entry (new high)" if (i - cyc_high_day[j]) <= 126 else None
                 # V-shape entries at today's close: list names whose own confirmation printed today under the credit gate
                 if vmult is not None and i in v_by_day:
                     new_v = []
@@ -1397,7 +1419,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 e = entry_day[j]
                 seg = R[e + 1:, j]
                 trades.append({"ticker": tickers[j], "entry": cal[e], "exit": pd.NaT, "days": (cal[-1] - cal[e]).days, "ret": float(np.prod(1 + seg) - 1),
-                               "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1), "channel": "V" if vm[j] > 0 else "normal"})
+                               "spx_ret": float(np.prod(1 + spx_ret.values[e + 1:]) - 1), "channel": "V" if vm[j] > 0 else "normal",
+                               "entry_channel": entry_channel[j]})
             for j, tr in v_open.items():
                 vlog.append({**tr, "mult": vm[j], "spec": spec})
             if vmult is not None:
@@ -1680,7 +1703,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         for j, t in enumerate(tickers):
             if not cyc[j]:
                 continue
-            for label, M in (("turn", cyc_enter_m), ("peak", cyc_peak_m), ("late", cyc_late_m)):
+            for label, M in (("turn", cyc_enter_m), ("upcycle", cyc_upcycle_m), ("peak", cyc_peak_m), ("late", cyc_late_m)):
                 v = M[:, j]
                 if not v.any():
                     continue
