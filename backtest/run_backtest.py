@@ -1191,6 +1191,34 @@ for _x in (25, 30):
 for _k in (5, 6, 8):
     _room(f"always-on stop {_k} ATR under its high", {"mode": "atr", "atr_k": float(_k), "always": True})
 CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(ROOM_CANDIDATES)
+# Raul, 2 Jan 2027 (00:58 MTY): "If it's a single stock that is breaking … a TCB tuned for cyclicals, so we may give it up to a 25%
+# drop. If it's collective … we measure the basket; 10% is way too restrictive, I would say 15% — but then what?" Two layers
+# (names carry "tier:"): a single-share breaker that is always on (the close X% under the share's own 250-session high), and the
+# basket's alarm at B% with what it does once on — the first close under the 50-day, a tighter share stop, or every unbranded
+# cyclical out at once. New cyclical buys stay blocked from a basket level of 10% unless the name says otherwise.
+TIER_CANDIDATES: List[str] = []
+
+
+def _tier(suffix: str, leash_extra: Dict[str, object], rule: Optional[str] = None) -> None:
+    v = _crash_lane(10, grace=1, rule=rule)
+    v["leash"] = {**v["leash"], **leash_extra}
+    nm = crash_lane_name(10, 1) + "; tier: " + suffix
+    CYC_VARIANTS[nm] = v
+    TIER_CANDIDATES.append(nm)
+
+
+for _b in (12, 15, 20):
+    _tier(f"share 25% | basket {_b}% then under its 50-day", {"rule": f"dd{_b}c10", "also_dd": 0.25})
+_tier("share 30% | basket 15% then under its 50-day", {"rule": "dd15c10", "also_dd": 0.30})
+_tier("share 20% | basket 15% then under its 50-day", {"rule": "dd15c10", "also_dd": 0.20})
+_tier("share 25% | basket 15% then all out", {"rule": "dd15c10", "mode": "all", "also_dd": 0.25})
+_tier("share 25% | basket 15% then 15% under its high", {"rule": "dd15c10", "mode": "dd", "dd": 0.15, "also_dd": 0.25})
+_tier("share 25% | basket 15% then 20% under its high", {"rule": "dd15c10", "mode": "dd", "dd": 0.20, "also_dd": 0.25})
+_tier("share 25% | basket 15% for buys and sales, then under its 50-day", {"also_dd": 0.25}, rule="dd15c10")
+_tier("share 25% | basket 10% then under its 50-day", {"also_dd": 0.25})
+_tier("no share stop | basket 15% then all out", {"rule": "dd15c10", "mode": "all"})
+_tier("share 25% | basket 20% then all out", {"rule": "dd20c10", "mode": "all", "also_dd": 0.25})
+CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(TIER_CANDIDATES)
 # beat entries: the canon plus "bought on the first sessions after a report whose EPS beat the estimate by X% (revenue at or above
 # its own estimate), if the name is on the list and in a buy state that day" — no five-session wait for those
 BEAT_ENTRY_CANDIDATES = []
@@ -1208,7 +1236,10 @@ DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_
 # that contains it
 CYC_EXACT = {"=canon": CANON_LANE, "=wait2": CANON_LANE + "; leash-wait 2 sessions",
              "=share20": CANON_LANE + "; room: sells a share 20% under its high", "=share25": CANON_LANE + "; room: sells a share 25% under its high",
-             "=basket15": CANON_LANE + "; room: sells only once the basket is 15% down", "=basket20": CANON_LANE + "; room: sells only once the basket is 20% down"}
+             "=basket15": CANON_LANE + "; room: sells only once the basket is 15% down", "=basket20": CANON_LANE + "; room: sells only once the basket is 20% down",
+             "=t25b15": CANON_LANE + "; tier: share 25% | basket 15% then under its 50-day", "=t25b15all": CANON_LANE + "; tier: share 25% | basket 15% then all out",
+             "=t25b12": CANON_LANE + "; tier: share 25% | basket 12% then under its 50-day", "=t25b20": CANON_LANE + "; tier: share 25% | basket 20% then under its 50-day",
+             "=t25b10": CANON_LANE + "; tier: share 25% | basket 10% then under its 50-day"}
 
 
 def _cyc_match(name: str, tokens: List[str]) -> bool:
@@ -1938,10 +1969,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             if tot > 0:
                                 wts /= tot
                 xo = pos & ex[i] & (vm <= 0)
-                if leash is not None and leash["on"][i]:
+                if leash is not None and (leash["on"][i] or leash.get("also_dd") is not None):
                     # complex breaker on: cyclicals that never branded are sold on the first close under their 50-day (or first Caution day)
                     _lm = leash.get("mode", "sma50")
-                    if _lm == "sma50":
+                    if not leash["on"][i]:
+                        lcond = np.zeros(n_t, dtype=bool)
+                    elif _lm == "sma50":
                         lcond = px_d[i] < sma50_d[i]
                     elif _lm == "dd":                       # the share's own close X or more under its 250-session closing high
                         lcond = dd250_d[i] <= -float(leash["dd"])
@@ -1949,8 +1982,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         lcond = (px_d[i] < sma50_d[i]) & (dd250_d[i] <= -float(leash["dd"]))
                     elif _lm == "atr":                      # k ATRs (14 sessions) under its 250-session closing high
                         lcond = px_d[i] <= hi250_d[i] - float(leash["atr_k"]) * atr_d[i]
+                    elif _lm == "all":                      # the basket's alarm sells every unbranded cyclical at once
+                        lcond = np.ones(n_t, dtype=bool)
                     else:
                         lcond = exitm.values[i]
+                    if leash.get("also_dd") is not None:    # the single-share breaker, always on: the close X or more under its own high
+                        lcond = np.nan_to_num(lcond, nan=False).astype(bool) | np.nan_to_num(dd250_d[i] <= -float(leash["also_dd"]), nan=False).astype(bool)
                     lz = pos & cyc & np.nan_to_num(lcond, nan=False).astype(bool) & (vm <= 0)
                     if leash.get("exempt_branded", True):
                         lz &= ~cyc_armed
@@ -2273,7 +2310,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             if cadence == "daily, 5-day confirmation" and spec not in HEADLINE_SPECS and spec in [x_ for x_ in os.environ.get("GC_LANE_SPECS", "").split(",") if x_]:
                 # a selection variant under the rule as live: the canon lane, unlevered and with the canon leverage
                 configs += [(CANON_LANE, "monthly EW", "storm")] + ([(CANON_LANE, "monthly EW", CANON_LEVER)] if v_trades else [])
-                for _lx in [CYC_EXACT[f_] for f_ in os.environ.get("GC_LANE_EXTRA", "").split(",") if f_ in CYC_EXACT and CYC_EXACT[f_] != CANON_LANE]:
+                _lxt = [f_ for f_ in os.environ.get("GC_LANE_EXTRA", "").split(",") if f_]
+                for _lx in [x_ for x_ in CYC_VARIANTS if x_ != CANON_LANE and _lxt and _cyc_match(x_, _lxt)]:
                     configs += [(_lx, "monthly EW", "storm")] + ([(_lx, "monthly EW", CANON_LEVER)] if v_trades else [])
             for exit_name, rebal, brk in configs:
                 ent_use, cap_use, cyc_use = ent, None, None
@@ -2343,7 +2381,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         lz_ = cv["leash"]
                         cyc_use["leash"] = {"on": (np.ones(len(cal), dtype=bool) if lz_.get("always") else (cx_run_by[lz_["rule"]] >= int(lz_.get("after", 1)))),
                                             "mode": lz_.get("mode", "sma50"), "exempt_branded": bool(lz_.get("exempt_branded", True)),
-                                            **{k_: lz_[k_] for k_ in ("dd", "atr_k") if k_ in lz_}}
+                                            **{k_: lz_[k_] for k_ in ("dd", "atr_k", "also_dd") if k_ in lz_}}
                         _gate_d = cyc_upcycle_by_proven.get(cv.get("proven", 0.20), cyc_upcycle_m)
                         if lz_.get("spare_gate"):
                             cyc_use["leash"]["spare"] = np.asarray(_gate_d, dtype=bool)          # the up-cycle gate is open: the leash does not sell
@@ -2770,6 +2808,28 @@ def run(args) -> None:
         v = ser[ser.index <= d]
         return float(v.iloc[-1]) if len(v) else np.nan
 
+    # growth in US dollars (Raul, 2 Jan 2027: "adjust for inflation"): for a company that does not report in dollars, every
+    # quarter's revenue converted at that quarter's end, so that growth made of its currency's inflation does not count
+    quarters_usd: Dict[str, List[Dict[str, Any]]] = {}
+    if fxon:
+        for t_, qs_ in quarters.items():
+            ccy_ = rep_ccy.get(t_, ticker_ccy(t_))
+            if ccy_ in ("USD", "", None):
+                continue
+            ser_ = fx.get("GBp" if ccy_ == "GBp" else ccy_)
+            if ser_ is None or not len(ser_):
+                quarters_usd[t_] = []                     # no exchange-rate history: no dollar growth, the name cannot clear a dollar bar
+                continue
+            ix_ = ser_.index.values.astype("datetime64[ns]"); vv_ = ser_.values.astype(float)
+            out_ = []
+            for q_ in qs_:
+                rv_ = q_.get("revenue")
+                k_ = int(np.searchsorted(ix_, np.datetime64(pd.Timestamp(q_["period_end"])), side="right")) - 1
+                out_.append({**q_, "revenue": (rv_ * vv_[k_]) if (rv_ not in (None, 0) and k_ >= 0 and np.isfinite(vv_[k_])) else None})
+            quarters_usd[t_] = out_
+        print(f"[fx] dollar growth: {len(quarters_usd)} companies reporting in another currency ({sum(1 for v in quarters_usd.values() if not v)} without an exchange-rate history)")
+    USD_FEATS = ("g_q", "g_ttm", "g_3y", "accel", "share15_8q", "consistency_8q")
+
     # technical frames
     t0 = time.time()
     tech: Dict[str, pd.DataFrame] = {}
@@ -2905,6 +2965,13 @@ def run(args) -> None:
                     f["ttm_revenue"] = f["ttm_revenue_usd"]          # growth rates are ratios, unaffected; the gate is in USD
             f["excluded"] = gs.exclusion_reason(f["sector"], f["industry"], f)
             f["current_gates"] = current_gates(qs, asof)
+            if t in quarters_usd:
+                fu = gs.fundamental_features(quarters_usd[t], asof) if quarters_usd[t] else {}
+                for c_ in USD_FEATS:
+                    f[c_ + "_usd"] = fu.get(c_)
+            else:
+                for c_ in USD_FEATS:
+                    f[c_ + "_usd"] = f.get(c_)
             feats.append(f)
         feat_df = pd.DataFrame(feats).set_index("ticker") if feats else pd.DataFrame()
         scored = gs.score_universe(feat_df) if len(feat_df) else pd.DataFrame()
@@ -2955,6 +3022,7 @@ def run(args) -> None:
                             "balance_sheet": s.get("balance_sheet", np.nan),
                             "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "g_3y": s.get("g_3y", np.nan), "accel": s.get("accel", np.nan),
                             "share15_8q": s.get("share15_8q", np.nan), "consistency_8q": s.get("consistency_8q", np.nan),
+                            **{c_ + "_usd": s.get(c_ + "_usd", np.nan) for c_ in USD_FEATS},
                             "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan), "dual4": s.get("dual4", np.nan),
                             "beat_streak": s.get("beat_streak", np.nan), "beat_start": float(bool(s.get("beat_start"))) if pd.notna(s.get("beat_start", np.nan)) else np.nan,
                             "n_rev_quarters": s.get("n_rev_quarters", np.nan),

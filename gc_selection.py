@@ -32,6 +32,13 @@ time that lands into 20 to 30 stocks … if there's only 10 that are great, then
   "An30" = at most the 30 highest by A among the survivors of that date ("Gn30": by the ordinary growth composite).
   Example: "Ab10.Q75.An30" — clear the bar, drop the worst quarter by quality among those that did, never more than 30.
 The reference universe is the `ref_universe` column (1 = a name of today's universe); without it every row is the reference.
+International (Raul, 2 Jan 2027, 00:58 MTY: "adjust for inflation … the bar needs to be higher for international both on growth
+and quality … we may only add a handful and that's ok"):
+  D      = A with every growth figure measured on revenue converted to US dollars at each quarter's end (columns *_usd), so a
+           company growing on its currency's inflation does not clear the bar; for a dollar reporter D equals A.
+  "x"    = a second, stricter number for the names outside the reference universe: "Db10x4" — today's names clear the top-10%
+           bar, every other name the top-4% bar; "Q100x50" — no quality cut for today's names, the others must be in the top
+           half of the survivors by quality; "U75x50" likewise for the beat score.
 """
 from __future__ import annotations
 
@@ -46,9 +53,10 @@ GROWTH_W = np.array([50.0, 50.0, 0.0, 0.0, 0.0, 0.0])
 QUALITY_W = np.array([0.0, 0.0, 25.0, 5.0, 5.0, 0.0])
 BLEND_W = np.array([30.0, 30.0, 25.0, 5.0, 5.0, 0.0])
 METRICS = {"G": GROWTH_W, "Q": QUALITY_W, "B": BLEND_W}
-_TOKEN = re.compile(r"^([GQBMVCPRHEKSUWJNA])([bn]?)(\d+)$")
-_GATE = re.compile(r"^[GQBMVCPRHEKSUWJNA][bn]?\d+(?:[.+][GQBMVCPRHEKSUWJNA][bn]?\d+)*$")
-ABS_COLS = ("g_q", "g_ttm", "g_3y", "accel", "share15_8q", "consistency_8q", "ref_universe")
+_TOKEN = re.compile(r"^([GQBMVCPRHEKSUWJNAD])([bn]?)(\d+)(?:x(\d+))?$")
+_GATE = re.compile(r"^[GQBMVCPRHEKSUWJNAD][bn]?\d+(?:x\d+)?(?:[.+][GQBMVCPRHEKSUWJNAD][bn]?\d+(?:x\d+)?)*$")
+ABS_COLS = ("g_q", "g_ttm", "g_3y", "accel", "share15_8q", "consistency_8q", "ref_universe",
+            "g_q_usd", "g_ttm_usd", "g_3y_usd", "accel_usd", "share15_8q_usd", "consistency_8q_usd")
 EXTRA_COLS = ("mom12_1", "dd252", "ev_sales", "cash_conv", "gp_growth", "pt_rev_90", "grade_breadth_90", "rev_strong",
               "beat_streak", "beat_start") + ABS_COLS
 
@@ -63,14 +71,15 @@ def parse(spec: str) -> Dict:
         if "+" in s and "." in s:
             raise ValueError(f"mix of . and + in {spec!r}")
         op = "+" if "+" in s else "."
-        stages, modes = [], []
+        stages, modes, alts = [], [], []
         for tok in re.split(r"[.+]", s):
             mt = _TOKEN.match(tok)
             stages.append((mt.group(1), float(mt.group(3))))
             modes.append(mt.group(2) or "p")             # p = top p% among the rows ranked; b = a fixed bar; n = at most n names
-        if op == "+" and any(m_ != "p" for m_ in modes):
-            raise ValueError(f"bars and caps chain with '.', not '+': {spec!r}")
-        return {"kind": "gate", "op": op, "stages": stages, "modes": modes}
+            alts.append(float(mt.group(4)) if mt.group(4) else None)      # the stricter number for names outside the reference universe
+        if op == "+" and (any(m_ != "p" for m_ in modes) or any(a_ is not None for a_ in alts)):
+            raise ValueError(f"bars, caps and 'x' numbers chain with '.', not '+': {spec!r}")
+        return {"kind": "gate", "op": op, "stages": stages, "modes": modes, "alts": alts}
     w = np.array([float(x) for x in s.split("/")], dtype=float)
     if len(w) != 6:
         raise ValueError(f"bad selection spec {spec!r}")
@@ -116,12 +125,14 @@ def _ecdf_ref(x: np.ndarray, ref: np.ndarray, lo: float, hi: float) -> np.ndarra
     return np.where(np.isfinite(x), np.searchsorted(r, x, side="right") / len(r) * 100.0, np.nan)
 
 
-def abs_growth(extra: Optional[Dict[str, np.ndarray]], n: int) -> np.ndarray:
-    """The growth composite on a fixed yardstick (metric A): gc_score's growth level and durability, 50/50, with every
-    within-month percentile replaced by the percentile in the reference universe's pooled distribution."""
+def abs_growth(extra: Optional[Dict[str, np.ndarray]], n: int, suffix: str = "") -> np.ndarray:
+    """The growth composite on a fixed yardstick (metric A; D with suffix "_usd"): gc_score's growth level and durability,
+    50/50, with every within-month percentile replaced by the percentile in the reference universe's pooled distribution."""
     ex = extra or {}
     def col(name):
-        v = ex.get(name)
+        v = ex.get(name + suffix)
+        if v is None and suffix:
+            v = ex.get(name)                              # no dollar column in this panel: the reported-currency figure
         return np.asarray(v, dtype=float) if v is not None else np.full(n, np.nan)
     ref = ref_mask(ex, n)
     import warnings
@@ -149,6 +160,8 @@ def metric_values(letter: str, S0: np.ndarray, A: np.ndarray, dc: np.ndarray, ex
         return composite(S0, A, METRICS[letter])
     if letter == "A":
         return abs_growth(extra, len(S0))
+    if letter == "D":
+        return abs_growth(extra, len(S0), "_usd")
     ex = extra or {}
     def col(name):
         v = ex.get(name)
@@ -209,10 +222,15 @@ def member_mask(S: np.ndarray, date_codes: np.ndarray, spec: str, extra: Optiona
         return keep
     keep = np.ones(len(S), dtype=bool)                   # chain: each stage ranks among the survivors of the previous one
     modes = r.get("modes") or ["p"] * len(r["stages"])
-    for (metric, p), mode in zip(r["stages"], modes):
+    alts = r.get("alts") or [None] * len(r["stages"])
+    ref = ref_mask(extra, len(S))
+    for (metric, p), mode, alt in zip(r["stages"], modes, alts):
         c = metric_values(metric, S0, A, date_codes, extra)
-        if mode == "b":                                  # a fixed bar: the same value on every date and for every market
-            keep = keep & np.isfinite(c) & (c >= bar_value(c, ref_mask(extra, len(c)), p))
+        if mode == "b":                                  # a fixed bar: the same value on every date; a stricter one outside today's universe
+            thr = np.full(len(c), bar_value(c, ref, p))
+            if alt is not None:
+                thr = np.where(ref, thr, bar_value(c, ref, alt))
+            keep = keep & np.isfinite(c) & (c >= thr)
             continue
         if mode == "n":                                  # at most p names per date: the highest among the survivors
             rk = pd.Series(np.where(keep, c, np.nan)).groupby(date_codes).rank(ascending=False, method="first").values
@@ -222,7 +240,8 @@ def member_mask(S: np.ndarray, date_codes: np.ndarray, spec: str, extra: Optiona
         idx = np.flatnonzero(keep)
         if len(idx):
             pc[idx] = _pct(c[idx], date_codes[idx])
-        keep = np.isfinite(pc) & (pc >= 100.0 - p)
+        cut = np.full(len(c), 100.0 - p) if alt is None else np.where(ref, 100.0 - p, 100.0 - alt)
+        keep = np.isfinite(pc) & (pc >= cut)
     return keep
 
 
