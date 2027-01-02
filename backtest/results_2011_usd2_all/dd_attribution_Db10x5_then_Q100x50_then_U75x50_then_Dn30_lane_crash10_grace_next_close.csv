@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.017369655892252922,17
+NET,Software - Infrastructure,False,False,-0.015690457075834274,25
+TEAM,Software - Application,False,False,-0.013642176985740662,25
+CCL,Travel Services,False,False,-0.013065014034509659,23
+CRWD,Software - Infrastructure,False,False,-0.012292703613638878,40
+YMM,Software - Application,False,False,-0.012117249891161919,40
+RKLB,Aerospace & Defense,False,False,-0.011890918016433716,16
+SOFI,Credit Services,False,False,-0.011547463946044445,21
+AXON,Aerospace & Defense,False,False,-0.011207327246665955,18
+MELI,Internet Retail,False,False,-0.01065872237086296,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010066820308566093,8
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009467227384448051,18
+ANET,Computer Hardware,True,False,-0.009015295654535294,14
+WISE.L,Information Technology Services,False,False,-0.008921477012336254,40
+TOST,Software - Infrastructure,False,False,-0.008344346657395363,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008322488516569138,7
+DDOG,Software - Application,False,False,-0.008122285827994347,12
+ZS,Software - Infrastructure,False,False,-0.007266297936439514,40
+STT,Asset Management,False,False,-0.007244167849421501,16
+9926.HK,Biotechnology,False,False,-0.007190536707639694,25
+FIX,Engineering & Construction,False,False,-0.007021463476121426,8
+NTRA,Diagnostics & Research,False,False,-0.0065387459471821785,23
+8136.T,Specialty Retail,False,False,-0.006409021094441414,37
+ARGX.BR,Biotechnology,False,False,-0.006166970357298851,37
+RCL,Travel Services,False,False,-0.00615140562877059,25
+H,Lodging,False,False,-0.0059570493176579475,9
+NTRS,Asset Management,False,False,-0.005746062844991684,26
+OUT.JO,Insurance - Diversified,False,False,-0.004246871918439865,39
+6857.T,Semiconductor Equipment & Materials,True,True,-0.00424207653850317,4
+OTP.BD,Banks - Regional,False,False,-0.004095673561096191,40
+PWR,Engineering & Construction,False,False,-0.003948661498725414,8
+RBA.TO,Specialty Business Services,False,False,-0.0030414354987442493,40
+1209.HK,Real Estate Services,False,False,-0.0027426816523075104,24
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006029877695254982,2

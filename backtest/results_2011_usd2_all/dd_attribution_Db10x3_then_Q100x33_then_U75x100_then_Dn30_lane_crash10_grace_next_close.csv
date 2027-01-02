@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.019448071718215942,32
+3690.HK,Internet Retail,False,False,-0.018601059913635254,17
+NET,Software - Infrastructure,False,False,-0.017233867198228836,20
+CRWD,Software - Infrastructure,False,False,-0.016278114169836044,35
+RMS.PA,Luxury Goods,False,False,-0.015444410964846611,35
+SOFI,Credit Services,False,False,-0.015129681676626205,16
+YMM,Software - Application,False,False,-0.015104345977306366,35
+TEAM,Software - Application,False,False,-0.013921930454671383,20
+CCL,Travel Services,False,False,-0.012694742530584335,18
+RKLB,Aerospace & Defense,False,False,-0.012380938977003098,11
+AXON,Aerospace & Defense,False,False,-0.011501233093440533,13
+MELI,Internet Retail,False,False,-0.011291715316474438,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011064590886235237,8
+ZS,Software - Infrastructure,False,False,-0.009462008252739906,35
+8136.T,Specialty Retail,False,False,-0.009056760929524899,33
+WISE.L,Information Technology Services,False,False,-0.009034826420247555,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008253848180174828,7
+TOST,Software - Infrastructure,False,False,-0.007878893055021763,15
+STT,Asset Management,False,False,-0.0074762385338544846,16
+NTRA,Diagnostics & Research,False,False,-0.006697006523609161,18
+RCL,Travel Services,False,False,-0.00623551569879055,20
+RBA.TO,Specialty Business Services,False,False,-0.005545351188629866,35
+ARGX.BR,Biotechnology,False,False,-0.005063323304057121,32
+NTRS,Asset Management,False,False,-0.004895134828984737,21
+OUT.JO,Insurance - Diversified,False,False,-0.004859620239585638,34
+OTP.BD,Banks - Regional,False,False,-0.004814686253666878,35
+ANET,Computer Hardware,True,False,-0.004804014693945646,9
+DDOG,Software - Application,False,False,-0.004785425029695034,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004089417867362499,4
+FIX,Engineering & Construction,False,False,-0.0007795900455676019,3
+H,Lodging,False,False,-0.0006370359333232045,4
