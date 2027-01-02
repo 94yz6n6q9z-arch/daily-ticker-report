@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTNT,Software - Infrastructure,False,False,-0.02441367134451866,10
+WISE.L,Information Technology Services,False,False,-0.023966912180185318,62
+SMCI,Computer Hardware,True,True,-0.023172816261649132,16
+DASH,Internet Retail,False,False,-0.020886875689029694,63
+1211.HK,Auto Manufacturers,False,False,-0.020037546753883362,16
+DDOG,Software - Application,False,False,-0.01836375519633293,55
+NTRA,Diagnostics & Research,False,False,-0.015125314705073833,7
+TSLA,Auto Manufacturers,False,False,-0.015079719945788383,57
+SOFI,Credit Services,False,False,-0.014728594571352005,43
+TEAM,Software - Application,False,False,-0.014077258296310902,36
+BKNG,Travel Services,False,False,-0.01367899589240551,53
+ENTG,Semiconductor Equipment & Materials,True,True,-0.013451024889945984,15
+LYV,Entertainment,False,False,-0.013317957520484924,63
+IBKR,Capital Markets,False,False,-0.011618551798164845,58
+IOT,Software - Infrastructure,False,False,-0.011172715574502945,62
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009783288463950157,15
+MELI,Internet Retail,False,False,-0.008920997381210327,20
+9992.HK,Leisure,False,False,-0.00807750690728426,32
+ON,Semiconductors,True,True,-0.006734607741236687,15
+NET,Software - Infrastructure,False,False,-0.00586713757365942,22
+TOST,Software - Infrastructure,False,False,-0.005862546153366566,21
+RBA.TO,Specialty Business Services,False,False,-0.005264617037028074,32
+URI,Rental & Leasing Services,False,False,-0.005194628611207008,63
+ARGX.BR,Biotechnology,False,False,-0.005052068270742893,63
+ANET,Computer Hardware,True,False,-0.004834139719605446,56
+PANW,Software - Infrastructure,False,False,-0.00466930354014039,63
+NVDA,Semiconductors,True,True,-0.0014126845635473728,2
+NU,Banks - Regional,False,False,0.0009342112462036312,62
+ZS,Software - Infrastructure,False,False,0.003085994627326727,22
+FCNCA,Banks - Regional,False,False,0.004009468946605921,38
+PDD,Internet Retail,False,False,0.010776400566101074,35
+CRWD,Software - Infrastructure,False,False,0.010859240777790546,63
+0285.HK,Electronic Components,True,False,0.0228896401822567,56

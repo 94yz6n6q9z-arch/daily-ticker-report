@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.030645811930298805,15
+FTNT,Software - Infrastructure,False,False,-0.02464473620057106,9
+WISE.L,Information Technology Services,False,False,-0.024515338242053986,62
+DASH,Internet Retail,False,False,-0.021321244537830353,63
+DDOG,Software - Application,False,False,-0.020073112100362778,54
+1211.HK,Auto Manufacturers,False,False,-0.01992608979344368,15
+LYV,Entertainment,False,False,-0.015815654769539833,62
+ENTG,Semiconductor Equipment & Materials,True,True,-0.015344792045652866,14
+TEAM,Software - Application,False,False,-0.014961075969040394,37
+SOFI,Credit Services,False,False,-0.013717343099415302,42
+MELI,Internet Retail,False,False,-0.013466333039104939,20
+NTRA,Diagnostics & Research,False,False,-0.013280874118208885,7
+TSLA,Auto Manufacturers,False,False,-0.012571150436997414,57
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.011594755575060844,14
+TOST,Software - Infrastructure,False,False,-0.011284230276942253,21
+9992.HK,Leisure,False,False,-0.00952557846903801,33
+PANW,Software - Infrastructure,False,False,-0.009389587678015232,10
+IBKR,Capital Markets,False,False,-0.00911393016576767,58
+ON,Semiconductors,True,True,-0.007790936157107353,14
+IOT,Software - Infrastructure,False,False,-0.005935038439929485,61
+ARGX.BR,Biotechnology,False,False,-0.004692349582910538,63
+RBA.TO,Specialty Business Services,False,False,-0.0045717740431427956,33
+NVDA,Semiconductors,True,True,4.6622706577181816e-05,2
+NET,Software - Infrastructure,False,False,0.0009026569314301014,26
+FCNCA,Banks - Regional,False,False,0.0011161058209836483,39
+NU,Banks - Regional,False,False,0.0013363002799451351,62
+ANET,Computer Hardware,True,False,0.001541332807391882,57
+ZS,Software - Infrastructure,False,False,0.004000700078904629,23
+PDD,Internet Retail,False,False,0.007000043522566557,36
+CRWD,Software - Infrastructure,False,False,0.016009094193577766,63
+0285.HK,Electronic Components,True,False,0.027065468952059746,57

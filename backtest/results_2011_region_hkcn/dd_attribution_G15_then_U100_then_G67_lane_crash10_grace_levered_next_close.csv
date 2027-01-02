@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTNT,Software - Infrastructure,False,False,-0.02311132289469242,10
+WISE.L,Information Technology Services,False,False,-0.022724855691194534,63
+SMCI,Computer Hardware,True,True,-0.02231345884501934,16
+AFRM,Credit Services,False,False,-0.02172795683145523,36
+DASH,Internet Retail,False,False,-0.02000647597014904,64
+1211.HK,Auto Manufacturers,False,False,-0.0194145068526268,16
+DDOG,Software - Application,False,False,-0.017077500000596046,55
+NTRA,Diagnostics & Research,False,False,-0.014500187709927559,7
+DXCM,Medical Devices,False,False,-0.014117561280727386,12
+SOFI,Credit Services,False,False,-0.014014783315360546,43
+TSLA,Auto Manufacturers,False,False,-0.01398886926472187,57
+TEAM,Software - Application,False,False,-0.013235155493021011,37
+BKNG,Travel Services,False,False,-0.01318376138806343,53
+LYV,Entertainment,False,False,-0.012959915213286877,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.012834116816520691,15
+IBKR,Capital Markets,False,False,-0.011008063331246376,58
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009320851415395737,15
+IOT,Software - Infrastructure,False,False,-0.009180225431919098,62
+MELI,Internet Retail,False,False,-0.008542465977370739,20
+9992.HK,Leisure,False,False,-0.008161403238773346,33
+ON,Semiconductors,True,True,-0.006484278943389654,15
+TOST,Software - Infrastructure,False,False,-0.005596186965703964,21
+NET,Software - Infrastructure,False,False,-0.005418458953499794,22
+RBA.TO,Specialty Business Services,False,False,-0.005346028134226799,33
+URI,Rental & Leasing Services,False,False,-0.005068521946668625,63
+ARGX.BR,Biotechnology,False,False,-0.004757051356136799,64
+PANW,Software - Infrastructure,False,False,-0.0031890389509499073,64
+ANET,Computer Hardware,True,False,-0.0018485169857740402,57
+NVDA,Semiconductors,True,True,-0.0013503462541848421,2
+FCNCA,Banks - Regional,False,False,0.00034129293635487556,39
+NU,Banks - Regional,False,False,0.0005103014409542084,63
+ZS,Software - Infrastructure,False,False,0.0029155039228498936,23
+PDD,Internet Retail,False,False,0.010848567821085453,36
+CRWD,Software - Infrastructure,False,False,0.01151870284229517,64
+0285.HK,Electronic Components,True,False,0.02360077202320099,57

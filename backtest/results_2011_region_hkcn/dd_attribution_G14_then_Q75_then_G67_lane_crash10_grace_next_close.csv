@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.05063646286725998,86
+PLTR,Software - Infrastructure,False,False,-0.03022751212120056,17
+VRT,Electrical Equipment & Parts,False,False,-0.026191668584942818,25
+SHOP.TO,Software - Application,False,False,-0.018728189170360565,12
+BE,Electrical Equipment & Parts,False,False,-0.018584445118904114,18
+WDC,Computer Hardware,True,True,-0.017526786774396896,12
+2268.HK,Diagnostics & Research,False,False,-0.017053011804819107,9
+SNOW,Software - Application,False,False,-0.016976691782474518,75
+AFRM,Credit Services,False,False,-0.015649497509002686,61
+6857.T,Semiconductor Equipment & Materials,True,True,-0.015638552606105804,15
+LITE,Communication Equipment,False,False,-0.01440728735178709,20
+8035.T,Semiconductor Equipment & Materials,True,True,-0.013317620381712914,24
+CLS.TO,Electronic Components,True,False,-0.01146169938147068,19
+CRDO,Semiconductors,True,True,-0.00997229665517807,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.00970407947897911,10
+STMPA.PA,Semiconductors,True,True,-0.009063632227480412,12
+SNDK,Computer Hardware,True,True,-0.009060080163180828,10
+1801.HK,Biotechnology,False,False,-0.008875744417309761,17
+FIX,Engineering & Construction,False,False,-0.008775347843766212,35
+000660.KS,Semiconductors,True,True,-0.008715664967894554,9
+MU,Semiconductors,True,True,-0.005608139559626579,9
+APH,Electronic Components,True,False,-0.005425656214356422,108
+ADI,Semiconductors,True,True,-0.00504464004188776,10
+005930.KS,Consumer Electronics,True,True,-0.004552517086267471,10
+2269.HK,Biotechnology,False,False,-0.0026646042242646217,66
+ARGX.BR,Biotechnology,False,False,-0.0021090484224259853,85
+IOT,Software - Infrastructure,False,False,-0.0016326922923326492,37
+AMAT,Semiconductor Equipment & Materials,True,True,-0.0015291040763258934,21
+ANET,Computer Hardware,True,False,0.014639361761510372,108
+LLY,Drug Manufacturers - General,False,False,0.016699526458978653,100
+NTAP,Software - Infrastructure,True,True,0.022468941286206245,94

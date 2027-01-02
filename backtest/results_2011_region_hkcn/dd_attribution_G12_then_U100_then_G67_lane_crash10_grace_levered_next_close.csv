@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+WISE.L,Information Technology Services,False,False,-0.02672572061419487,62
+FTNT,Software - Infrastructure,False,False,-0.025638416409492493,10
+SMCI,Computer Hardware,True,True,-0.025394529104232788,16
+1211.HK,Auto Manufacturers,False,False,-0.022806722670793533,16
+DASH,Internet Retail,False,False,-0.022477591410279274,63
+DDOG,Software - Application,False,False,-0.019762178882956505,55
+NTRA,Diagnostics & Research,False,False,-0.017358284443616867,7
+SOFI,Credit Services,False,False,-0.016362613067030907,43
+TEAM,Software - Application,False,False,-0.01592942513525486,36
+TSLA,Auto Manufacturers,False,False,-0.015819933265447617,57
+LYV,Entertainment,False,False,-0.014909034594893456,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.014544935896992683,15
+IBKR,Capital Markets,False,False,-0.01305533666163683,58
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010654143989086151,15
+MELI,Internet Retail,False,False,-0.010244508273899555,20
+IOT,Software - Infrastructure,False,False,-0.01013392023742199,62
+PANW,Software - Infrastructure,False,False,-0.010129641741514206,9
+9992.HK,Leisure,False,False,-0.009019694291055202,32
+ON,Semiconductors,True,True,-0.007450049743056297,15
+TOST,Software - Infrastructure,False,False,-0.006719958037137985,21
+RBA.TO,Specialty Business Services,False,False,-0.005803353153169155,32
+ARGX.BR,Biotechnology,False,False,-0.0052342284470796585,63
+ANET,Computer Hardware,True,False,-0.004566097632050514,56
+NET,Software - Infrastructure,False,False,-0.002468427177518606,27
+NVDA,Semiconductors,True,True,-0.0016245305305346847,2
+NU,Banks - Regional,False,False,0.0009611633722670376,62
+ZS,Software - Infrastructure,False,False,0.003969747107475996,22
+FCNCA,Banks - Regional,False,False,0.004318912047892809,38
+PDD,Internet Retail,False,False,0.0123994629830122,35
+CRWD,Software - Infrastructure,False,False,0.013816563412547112,63
+0285.HK,Electronic Components,True,False,0.028193669393658638,56

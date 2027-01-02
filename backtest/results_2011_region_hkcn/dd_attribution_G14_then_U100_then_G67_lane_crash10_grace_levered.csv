@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.027481310069561005,15
+WISE.L,Information Technology Services,False,False,-0.02222766913473606,62
+FTNT,Software - Infrastructure,False,False,-0.022135555744171143,9
+DASH,Internet Retail,False,False,-0.01992686837911606,63
+DDOG,Software - Application,False,False,-0.01877300627529621,54
+1211.HK,Auto Manufacturers,False,False,-0.017278071492910385,15
+LYV,Entertainment,False,False,-0.014263682067394257,62
+ENTG,Semiconductor Equipment & Materials,True,True,-0.013819115236401558,14
+TEAM,Software - Application,False,False,-0.013269433751702309,37
+TSLA,Auto Manufacturers,False,False,-0.012541858479380608,57
+MELI,Internet Retail,False,False,-0.011723266914486885,20
+SOFI,Credit Services,False,False,-0.011651068925857544,42
+NTRA,Diagnostics & Research,False,False,-0.011583926156163216,7
+BKNG,Travel Services,False,False,-0.011537350714206696,53
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010426614433526993,14
+TOST,Software - Infrastructure,False,False,-0.009695371612906456,21
+9992.HK,Leisure,False,False,-0.008693153969943523,33
+IBKR,Capital Markets,False,False,-0.008022911846637726,58
+IOT,Software - Infrastructure,False,False,-0.00742018036544323,61
+ON,Semiconductors,True,True,-0.006896286737173796,14
+URI,Rental & Leasing Services,False,False,-0.006635864730924368,62
+ARGX.BR,Biotechnology,False,False,-0.004765328019857407,63
+RBA.TO,Specialty Business Services,False,False,-0.004370484035462141,33
+PANW,Software - Infrastructure,False,False,-0.0009616303723305464,63
+ANET,Computer Hardware,True,False,-0.0002094060182571411,57
+NVDA,Semiconductors,True,True,3.960845060646534e-05,2
+NU,Banks - Regional,False,False,0.0012505172053351998,62
+FCNCA,Banks - Regional,False,False,0.0016367221251130104,39
+ZS,Software - Infrastructure,False,False,0.0029129614122211933,23
+NET,Software - Infrastructure,False,False,0.002987380139529705,22
+PDD,Internet Retail,False,False,0.006100820377469063,36
+CRWD,Software - Infrastructure,False,False,0.012538035400211811,63
+0285.HK,Electronic Components,True,False,0.021286888048052788,57

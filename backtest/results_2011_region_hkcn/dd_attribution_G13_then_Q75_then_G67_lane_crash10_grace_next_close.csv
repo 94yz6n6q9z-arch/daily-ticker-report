@@ -1,0 +1,29 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.04943624138832092,86
+PLTR,Software - Infrastructure,False,False,-0.031735923141241074,17
+SHOP.TO,Software - Application,False,False,-0.02084280736744404,12
+BE,Electrical Equipment & Parts,False,False,-0.02080032415688038,18
+WDC,Computer Hardware,True,True,-0.018451448529958725,12
+SNOW,Software - Application,False,False,-0.01822413131594658,75
+AFRM,Credit Services,False,False,-0.017223641276359558,61
+6857.T,Semiconductor Equipment & Materials,True,True,-0.01637408137321472,15
+LITE,Communication Equipment,False,False,-0.01440728735178709,20
+8035.T,Semiconductor Equipment & Materials,True,True,-0.014404409565031528,24
+CLS.TO,Electronic Components,True,False,-0.012994684278964996,19
+SNDK,Computer Hardware,True,True,-0.010323719121515751,10
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.010110065340995789,10
+000660.KS,Semiconductors,True,True,-0.009979577735066414,9
+STMPA.PA,Semiconductors,True,True,-0.009906932711601257,12
+FIX,Engineering & Construction,False,False,-0.00989749189466238,35
+1801.HK,Biotechnology,False,False,-0.008875744417309761,17
+APH,Electronic Components,True,False,-0.007306857034564018,108
+MU,Semiconductors,True,True,-0.006599971558898687,9
+ADI,Semiconductors,True,True,-0.0051790876314044,10
+005930.KS,Consumer Electronics,True,True,-0.004780991468578577,10
+2269.HK,Biotechnology,False,False,-0.004634734708815813,66
+ARGX.BR,Biotechnology,False,False,-0.003357728710398078,85
+IOT,Software - Infrastructure,False,False,-0.0028509749099612236,37
+AMAT,Semiconductor Equipment & Materials,True,True,-0.0024082809686660767,21
+ANET,Computer Hardware,True,False,0.014107096940279007,108
+LLY,Drug Manufacturers - General,False,False,0.015806294977664948,100
+NTAP,Software - Infrastructure,True,True,0.023951943963766098,94
