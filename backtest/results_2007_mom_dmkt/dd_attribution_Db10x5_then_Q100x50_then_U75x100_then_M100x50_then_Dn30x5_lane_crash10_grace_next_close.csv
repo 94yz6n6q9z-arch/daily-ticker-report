@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+WDAY,Software - Application,False,False,-0.026722470298409462,42
+DXCM,Medical Devices,False,False,-0.021799759939312935,78
+ULTA,Specialty Retail,False,False,-0.01922866888344288,66
+TSLA,Auto Manufacturers,False,False,-0.01915818452835083,8
+CNC,Healthcare Plans,False,False,-0.01763671450316906,76
+OKTA,Software - Infrastructure,False,False,-0.017263134941458702,37
+VEEV,Health Information Services,False,False,-0.0172073096036911,78
+WTC.AX,Software - Application,False,False,-0.014659151434898376,40
+CVNA,Auto & Truck Dealerships,False,False,-0.013632694259285927,32
+P,Computer Hardware,True,False,-0.012131097726523876,38
+TEAM,Software - Application,False,False,-0.011101016774773598,52
+FTNT,Software - Infrastructure,False,False,-0.010804546996951103,60
+VRTX,Biotechnology,False,False,-0.009865175932645798,56
+AMZN,Internet Retail,False,False,-0.008837806060910225,43
+CRM,Software - Application,False,False,-0.008035325445234776,54
+PANW,Software - Infrastructure,False,False,-0.007688378915190697,36
+KKR,Asset Management,False,False,-0.007261543534696102,38
+PYPL,Credit Services,False,False,-0.006187881343066692,29
+ADBE,Software - Application,False,False,-0.005453744903206825,44
+DELL,Computer Hardware,True,False,-0.005259813740849495,77
+ANET,Computer Hardware,True,False,-0.004738324321806431,22
+ALL.AX,Gambling,False,False,-0.003902730531990528,11
+PGHN.SW,Asset Management,False,False,-0.0034244745038449764,32
+KLAC,Semiconductor Equipment & Materials,True,True,-0.003335503861308098,5
+GOOGL,Internet Content & Information,False,False,-0.0032864331733435392,32
+MPWR,Semiconductors,True,True,-0.002855380065739155,9
+NVDA,Semiconductors,True,True,-0.0022241277620196342,26
+RBA.TO,Specialty Business Services,False,False,-0.0014361887006089091,6
+MONC.MI,Apparel Manufacturing,False,False,-0.0013899599434807897,6
+NFLX,Entertainment,False,False,-8.240598253905773e-05,13
+AMD,Semiconductors,True,True,0.0008447958389297128,28
+TWLO,Software - Infrastructure,False,False,0.011416926048696041,78

@@ -1,0 +1,42 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.02854124829173088,63
+DXCM,Medical Devices,False,False,-0.021391600370407104,69
+WDAY,Software - Application,False,False,-0.01834803633391857,34
+CNC,Healthcare Plans,False,False,-0.013876517303287983,67
+DELL,Computer Hardware,True,False,-0.013434510678052902,69
+XYZ,Software - Infrastructure,False,False,-0.01340398844331503,51
+FTNT,Software - Infrastructure,False,False,-0.013346618041396141,51
+LONN.SW,Diagnostics & Research,False,False,-0.011790698394179344,16
+VEEV,Health Information Services,False,False,-0.01147090457379818,69
+P,Computer Hardware,True,False,-0.01124713197350502,29
+TEAM,Software - Application,False,False,-0.010111882351338863,44
+VRTX,Biotechnology,False,False,-0.009739548899233341,48
+WTC.AX,Software - Application,False,False,-0.009598109871149063,31
+SOBI.ST,Drug Manufacturers - Specialty & Generic,False,False,-0.008366134949028492,30
+TIH.TO,Industrial Distribution,False,False,-0.008334603160619736,41
+NEM.DE,Software - Application,False,False,-0.008124561049044132,33
+NOW,Software - Application,False,False,-0.007601040415465832,33
+CRM,Software - Application,False,False,-0.00757456524297595,45
+PANW,Software - Infrastructure,False,False,-0.006503719370812178,27
+AMZN,Internet Retail,False,False,-0.005723282229155302,35
+PYPL,Credit Services,False,False,-0.005344941280782223,20
+KKR,Asset Management,False,False,-0.0052785081788897514,29
+AMD,Semiconductors,True,True,-0.005073396489024162,19
+IPN.PA,Drug Manufacturers - Specialty & Generic,False,False,-0.004972741939127445,21
+DPLM.L,Industrial Distribution,False,False,-0.004878941457718611,28
+MC.PA,Luxury Goods,False,False,-0.00467442162334919,9
+STMN.SW,Medical Instruments & Supplies,False,False,-0.004491480533033609,19
+RMS.PA,Luxury Goods,False,False,-0.0037160255014896393,9
+AXON,Aerospace & Defense,False,False,-0.0036061378195881844,23
+ADBE,Software - Application,False,False,-0.0029276388231664896,35
+SSNC,Software - Application,False,False,-0.002790873171761632,23
+PGHN.SW,Asset Management,False,False,-0.0027279737405478954,23
+HLMA.L,Conglomerates,False,False,-0.0026855634059756994,22
+RBA.TO,Specialty Business Services,False,False,-0.002154442248865962,6
+KRX.IR,Building Products & Equipment,False,False,-0.0020429170690476894,23
+ANET,Computer Hardware,True,False,-0.0014005963457748294,13
+GOOGL,Internet Content & Information,False,False,-0.0008817347115837038,23
+NVDA,Semiconductors,True,True,-0.0007276838878169656,17
+ALL.AX,Gambling,False,False,-4.363557309261523e-05,2
+NFLX,Entertainment,False,False,-3.2994779758155346e-05,4
+MDB,Software - Infrastructure,False,False,0.01018357090651989,41
