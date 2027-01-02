@@ -1,0 +1,40 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.02328852191567421,37
+SMCI,Computer Hardware,True,True,-0.022614995017647743,15
+DASH,Internet Retail,False,False,-0.01859278976917267,64
+247540.KQ,Electrical Equipment & Parts,False,False,-0.018484530970454216,13
+FTNT,Software - Infrastructure,False,False,-0.01776154898107052,9
+DDOG,Software - Application,False,False,-0.01672934554517269,54
+ABNB,Travel Services,False,False,-0.016207490116357803,57
+TSLA,Auto Manufacturers,False,False,-0.013765103183686733,57
+SOFI,Credit Services,False,False,-0.013054021634161472,42
+TEAM,Software - Application,False,False,-0.012836219742894173,38
+LYV,Entertainment,False,False,-0.01227903738617897,62
+MPWR,Semiconductors,True,True,-0.012004119344055653,34
+MELI,Internet Retail,False,False,-0.011210788041353226,20
+NTRA,Diagnostics & Research,False,False,-0.010948650538921356,7
+BKNG,Travel Services,False,False,-0.010720670223236084,53
+DXCM,Medical Devices,False,False,-0.010446605272591114,11
+ON,Semiconductors,True,True,-0.010192417539656162,60
+WDAY,Software - Application,False,False,-0.009581319987773895,62
+IOT,Software - Infrastructure,False,False,-0.009415904060006142,61
+URI,Rental & Leasing Services,False,False,-0.008366861380636692,62
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008331363089382648,14
+IBKR,Capital Markets,False,False,-0.008316424675285816,58
+FIX,Engineering & Construction,False,False,-0.008296324871480465,61
+TOST,Software - Infrastructure,False,False,-0.008199476636946201,21
+003670.KS,Electrical Equipment & Parts,False,False,-0.007922623306512833,14
+NVDA,Semiconductors,True,True,-0.006491079460829496,20
+323410.KS,Banks - Regional,False,False,-0.006470994558185339,7
+ARGX.BR,Biotechnology,False,False,-0.0061616674065589905,64
+RBA.TO,Specialty Business Services,False,False,-0.004867761395871639,34
+AMD,Semiconductors,True,True,-0.004486646968871355,23
+AXON,Aerospace & Defense,False,False,-0.0038613828364759684,4
+ENTG,Semiconductor Equipment & Materials,True,True,-0.003815882373601198,25
+PANW,Software - Infrastructure,False,False,-0.002154480665922165,64
+FCNCA,Banks - Regional,False,False,-0.001361386850476265,40
+ANET,Computer Hardware,True,False,-0.0003345198929309845,58
+NET,Software - Infrastructure,False,False,0.0017302788328379393,22
+ZS,Software - Infrastructure,False,False,0.0019453167915344238,24
+NU,Banks - Regional,False,False,0.0027082962915301323,63
+CRWD,Software - Infrastructure,False,False,0.009689489379525185,64
