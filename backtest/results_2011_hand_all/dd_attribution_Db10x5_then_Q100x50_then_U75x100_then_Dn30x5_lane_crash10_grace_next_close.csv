@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.019492708146572113,32
+NET,Software - Infrastructure,False,False,-0.017533086240291595,20
+3690.HK,Internet Retail,False,False,-0.01745336875319481,17
+CRWD,Software - Infrastructure,False,False,-0.015709904953837395,35
+SOFI,Credit Services,False,False,-0.015378248877823353,16
+RMS.PA,Luxury Goods,False,False,-0.014748241752386093,35
+TEAM,Software - Application,False,False,-0.014102776534855366,20
+YMM,Software - Application,False,False,-0.013946629129350185,35
+RKLB,Aerospace & Defense,False,False,-0.012914855033159256,11
+CCL,Travel Services,False,False,-0.012841787189245224,18
+AXON,Aerospace & Defense,False,False,-0.011858370155096054,13
+MELI,Internet Retail,False,False,-0.010759084485471249,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010053222067654133,8
+ZS,Software - Infrastructure,False,False,-0.008747479878365993,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008492663502693176,7
+WISE.L,Information Technology Services,False,False,-0.008357967250049114,35
+TOST,Software - Infrastructure,False,False,-0.0080194603651762,15
+8136.T,Specialty Retail,False,False,-0.007631488610059023,33
+STT,Asset Management,False,False,-0.007511315401643515,16
+NTRA,Diagnostics & Research,False,False,-0.007000940386205912,18
+RCL,Travel Services,False,False,-0.00635999022051692,20
+ANET,Computer Hardware,True,False,-0.004996806383132935,9
+DDOG,Software - Application,False,False,-0.004975209012627602,7
+NTRS,Asset Management,False,False,-0.004904423840343952,21
+RBA.TO,Specialty Business Services,False,False,-0.004680881276726723,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004263871815055609,4
+OTP.BD,Banks - Regional,False,False,-0.0041200947016477585,35
+OUT.JO,Insurance - Diversified,False,False,-0.004049449693411589,34
+1209.HK,Real Estate Services,False,False,-0.0027326056733727455,24
+FIX,Engineering & Construction,False,False,-0.0008091141935437918,3
+H,Lodging,False,False,-0.0006610035197809339,4
