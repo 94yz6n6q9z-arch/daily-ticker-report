@@ -2445,6 +2445,11 @@ def run(args) -> None:
         fmp_syms = sorted(set(fmp_syms) | {backtest_fmp_symbol(t) for t in tickers})
     fund_raw = fetch_fundamentals(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download)
     rev_raw = fetch_revisions(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download) if not args.no_revisions else {}
+    if getattr(args, "fetch_only", False):
+        # the private store's downloader (tools/private_store.py): prices, FX and statements are on disk now — no simulation
+        n_inc = sum(1 for r in fund_raw.values() if isinstance(r.get("income"), list) and r["income"])
+        print(f"[fetch-only] prices for {len(prices)} tickers; statements for {n_inc} of {len(fmp_syms)} symbols; nothing simulated")
+        return
     cov = fundamentals_coverage(fund_raw)
     cov.to_csv(RESULTS / "fundamentals_coverage.csv", index=False)
     print("[fmp] coverage: symbols", len(cov), "| with >=8 quarters:", int((cov.n_income_q >= 8).sum()),
@@ -3200,6 +3205,7 @@ if __name__ == "__main__":
     ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them")
     ap.add_argument("--lane-specs", default="", help="comma-separated selection specs (from --daily-vectors) that also run under the canon lane and the canon leverage")
     ap.add_argument("--beats", action="store_true", help="write the earnings-beats study (backtest/beats_study.py) for this run's universe")
+    ap.add_argument("--fetch-only", action="store_true", help="download prices, FX and FMP statements for the universe, then stop (the private store's downloader)")
     ap.add_argument("--cx-index", choices=["live", "old"], default="live",
                     help="complex index: live = every cyclical name on its own tape, bad prints masked by day (gc_lane.py); old = USD closes of the traded universe (rounds 14-17)")
     ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,

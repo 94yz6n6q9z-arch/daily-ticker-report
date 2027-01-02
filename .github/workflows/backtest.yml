@@ -105,6 +105,17 @@ jobs:
             gc-backtest-cache-v1-${{ inputs.start_year }}-
             gc-backtest-cache-v1-
 
+      # The private working store (a release in the storm repo, read with the read-only NDXSW_TOKEN): what the full-tier
+      # downloads need, so that a run does not fetch everything again once the workflow cache has expired. Runs on the standing
+      # key never read it. Written only by the storm repo's own workflow (robotrader-data.yml). See tools/private_store.py.
+      - name: Private data store — load what the workflow cache lacks (full-tier runs)
+        if: ${{ inputs.fmp_key == 'full' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.NDXSW_TOKEN }}
+          GC_DATA_REPO: 94yz6n6q9z-arch/ndx-stormwarning
+        run: python tools/private_store.py restore --key-class full
+
       - name: Which FMP key (never prints a key)
         env:
           HAS_FULL: ${{ secrets.FMP_API_KEY_II != '' }}
@@ -189,9 +200,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gc-backtest-results
+          # results only: the panel is built from vendor statements and artifacts of a public repository can be downloaded
           path: |
             ${{ inputs.results_dir }}
-            backtest/cache/panel.parquet
           if-no-files-found: warn
 
       - name: Commit results to the code branch
@@ -200,7 +211,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add "${{ inputs.results_dir }}" config/adr_map_auto.csv || true
-          git add data/cyclical_quarters.json 2>/dev/null || true      # the lane's statements file, when a tool run refreshed it
           if git diff --cached --quiet; then
             echo "No result changes to commit."
           else
