@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTAI,Aerospace & Defense,False,False,-0.017297908663749695,17
+CVNA,Auto & Truck Dealerships,False,False,-0.01287397276610136,13
+FTNT,Software - Infrastructure,False,False,-0.012846829369664192,17
+AMD,Semiconductors,True,True,-0.011699391528964043,17
+MELI,Internet Retail,False,False,-0.011394724249839783,17
+ADSK,Software - Application,False,False,-0.011062705889344215,17
+INTC,Semiconductors,True,True,-0.010759335942566395,17
+AMAT,Semiconductor Equipment & Materials,True,True,-0.010320426896214485,17
+XYZ,Software - Infrastructure,False,False,-0.010273897089064121,17
+BN.TO,Asset Management,False,False,-0.01023020688444376,17
+SHOP.TO,Software - Application,False,False,-0.01019641850143671,17
+CRM,Software - Application,False,False,-0.009353486821055412,17
+GOOGL,Internet Content & Information,False,False,-0.009131783619523048,17
+NVDA,Semiconductors,True,True,-0.009011073037981987,17
+NOW,Software - Application,False,False,-0.008774984627962112,17
+ADBE,Software - Application,False,False,-0.008614127524197102,17
+ALNY,Biotechnology,False,False,-0.008408885449171066,17
+META,Internet Content & Information,False,False,-0.008297553285956383,14
+PANW,Software - Infrastructure,False,False,-0.008226149715483189,9
+OKTA,Software - Infrastructure,False,False,-0.007690870203077793,16
+IBKR,Capital Markets,False,False,-0.007294515613466501,16
+GMAB.CO,Biotechnology,False,False,-0.007192198187112808,17
+AXON,Aerospace & Defense,False,False,-0.006801540032029152,4
+TEAM,Software - Application,False,False,-0.006117165554314852,17
+SE,Internet Retail,False,False,-0.005129371769726276,17
+RBA.TO,Specialty Business Services,False,False,-0.004569072276353836,16
+8035.T,Semiconductor Equipment & Materials,True,True,-0.003913057968020439,16
+3690.HK,Internet Retail,False,False,-0.003020254895091057,17
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0027173885609954596,4
+QCOM,Semiconductors,True,True,-0.0026393025182187557,9
+PDD,Internet Retail,False,False,-0.002069578506052494,6
+SPOT,Internet Content & Information,False,False,-0.0018207116518169641,10

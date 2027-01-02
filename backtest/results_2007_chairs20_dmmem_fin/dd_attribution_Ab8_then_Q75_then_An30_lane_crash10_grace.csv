@@ -1,0 +1,30 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTAI,Aerospace & Defense,False,False,-0.01932317391037941,17
+CVNA,Auto & Truck Dealerships,False,False,-0.014453686773777008,13
+AMD,Semiconductors,True,True,-0.013124164193868637,17
+MELI,Internet Retail,False,False,-0.0128219248726964,17
+INTC,Semiconductors,True,True,-0.012066449970006943,17
+AMAT,Semiconductor Equipment & Materials,True,True,-0.011527429334819317,17
+XYZ,Software - Infrastructure,False,False,-0.011443779803812504,17
+BN.TO,Asset Management,False,False,-0.011435508728027344,17
+SHOP.TO,Software - Application,False,False,-0.011435089632868767,17
+CRM,Software - Application,False,False,-0.010496215894818306,17
+GOOGL,Internet Content & Information,False,False,-0.010239134542644024,17
+NVDA,Semiconductors,True,True,-0.010063786059617996,17
+NOW,Software - Application,False,False,-0.00976832490414381,17
+ADBE,Software - Application,False,False,-0.009636679664254189,17
+ALNY,Biotechnology,False,False,-0.009418182075023651,17
+META,Internet Content & Information,False,False,-0.00938422977924347,14
+OKTA,Software - Infrastructure,False,False,-0.008582204580307007,16
+IBKR,Capital Markets,False,False,-0.008212938904762268,16
+AXON,Aerospace & Defense,False,False,-0.007546489592641592,4
+TEAM,Software - Application,False,False,-0.006853363011032343,17
+SE,Internet Retail,False,False,-0.0054252780973911285,17
+RBA.TO,Specialty Business Services,False,False,-0.005186596419662237,16
+8035.T,Semiconductor Equipment & Materials,True,True,-0.004342809319496155,16
+GMAB.CO,Biotechnology,False,False,-0.0038103221450001,3
+3690.HK,Internet Retail,False,False,-0.003355680964887142,17
+KLAC,Semiconductor Equipment & Materials,True,True,-0.003110599471256137,4
+QCOM,Semiconductors,True,True,-0.003015938214957714,9
+PDD,Internet Retail,False,False,-0.0022136203479021788,6
+SPOT,Internet Content & Information,False,False,-0.0020748816896229982,10

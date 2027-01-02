@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.02253560721874237,16
+WISE.L,Information Technology Services,False,False,-0.022025171667337418,62
+FTNT,Software - Infrastructure,False,False,-0.020573006942868233,10
+DDOG,Software - Application,False,False,-0.017581306397914886,55
+LRCX,Semiconductor Equipment & Materials,True,True,-0.016888195648789406,63
+SOFI,Credit Services,False,False,-0.014197388663887978,43
+TEAM,Software - Application,False,False,-0.013316132128238678,36
+DXCM,Medical Devices,False,False,-0.01293041743338108,12
+BKNG,Travel Services,False,False,-0.012895394116640091,53
+IOT,Software - Infrastructure,False,False,-0.01282115001231432,62
+OKTA,Software - Infrastructure,False,False,-0.012111157178878784,16
+LYV,Entertainment,False,False,-0.01176722627133131,63
+IBKR,Capital Markets,False,False,-0.010601185262203217,58
+WDAY,Software - Application,False,False,-0.009710125625133514,63
+FIX,Engineering & Construction,False,False,-0.00953690242022276,62
+ON,Semiconductors,True,True,-0.009503482840955257,61
+NVDA,Semiconductors,True,True,-0.009066776372492313,18
+MELI,Internet Retail,False,False,-0.00904439389705658,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008650236763060093,15
+KLAC,Semiconductor Equipment & Materials,True,True,-0.008459426462650299,63
+URI,Rental & Leasing Services,False,False,-0.006323398090898991,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0058856625109910965,26
+ARGX.BR,Biotechnology,False,False,-0.005827245768159628,63
+TOST,Software - Infrastructure,False,False,-0.0056760553270578384,21
+ANET,Computer Hardware,True,False,-0.004808506928384304,56
+PANW,Software - Infrastructure,False,False,-0.0041459403000772,63
+NOW,Software - Application,False,False,-0.001256642397493124,63
+NU,Banks - Regional,False,False,-3.439417923800647e-05,62
+ZS,Software - Infrastructure,False,False,0.0031229795422405005,22
+FCNCA,Banks - Regional,False,False,0.003935643006116152,38
+CRWD,Software - Infrastructure,False,False,0.009198837913572788,63
+PDD,Internet Retail,False,False,0.009537611156702042,35
