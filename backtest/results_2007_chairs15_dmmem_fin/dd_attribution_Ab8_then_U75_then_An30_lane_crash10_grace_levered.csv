@@ -1,0 +1,24 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AMD,Semiconductors,True,True,-0.04969169199466705,32
+ENTG,Semiconductor Equipment & Materials,True,True,-0.03881988301873207,58
+TER,Semiconductor Equipment & Materials,True,True,-0.03505562245845795,37
+STMPA.PA,Semiconductors,True,True,-0.026760347187519073,24
+ADI,Semiconductors,True,True,-0.026331644505262375,48
+MU,Semiconductors,True,True,-0.022990182042121887,19
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.022368043661117554,56
+MRVL,Semiconductors,True,True,-0.021685196086764336,19
+GPN,Specialty Business Services,False,False,-0.021251386031508446,14
+CME,Financial Data & Stock Exchanges,False,False,-0.01838560588657856,20
+ICE,Financial Data & Stock Exchanges,False,False,-0.017369123175740242,20
+AMAT,Semiconductor Equipment & Materials,True,True,-0.017166104167699814,15
+LRCX,Semiconductor Equipment & Materials,True,True,-0.012753961607813835,8
+NTAP,Software - Infrastructure,True,True,-0.007019924931228161,7
+CTSH,Information Technology Services,False,False,-0.004416488576680422,25
+MELI,Internet Retail,False,False,-0.0022257836535573006,53
+005930.KS,Consumer Electronics,True,True,-0.001832166570238769,54
+MCHP,Semiconductors,True,True,-0.0016441741026937962,64
+REGN,Biotechnology,False,False,-0.00032547395676374435,71
+ISRG,Medical Instruments & Supplies,False,False,0.00657534459605813,126
+INTC,Semiconductors,True,True,0.0068781450390815735,60
+CRM,Software - Application,False,False,0.014620625413954258,126
+AAPL,Consumer Electronics,False,False,0.019975680857896805,126

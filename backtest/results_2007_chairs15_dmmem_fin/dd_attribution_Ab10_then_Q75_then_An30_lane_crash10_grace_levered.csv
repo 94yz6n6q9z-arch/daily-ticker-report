@@ -1,0 +1,24 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.0335499569773674,17
+REGN,Biotechnology,False,False,-0.022839216515421867,27
+ISRG,Medical Instruments & Supplies,False,False,-0.020852619782090187,49
+AMZN,Internet Retail,False,False,-0.01814568229019642,21
+TER,Semiconductor Equipment & Materials,True,True,-0.017889805138111115,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.016919638961553574,9
+ICE,Financial Data & Stock Exchanges,False,False,-0.016454754397273064,44
+AMD,Semiconductors,True,True,-0.015463265590369701,9
+MRVL,Semiconductors,True,True,-0.01529160887002945,9
+MCHP,Semiconductors,True,True,-0.01508064940571785,17
+STMPA.PA,Semiconductors,True,True,-0.014469538815319538,9
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.013791801407933235,19
+CTSH,Information Technology Services,False,False,-0.01363313291221857,49
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.012869768775999546,9
+INTC,Semiconductors,True,True,-0.012834480032324791,11
+LRCX,Semiconductor Equipment & Materials,True,True,-0.01061677373945713,8
+AAPL,Consumer Electronics,False,False,-0.009313884191215038,49
+TRI.TO,Specialty Business Services,False,False,-0.008541667833924294,47
+MELI,Internet Retail,False,False,-0.005177680868655443,49
+NTAP,Software - Infrastructure,True,True,-0.005059359595179558,7
+005930.KS,Consumer Electronics,True,True,-0.004857726860791445,8
+CRM,Software - Application,False,False,-0.004855351522564888,49
+ADI,Semiconductors,True,True,-0.004462042823433876,3
