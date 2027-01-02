@@ -70,7 +70,8 @@ except Exception as _lev_err:  # noqa: BLE001
 
 # 1.1.0 (1 Jan 2027): the cyclicals lane — gate entries, industry cap, PCB, re-buys, complex breaker
 # 1.2.0 (1 Jan 2027): the leverage rules live; the lane's market excuse for exogenous falls only (not in a storm bear)
-GC_BOOK_VERSION = "1.2.0"
+# 1.3.0 (1 Jan 2027, 19:15 MTY): the excuse only in a real NASDAQ-100 crash (10%+ under its high); one session of grace at the PCB stop
+GC_BOOK_VERSION = "1.3.0"
 LANE_ON = os.environ.get("GC_LANE", "1") not in ("0", "false", "no")
 LEVERAGE_ON = os.environ.get("GC_LEVERAGE", "1") not in ("0", "false", "no")
 STORM_STALE_SESSIONS = 3           # leverage needs a storm position at most this many sessions old; older: nothing above 1x
@@ -389,14 +390,7 @@ def make_lever(storm: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame]) -> Tuple[O
     expo = storm.get("expo")
     if expo is None or expo.empty:
         return None, "no storm data"
-    ndx = storm.get("ndx")
-    ndx = ndx.copy() if ndx is not None else pd.Series(dtype=float)
-    d_ = ohlcv.get("^NDX")
-    if d_ is not None and not getattr(d_, "empty", True) and "Close" in d_.columns:
-        c = d_["Close"].astype("float64").dropna()
-        c.index = pd.to_datetime(c.index).tz_localize(None) if getattr(c.index, "tz", None) is not None else pd.to_datetime(c.index)
-        c = c[~c.index.duplicated()].sort_index()
-        ndx = pd.concat([ndx, c[~c.index.isin(ndx.index)]]).sort_index()       # the export's closes where it has them, the price layer's after
+    ndx = ndx_series(storm, ohlcv)                                              # the export's closes where it has them, the price layer's after
     if len(ndx) < gv.PEAK_MIN:
         return None, "no NASDAQ-100 history for the leverage windows"
     try:
@@ -440,6 +434,23 @@ def _log(book: Dict[str, Any], d: dt.date, action: str, ticker: str = "", detail
     book["log"].append({"date": d.isoformat(), "action": action, "ticker": ticker, "detail": detail})
 
 
+def ndx_series(storm: Optional[Dict[str, Any]], ohlcv: Dict[str, pd.DataFrame], prefer_prices: bool = False) -> pd.Series:
+    """NASDAQ-100 closes. Default: the storm export's closes where it has them, the price layer's (^NDX) after — what the leverage
+    windows read. prefer_prices: the price layer's closes where it has them, the export's before — what the lane's crash test reads
+    (the backtest measures the crash on the price layer's ^NDX)."""
+    ndx = (storm or {}).get("ndx")
+    ndx = ndx.copy() if ndx is not None else pd.Series(dtype=float)
+    d_ = ohlcv.get("^NDX")
+    c = pd.Series(dtype=float)
+    if d_ is not None and not getattr(d_, "empty", True) and "Close" in d_.columns:
+        c = d_["Close"].astype("float64").dropna()
+        c.index = pd.to_datetime(c.index).tz_localize(None) if getattr(c.index, "tz", None) is not None else pd.to_datetime(c.index)
+        c = c[~c.index.duplicated()].sort_index()
+    if prefer_prices:
+        return pd.concat([ndx[~ndx.index.isin(c.index)], c]).sort_index()
+    return pd.concat([ndx, c[~c.index.isin(ndx.index)]]).sort_index()
+
+
 def make_lane(ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[pd.Series],
               storm: Optional[Dict[str, Any]] = None) -> Tuple[Optional[Any], Optional[str]]:
     """The cyclicals lane for this run, or (None, why not). The storm regime tells the lane which market falls are bears."""
@@ -448,8 +459,9 @@ def make_lane(ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[
     if gl is None:
         return None, "gc_lane not importable"
     try:
-        bear = storm_bear(storm if storm is not None else load_storm_full())
-        return gl.Lane(ec, ohlcv, spx, in_universe, is_month_end, trading_days, bear=bear), None
+        storm = storm if storm is not None else load_storm_full()
+        bear = storm_bear(storm)
+        return gl.Lane(ec, ohlcv, spx, in_universe, is_month_end, trading_days, bear=bear, ndx=ndx_series(storm, ohlcv, prefer_prices=True)), None
     except Exception as ex:  # noqa: BLE001
         return None, str(ex)
 
@@ -607,10 +619,19 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 todays.append({"action": "BRAND", "ticker": t, "detail": det})
             for t in lres["excused"]:
                 st_ = lane.st.get(t, {})
-                det = (f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) in an exogenous market fall (the S&P 500 itself in a drawdown, "
-                       f"no storm bear) — excused, position kept")
+                _b = lane.breaker(d)
+                det = (f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) in a real crash (the NASDAQ-100 "
+                       f"{abs(_b.get('ndx_dd') or 0.0):.0%} under its 250-session high, at least 10% today or yesterday; no storm bear) — excused, position kept")
                 _log(book, d, "EXCUSED", t, det)
                 todays.append({"action": "EXCUSED", "ticker": t, "detail": det})
+            for t in lres.get("grace", []):
+                st_ = lane.st.get(t, {})
+                _b = lane.breaker(d)
+                det = (f"close under the PCB stop ({st_.get('stop', float('nan')):,.2f}) while the market is falling but not in a crash "
+                       f"(NASDAQ-100 {abs(_b.get('ndx_dd') or 0.0):.1%} under its high; a crash is 10%) — one more session: the stop steps down to "
+                       f"today's close, and the name is sold at the next close under it unless the crash is confirmed by then")
+                _log(book, d, "GRACE", t, det)
+                todays.append({"action": "GRACE", "ticker": t, "detail": det})
             for t in lres["lapsed"]:
                 _log(book, d, "LAPSE", t, "126 sessions without a new closing high — the brand lapses, back to the ordinary exits")
         for t, why in sells.items():
@@ -685,7 +706,7 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
                 elif "new high" in via:
                     det = f"re-buy: close above the high it was sold from by 2%+; 1/{n_old + n_new} of the book"
                 else:
-                    det = f"re-buy: three closes above the excused-day exit price; 1/{n_old + n_new} of the book"
+                    det = f"re-buy: three closes above the crash-day exit price; 1/{n_old + n_new} of the book"
                 if lever_live(d) and pos_scale(d, pos[t]) > book_expo(d) + 1e-9:
                     det += f" — runs at {pos_scale(d, pos[t]) / max(book_expo(d), 1e-9):.2g}x: bought inside the bear-recovery window"
                 _log(book, d, "BUY", t, det)
@@ -870,7 +891,9 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
                 flags.append(f"branded {st_l.get('brand_date')}: PCB stop {stop:,.2f} ({stop / c_l - 1.0:+.0%} from the close), "
                              f"highest close {float(st_l.get('peak') or 0):,.2f}")
                 warnings.append(f"**{t}** — on the PCB stop: {stop:,.2f}, {c_l / stop - 1.0:.0%} under the close ({c_l:,.2f}); a close below sells it"
-                                + (" unless that day is an excused market fall (as today) and the close holds above the floor" if (brk or {}).get("shock") else ""))
+                                + (" unless the NASDAQ-100 is in a real crash that day (as today) and the close holds above the floor" if (brk or {}).get("shock")
+                                   else (" — it has used its one session of grace: a second close under the stop sells it unless the crash is confirmed"
+                                         if int(st_l.get("grace") or 0) > 0 else "")))
             elif (brk or {}).get("on") and c_l and br.get("sma50"):
                 gap = c_l / br["sma50"] - 1.0
                 flags.append(f"complex breaker on: sells on a close under the 50-day ({br['sma50']:,.2f}, {gap:+.1%})")
@@ -936,7 +959,7 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
     brk_chg = [a for a in acts if a["action"] == "BREAKER"]
     brands = [a for a in acts if a["action"] == "BRAND"]
     skips = [a for a in acts if a["action"] == "SKIP"]
-    excused = [a for a in acts if a["action"] == "EXCUSED"]
+    excused = [a for a in acts if a["action"] in ("EXCUSED", "GRACE")]
     parts = []
     if sells:
         parts.append("**SELL** " + ", ".join(f"{a['ticker']} ({a['detail'].split(';')[0]})" for a in sells))
@@ -1057,16 +1080,20 @@ def build_sections(ec: Dict[str, Any], meta: Dict[str, Dict[str, str]], ohlcv: D
         else:
             first_day = lane.us_days[0].date().isoformat()
             lane_line = (f"Cyclicals: complex breaker off{'' if brk.get('since') == first_day else ' since ' + since_txt} — the cyclical index ({brk['n']} names) is "
-                         f"{abs(brk['dd']):.0%} under its 250-session high (it switches on at 10%, on a day that is not an excused market fall). ")
+                         f"{abs(brk['dd']):.0%} under its 250-session high (it switches on at 10%, unless the NASDAQ-100 is in a real crash that day). ")
         lane_line += (f"Up-cycle gate (statements to {asof_g:%d %b}): open on {len(open_names)} of {len(lane_names)} lane names"
                       + (": " + ", ".join(open_names[:14]) + ("…" if len(open_names) > 14 else "") if open_names else "") + ".")
+        _nd = brk.get("ndx_dd")
         if brk.get("shock"):
-            lane_line += (" Today is an excused market fall — the S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its "
-                          "250-session high, or a -2 sigma day) and the storm strategy is not in a bear posture: a close under a PCB stop is excused while "
-                          "it holds above the floor, and the complex breaker cannot switch on today.")
-        elif brk.get("market_fall") and brk.get("bear"):
-            lane_line += (" The S&P 500 is falling and the storm strategy is in its bear posture (cash or short): a bear, not an exogenous fall — "
-                          "nothing is excused; a close under a PCB stop sells.")
+            lane_line += (f" Today counts as a real crash — the NASDAQ-100 is {abs(_nd or 0.0):.0%} under its 250-session high (10% or more, today or yesterday) "
+                          "and the storm strategy is not in a bear posture: a close under a PCB stop is excused while it holds above the floor, and the "
+                          "complex breaker cannot switch on today.")
+        elif brk.get("crash") and brk.get("bear"):
+            lane_line += (" The NASDAQ-100 is 10%+ under its high and the storm strategy is in its bear posture (cash or short): a bear, not an exogenous "
+                          "crash — nothing is excused; a close under a PCB stop sells.")
+        elif brk.get("market_fall") and not brk.get("bear") and _nd is not None:
+            lane_line += (f" The market is falling but not in a crash (NASDAQ-100 {abs(_nd):.1%} under its high; a crash is 10%): nothing is excused; "
+                          "a branded name that closes under its stop gets one more session.")
         rows_lane = []
         for t in sorted(set(lane_names) | {x for x in pos if lane.is_cyclical(x)}):
             st_l = lane.st.get(t) or {}

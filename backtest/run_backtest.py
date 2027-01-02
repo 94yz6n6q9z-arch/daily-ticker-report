@@ -882,8 +882,11 @@ PCB_CONFIG = dict(first_stop=0.30, start_speed=0.015, step=0.001, max_speed=0.07
 # tape, the two re-buys, the industry cap max(4, 25%) and the complex breaker (shock days excused; entry block + 50-day leash for unbranded names)
 # and since 17:13 MTY the same day: the market excuse (in the breaker and in the PCB) holds for exogenous falls only — not while the storm
 # strategy is in its structural-bear posture (CASH / SHORT)
-CANON_LANE = "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt"
-PREV_CANON_LANE = "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt"      # the excuse on every market fall (until 17:13 MTY)
+# Raul, 1 Jan 2027 19:15 MTY: "narrow to real crashes of the NASDAQ, more than 10% at least. Check we don't lose Micron." The excuse holds
+# only while the NASDAQ-100 is 10%+ under its 250-session high (no storm bear), at the breaker and at the PCB stop; at the stop a close
+# under it in a market fall that is not yet a crash gets one more session (Micron, 26 Mar 2026: the index was 9.7% under its high).
+CANON_LANE = "Caution/Exit; lane; breaker 10% ex NASDAQ crashes 10%: block + leash (50-day), branded exempt; 1-session grace before a crash is confirmed"
+PREV_CANON_LANE = "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt"      # the S&P test outside storm bears (17:13-19:15 MTY)
 # … and since the sanity check of 1 Jan 2027 the leverage carries a limit per name: no levered name above 25% of the book
 PREV_CANON_LEVER = "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed"      # no limit per name
 CANON_LEVER = PREV_CANON_LEVER + f"; no levered name above {int(gv.NAME_CAP * 100)}% of the book"
@@ -1110,8 +1113,16 @@ CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash 
 CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 8% only"] = _crash_lane(8, rule="dd10e")
 CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex NASDAQ crashes 10%: block + leash (50-day), branded exempt; PCB excuse on exogenous falls"] = _crash_lane(10, pcb_excuse="exo")
 # candidates that also run under the leverage rules and one close later
-CRASH_CANDIDATES = (crash_lane_name(8), crash_lane_name(9), crash_lane_name(10), crash_lane_name(10, 1))
-DELAY_CHECK = DELAY_CHECK + CRASH_CANDIDATES
+assert CANON_LANE == crash_lane_name(10, 1), "the canon lane is the 10% crash excuse with one session of grace"
+try:                                       # the live lane (gc_lane.py) must run the excuse the canon tests
+    import gc_lane as _gl
+    assert abs(_gl.CRASH["depth"] - 0.10) < 1e-12 and _gl.CRASH["high_window"] == 250 and _gl.GRACE_SESSIONS == int(CYC_VARIANTS[CANON_LANE]["pcb"].get("grace", 0)), \
+        "gc_lane's crash excuse (CRASH, GRACE_SESSIONS) differs from the canon lane's"
+except ImportError:
+    pass
+CYC_VARIANTS[CANON_LANE]["attrib"] = "lane crash10 grace"
+CRASH_CANDIDATES = (crash_lane_name(8), crash_lane_name(10), "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 10% only, 1-session grace")
+DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_CHECK)
 
 
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,

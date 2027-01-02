@@ -26,11 +26,16 @@ early, and a parabola that only price shows — and the whole complex tops toget
               250-session high on a day that is not excused; off when it is back within 10%. While on: no new
               cyclical buys (lane or list), and cyclicals that never branded are sold on the first close under their
               50-day average. Branded names answer to the PCB alone.
-  excuse      Raul, 1 Jan 2027: the excuse is for cyclicals in an exogenous (V-shape) market fall, not in a bear. A day is
-              excused when the S&P 500 itself is falling by the PCB's market test (4 daily sigmas under its 250-session
-              high, or a -2 sigma day; the worse of today and yesterday) AND the NDX storm-warning strategy is not in
-              its structural-bear posture (regime CASH or SHORT at the previous close). In a bear nothing is excused:
-              the breaker switches on at the first close 10% under the high, and a close under a PCB stop sells.
+  excuse      Raul, 1 Jan 2027 (19:15 MTY): only a real crash excuses. A day is excused when the NASDAQ-100 closed 10% or more
+              under its 250-session closing high, today or yesterday, AND the NDX storm-warning strategy is not in its
+              structural-bear posture (regime CASH or SHORT at the previous close). On an excused day the breaker does not
+              switch on and a close under a PCB stop is forgiven down to the floor. In a bear nothing is excused.
+  grace       a stock falls faster than the index: Micron closed under its stop on 26 Mar 2026 with the NASDAQ-100 9.7% under
+              its high, a day before it was 11.4% under. So a first close under the stop on a day the market is falling (the
+              PCB's own S&P 500 test: 4 daily sigmas under its 250-session high, or a -2 sigma day; no storm bear) but not yet
+              a crash gets ONE more session: at the next close the name is sold unless the crash is confirmed by then (excused)
+              or the close is back above the stop — which, by the PCB's own rule, has stepped down to the lower of the two
+              previous closes, so in practice: sold on a second lower close. Never under the floor.
 
 Everything here is computed on US trading days with each close carried forward (the backtest's calendar), so a Seoul
 or Tokyo listing is read on the same days as the S&P 500 shock test.
@@ -52,7 +57,7 @@ import pandas as pd
 
 import gc_score as gs
 
-LANE_VERSION = "1.1.0"            # 1.1.0 (1 Jan 2027): the market excuse holds for exogenous falls only, not in a storm bear
+LANE_VERSION = "1.2.0"            # 1.2.0 (1 Jan 2027, 19:15 MTY): only a real NASDAQ-100 crash (10%+) excuses; one session of grace at the stop
 ROOT = Path(__file__).resolve().parent
 FEED_PATH = ROOT / "data" / "cyclical_quarters.json"
 FEED_MAX_AGE_DAYS = 10            # older than this the gate is not trusted: no new lane entries (exits and the breaker still run)
@@ -65,6 +70,8 @@ PCB = dict(brand_multiple=4.0, brand_window=126, high_window=756, high_min=252, 
 BREAKER = dict(threshold=0.10, high_window=250, high_min=60, leash_ma=50, leash_min=30)
 SHOCK = dict(vol_window=60, dd_window=250, dd_min=20, dd_sigmas=-4.0, day_sigmas=-2.0)
 BEAR_REGIMES = ("CASH", "SHORT")        # the storm strategy's structural-bear posture: no excuse while the previous close left it there
+CRASH = dict(depth=0.10, high_window=250, high_min=20)      # a real crash: the NASDAQ-100 this far under its 250-session closing high, today or yesterday
+GRACE_SESSIONS = 1                      # a close under the stop in a market fall that is not (yet) a crash waits this many sessions
 REBUY = dict(shock_closes=3, shock_window=45, new_high=1.02)
 CAP_MIN, CAP_SHARE = 4, 0.25
 GATE_PROVEN = 0.15
@@ -245,9 +252,10 @@ class Lane:
 
     def __init__(self, ec: Dict[str, Any], ohlcv: Dict[str, pd.DataFrame], spx: Optional[pd.Series], in_universe: Callable[[str], bool],
                  is_month_end: Callable[[dt.date], bool], trading_days: Callable[[dt.date, dt.date], List[dt.date]],
-                 feed_path: Path = FEED_PATH, bear: Optional[pd.Series] = None):
+                 feed_path: Path = FEED_PATH, bear: Optional[pd.Series] = None, ndx: Optional[pd.Series] = None):
         """bear: per date, True when that close left the NDX storm-warning strategy in its structural-bear posture (regime
-        CASH or SHORT). None or empty = never a bear (every market fall is excused, as before 1 Jan 2027 17:13 MTY)."""
+        CASH or SHORT). None or empty = never a bear.
+        ndx: NASDAQ-100 closes. None or too short = no day counts as a real crash, so nothing is excused (said in the notes)."""
         self.is_month_end, self.trading_days = is_month_end, trading_days
         self.industry: Dict[str, Optional[str]] = {t: (e.get("info") or {}).get("industry") for t, e in ec.items() if isinstance(e, dict)}
         self.cyc_all: List[str] = sorted(t for t in self.industry if gs.is_cyclical(self.industry.get(t), t))
@@ -273,8 +281,23 @@ class Lane:
         else:
             self.bear_prev = pd.Series(False, index=self.us_days)
             self.bear_known = False
-            self.notes.append("Cyclicals lane: no storm regime on file — every market-wide fall is treated as exogenous (excused).")
-        self.shock: pd.Series = self.market_fall & ~self.bear_prev    # the excused days: exogenous falls only, never in a storm bear
+            self.notes.append("Cyclicals lane: no storm regime on file — no fall is treated as a bear.")
+        # a real crash: the NASDAQ-100 10%+ under its 250-session closing high, today or yesterday (Raul, 1 Jan 2027 19:15 MTY)
+        self.ndx_dd: pd.Series = pd.Series(np.nan, index=self.us_days)
+        self.crash: pd.Series = pd.Series(False, index=self.us_days)
+        self.crash_known = False
+        if ndx is not None and len(ndx.dropna()) >= 300:
+            n_ = ndx.dropna().astype("float64").copy()
+            n_.index = _naive(n_.index)
+            n_ = n_[~n_.index.duplicated()].sort_index().reindex(self.us_days, method="ffill")
+            self.ndx_dd = n_ / n_.rolling(CRASH["high_window"], min_periods=CRASH["high_min"]).max() - 1.0
+            worst_ = pd.concat([self.ndx_dd, self.ndx_dd.shift(1)], axis=1).min(axis=1)
+            self.crash = (worst_ <= -CRASH["depth"]).fillna(False)
+            self.crash_known = True
+        else:
+            self.notes.append("Cyclicals lane: no NASDAQ-100 history on file — no day counts as a real crash, so nothing is excused.")
+        self.fall: pd.Series = self.market_fall & ~self.bear_prev     # a market-wide fall outside a storm bear: grace at the stop, no more
+        self.shock: pd.Series = self.crash & ~self.bear_prev          # the excused days: real crashes only, never in a storm bear
         # frames for every cyclical name with prices
         self.frames: Dict[str, pd.DataFrame] = {}
         self.glitch: List[str] = []                                   # names with a bad print somewhere in the window (for the record)
@@ -358,13 +381,14 @@ class Lane:
         if i is None:
             i = int(np.searchsorted(self.us_days.values, np.datetime64(pd.Timestamp(d)), side="right")) - 1
         if i < 0:
-            return {"on": False, "dd": 0.0, "since": None, "n": 0, "shock": False, "market_fall": False, "bear": False}
+            return {"on": False, "dd": 0.0, "since": None, "n": 0, "shock": False, "market_fall": False, "bear": False, "crash": False, "ndx_dd": None}
         on = bool(self.cx["on"].iat[i])
         j = i
         while j > 0 and bool(self.cx["on"].iat[j - 1]) == on:
             j -= 1
         return {"on": on, "dd": float(self.cx["dd"].iat[i]), "since": self.us_days[j].date().isoformat(), "n": int(self.cx["n"].iat[i]),
-                "shock": bool(self.shock.iat[i]), "market_fall": bool(self.market_fall.iat[i]), "bear": bool(self.bear_prev.iat[i])}
+                "shock": bool(self.shock.iat[i]), "market_fall": bool(self.market_fall.iat[i]), "bear": bool(self.bear_prev.iat[i]),
+                "crash": bool(self.crash.iat[i]), "ndx_dd": (float(self.ndx_dd.iat[i]) if np.isfinite(self.ndx_dd.iat[i]) else None)}
 
     def breaker_on(self, d: dt.date) -> bool:
         return bool(self.breaker(d)["on"])
@@ -426,12 +450,13 @@ class Lane:
         2. names sold by the PCB earlier: has the run ended, or does a re-buy signal fire today;
         3. branding, the stop's move, and whether today's close broke it.
         Returns {'leash': {t: why}, 'pcb': {t: why}, 'rebuy': {t: kind}, 'branded': [...], 'excused': [...], 'lapsed': [...]}."""
-        res: Dict[str, Any] = {"leash": {}, "pcb": {}, "rebuy": {}, "branded": [], "excused": [], "lapsed": [], "ended": []}
+        res: Dict[str, Any] = {"leash": {}, "pcb": {}, "rebuy": {}, "branded": [], "excused": [], "lapsed": [], "ended": [], "grace": []}
         i = self._i(d)
         if i is None:
             return res
         on = bool(self.cx["on"].iat[i])
-        shock = bool(self.shock.iat[i])
+        shock = bool(self.shock.iat[i])                 # a real crash, no storm bear
+        fall = bool(self.fall.iat[i])                   # the market is falling (the PCB's S&P test), no storm bear
         iso = d.isoformat()
         # 1. leash
         if on:
@@ -495,12 +520,28 @@ class Lane:
             stop = min(stop, prev2)
             st["stop"] = float(stop)
             hit = bool(c < stop)
-            if hit and shock:
-                floor_ = max(float(st["first_stop"]), float(st["peak"]) * (1.0 - PCB["floor_from_high"]))
-                if c > floor_:
+            below0 = hit
+            floor_ = max(float(st["first_stop"]), float(st["peak"]) * (1.0 - PCB["floor_from_high"]))
+            g_ = int(st.get("grace") or 0)
+            if shock:
+                if hit and c > floor_:
                     hit = False
                     st["excused"] = iso
                     res["excused"].append(t)
+                g_ = 0
+            elif GRACE_SESSIONS and below0:
+                if g_ > 0:                                            # already waiting: one session less
+                    g_ -= 1
+                    if g_ > 0 and c > floor_ and fall:
+                        hit = False
+                elif c > floor_ and fall:                             # first close under the stop in a fall that is not a crash
+                    g_ = GRACE_SESSIONS
+                    hit = False
+                    st["grace_date"] = iso
+                    res["grace"].append(t)
+            if not below0 or hit:
+                g_ = 0
+            st["grace"] = g_
             if hit and shock:
                 st["shock_exit_px"], st["shock_exit_date"], st["shock_above"] = float(c), iso, 0
             if was_new:
