@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -45,8 +46,29 @@ def fetch(token: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-minutes", type=float, default=30.0)
+    ap.add_argument("--check", default="", help="only test the token: read the file once, write one line to this path, change nothing else "
+                                                "(prints the file's date, never the token, the stance or the file)")
     args = ap.parse_args()
     token = os.environ.get("NDXSW_TOKEN", "").strip()
+    if args.check:
+        if not token:
+            line = "NDXSW_TOKEN: not set in this workflow run (the secret is missing or empty)."
+        else:
+            try:
+                body = fetch(token)
+                as_of = str((body.get("today") or {}).get("as_of", ""))[:10]
+                line = f"NDXSW_TOKEN: works. state/position.json of ndx-stormwarning was read; it reports the close of {as_of or 'an unknown date'}."
+            except urllib.error.HTTPError as ex:
+                why = {401: "the token is not valid (wrong value or expired)", 403: "the token is valid but lacks the Contents: Read-only permission",
+                       404: "the token has no access to the repository ndx-stormwarning (or the file is missing)"}.get(ex.code, "unexpected answer")
+                line = f"NDXSW_TOKEN: does not work — GitHub answered {ex.code}: {why}."
+            except Exception as ex:  # noqa: BLE001
+                line = f"NDXSW_TOKEN: could not be tested — {type(ex).__name__}."
+        print(line)
+        out = Path(args.check)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC — {line}\n", encoding="utf-8")
+        return 0 if ": works" in line else 1
     if not token:
         print("NDXSW_TOKEN not set — the book falls back to the committed copy / the regime export (stale).")
         return 0

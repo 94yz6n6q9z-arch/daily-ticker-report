@@ -138,6 +138,7 @@ jobs:
         if: ${{ inputs.mode == 'tool' }}
         env:
           FMP_API_KEY: ${{ inputs.fmp_key == 'full' && secrets.FMP_API_KEY_II || secrets.FMP_API_KEY }}
+          NDXSW_TOKEN: ${{ secrets.NDXSW_TOKEN }}            # read-only on the storm repo; only tools/fetch_storm_position.py reads it
           GC_FMP_KEY_CLASS: ${{ inputs.fmp_key == 'full' && 'full' || 'default' }}
           GC_ADR_AUTO: ${{ inputs.adr_auto }}
           PYTHONUNBUFFERED: "1"
