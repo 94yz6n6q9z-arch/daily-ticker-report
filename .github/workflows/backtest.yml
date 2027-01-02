@@ -140,7 +140,9 @@ jobs:
           FMP_API_KEY: ${{ inputs.fmp_key == 'full' && secrets.FMP_API_KEY_II || secrets.FMP_API_KEY }}
           GC_FMP_KEY_CLASS: ${{ inputs.fmp_key == 'full' && 'full' || 'default' }}
           GC_ADR_AUTO: ${{ inputs.adr_auto }}
+          PYTHONUNBUFFERED: "1"
         run: |
+          set -o pipefail
           mkdir -p "${{ inputs.results_dir }}"
           python ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/tool.log"
 

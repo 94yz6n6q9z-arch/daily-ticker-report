@@ -75,7 +75,20 @@ def split(t: str) -> Tuple[str, str]:
     return tuple(t.rsplit(".", 1)) if "." in t else (t, "")          # type: ignore[return-value]
 
 
-def fmp_candidates(ticker: str) -> List[str]:
+def isin_code(isin: str, sfx: str) -> Optional[str]:
+    """The local exchange code that some ISINs carry inside them: Malaysia MYL1295OO004 -> 1295, Korea KR7005930003 -> 005930,
+    Taiwan TW0002330008 -> 2330. None where the ISIN does not embed the code."""
+    isin = (isin or "").upper()
+    if sfx == "KL" and isin.startswith("MYL") and len(isin) == 12:
+        return isin[3:7]
+    if sfx in ("KS", "KQ") and isin.startswith("KR7") and len(isin) == 12:
+        return isin[3:9]
+    if sfx in ("TW", "TWO") and isin.startswith("TW000") and len(isin) == 12:
+        return isin[5:9]
+    return None
+
+
+def fmp_candidates(ticker: str, isin: str = "") -> List[str]:
     """the rule's FMP symbol first, then the usual variants"""
     out: List[str] = []
 
@@ -93,10 +106,13 @@ def fmp_candidates(ticker: str) -> List[str]:
         bases += [base.lstrip("0").zfill(4), base.lstrip("0"), base.zfill(5)]
     if sfx in ("KS", "KQ") and base.isdigit():
         bases += [base.zfill(6)]
+    code = isin_code(isin, sfx)
+    if code:
+        bases.insert(0, code)
     for s in (SISTERS.get(sfx) or [sfx]):              # every spelling on the home suffix first, then the sister suffixes
         for b in bases:
             add(f"{b}.{s}" if s else b)
-    return out[:8]
+    return out[:9]
 
 
 class Yahoo:
@@ -272,7 +288,7 @@ def main() -> None:
             pick = [s_ for s_ in by_isin if s_ == rule] or [s_ for s_ in by_isin if split(s_)[1] in fam and (sfx or "." not in s_)]
             for s_ in pick[:2]:
                 cands.append((s_, "ISIN search"))
-            for k_, s_ in enumerate(fmp_candidates(tk)):
+            for k_, s_ in enumerate(fmp_candidates(tk, isin)):
                 if s_ not in [x for x, _ in cands]:
                     cands.append((s_, "rule" if k_ == 0 else "variant"))
             best: Optional[Dict[str, Any]] = None
@@ -363,7 +379,9 @@ def main() -> None:
         except Exception:  # noqa: BLE001
             yf = None
         for i_, r_ in need.iterrows():
-            cands_y = [x for x in [str(r_["yahoo_suggested"] or ""), str(r_["fmp_symbol"] or "")] if x]
+            _b, _sfx = split(str(r_["Ticker"]))
+            _code = isin_code(str(r_["ISIN"]), _sfx)
+            cands_y = [x for x in [str(r_["yahoo_suggested"] or ""), str(r_["fmp_symbol"] or ""), (f"{_code}.{_sfx}" if _code else "")] if x and x != "nan"]
             for cy in dict.fromkeys(cands_y):
                 if yf is None:
                     break
@@ -404,6 +422,12 @@ def main() -> None:
         for r in bad_y.itertuples():
             md.append(f"| {r.Ticker} | {r.Company} | {r.ISIN} | {r.Exchange} | {r.RawTicker} | {r.yahoo_suggested or '–'} | {r.fmp_symbol or '–'} ({r.fmp_status}) | "
                       f"{(r.yahoo_candidate + (' — CONFIRMED' if r.yahoo_candidate_ok else ' — not confirmed')) if r.yahoo_candidate else '–'} | {r.yahoo_candidate_ratio if r.yahoo_candidate_ratio is not None else '–'} |")
+    fixes = df[df["yahoo_candidate_ok"].astype(bool)]
+    if len(fixes):
+        md.append(f"\n**Confirmed Yahoo replacements: {len(fixes)}** (the replacement has prices on Yahoo and its close equals FMP's close for the same ISIN):\n")
+        md.append("| Universe ticker | Company | Replace with |\n|---|---|---|")
+        for r in fixes.itertuples():
+            md.append(f"| {r.Ticker} | {r.Company} | {r.yahoo_candidate} |")
     rev_y = df[df["yahoo_status"].astype(str).str.startswith("REVIEW")]
     if len(rev_y):
         md.append("\n**Names with prices that Yahoo files under another symbol for the same ISIN** (possible wrong line or wrong company):\n")
