@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TMUS,Telecom Services,False,False,-0.03450074791908264,70
+BKNG,Travel Services,False,False,-0.033996179699897766,103
+MTZ,Engineering & Construction,False,False,-0.033524997532367706,85
+AMZN,Internet Retail,False,False,-0.03133666515350342,61
+2313.HK,Textile Manufacturing,False,False,-0.02671412192285061,51
+MELI,Internet Retail,False,False,-0.024112820625305176,70
+AAPL,Consumer Electronics,False,False,-0.019176267087459564,115
+NFLX,Entertainment,False,False,-0.016429565846920013,79
+2319.HK,Packaged Foods,False,False,-0.01158443558961153,48
+TCL.AX,Infrastructure Operations,False,False,-0.011008081957697868,71
+ILMN,Diagnostics & Research,False,False,-0.009675126522779465,65
+FTNT,Software - Infrastructure,False,False,-0.008288523182272911,62
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.007903850637376308,55
+PGHN.SW,Asset Management,False,False,-0.007066615857183933,40
+CRM,Software - Application,False,False,-0.006282958667725325,72
+MU,Semiconductors,True,True,-0.005691546946763992,17
+SIKA.SW,Specialty Chemicals,False,False,-0.0056705167517066,55
+ADM.L,Insurance - Property & Casualty,False,False,-0.005567183252424002,50
+WBC.AX,Banks - Diversified,False,False,-0.005497886333614588,37
+REA.AX,Internet Content & Information,False,False,-0.005266063846647739,43
+CTSH,Information Technology Services,False,False,-0.005247276742011309,32
+CSU.TO,Software - Application,False,False,-0.004247942939400673,104
+SPSN.SW,Real Estate - Diversified,False,False,-0.0039022224955260754,103
+SMCI,Computer Hardware,True,True,-0.0038159603718668222,30
+MCHP,Semiconductors,True,True,-0.0036312572192400694,30
+H78.SI,Real Estate - Development,False,False,-0.0036094747483730316,53
+2338.HK,Auto Manufacturers,False,False,-0.0026107775047421455,6
+ORA.PA,Telecom Services,False,False,-0.0023567916359752417,37
+INTC,Semiconductors,True,True,-0.001944184536114335,4
+QCOM,Semiconductors,True,True,-0.0017343845684081316,30
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0015466026961803436,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0011885184794664383,40
+RMS.PA,Luxury Goods,False,False,0.0006133606657385826,27
+REGN,Biotechnology,False,False,0.009874244220554829,121
+ISRG,Medical Instruments & Supplies,False,False,0.026592791080474854,139

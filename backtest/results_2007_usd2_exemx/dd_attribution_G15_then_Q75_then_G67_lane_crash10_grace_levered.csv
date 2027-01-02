@@ -1,0 +1,63 @@
+ticker,industry,complex,cyclical,contribution,days_held
+1093.HK,Drug Manufacturers - General,False,False,-0.012190543115139008,20
+CSL.AX,Biotechnology,False,False,-0.01165316067636013,26
+2328.HK,Insurance - Property & Casualty,False,False,-0.010344053618609905,29
+INF.L,Publishing,False,False,-0.009619055315852165,29
+ITRK.L,Specialty Business Services,False,False,-0.008651204407215118,24
+REA.AX,Internet Content & Information,False,False,-0.008645222522318363,29
+MRO.L,Specialty Industrial Machinery,False,False,-0.008638710714876652,29
+STMPA.PA,Semiconductors,True,True,-0.008413974195718765,16
+AMZN,Internet Retail,False,False,-0.00787325482815504,28
+8001.T,Conglomerates,False,False,-0.007552510127425194,26
+INFY.NS,Information Technology Services,False,False,-0.007406865246593952,29
+SPX.L,Specialty Industrial Machinery,False,False,-0.0072061046957969666,29
+ISRG,Medical Instruments & Supplies,False,False,-0.007149148266762495,30
+RR.L,Aerospace & Defense,False,False,-0.007016967516392469,29
+HDFCBANK.NS,Banks - Regional,False,False,-0.006701945792883635,29
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.006683783605694771,21
+SIKA.SW,Specialty Chemicals,False,False,-0.006352422293275595,28
+3998.HK,Apparel Manufacturing,False,False,-0.006329475436359644,29
+SOON.SW,Medical Devices,False,False,-0.006179468706250191,23
+DIE.BR,Auto & Truck Dealerships,False,False,-0.006153845693916082,20
+CSU.TO,Software - Application,False,False,-0.006084493361413479,29
+MU,Semiconductors,True,True,-0.0060390932485461235,7
+2331.HK,Leisure,False,False,-0.0059229545295238495,28
+6988.T,Specialty Chemicals,False,False,-0.005917761940509081,25
+BNZL.L,Specialty Business Services,False,False,-0.005764389876276255,28
+H78.SI,Real Estate - Development,False,False,-0.005730559583753347,30
+ADM.L,Insurance - Property & Casualty,False,False,-0.005727016367018223,28
+ON,Semiconductors,True,True,-0.005576380528509617,12
+MRVL,Semiconductors,True,True,-0.005236074328422546,12
+AMD,Semiconductors,True,True,-0.005102218594402075,13
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.004959627985954285,17
+SPSN.SW,Real Estate - Diversified,False,False,-0.00476980721578002,19
+0966.HK,Insurance - Life,False,False,-0.00421046232804656,15
+LRCX,Semiconductor Equipment & Materials,True,True,-0.004136177245527506,8
+HARL.TA,Insurance - Diversified,False,False,-0.003816073527559638,22
+0066.HK,Railroads,False,False,-0.003772642696276307,20
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0033423148561269045,12
+2313.HK,Textile Manufacturing,False,False,-0.0031043835915625095,20
+LOTB.BR,Packaged Foods,False,False,-0.003096960252150893,19
+ICE,Financial Data & Stock Exchanges,False,False,-0.0029796110466122627,17
+0763.HK,Communication Equipment,False,False,-0.0029200606513768435,5
+TER,Semiconductor Equipment & Materials,True,True,-0.002526199910789728,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0024046036414802074,7
+ADI,Semiconductors,True,True,-0.0023246321361511946,4
+HEIA.AS,Beverages - Brewers,False,False,-0.002083013067021966,11
+TXN,Semiconductors,True,True,-0.002065140288323164,12
+NTAP,Software - Infrastructure,True,True,-0.002015230245888233,7
+HEIO.AS,Beverages - Brewers,False,False,-0.0017845539841800928,11
+SWKS,Semiconductors,True,True,-0.0015616822056472301,5
+INTC,Semiconductors,True,True,-0.0013545530382543802,17
+MELI,Internet Retail,False,False,-0.0013488824479281902,26
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0013252079952508211,13
+REGN,Biotechnology,False,False,-0.0012835904490202665,10
+005930.KS,Consumer Electronics,True,True,-0.001184219610877335,16
+MCHP,Semiconductors,True,True,-0.0011323292274028063,17
+S63.SI,Aerospace & Defense,False,False,-0.001109414268285036,30
+0175.HK,Auto Manufacturers,False,False,-0.0009772303747013211,2
+8697.T,Financial Data & Stock Exchanges,False,False,-0.000685250386595726,11
+AAPL,Consumer Electronics,False,False,-0.0003471266245469451,30
+TATACONSUM.NS,Packaged Foods,False,False,-0.0001698045525699854,29
+ILMN,Diagnostics & Research,False,False,0.0003398200497031212,30
+CRM,Software - Application,False,False,0.00043546990491449833,30

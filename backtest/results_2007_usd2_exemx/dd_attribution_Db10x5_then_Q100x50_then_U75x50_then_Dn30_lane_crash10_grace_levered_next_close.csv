@@ -1,0 +1,45 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.016995811834931374,16
+FTNT,Software - Infrastructure,False,False,-0.016933327540755272,10
+AFRM,Credit Services,False,False,-0.01670711860060692,36
+ABNB,Travel Services,False,False,-0.01581648364663124,58
+DASH,Internet Retail,False,False,-0.01566326804459095,64
+DDOG,Software - Application,False,False,-0.013198049739003181,55
+TSLA,Auto Manufacturers,False,False,-0.01234816201031208,57
+SOFI,Credit Services,False,False,-0.011674460023641586,43
+NTRA,Diagnostics & Research,False,False,-0.011082188226282597,7
+IOT,Software - Infrastructure,False,False,-0.01040223240852356,62
+MPWR,Semiconductors,True,True,-0.010378366336226463,35
+DXCM,Medical Devices,False,False,-0.010277829132974148,12
+TEAM,Software - Application,False,False,-0.009996183216571808,37
+BKNG,Travel Services,False,False,-0.009965349920094013,53
+LYV,Entertainment,False,False,-0.009099053218960762,63
+BPE.MI,Banks - Regional,False,False,-0.008900157175958157,63
+IBKR,Capital Markets,False,False,-0.008220911026000977,58
+PLTR,Software - Infrastructure,False,False,-0.0077237216755747795,62
+ON,Semiconductors,True,True,-0.007475597783923149,61
+WDAY,Software - Application,False,False,-0.007403935305774212,63
+FIX,Engineering & Construction,False,False,-0.007017793599516153,62
+NVDA,Semiconductors,True,True,-0.006850752979516983,19
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.006753100082278252,15
+MELI,Internet Retail,False,False,-0.006624164991080761,20
+NET,Software - Infrastructure,False,False,-0.0051840608939528465,22
+323410.KS,Banks - Regional,False,False,-0.005183825269341469,7
+ENTG,Semiconductor Equipment & Materials,True,True,-0.004886578768491745,26
+URI,Rental & Leasing Services,False,False,-0.004643370397388935,63
+ARGX.BR,Biotechnology,False,False,-0.004373952746391296,64
+POLICYBZR.NS,Insurance Brokers,False,False,-0.004354784265160561,60
+AMD,Semiconductors,True,True,-0.00426949979737401,24
+TOST,Software - Infrastructure,False,False,-0.004164118319749832,21
+RBA.TO,Specialty Business Services,False,False,-0.004046296235173941,33
+AXON,Aerospace & Defense,False,False,-0.003899931674823165,3
+PANW,Software - Infrastructure,False,False,-0.0035699333529919386,64
+INDHOTEL.NS,Lodging,False,False,-0.0033718678168952465,60
+ANET,Computer Hardware,True,False,-0.0023668017238378525,57
+FCNCA,Banks - Regional,False,False,0.000454009510576725,39
+APO,Asset Management,False,False,0.0005098015535622835,64
+VBL.NS,Beverages - Non-Alcoholic,False,False,0.0006198666524142027,46
+NU,Banks - Regional,False,False,0.0012142029590904713,63
+ZS,Software - Infrastructure,False,False,0.002312981989234686,23
+CRWD,Software - Infrastructure,False,False,0.007234481628984213,64
+PDD,Internet Retail,False,False,0.008094757795333862,36

@@ -1,0 +1,69 @@
+# worst drawdown -25.1%: 2026-06-18 → 2026-11-19
+
+sum of daily contributions over the episode -25.0% (arithmetic; the compounded fall is -25.1%)
+
+semis complex -13.0% (22 names), everything else -12.1% (18 names)
+
+| industry | contribution | names |
+|---|---:|---:|
+| Semiconductor Equipment & Materials | -6.5% | 7 |
+| Semiconductors | -5.0% | 8 |
+| Software - Application | -4.9% | 2 |
+| Electronic Components | -1.6% | 2 |
+| Electrical Equipment & Parts | -1.6% | 2 |
+| Computer Hardware | -1.2% | 3 |
+| Software - Infrastructure | -1.2% | 3 |
+| Footwear & Accessories | -1.2% | 1 |
+| Banks - Diversified | -1.1% | 2 |
+| Engineering & Construction | -0.7% | 1 |
+| Financial Data & Stock Exchanges | -0.6% | 1 |
+| Biotechnology | -0.5% | 1 |
+| Consumer Electronics | -0.3% | 1 |
+| Specialty Chemicals | -0.3% | 1 |
+| Insurance - Diversified | +0.2% | 1 |
+| Packaged Foods | +0.2% | 1 |
+| Banks - Regional | +0.3% | 2 |
+| Drug Manufacturers - General | +1.2% | 1 |
+
+| ticker | industry | cyclical | contribution | days held |
+|---|---|---|---:|---:|
+| DDOG | Software - Application |  | -3.5% | 60 |
+| PLTR | Software - Infrastructure |  | -2.2% | 17 |
+| ENTG | Semiconductor Equipment & Materials | yes | -1.6% | 16 |
+| SNOW | Software - Application |  | -1.4% | 75 |
+| WDC | Computer Hardware | yes | -1.2% | 12 |
+| 7936.T | Footwear & Accessories |  | -1.2% | 12 |
+| POLYCAB.NS | Electrical Equipment & Parts |  | -1.2% | 57 |
+| ASML.AS | Semiconductor Equipment & Materials | yes | -1.1% | 26 |
+| 6857.T | Semiconductor Equipment & Materials | yes | -1.1% | 6 |
+| 8035.T | Semiconductor Equipment & Materials | yes | -1.0% | 24 |
+| TER | Semiconductor Equipment & Materials | yes | -1.0% | 14 |
+| CLS.TO | Electronic Components |  | -0.9% | 19 |
+| CRDO | Semiconductors | yes | -0.9% | 13 |
+| INTC | Semiconductors | yes | -0.8% | 12 |
+| MRVL | Semiconductors | yes | -0.8% | 7 |
+| 8306.T | Banks - Diversified |  | -0.8% | 101 |
+| APH | Electronic Components |  | -0.7% | 108 |
+| NET | Software - Infrastructure |  | -0.7% | 1 |
+| ON | Semiconductors | yes | -0.7% | 10 |
+| SNDK | Computer Hardware | yes | -0.7% | 10 |
+| 000660.KS | Semiconductors | yes | -0.7% | 9 |
+| FIX | Engineering & Construction |  | -0.7% | 35 |
+| NVMI.TA | Semiconductor Equipment & Materials | yes | -0.7% | 10 |
+| BSE.NS | Financial Data & Stock Exchanges |  | -0.6% | 36 |
+| ARGX.BR | Biotechnology |  | -0.5% | 85 |
+| MU | Semiconductors | yes | -0.5% | 9 |
+| BE | Electrical Equipment & Parts |  | -0.4% | 7 |
+| HSBA.L | Banks - Diversified |  | -0.4% | 80 |
+| ADI | Semiconductors | yes | -0.4% | 10 |
+| 005930.KS | Consumer Electronics | yes | -0.3% | 10 |
+| NXPI | Semiconductors | yes | -0.3% | 10 |
+| SOLARINDS.NS | Specialty Chemicals |  | -0.3% | 30 |
+| AMAT | Semiconductor Equipment & Materials | yes | -0.2% | 21 |
+| BIRG.IR | Banks - Regional |  | -0.1% | 108 |
+| ASRNL.AS | Insurance - Diversified |  | +0.2% | 24 |
+| 003230.KS | Packaged Foods |  | +0.2% | 36 |
+| O39.SI | Banks - Regional |  | +0.4% | 106 |
+| ANET | Computer Hardware |  | +0.7% | 108 |
+| LLY | Drug Manufacturers - General |  | +1.2% | 100 |
+| NTAP | Software - Infrastructure | yes | +1.8% | 94 |

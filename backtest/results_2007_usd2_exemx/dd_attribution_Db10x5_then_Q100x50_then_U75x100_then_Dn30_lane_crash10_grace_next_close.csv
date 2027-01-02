@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.01753789559006691,32
+NET,Software - Infrastructure,False,False,-0.016891326755285263,20
+SOFI,Credit Services,False,False,-0.014800842851400375,16
+3690.HK,Internet Retail,False,False,-0.014170223847031593,17
+CRWD,Software - Infrastructure,False,False,-0.014120589941740036,35
+TEAM,Software - Application,False,False,-0.013566398993134499,20
+RKLB,Aerospace & Defense,False,False,-0.012612076476216316,11
+RMS.PA,Luxury Goods,False,False,-0.01260615885257721,35
+CCL,Travel Services,False,False,-0.012365041300654411,18
+AXON,Aerospace & Defense,False,False,-0.011515478603541851,13
+YMM,Software - Application,False,False,-0.01094251498579979,35
+8306.T,Banks - Diversified,False,False,-0.010603105649352074,33
+ZS,Software - Infrastructure,False,False,-0.009490393102169037,8
+MELI,Internet Retail,False,False,-0.008712599985301495,8
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.00829501636326313,7
+RBLX,Electronic Gaming & Multimedia,False,False,-0.008125556632876396,8
+TOST,Software - Infrastructure,False,False,-0.007696213666349649,15
+WISE.L,Information Technology Services,False,False,-0.007347855716943741,35
+D05.SI,Banks - Regional,False,False,-0.007310899905860424,34
+STT,Asset Management,False,False,-0.007152330130338669,16
+NTRA,Diagnostics & Research,False,False,-0.006861486937850714,18
+9926.HK,Biotechnology,False,False,-0.005621189251542091,25
+8136.T,Specialty Retail,False,False,-0.0051178899593651295,33
+ANET,Computer Hardware,True,False,-0.004909798968583345,9
+DDOG,Software - Application,False,False,-0.004908386617898941,7
+NTRS,Asset Management,False,False,-0.004697015043348074,21
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004265455529093742,4
+BCP.LS,Banks - Regional,False,False,-0.003618391463533044,35
+RBA.TO,Specialty Business Services,False,False,-0.003573132213205099,35
+1209.HK,Real Estate Services,False,False,-0.0017913966439664364,24
+LUMI.TA,Banks - Regional,False,False,-0.0015376119408756495,28
+FIX,Engineering & Construction,False,False,-0.000820027431473136,3
+H,Lodging,False,False,-0.0006839492125436664,4
+INDHOTEL.NS,Lodging,False,False,0.001661510905250907,2

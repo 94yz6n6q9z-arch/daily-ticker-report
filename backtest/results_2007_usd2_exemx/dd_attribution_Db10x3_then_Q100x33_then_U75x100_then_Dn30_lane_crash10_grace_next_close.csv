@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AMZN,Internet Retail,False,False,-0.0541815385222435,61
+TMUS,Telecom Services,False,False,-0.03528843820095062,71
+BKNG,Travel Services,False,False,-0.030402423813939095,104
+2313.HK,Textile Manufacturing,False,False,-0.029402585700154305,51
+AAPL,Consumer Electronics,False,False,-0.023174278438091278,115
+MELI,Internet Retail,False,False,-0.02283521369099617,71
+MTZ,Engineering & Construction,False,False,-0.017634745687246323,86
+ILMN,Diagnostics & Research,False,False,-0.013458995148539543,66
+NFLX,Entertainment,False,False,-0.01251540333032608,80
+FTNT,Software - Infrastructure,False,False,-0.012431611306965351,63
+CTSH,Information Technology Services,False,False,-0.008694250136613846,33
+WBC.AX,Banks - Diversified,False,False,-0.008227475918829441,38
+ADM.L,Insurance - Property & Casualty,False,False,-0.008186804130673409,51
+2319.HK,Packaged Foods,False,False,-0.00811476819217205,48
+PGHN.SW,Asset Management,False,False,-0.008004729636013508,41
+MU,Semiconductors,True,True,-0.0074175503104925156,18
+H78.SI,Real Estate - Development,False,False,-0.006226754281669855,53
+REA.AX,Internet Content & Information,False,False,-0.0058372486382722855,44
+MCHP,Semiconductors,True,True,-0.004857840482145548,31
+CSU.TO,Software - Application,False,False,-0.004726063925772905,105
+SMCI,Computer Hardware,True,True,-0.0043578301556408405,31
+CRM,Software - Application,False,False,-0.003459810744971037,73
+QCOM,Semiconductors,True,True,-0.002414807677268982,31
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0019844514317810535,22
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0015527266077697277,40
+INTC,Semiconductors,True,True,-0.0014409692957997322,4
+0001.HK,Conglomerates,False,False,-0.00033979423460550606,1
+LRCX,Semiconductor Equipment & Materials,True,True,-0.00027139746816828847,1
+REGN,Biotechnology,False,False,0.013360540382564068,121
+ISRG,Medical Instruments & Supplies,False,False,0.03725528344511986,138
