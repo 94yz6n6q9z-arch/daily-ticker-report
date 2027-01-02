@@ -234,6 +234,9 @@ def member_mask(S: np.ndarray, date_codes: np.ndarray, spec: str, extra: Optiona
             keep = keep & np.isfinite(c) & (c >= thr)
             continue
         if mode == "n":                                  # at most p names per date: the highest among the survivors
+            if alt is not None:                          # "Dn30x5": of them at most 5 from outside today's universe (their highest)
+                rk_o = pd.Series(np.where(keep & ~ref, c, np.nan)).groupby(date_codes).rank(ascending=False, method="first").values
+                keep = keep & (ref | (np.isfinite(rk_o) & (rk_o <= alt)))
             rk = pd.Series(np.where(keep, c, np.nan)).groupby(date_codes).rank(ascending=False, method="first").values
             keep = keep & np.isfinite(rk) & (rk <= p)
             continue

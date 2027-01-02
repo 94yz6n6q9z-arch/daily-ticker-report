@@ -1292,20 +1292,23 @@ def _list_profile(core: pd.DataFrame, mm: np.ndarray, spec: str, S: np.ndarray, 
              f"month-ends with fewer than 15 names {int((per['n'] < 15).sum())} of {len(per)}, with more than 30 names {int((per['n'] > 30).sum())}; "
              f"names from outside today's universe {per['n_other'].mean():.1f} on average.\n"]
     r_ = selection.parse(spec)
-    for (metric, pv), mode in zip(r_["stages"], r_.get("modes", [])):
-        if mode == "b" and metric == "A":
-            thr = selection.bar_value(a_val, ref, pv)
-            near = ref & np.isfinite(a_val) & (np.abs(a_val - thr) <= 2.5)
-            def med(cn, mult=1.0):
-                v = extra_cols.get(cn)
-                return float(np.nanmedian(np.asarray(v, dtype=float)[near]) * mult) if (v is not None and near.any()) else float("nan")
-            share_ref = float((ref & np.isfinite(a_val) & (a_val >= thr)).sum() / max(1, (ref & np.isfinite(a_val)).sum()))
-            by_year = pd.Series((a_val >= thr) & ref & np.isfinite(a_val)).groupby(d["date"].dt.year.values).sum() / pd.Series(ref & np.isfinite(a_val)).groupby(d["date"].dt.year.values).sum()
-            lines.append(f"**Bar A{'b'}{pv:g}: growth score ≥ {thr:.1f} (of 100).** A company at the bar (medians of today's-universe rows within 2.5 points of it, "
-                         f"{int(near.sum())} company-months): revenue growth latest quarter {med('g_q', 100):.0f}%, trailing year {med('g_ttm', 100):.0f}%, three-year rate {med('g_3y', 100):.0f}% a year, "
-                         f"{med('share15_8q', 8):.1f} of the last 8 quarters at 15%+, {med('consistency_8q', 8):.1f} of 8 growing. "
-                         f"Cleared by {share_ref:.1%} of today's-universe company-months; by year, lowest {by_year.min():.1%} ({int(by_year.idxmin())}), highest {by_year.max():.1%} ({int(by_year.idxmax())}).\n")
-            print(f"[list] {spec}: bar {metric}b{pv:g} = {thr:.1f}; at the bar: latest quarter {med('g_q', 100):.0f}%, trailing year {med('g_ttm', 100):.0f}%, 3-year {med('g_3y', 100):.0f}%, {med('share15_8q', 8):.1f}/8 quarters 15%+")
+    for (metric, pv), mode, alt_ in zip(r_["stages"], r_.get("modes", []), r_.get("alts", []) or [None] * len(r_["stages"])):
+        if mode == "b" and metric in ("A", "D"):
+            m_val = a_val if metric == "A" else selection.metric_values("D", np.where(A_ok, S, 0.0), A_ok, dcodes, extra_cols)
+            sfx = "" if metric == "A" else "_usd"
+            for who, pv_ in (("today's names", pv),) + ((("names outside today's universe", alt_),) if alt_ is not None else ()):
+                thr = selection.bar_value(m_val, ref, pv_)
+                near = ref & np.isfinite(m_val) & (np.abs(m_val - thr) <= 2.5)
+                def med(cn, mult=1.0):
+                    v = extra_cols.get(cn + sfx)
+                    return float(np.nanmedian(np.asarray(v, dtype=float)[near]) * mult) if (v is not None and near.any()) else float("nan")
+                share_ref = float((ref & np.isfinite(m_val) & (m_val >= thr)).sum() / max(1, (ref & np.isfinite(m_val)).sum()))
+                by_year = pd.Series((m_val >= thr) & ref & np.isfinite(m_val)).groupby(d["date"].dt.year.values).sum() / pd.Series(ref & np.isfinite(m_val)).groupby(d["date"].dt.year.values).sum()
+                lines.append(f"**Bar {metric}b{pv_:g} ({who}): growth score ≥ {thr:.1f} (of 100){', revenue in US dollars' if sfx else ''}.** A company at the bar (medians of today's-universe rows within 2.5 points of it, "
+                             f"{int(near.sum())} company-months): revenue growth latest quarter {med('g_q', 100):.0f}%, trailing year {med('g_ttm', 100):.0f}%, three-year rate {med('g_3y', 100):.0f}% a year, "
+                             f"{med('share15_8q', 8):.1f} of the last 8 quarters at 15%+, {med('consistency_8q', 8):.1f} of 8 growing. "
+                             f"Cleared by {share_ref:.1%} of today's-universe company-months; by year, lowest {by_year.min():.1%} ({int(by_year.idxmin())}), highest {by_year.max():.1%} ({int(by_year.idxmax())}).\n")
+                print(f"[list] {spec}: bar {metric}b{pv_:g} ({who}) = {thr:.1f}; at the bar: latest quarter {med('g_q', 100):.0f}%, trailing year {med('g_ttm', 100):.0f}%, 3-year {med('g_3y', 100):.0f}%, {med('share15_8q', 8):.1f}/8 quarters 15%+")
     lines.append("| Year | Average | Smallest | Largest | From outside today's universe (average) |\n|---|---|---|---|---|")
     for y_, r in yr.iterrows():
         lines.append(f"| {int(y_)} | {r['average']:.1f} | {int(r['smallest'])} | {int(r['largest'])} | {r['outside_today']:.1f} |")
