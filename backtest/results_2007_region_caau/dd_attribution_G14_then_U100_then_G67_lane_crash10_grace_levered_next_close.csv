@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.030379602685570717,28
+BKNG,Travel Services,False,False,-0.02525246888399124,18
+V,Credit Services,False,False,-0.020699478685855865,20
+TER,Semiconductor Equipment & Materials,True,True,-0.014405477792024612,13
+CSU.TO,Software - Application,False,False,-0.013075653463602066,47
+TDG,Aerospace & Defense,False,False,-0.012780633755028248,49
+ISRG,Medical Instruments & Supplies,False,False,-0.012356529012322426,49
+ICE,Financial Data & Stock Exchanges,False,False,-0.012149845249950886,43
+MCHP,Semiconductors,True,True,-0.011848539113998413,18
+MU,Semiconductors,True,True,-0.010694282129406929,7
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010647178627550602,10
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.010002397000789642,20
+MRVL,Semiconductors,True,True,-0.00997990183532238,9
+AMZN,Internet Retail,False,False,-0.00987638533115387,22
+CNC,Healthcare Plans,False,False,-0.00960465520620346,49
+AMD,Semiconductors,True,True,-0.009229601360857487,10
+INTC,Semiconductors,True,True,-0.009109685197472572,12
+STMPA.PA,Semiconductors,True,True,-0.008946597576141357,10
+CTSH,Information Technology Services,False,False,-0.00847888644784689,49
+MELI,Internet Retail,False,False,-0.007612142246216536,49
+NTAP,Software - Infrastructure,True,True,-0.00756231602281332,7
+ON,Semiconductors,True,True,-0.007267538458108902,10
+AAPL,Consumer Electronics,False,False,-0.006615133490413427,49
+CMG,Restaurants,False,False,-0.006527669262140989,49
+RSG,Waste Management,False,False,-0.006494309287518263,49
+005930.KS,Consumer Electronics,True,True,-0.005384290590882301,9
+TXN,Semiconductors,True,True,-0.004407695960253477,10
+CRM,Software - Application,False,False,-0.004068770911544561,49
+8035.T,Semiconductor Equipment & Materials,True,True,-0.003916372545063496,6
+XPO,Trucking,False,False,-0.0035892711021006107,12
+ADI,Semiconductors,True,True,-0.0019278924446552992,3
+LRCX,Semiconductor Equipment & Materials,True,True,-0.001126288902014494,8
+ENTG,Semiconductor Equipment & Materials,True,True,-0.00018910085782408714,10
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,2.868927549570799e-05,4
+NFLX,Entertainment,False,False,0.004291847813874483,49
+ILMN,Diagnostics & Research,False,False,0.006204105447977781,49

@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTNT,Software - Infrastructure,False,False,-0.023254839703440666,10
+SMCI,Computer Hardware,True,True,-0.02228149026632309,16
+WISE.L,Information Technology Services,False,False,-0.02209792286157608,63
+WTC.AX,Software - Application,False,False,-0.021488718688488007,25
+AFRM,Credit Services,False,False,-0.021449550986289978,36
+DASH,Internet Retail,False,False,-0.02117745205760002,64
+DDOG,Software - Application,False,False,-0.01773962192237377,55
+TSLA,Auto Manufacturers,False,False,-0.01633317768573761,57
+SOFI,Credit Services,False,False,-0.014491807669401169,43
+NTRA,Diagnostics & Research,False,False,-0.013925893232226372,7
+IOT,Software - Infrastructure,False,False,-0.013892955146729946,62
+BKNG,Travel Services,False,False,-0.013411562889814377,53
+TEAM,Software - Application,False,False,-0.013154967688024044,37
+LYV,Entertainment,False,False,-0.012405549176037312,63
+IBKR,Capital Markets,False,False,-0.011046229861676693,58
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009274609386920929,15
+MELI,Internet Retail,False,False,-0.008248847909271717,20
+CSU.TO,Software - Application,False,False,-0.008229064755141735,62
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0069359904155135155,26
+NET,Software - Infrastructure,False,False,-0.0068315318785607815,22
+ARGX.BR,Biotechnology,False,False,-0.005734414327889681,64
+URI,Rental & Leasing Services,False,False,-0.005581492558121681,63
+TOST,Software - Infrastructure,False,False,-0.005406605079770088,21
+RBA.TO,Specialty Business Services,False,False,-0.005210873205214739,33
+PANW,Software - Infrastructure,False,False,-0.0051938872784376144,64
+ON,Semiconductors,True,True,-0.004629186354577541,39
+ANET,Computer Hardware,True,False,-0.003307729959487915,57
+NVDA,Semiconductors,True,True,-0.0013486435636878014,2
+FCNCA,Banks - Regional,False,False,0.0006884215399622917,39
+NU,Banks - Regional,False,False,0.001971650868654251,63
+ZS,Software - Infrastructure,False,False,0.0028448868542909622,23
+PME.AX,Health Information Services,False,False,0.003278997726738453,61
+CRWD,Software - Infrastructure,False,False,0.009498698636889458,64
+PDD,Internet Retail,False,False,0.010780628770589828,36

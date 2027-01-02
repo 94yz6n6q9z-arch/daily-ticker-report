@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.020487239584326744,40
+PME.AX,Health Information Services,False,False,-0.019074290990829468,36
+GRAB,Software - Application,False,False,-0.017593570053577423,39
+NET,Software - Infrastructure,False,False,-0.014892841689288616,24
+CRWD,Software - Infrastructure,False,False,-0.01229654811322689,40
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012081984430551529,9
+CCL,Travel Services,False,False,-0.012012483552098274,22
+RKLB,Aerospace & Defense,False,False,-0.011779701337218285,15
+MELI,Internet Retail,False,False,-0.01172373816370964,8
+SOFI,Credit Services,False,False,-0.011412081308662891,20
+8306.T,Banks - Diversified,False,False,-0.010896094143390656,37
+YMM,Software - Application,False,False,-0.010037575848400593,40
+INSM,Biotechnology,False,False,-0.00854535959661007,37
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008378288708627224,7
+ANET,Computer Hardware,True,False,-0.008311250247061253,13
+ZS,Software - Infrastructure,False,False,-0.008310656063258648,40
+WISE.L,Information Technology Services,False,False,-0.00817917287349701,40
+RCL,Travel Services,False,False,-0.007997393608093262,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007557901553809643,18
+AXON,Aerospace & Defense,False,False,-0.007043171674013138,17
+DDOG,Software - Application,False,False,-0.00675715459510684,11
+CSU.TO,Software - Application,False,False,-0.006690052337944508,38
+STT,Asset Management,False,False,-0.0065991017036139965,16
+TOST,Software - Infrastructure,False,False,-0.006228143814951181,19
+6857.T,Semiconductor Equipment & Materials,True,True,-0.005911864805966616,4
+NTRA,Diagnostics & Research,False,False,-0.005887501873075962,22
+NTRS,Asset Management,False,False,-0.005666072480380535,25
+3690.HK,Internet Retail,False,False,-0.00565291615203023,17
+FIX,Engineering & Construction,False,False,-0.005402648355811834,7
+ARGX.BR,Biotechnology,False,False,-0.0048440974205732346,36
+REA.AX,Internet Content & Information,False,False,-0.004502127878367901,25
+H,Lodging,False,False,-0.004107657354325056,8
+RBA.TO,Specialty Business Services,False,False,-0.0030256062746047974,40
+NOW,Software - Application,False,False,-0.003023923607543111,13
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00022285144950728863,1

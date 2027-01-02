@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.023083830252289772,17
+V,Credit Services,False,False,-0.02105940319597721,19
+REGN,Biotechnology,False,False,-0.01772647351026535,27
+ISRG,Medical Instruments & Supplies,False,False,-0.01602374017238617,49
+CSU.TO,Software - Application,False,False,-0.01515604555606842,47
+ICE,Financial Data & Stock Exchanges,False,False,-0.0139230377972126,44
+AMZN,Internet Retail,False,False,-0.012521933764219284,21
+TER,Semiconductor Equipment & Materials,True,True,-0.011835583485662937,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.011419562622904778,9
+MCHP,Semiconductors,True,True,-0.010578452609479427,17
+TDG,Aerospace & Defense,False,False,-0.010562106035649776,49
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.010246180929243565,19
+MU,Semiconductors,True,True,-0.009832065552473068,7
+AMD,Semiconductors,True,True,-0.009699913673102856,9
+MRVL,Semiconductors,True,True,-0.009591616690158844,9
+STMPA.PA,Semiconductors,True,True,-0.009092526510357857,9
+CTSH,Information Technology Services,False,False,-0.008815228939056396,49
+ON,Semiconductors,True,True,-0.008638150990009308,9
+INTC,Semiconductors,True,True,-0.008366306312382221,11
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.007963769137859344,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.007045721635222435,8
+TRI.TO,Specialty Business Services,False,False,-0.006949605420231819,47
+RSG,Waste Management,False,False,-0.006419408600777388,49
+AAPL,Consumer Electronics,False,False,-0.005937168374657631,49
+CMG,Restaurants,False,False,-0.005662323907017708,49
+CNC,Healthcare Plans,False,False,-0.005582143552601337,49
+XPO,Trucking,False,False,-0.004746001213788986,13
+ADI,Semiconductors,True,True,-0.003472662530839443,3
+TXN,Semiconductors,True,True,-0.00342257390730083,9
+NTAP,Software - Infrastructure,True,True,-0.003242496633902192,7
+005930.KS,Consumer Electronics,True,True,-0.0031060376204550266,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0013690213672816753,3
+CRM,Software - Application,False,False,-0.0011109933257102966,49
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0009151769336313009,5
+MELI,Internet Retail,False,False,-6.673642201349139e-05,49
+NFLX,Entertainment,False,False,0.004535826854407787,49
+ILMN,Diagnostics & Research,False,False,0.004999913740903139,49

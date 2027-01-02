@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.022104226052761078,40
+PME.AX,Health Information Services,False,False,-0.020408164709806442,36
+GRAB,Software - Application,False,False,-0.018773376941680908,39
+NET,Software - Infrastructure,False,False,-0.015974119305610657,24
+TEAM,Software - Application,False,False,-0.015275105834007263,24
+RBLX,Electronic Gaming & Multimedia,False,False,-0.013117349706590176,9
+CRWD,Software - Infrastructure,False,False,-0.013071738183498383,40
+RKLB,Aerospace & Defense,False,False,-0.012650235556066036,15
+CCL,Travel Services,False,False,-0.01261262595653534,22
+MELI,Internet Retail,False,False,-0.012611577287316322,8
+SOFI,Credit Services,False,False,-0.012040109373629093,20
+8306.T,Banks - Diversified,False,False,-0.011571338400244713,37
+YMM,Software - Application,False,False,-0.010920980013906956,40
+ZS,Software - Infrastructure,False,False,-0.008962548337876797,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008864983916282654,7
+ANET,Computer Hardware,True,False,-0.008821657858788967,13
+WISE.L,Information Technology Services,False,False,-0.008640186861157417,40
+INSM,Biotechnology,False,False,-0.00848465971648693,14
+RCL,Travel Services,False,False,-0.008354203775525093,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007961244322359562,18
+AXON,Aerospace & Defense,False,False,-0.00752489035949111,17
+DDOG,Software - Application,False,False,-0.007355108857154846,11
+STT,Asset Management,False,False,-0.0069598425179719925,16
+TOST,Software - Infrastructure,False,False,-0.0065088896080851555,19
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006242471747100353,4
+NTRA,Diagnostics & Research,False,False,-0.0061773983761668205,22
+NTRS,Asset Management,False,False,-0.005873664282262325,25
+3690.HK,Internet Retail,False,False,-0.005850823596119881,17
+FIX,Engineering & Construction,False,False,-0.005525134038180113,7
+REA.AX,Internet Content & Information,False,False,-0.004915875382721424,25
+ARGX.BR,Biotechnology,False,False,-0.004845925606787205,36
+H,Lodging,False,False,-0.004347034730017185,8
+RBA.TO,Specialty Business Services,False,False,-0.0032721031457185745,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00022255803924053907,1

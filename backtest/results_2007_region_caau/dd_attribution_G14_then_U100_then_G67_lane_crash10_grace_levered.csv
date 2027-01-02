@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.024305738508701324,17
+V,Credit Services,False,False,-0.02207656390964985,19
+REGN,Biotechnology,False,False,-0.018835365772247314,27
+ISRG,Medical Instruments & Supplies,False,False,-0.016865946352481842,49
+CSU.TO,Software - Application,False,False,-0.016073284670710564,47
+ICE,Financial Data & Stock Exchanges,False,False,-0.014756524935364723,44
+AMZN,Internet Retail,False,False,-0.013086928054690361,21
+TER,Semiconductor Equipment & Materials,True,True,-0.012294498272240162,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.011941500008106232,9
+TDG,Aerospace & Defense,False,False,-0.01108571421355009,49
+MCHP,Semiconductors,True,True,-0.011037971824407578,17
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.010798284783959389,19
+MU,Semiconductors,True,True,-0.010149678215384483,7
+AMD,Semiconductors,True,True,-0.01000817772001028,9
+MRVL,Semiconductors,True,True,-0.009897500276565552,9
+STMPA.PA,Semiconductors,True,True,-0.009384574368596077,9
+CTSH,Information Technology Services,False,False,-0.009119215421378613,49
+ON,Semiconductors,True,True,-0.008916566148400307,9
+INTC,Semiconductors,True,True,-0.008675689809024334,11
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008210859261453152,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.007327480241656303,8
+RSG,Waste Management,False,False,-0.0067157563753426075,49
+AAPL,Consumer Electronics,False,False,-0.006081435829401016,49
+CMG,Restaurants,False,False,-0.0057470062747597694,49
+CNC,Healthcare Plans,False,False,-0.005538375582545996,49
+XPO,Trucking,False,False,-0.005043378099799156,13
+ADI,Semiconductors,True,True,-0.0036614835262298584,3
+TXN,Semiconductors,True,True,-0.0035328578669577837,9
+NTAP,Software - Infrastructure,True,True,-0.0033479759003967047,7
+005930.KS,Consumer Electronics,True,True,-0.0032086994033306837,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0014119201805442572,3
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0009396186796948314,5
+CRM,Software - Application,False,False,-0.0008398552890866995,49
+MELI,Internet Retail,False,False,0.0004247349570505321,49
+NFLX,Entertainment,False,False,0.005135933868587017,49
+ILMN,Diagnostics & Research,False,False,0.005192162469029427,49
