@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.029150858521461487,15
+AFRM,Credit Services,False,False,-0.023979008197784424,37
+FTNT,Software - Infrastructure,False,False,-0.02193547785282135,9
+DDOG,Software - Application,False,False,-0.01983289234340191,54
+LRCX,Semiconductor Equipment & Materials,True,True,-0.018579626455903053,62
+LYV,Entertainment,False,False,-0.014093327336013317,62
+SOFI,Credit Services,False,False,-0.013461758382618427,42
+DXCM,Medical Devices,False,False,-0.013384217396378517,11
+TEAM,Software - Application,False,False,-0.013148895464837551,38
+MELI,Internet Retail,False,False,-0.011801537126302719,20
+BKNG,Travel Services,False,False,-0.01176292821764946,53
+NTRA,Diagnostics & Research,False,False,-0.01163974404335022,7
+ON,Semiconductors,True,True,-0.01119900494813919,60
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010676510632038116,14
+TOST,Software - Infrastructure,False,False,-0.009707128629088402,21
+IOT,Software - Infrastructure,False,False,-0.009597577154636383,61
+WDAY,Software - Application,False,False,-0.00943636056035757,62
+KLAC,Semiconductor Equipment & Materials,True,True,-0.008957223035395145,64
+IBKR,Capital Markets,False,False,-0.007870837114751339,58
+FIX,Engineering & Construction,False,False,-0.00731714116409421,61
+NVDA,Semiconductors,True,True,-0.006651611533015966,20
+ARGX.BR,Biotechnology,False,False,-0.005643603857606649,64
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005258062854409218,25
+RBA.TO,Specialty Business Services,False,False,-0.004910588264465332,34
+PANW,Software - Infrastructure,False,False,-0.002474114764481783,64
+FCNCA,Banks - Regional,False,False,-0.0015994952991604805,40
+NU,Banks - Regional,False,False,0.00017654849216341972,63
+NET,Software - Infrastructure,False,False,0.001161349005997181,22
+ANET,Computer Hardware,True,False,0.0014750685077160597,58
+ZS,Software - Infrastructure,False,False,0.0023863008245825768,24
+PDD,Internet Retail,False,False,0.006265090312808752,37
+CRWD,Software - Infrastructure,False,False,0.01113040093332529,64
