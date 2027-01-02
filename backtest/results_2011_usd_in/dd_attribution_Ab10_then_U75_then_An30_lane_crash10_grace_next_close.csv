@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.021242517977952957,17
+NET,Software - Infrastructure,False,False,-0.018529431894421577,25
+TEAM,Software - Application,False,False,-0.016168301925063133,25
+CCL,Travel Services,False,False,-0.015515251085162163,23
+8306.T,Banks - Diversified,False,False,-0.015499968081712723,37
+YMM,Software - Application,False,False,-0.014593501575291157,40
+CRWD,Software - Infrastructure,False,False,-0.014450511895120144,40
+SOFI,Credit Services,False,False,-0.01398996077477932,21
+RKLB,Aerospace & Defense,False,False,-0.01311659999191761,16
+AXON,Aerospace & Defense,False,False,-0.012755169533193111,18
+MELI,Internet Retail,False,False,-0.01267358660697937,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012067307718098164,8
+WISE.L,Information Technology Services,False,False,-0.009929456748068333,40
+ANET,Computer Hardware,True,False,-0.009887696243822575,14
+TOST,Software - Infrastructure,False,False,-0.009728529490530491,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009458614513278008,7
+DDOG,Software - Application,False,False,-0.008957251906394958,12
+STT,Asset Management,False,False,-0.008726172149181366,16
+ZS,Software - Infrastructure,False,False,-0.007852023467421532,40
+FIX,Engineering & Construction,False,False,-0.007619148585945368,8
+NTRA,Diagnostics & Research,False,False,-0.007503347471356392,23
+ARGX.BR,Biotechnology,False,False,-0.00739650335162878,37
+RCL,Travel Services,False,False,-0.007159458938986063,25
+NTRS,Asset Management,False,False,-0.006760954856872559,26
+H,Lodging,False,False,-0.0065163495019078255,9
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0046222335658967495,4
+RBA.TO,Specialty Business Services,False,False,-0.0038041439838707447,40
+MAXHEALTH.NS,Medical Care Facilities,False,False,-0.002012355951592326,5
+INDHOTEL.NS,Lodging,False,False,-0.001937132328748703,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006213841843418777,2
+BAJFINANCE.NS,Credit Services,False,False,0.005217080004513264,36
