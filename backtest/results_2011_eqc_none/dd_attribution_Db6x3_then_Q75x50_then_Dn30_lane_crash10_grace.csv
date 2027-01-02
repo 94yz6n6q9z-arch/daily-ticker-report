@@ -1,0 +1,22 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.03446917235851288,35
+NET,Software - Infrastructure,False,False,-0.03012840449810028,19
+TEAM,Software - Application,False,False,-0.026933914050459862,19
+CRWD,Software - Infrastructure,False,False,-0.02350349724292755,35
+IOT,Software - Infrastructure,False,False,-0.02039957046508789,12
+DASH,Internet Retail,False,False,-0.018620720133185387,35
+MELI,Internet Retail,False,False,-0.015420563519001007,8
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.014747897163033485,7
+RBLX,Electronic Gaming & Multimedia,False,False,-0.014452156610786915,9
+AXON,Aerospace & Defense,False,False,-0.01396156195551157,12
+YMM,Software - Application,False,False,-0.013035740703344345,35
+NTRA,Diagnostics & Research,False,False,-0.011651761829853058,17
+WISE.L,Information Technology Services,False,False,-0.011096857488155365,35
+8306.T,Banks - Diversified,False,False,-0.010895075276494026,33
+6857.T,Semiconductor Equipment & Materials,True,True,-0.010151449590921402,4
+ANET,Computer Hardware,True,False,-0.008665426634252071,8
+3690.HK,Internet Retail,False,False,-0.00791926495730877,17
+DDOG,Software - Application,False,False,-0.007247330620884895,6
+PGR,Insurance - Property & Casualty,False,False,-0.007077028043568134,30
+RBA.TO,Specialty Business Services,False,False,-0.004227963276207447,35
+FIX,Engineering & Construction,False,False,0.0006750115426257253,2

@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.03991691768169403,85
+PLTR,Software - Infrastructure,False,False,-0.03320241719484329,18
+BE,Electrical Equipment & Parts,False,False,-0.03012724593281746,18
+SNOW,Software - Application,False,False,-0.01952788420021534,76
+WDC,Computer Hardware,True,True,-0.01765087991952896,11
+6857.T,Semiconductor Equipment & Materials,True,True,-0.015428065322339535,15
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0152824055403471,23
+MRVL,Semiconductors,True,True,-0.014431027695536613,7
+AFRM,Credit Services,False,False,-0.013551577925682068,61
+CLS.TO,Electronic Components,True,False,-0.012933917343616486,18
+ON,Semiconductors,True,True,-0.01173862349241972,9
+005930.KS,Consumer Electronics,True,True,-0.011734852567315102,9
+8306.T,Banks - Diversified,False,False,-0.0108201764523983,101
+TEAM,Software - Application,False,False,-0.010701977647840977,63
+LITE,Communication Equipment,False,False,-0.009558839723467827,20
+APH,Electronic Components,True,False,-0.008843859657645226,108
+SNDK,Computer Hardware,True,True,-0.00877611804753542,9
+CRDO,Semiconductors,True,True,-0.008181107230484486,13
+ENTG,Semiconductor Equipment & Materials,True,True,-0.008027052506804466,6
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007693910505622625,9
+FIX,Engineering & Construction,False,False,-0.006796160247176886,34
+ADI,Semiconductors,True,True,-0.006562105379998684,9
+AMAT,Semiconductor Equipment & Materials,True,True,-0.004998563788831234,20
+TER,Semiconductor Equipment & Materials,True,True,-0.004859576467424631,4
+ARGX.BR,Biotechnology,False,False,-0.004383313003927469,86
+IOT,Software - Infrastructure,False,False,-0.003701101988554001,38
+MU,Semiconductors,True,True,-0.003451267257332802,8
+000660.KS,Semiconductors,True,True,-0.002312646247446537,8
+LLY,Drug Manufacturers - General,False,False,0.010667607188224792,101
+ANET,Computer Hardware,True,False,0.011709630489349365,108
+NTAP,Software - Infrastructure,True,True,0.03169023245573044,93

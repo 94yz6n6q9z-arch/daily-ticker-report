@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+NET,Software - Infrastructure,False,False,-0.01965552195906639,24
+TEAM,Software - Application,False,False,-0.018942592665553093,24
+MELI,Internet Retail,False,False,-0.01682322472333908,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01576562039554119,9
+CCL,Travel Services,False,False,-0.01546703465282917,22
+SOFI,Credit Services,False,False,-0.015076197683811188,20
+RKLB,Aerospace & Defense,False,False,-0.014968574047088623,15
+CRWD,Software - Infrastructure,False,False,-0.014513613656163216,40
+8306.T,Banks - Diversified,False,False,-0.01331057958304882,37
+YMM,Software - Application,False,False,-0.013075247406959534,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.010500775650143623,7
+ANET,Computer Hardware,True,False,-0.01036064326763153,13
+RCL,Travel Services,False,False,-0.010123507119715214,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009743090718984604,18
+ZS,Software - Infrastructure,False,False,-0.009493434801697731,40
+WISE.L,Information Technology Services,False,False,-0.009345481172204018,40
+3690.HK,Internet Retail,False,False,-0.008834785781800747,17
+AXON,Aerospace & Defense,False,False,-0.00877206027507782,17
+PGR,Insurance - Property & Casualty,False,False,-0.00867118127644062,30
+DDOG,Software - Application,False,False,-0.008638335391879082,11
+STT,Asset Management,False,False,-0.008571225218474865,16
+TOST,Software - Infrastructure,False,False,-0.007788604591041803,19
+NTRA,Diagnostics & Research,False,False,-0.007303856313228607,22
+6857.T,Semiconductor Equipment & Materials,True,True,-0.007224247790873051,4
+NTRS,Asset Management,False,False,-0.007158954627811909,25
+FIX,Engineering & Construction,False,False,-0.00631481921300292,7
+H,Lodging,False,False,-0.005000547505915165,8
+KKR,Asset Management,False,False,-0.004923559725284576,11
+RBA.TO,Specialty Business Services,False,False,-0.003570069093257189,40
+PWR,Engineering & Construction,False,False,-0.0028493660502135754,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00025328758056275547,1
