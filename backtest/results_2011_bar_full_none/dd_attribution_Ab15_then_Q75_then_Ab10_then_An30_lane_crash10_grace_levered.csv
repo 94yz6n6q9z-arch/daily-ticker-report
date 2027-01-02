@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02531178668141365,35
+GRAB,Software - Application,False,False,-0.019047919660806656,35
+NET,Software - Infrastructure,False,False,-0.017797308042645454,19
+CRWD,Software - Infrastructure,False,False,-0.01621142029762268,35
+SOFI,Credit Services,False,False,-0.015647772699594498,15
+TEAM,Software - Application,False,False,-0.015613865107297897,19
+RKLB,Aerospace & Defense,False,False,-0.013889731839299202,10
+DASH,Internet Retail,False,False,-0.013822230510413647,35
+IOT,Software - Infrastructure,False,False,-0.012465804815292358,12
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012418371625244617,35
+CCL,Travel Services,False,False,-0.012327173724770546,17
+MELI,Internet Retail,False,False,-0.012327123433351517,8
+YMM,Software - Application,False,False,-0.011700747534632683,35
+8306.T,Banks - Diversified,False,False,-0.011133473366498947,33
+ZS,Software - Infrastructure,False,False,-0.010068835690617561,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008960938081145287,7
+RCL,Travel Services,False,False,-0.008661340922117233,19
+AXON,Aerospace & Defense,False,False,-0.008500398136675358,12
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008221220225095749,14
+WISE.L,Information Technology Services,False,False,-0.007986368611454964,35
+NTRA,Diagnostics & Research,False,False,-0.006559309549629688,17
+PGR,Insurance - Property & Casualty,False,False,-0.006306467577815056,30
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006238635629415512,4
+3690.HK,Internet Retail,False,False,-0.0055405437014997005,17
+ANET,Computer Hardware,True,False,-0.005318075884133577,8
+NTRS,Asset Management,False,False,-0.005062425974756479,20
+DDOG,Software - Application,False,False,-0.004472384229302406,6
+RBA.TO,Specialty Business Services,False,False,-0.004273457918316126,35
+ARGX.BR,Biotechnology,False,False,-0.0040666889399290085,31
+FIX,Engineering & Construction,False,False,0.0004129093140363693,2
