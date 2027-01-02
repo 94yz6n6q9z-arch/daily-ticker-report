@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.02106534317135811,16
+3690.HK,Internet Retail,False,False,-0.017094634473323822,17
+NET,Software - Infrastructure,False,False,-0.015129853039979935,20
+8306.T,Banks - Diversified,False,False,-0.014562035910785198,33
+CRWD,Software - Infrastructure,False,False,-0.014254100620746613,35
+YMM,Software - Application,False,False,-0.013631908223032951,35
+SOFI,Credit Services,False,False,-0.013270323164761066,16
+TEAM,Software - Application,False,False,-0.01217362005263567,20
+CCL,Travel Services,False,False,-0.011115715838968754,18
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010969450697302818,35
+RKLB,Aerospace & Defense,False,False,-0.010884488001465797,11
+MELI,Internet Retail,False,False,-0.010705379769206047,8
+AXON,Aerospace & Defense,False,False,-0.009941297583281994,13
+D05.SI,Banks - Regional,False,False,-0.009567799977958202,34
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009021030738949776,15
+ZS,Software - Infrastructure,False,False,-0.008656877093017101,35
+8136.T,Specialty Retail,False,False,-0.008499513380229473,33
+WISE.L,Information Technology Services,False,False,-0.008015698753297329,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007354827597737312,7
+TOST,Software - Infrastructure,False,False,-0.006934168748557568,15
+STT,Asset Management,False,False,-0.006644031498581171,16
+BCP.LS,Banks - Regional,False,False,-0.0060252295807003975,35
+NTRA,Diagnostics & Research,False,False,-0.005735230632126331,18
+RCL,Travel Services,False,False,-0.005268001928925514,20
+RBA.TO,Specialty Business Services,False,False,-0.005221994128078222,35
+ARGX.BR,Biotechnology,False,False,-0.004447098355740309,32
+NTRS,Asset Management,False,False,-0.004347228445112705,21
+ANET,Computer Hardware,True,False,-0.004232111386954784,9
+DDOG,Software - Application,False,False,-0.004222984425723553,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0036503642331808805,4
+LUMI.TA,Banks - Regional,False,False,-0.0027355095371603966,28
+FIX,Engineering & Construction,False,False,-0.0006758389063179493,3
+H,Lodging,False,False,-0.0005913230124861002,4
+PWR,Engineering & Construction,False,False,-0.0004425826482474804,3

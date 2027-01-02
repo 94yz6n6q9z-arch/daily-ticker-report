@@ -1,0 +1,16 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TMUS,Telecom Services,False,False,-0.05728961527347565,23
+MTZ,Engineering & Construction,False,False,-0.05157582834362984,39
+NFLX,Entertainment,False,False,-0.04507576301693916,32
+BKNG,Travel Services,False,False,-0.043049156665802,56
+MELI,Internet Retail,False,False,-0.0343744158744812,23
+AMZN,Internet Retail,False,False,-0.032300934195518494,61
+FTNT,Software - Infrastructure,False,False,-0.028947386890649796,15
+ILMN,Diagnostics & Research,False,False,-0.021290423348546028,18
+CRM,Software - Application,False,False,-0.019623972475528717,25
+AAPL,Consumer Electronics,False,False,-0.012032410129904747,84
+ENTG,Semiconductor Equipment & Materials,True,True,-0.011949067935347557,4
+ADM.L,Insurance - Property & Casualty,False,False,-0.003325723111629486,4
+INTC,Semiconductors,True,True,-0.0028814375400543213,4
+REGN,Biotechnology,False,False,0.01978541538119316,85
+ISRG,Medical Instruments & Supplies,False,False,0.04757530987262726,100

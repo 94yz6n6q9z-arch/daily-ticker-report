@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.020820222795009613,16
+3690.HK,Internet Retail,False,False,-0.017094634473323822,17
+NET,Software - Infrastructure,False,False,-0.0149540351703763,20
+8306.T,Banks - Diversified,False,False,-0.014576314017176628,33
+CRWD,Software - Infrastructure,False,False,-0.014123961329460144,35
+YMM,Software - Application,False,False,-0.013536220416426659,35
+SOFI,Credit Services,False,False,-0.01317194290459156,16
+TEAM,Software - Application,False,False,-0.012107118964195251,20
+CCL,Travel Services,False,False,-0.011052206158638,18
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010876050218939781,35
+MELI,Internet Retail,False,False,-0.010705379769206047,8
+RKLB,Aerospace & Defense,False,False,-0.01066521368920803,11
+AXON,Aerospace & Defense,False,False,-0.009803356602787971,13
+D05.SI,Banks - Regional,False,False,-0.00961291417479515,34
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008969966322183609,15
+8136.T,Specialty Retail,False,False,-0.008645515888929367,33
+ZS,Software - Infrastructure,False,False,-0.008571050129830837,35
+WISE.L,Information Technology Services,False,False,-0.007975115440785885,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007239641156047583,7
+TOST,Software - Infrastructure,False,False,-0.006870385725051165,15
+STT,Asset Management,False,False,-0.006613167934119701,16
+BCP.LS,Banks - Regional,False,False,-0.006141863763332367,35
+NTRA,Diagnostics & Research,False,False,-0.005672502797096968,18
+RBA.TO,Specialty Business Services,False,False,-0.0052650426514446735,35
+RCL,Travel Services,False,False,-0.005209798458963633,20
+ARGX.BR,Biotechnology,False,False,-0.004439334385097027,32
+NTRS,Asset Management,False,False,-0.004334080033004284,21
+ANET,Computer Hardware,True,False,-0.00414810236543417,9
+DDOG,Software - Application,False,False,-0.0041095479391515255,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003641648218035698,4
+LUMI.TA,Banks - Regional,False,False,-0.0027561099268496037,28
+KKR,Asset Management,False,False,-0.0015425686724483967,7
+FIX,Engineering & Construction,False,False,-0.0006586404051631689,3
+H,Lodging,False,False,-0.0005767927505075932,4
+PWR,Engineering & Construction,False,False,-0.0004318465362302959,3
