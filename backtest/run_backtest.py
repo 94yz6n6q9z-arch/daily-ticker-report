@@ -1077,6 +1077,43 @@ CYC_VARIANTS = {
 }
 
 
+# Raul, 1 Jan 2027 (19:15 MTY): "narrow to real crashes of the NASDAQ, more than 10% at least. Check we don't lose Micron."
+# The excuse holds only in a real crash: the NASDAQ-100 at least X% under its 250-session closing high (today or yesterday) and no
+# storm bear. Excuse keys: cr<X>. Rules dd10c<X> = the complex breaker's latch with that excuse. "grace" = a close under the stop in a
+# market fall that is not (yet) a real crash gets N sessions: sold at the end of them unless the crash is confirmed by then or the
+# close is back above the stop (Micron, 26 Mar 2026: the NASDAQ-100 was 9.7% under its high; 11.4% the next day).
+CRASH_LEVELS = (6, 7, 8, 9, 10, 12, 15)
+
+
+def _crash_lane(c: int, grace: int = 0, pcb_excuse: Optional[str] = None, rule: Optional[str] = None) -> Dict[str, object]:
+    pcb = {**PCB_CONFIG, "tape": "local", "reenter_after_shock": True, "excuse": pcb_excuse or f"cr{c}"}
+    if grace:
+        pcb["grace"] = int(grace)
+    r = rule or f"dd10c{c}"
+    return {"entry": "upcycle add-on", "proven": "raw15", "stop_k": 4.0, "arm": "pcb_local", "mode": "pcb", "pcb": pcb,
+            "reenter_on_new_high": True, "cap_industry": 4, "cap_share": 0.25,
+            "cx_block": {"scope": "all", "rule": r}, "leash": {"rule": r, "mode": "sma50"}}
+
+
+def crash_lane_name(c: int, grace: int = 0) -> str:
+    return (f"Caution/Exit; lane; breaker 10% ex NASDAQ crashes {c}%: block + leash (50-day), branded exempt"
+            + (f"; {grace}-session grace before a crash is confirmed" if grace else ""))
+
+
+for _c in CRASH_LEVELS:
+    CYC_VARIANTS[crash_lane_name(_c)] = _crash_lane(_c)
+for _c, _g in ((10, 1), (10, 2), (12, 1), (15, 1)):
+    CYC_VARIANTS[crash_lane_name(_c, _g)] = _crash_lane(_c, grace=_g)
+# which half matters: the narrow excuse at the PCB only (breaker as in the canon), and at the breaker only (PCB as in the canon)
+CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 10% only"] = _crash_lane(10, rule="dd10e")
+CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 10% only, 1-session grace"] = _crash_lane(10, grace=1, rule="dd10e")
+CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 8% only"] = _crash_lane(8, rule="dd10e")
+CYC_VARIANTS["Caution/Exit; lane; breaker 10% ex NASDAQ crashes 10%: block + leash (50-day), branded exempt; PCB excuse on exogenous falls"] = _crash_lane(10, pcb_excuse="exo")
+# candidates that also run under the leverage rules and one close later
+CRASH_CANDIDATES = (crash_lane_name(8), crash_lane_name(9), crash_lane_name(10), crash_lane_name(10, 1))
+DELAY_CHECK = DELAY_CHECK + CRASH_CANDIDATES
+
+
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
@@ -1223,6 +1260,15 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     _latch_s = regimes.get("ndxsw_latch")
     latch_prev = (_latch_s.reindex(cal).ffill().fillna(0.0).shift(1).fillna(0.0).values > 0.5) if _latch_s is not None else bear_prev
     excuse_latch = spx_shock & ~latch_prev                  # sensitivity: "bear" = the storm latch armed (wider than the posture)
+    # real crashes only (Raul, 19:15 MTY): the NASDAQ-100 at least X% under its 250-session closing high, today or yesterday
+    _ndx_x = (bench_ndx.reindex(cal).ffill() if bench_ndx is not None else _spx_lvl).astype("float64")
+    _ndx_dd250 = _ndx_x / _ndx_x.rolling(250, min_periods=20).max() - 1.0
+    ndx_dd_worst = _worst(_ndx_dd250)
+    excuse_by: Dict[str, np.ndarray] = {"all": spx_shock, "exo": excuse_exo, "latch": excuse_latch}
+    for _c in CRASH_LEVELS:
+        excuse_by[f"cr{_c}"] = (ndx_dd_worst <= -_c / 100.0).fillna(False).values & ~bear_prev
+    print("[excuse] real-crash days outside storm bears (NASDAQ-100 under its 250-session high, today or yesterday): "
+          + "; ".join(f"{_c}% {int(excuse_by[f'cr{_c}'].sum()):,}" for _c in CRASH_LEVELS) + f" of {len(cal):,} sessions")
     print(f"[excuse] market-fall days (the PCB's S&P test) {int(spx_shock.sum()):,} of {len(cal):,}; in a storm bear {int((spx_shock & bear_prev).sum()):,}; "
           f"exogenous (excused) {int(excuse_exo.sum()):,}")
     atr_d = pd.DataFrame({t: tech[t]["atr"].reindex(cal).ffill() if "atr" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
@@ -1272,6 +1318,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     for _thr, _lab in ((0.08, "dd8e"), (0.10, "dd10e"), (0.12, "dd12e")):
         cx_ok_by[_lab] = ~_cx_latch(_thr, excuse_exo)
     cx_ok_by["dd10l"] = ~_cx_latch(0.10, excuse_latch)
+    for _c in CRASH_LEVELS:
+        cx_ok_by[f"dd10c{_c}"] = ~_cx_latch(0.10, excuse_by[f"cr{_c}"])
     def _runlen1(b: np.ndarray) -> np.ndarray:
         out = np.zeros(len(b), dtype=int); n_ = 0
         for i_ in range(len(b)):
@@ -1576,6 +1624,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             pxt = pxl_d if (pcb is not None and pcb.get("tape") == "local") else px_d     # the tape the stop reads
             shock_reenter = bool(pcb.get("reenter_after_shock")) if pcb else False
             shock_exit_px = np.full(n_t, np.nan); shock_exit_day = np.full(n_t, -10**6); shock_above = np.zeros(n_t, dtype=int)
+            pcb_grace = np.zeros(n_t, dtype=int); grace_log: List[Tuple[str, str]] = []
             reclaim_now = np.zeros(n_t, dtype=bool)
             cyc_high_day = np.full(n_t, -10**6)                     # day the new-high rule lifted the spent flag
             entry_channel = np.full(n_t, None, dtype=object)
@@ -1728,11 +1777,26 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                             pcb_stop[arm] = pcb_stop[arm] + pcb_speed[arm] * (cyc_peak_px[arm] - pcb_stop[arm])
                             pcb_stop[arm] = np.minimum(pcb_stop[arm], np.nan_to_num(prev2[arm], nan=np.inf))
                             below = arm & (pxt[i] < pcb_stop)
-                            shock_day = bool(excuse_exo[i]) if pcb.get("excuse") == "exo" else (bool(excuse_latch[i]) if pcb.get("excuse") == "latch" else bool(spx_shock[i]))
+                            shock_day = bool(excuse_by.get(pcb.get("excuse") or "all", spx_shock)[i])
+                            floor_ = np.maximum(pcb_first, cyc_peak_px * (1.0 - pcb.get("floor_from_high", 0.35)))
+                            below0 = below
                             if pcb.get("excuse_market_shock", True) and shock_day:
-                                floor_ = np.maximum(pcb_first, cyc_peak_px * (1.0 - pcb.get("floor_from_high", 0.35)))
-                                below = below & ~(pxt[i] > floor_)
+                                below = below0 & ~(pxt[i] > floor_)
+                                pcb_grace[arm] = 0
+                            elif pcb.get("grace"):
+                                # a market fall that is not (yet) a real crash: the close under the stop waits `grace` sessions
+                                _fall = bool(excuse_exo[i])
+                                in_grace = below0 & (pcb_grace > 0)
+                                start = below0 & (pcb_grace == 0) & (pxt[i] > floor_) & _fall
+                                pcb_grace[in_grace] -= 1
+                                keep = (in_grace & (pcb_grace > 0) & (pxt[i] > floor_) & _fall) | start
+                                pcb_grace[start] = int(pcb["grace"])
+                                below = below0 & ~keep
+                                if start.any():
+                                    grace_log.extend((cal[i].date().isoformat(), tickers[j_]) for j_ in np.where(start & ~xo)[0])
+                            pcb_grace[arm & ~below0] = 0
                             hit = below
+                            pcb_grace[hit] = 0
                             if shock_reenter and hit.any() and shock_day:
                                 shock_exit_px[hit] = pxt[i, hit]; shock_exit_day[hit] = i; shock_above[hit] = 0
                             # new closing high: faster stop; doubled the brand close: the fast speed
@@ -1923,6 +1987,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         fh.write("\n| ticker | industry | cyclical | contribution | days held |\n|---|---|---|---:|---:|\n")
                         for _, r_ in out.iterrows():
                             fh.write(f"| {r_.ticker} | {r_.industry} | {'yes' if r_.cyclical else ''} | {r_.contribution:+.1%} | {r_.days_held} |\n")
+            if grace_log and not delay and lever is None and fresh2x is None and vmult is None:
+                print(f"[grace] excuse {(pcb or {}).get('excuse')}, {(pcb or {}).get('grace')} session(s): "
+                      f"{len(grace_log)} grace starts: {grace_log[-30:]}")
             return (pd.Series(port, index=cal).shift(1).fillna(0.0) if delay else pd.Series(port, index=cal)).iloc[start_i:], pd.DataFrame(trades), npos
 
         start_i = int(np.searchsorted(cal.values, np.datetime64(sim_start)))
@@ -1958,6 +2025,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 # the leverage rules on top of the lane (Raul, 1 Jan 2027 15:05 MTY)
                 configs += [(x, "monthly EW", b) for x in LEVERED_LANES for b in LANE_LEVERS]
                 configs += [(CANON_LANE, "monthly EW", b) for b in NAME_CAP_LEVERS]
+                _cf2 = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
+                configs += [(x, "monthly EW", CANON_LEVER) for x in CRASH_CANDIDATES if not _cf2 or any(f_ in x for f_ in _cf2)]
             for exit_name, rebal, brk in configs:
                 ent_use, cap_use, cyc_use = ent, None, None
                 if exit_name in CYC_VARIANTS:
