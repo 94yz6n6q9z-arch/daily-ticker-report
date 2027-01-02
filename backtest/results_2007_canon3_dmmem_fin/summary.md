@@ -1,6 +1,6 @@
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2027-01-02 02:07 UTC · 229 month-ends 2007-12-31 → 2026-12-31 · 1734 tickers with prices · 635 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2027-01-02 02:34 UTC · 229 month-ends 2007-12-31 → 2026-12-31 · 1734 tickers with prices · 635 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)

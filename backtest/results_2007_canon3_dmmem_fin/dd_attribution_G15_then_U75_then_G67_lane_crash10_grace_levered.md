@@ -1,68 +1,68 @@
-# worst drawdown -31.8%: 2023-07-28 → 2023-10-26
+# worst drawdown -30.7%: 2023-07-31 → 2023-10-27
 
-sum of daily contributions over the episode -32.2% (arithmetic; the compounded fall is -31.8%)
+sum of daily contributions over the episode -30.7% (arithmetic; the compounded fall is -30.7%)
 
-semis complex -8.7% (9 names), everything else -23.5% (29 names)
+semis complex -8.5% (9 names), everything else -22.1% (29 names)
 
 | industry | contribution | names |
 |---|---:|---:|
 | Semiconductor Equipment & Materials | -3.6% | 4 |
-| Software - Application | -3.5% | 3 |
-| Software - Infrastructure | -3.5% | 7 |
-| Credit Services | -3.3% | 2 |
-| Travel Services | -3.0% | 2 |
-| Semiconductors | -2.9% | 3 |
-| Computer Hardware | -2.2% | 2 |
-| Internet Retail | -1.6% | 3 |
-| Auto Manufacturers | -1.4% | 1 |
-| Diagnostics & Research | -1.3% | 1 |
-| Medical Devices | -1.2% | 1 |
-| Entertainment | -1.1% | 1 |
-| Capital Markets | -1.0% | 1 |
-| Engineering & Construction | -0.8% | 1 |
-| Rental & Leasing Services | -0.5% | 1 |
+| Software - Application | -3.6% | 3 |
+| Credit Services | -3.2% | 2 |
+| Semiconductors | -2.6% | 3 |
+| Travel Services | -2.6% | 2 |
+| Software - Infrastructure | -2.6% | 7 |
+| Computer Hardware | -2.3% | 2 |
+| Internet Retail | -2.2% | 3 |
+| Auto Manufacturers | -1.3% | 1 |
+| Entertainment | -1.2% | 1 |
+| Medical Devices | -1.1% | 1 |
+| Diagnostics & Research | -1.0% | 1 |
+| Capital Markets | -0.7% | 1 |
+| Rental & Leasing Services | -0.7% | 1 |
+| Engineering & Construction | -0.7% | 1 |
 | Biotechnology | -0.5% | 1 |
-| Specialty Business Services | -0.5% | 1 |
-| Aerospace & Defense | -0.5% | 1 |
-| Banks - Regional | +0.1% | 2 |
+| Specialty Business Services | -0.4% | 1 |
+| Aerospace & Defense | -0.3% | 1 |
+| Banks - Regional | -0.0% | 2 |
 
 | ticker | industry | cyclical | contribution | days held |
 |---|---|---|---:|---:|
-| FTNT | Software - Infrastructure |  | -2.0% | 10 |
-| SMCI | Computer Hardware | yes | -2.0% | 16 |
-| AFRM | Credit Services |  | -2.0% | 36 |
-| ABNB | Travel Services |  | -1.8% | 58 |
+| SMCI | Computer Hardware | yes | -2.3% | 15 |
+| AFRM | Credit Services |  | -2.0% | 37 |
+| FTNT | Software - Infrastructure |  | -1.8% | 9 |
 | DASH | Internet Retail |  | -1.8% | 64 |
-| LRCX | Semiconductor Equipment & Materials | yes | -1.5% | 63 |
-| DDOG | Software - Application |  | -1.5% | 55 |
-| TSLA | Auto Manufacturers |  | -1.4% | 57 |
-| SOFI | Credit Services |  | -1.4% | 43 |
-| NTRA | Diagnostics & Research |  | -1.3% | 7 |
-| DXCM | Medical Devices |  | -1.2% | 12 |
-| MPWR | Semiconductors | yes | -1.2% | 35 |
-| BKNG | Travel Services |  | -1.2% | 53 |
-| TEAM | Software - Application |  | -1.2% | 37 |
-| IOT | Software - Infrastructure |  | -1.1% | 62 |
-| LYV | Entertainment |  | -1.1% | 63 |
-| IBKR | Capital Markets |  | -1.0% | 58 |
-| ON | Semiconductors | yes | -0.9% | 61 |
-| WDAY | Software - Application |  | -0.8% | 63 |
-| NVDA | Semiconductors | yes | -0.8% | 19 |
-| ASML.AS | Semiconductor Equipment & Materials | yes | -0.8% | 15 |
-| FIX | Engineering & Construction |  | -0.8% | 62 |
-| MELI | Internet Retail |  | -0.8% | 20 |
-| KLAC | Semiconductor Equipment & Materials | yes | -0.7% | 64 |
-| NET | Software - Infrastructure |  | -0.6% | 22 |
-| ENTG | Semiconductor Equipment & Materials | yes | -0.6% | 26 |
-| URI | Rental & Leasing Services |  | -0.5% | 63 |
+| DDOG | Software - Application |  | -1.6% | 54 |
+| ABNB | Travel Services |  | -1.6% | 57 |
+| LRCX | Semiconductor Equipment & Materials | yes | -1.6% | 62 |
+| TSLA | Auto Manufacturers |  | -1.3% | 57 |
+| LYV | Entertainment |  | -1.2% | 62 |
+| SOFI | Credit Services |  | -1.1% | 42 |
+| MPWR | Semiconductors | yes | -1.1% | 34 |
+| TEAM | Software - Application |  | -1.1% | 38 |
+| DXCM | Medical Devices |  | -1.1% | 11 |
+| MELI | Internet Retail |  | -1.0% | 20 |
+| BKNG | Travel Services |  | -1.0% | 53 |
+| NTRA | Diagnostics & Research |  | -1.0% | 7 |
+| ON | Semiconductors | yes | -0.9% | 60 |
+| IOT | Software - Infrastructure |  | -0.9% | 61 |
+| ASML.AS | Semiconductor Equipment & Materials | yes | -0.9% | 14 |
+| WDAY | Software - Application |  | -0.8% | 62 |
+| TOST | Software - Infrastructure |  | -0.8% | 21 |
+| KLAC | Semiconductor Equipment & Materials | yes | -0.8% | 64 |
+| IBKR | Capital Markets |  | -0.7% | 58 |
+| URI | Rental & Leasing Services |  | -0.7% | 62 |
+| FIX | Engineering & Construction |  | -0.7% | 61 |
+| NVDA | Semiconductors | yes | -0.6% | 20 |
 | ARGX.BR | Biotechnology |  | -0.5% | 64 |
-| TOST | Software - Infrastructure |  | -0.5% | 21 |
-| RBA.TO | Specialty Business Services |  | -0.5% | 33 |
-| AXON | Aerospace & Defense |  | -0.5% | 3 |
-| PANW | Software - Infrastructure |  | -0.4% | 64 |
-| ANET | Computer Hardware |  | -0.2% | 57 |
-| FCNCA | Banks - Regional |  | +0.0% | 39 |
+| ENTG | Semiconductor Equipment & Materials | yes | -0.4% | 25 |
+| RBA.TO | Specialty Business Services |  | -0.4% | 34 |
+| AXON | Aerospace & Defense |  | -0.3% | 4 |
+| PANW | Software - Infrastructure |  | -0.3% | 64 |
+| FCNCA | Banks - Regional |  | -0.1% | 40 |
+| ANET | Computer Hardware |  | +0.1% | 58 |
 | NU | Banks - Regional |  | +0.1% | 63 |
-| ZS | Software - Infrastructure |  | +0.3% | 23 |
+| NET | Software - Infrastructure |  | +0.1% | 22 |
+| ZS | Software - Infrastructure |  | +0.2% | 24 |
+| PDD | Internet Retail |  | +0.5% | 37 |
 | CRWD | Software - Infrastructure |  | +0.9% | 64 |
-| PDD | Internet Retail |  | +0.9% | 36 |

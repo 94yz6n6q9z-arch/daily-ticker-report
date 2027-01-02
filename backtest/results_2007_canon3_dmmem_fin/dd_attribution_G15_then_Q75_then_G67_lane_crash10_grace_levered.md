@@ -1,69 +1,63 @@
-# worst drawdown -29.5%: 2010-04-23 → 2010-07-01
+# worst drawdown -29.1%: 2026-06-22 → 2026-11-20
 
-sum of daily contributions over the episode -30.8% (arithmetic; the compounded fall is -29.5%)
+sum of daily contributions over the episode -29.7% (arithmetic; the compounded fall is -29.1%)
 
-semis complex -10.7% (15 names), everything else -20.0% (22 names)
+semis complex -12.5% (20 names), everything else -17.1% (16 names)
 
 | industry | contribution | names |
 |---|---:|---:|
-| Semiconductors | -6.9% | 9 |
-| Biotechnology | -2.8% | 1 |
-| Semiconductor Equipment & Materials | -2.6% | 4 |
-| Travel Services | -2.2% | 1 |
-| Medical Instruments & Supplies | -2.1% | 2 |
-| Software - Infrastructure | -2.1% | 3 |
-| Credit Services | -1.9% | 1 |
-| Internet Retail | -1.8% | 2 |
-| Aerospace & Defense | -1.2% | 1 |
-| Consumer Electronics | -1.2% | 2 |
-| Financial Data & Stock Exchanges | -1.2% | 1 |
-| Specialty Retail | -1.0% | 1 |
-| Drug Manufacturers - Specialty & Generic | -0.9% | 1 |
-| Information Technology Services | -0.9% | 1 |
-| Restaurants | -0.7% | 1 |
-| Specialty Business Services | -0.6% | 1 |
-| Waste Management | -0.6% | 1 |
-| Software - Application | -0.5% | 1 |
-| Beverages - Non-Alcoholic | -0.4% | 1 |
-| Entertainment | +0.2% | 1 |
-| Diagnostics & Research | +0.6% | 1 |
+| Software - Application | -6.5% | 3 |
+| Electrical Equipment & Parts | -5.2% | 2 |
+| Semiconductor Equipment & Materials | -5.1% | 6 |
+| Semiconductors | -4.7% | 7 |
+| Electronic Components | -2.9% | 2 |
+| Computer Hardware | -1.5% | 3 |
+| Banks - Diversified | -1.2% | 1 |
+| Credit Services | -1.1% | 1 |
+| Communication Equipment | -1.0% | 1 |
+| Consumer Electronics | -1.0% | 1 |
+| Aerospace & Defense | -0.7% | 1 |
+| Lodging | -0.7% | 1 |
+| Engineering & Construction | -0.5% | 1 |
+| Biotechnology | -0.1% | 1 |
+| Drug Manufacturers - General | +0.9% | 1 |
+| Software - Infrastructure | +1.7% | 4 |
 
 | ticker | industry | cyclical | contribution | days held |
 |---|---|---|---:|---:|
-| REGN | Biotechnology |  | -2.8% | 28 |
-| BKNG | Travel Services |  | -2.2% | 18 |
-| V | Credit Services |  | -1.9% | 20 |
-| TER | Semiconductor Equipment & Materials | yes | -1.4% | 13 |
-| TDG | Aerospace & Defense |  | -1.2% | 49 |
-| ISRG | Medical Instruments & Supplies |  | -1.2% | 49 |
-| ICE | Financial Data & Stock Exchanges |  | -1.2% | 43 |
-| MCHP | Semiconductors | yes | -1.1% | 18 |
-| ULTA | Specialty Retail |  | -1.0% | 49 |
-| MU | Semiconductors | yes | -1.0% | 7 |
-| ASML.AS | Semiconductor Equipment & Materials | yes | -1.0% | 10 |
-| FFIV | Software - Infrastructure |  | -1.0% | 49 |
-| RMD | Medical Instruments & Supplies |  | -0.9% | 49 |
-| MRVL | Semiconductors | yes | -0.9% | 9 |
-| AMZN | Internet Retail |  | -0.9% | 22 |
-| TEVA | Drug Manufacturers - Specialty & Generic |  | -0.9% | 20 |
-| MELI | Internet Retail |  | -0.9% | 49 |
-| AMD | Semiconductors | yes | -0.9% | 10 |
-| INTC | Semiconductors | yes | -0.9% | 12 |
-| CTSH | Information Technology Services |  | -0.9% | 49 |
-| STMPA.PA | Semiconductors | yes | -0.8% | 10 |
-| CMG | Restaurants |  | -0.7% | 49 |
-| NTAP | Software - Infrastructure | yes | -0.7% | 7 |
-| ON | Semiconductors | yes | -0.7% | 10 |
-| AAPL | Consumer Electronics |  | -0.7% | 49 |
-| TRI.TO | Specialty Business Services |  | -0.6% | 47 |
-| RSG | Waste Management |  | -0.6% | 49 |
-| 005930.KS | Consumer Electronics | yes | -0.5% | 9 |
-| CRM | Software - Application |  | -0.5% | 49 |
-| TXN | Semiconductors | yes | -0.4% | 10 |
-| CHKP | Software - Infrastructure |  | -0.4% | 14 |
-| MNST | Beverages - Non-Alcoholic |  | -0.4% | 15 |
-| ADI | Semiconductors | yes | -0.2% | 3 |
-| LRCX | Semiconductor Equipment & Materials | yes | -0.2% | 8 |
-| ENTG | Semiconductor Equipment & Materials | yes | -0.1% | 10 |
-| NFLX | Entertainment |  | +0.2% | 49 |
-| ILMN | Diagnostics & Research |  | +0.6% | 49 |
+| DDOG | Software - Application |  | -3.5% | 85 |
+| PLTR | Software - Infrastructure |  | -3.2% | 18 |
+| BE | Electrical Equipment & Parts |  | -2.8% | 18 |
+| VRT | Electrical Equipment & Parts |  | -2.4% | 28 |
+| SNOW | Software - Application |  | -2.0% | 76 |
+| APH | Electronic Components |  | -1.8% | 77 |
+| WDC | Computer Hardware | yes | -1.5% | 11 |
+| MRVL | Semiconductors | yes | -1.4% | 7 |
+| 8035.T | Semiconductor Equipment & Materials | yes | -1.3% | 23 |
+| 8306.T | Banks - Diversified |  | -1.2% | 101 |
+| AFRM | Credit Services |  | -1.1% | 61 |
+| CLS.TO | Electronic Components |  | -1.1% | 18 |
+| LITE | Communication Equipment |  | -1.0% | 20 |
+| 005930.KS | Consumer Electronics | yes | -1.0% | 9 |
+| ON | Semiconductors | yes | -1.0% | 9 |
+| TER | Semiconductor Equipment & Materials | yes | -1.0% | 13 |
+| TEAM | Software - Application |  | -1.0% | 63 |
+| ASML.AS | Semiconductor Equipment & Materials | yes | -0.9% | 25 |
+| ENTG | Semiconductor Equipment & Materials | yes | -0.8% | 6 |
+| SNDK | Computer Hardware | yes | -0.8% | 9 |
+| CRDO | Semiconductors | yes | -0.7% | 13 |
+| RKLB | Aerospace & Defense |  | -0.7% | 5 |
+| IHG.L | Lodging |  | -0.7% | 66 |
+| NVMI.TA | Semiconductor Equipment & Materials | yes | -0.7% | 9 |
+| ADI | Semiconductors | yes | -0.6% | 9 |
+| FIX | Engineering & Construction |  | -0.5% | 34 |
+| NXPI | Semiconductors | yes | -0.5% | 9 |
+| AMAT | Semiconductor Equipment & Materials | yes | -0.4% | 20 |
+| IOT | Software - Infrastructure |  | -0.4% | 38 |
+| MU | Semiconductors | yes | -0.3% | 8 |
+| 000660.KS | Semiconductors | yes | -0.2% | 8 |
+| ARGX.BR | Biotechnology |  | -0.1% | 78 |
+| ANET | Computer Hardware |  | +0.7% | 108 |
+| LLY | Drug Manufacturers - General |  | +0.9% | 101 |
+| CRWD | Software - Infrastructure |  | +2.6% | 87 |
+| NTAP | Software - Infrastructure | yes | +2.7% | 93 |
