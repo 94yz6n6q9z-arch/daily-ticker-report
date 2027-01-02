@@ -10,9 +10,9 @@ NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LO
 
 Leverage: none — the storm strategy is not in a recovery trade. (2x needs one: the whole book inside a storm V-shape trade; names bought inside a bear-recovery window; never more than 25% of the book in one levered name.)
 
-Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. Today is an excused market fall — the S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its 250-session high, or a -2 sigma day) and the storm strategy is not in a bear posture: a close under a PCB stop is excused while it holds above the floor, and the complex breaker cannot switch on today.
+Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. Today counts as a real crash — the NASDAQ-100 is 13% under its 250-session high (10% or more, today or yesterday) and the storm strategy is not in a bear posture: a close under a PCB stop is excused while it holds above the floor, and the complex breaker cannot switch on today.
 
-The rule's book since 30 May 2025: **+248.4%** (vs S&P +22.3%); 10 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
+The rule's book since 30 May 2025: **+232.7%** (vs S&P +22.3%); 10 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
 
 ## 5) The book
 
