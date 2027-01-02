@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.023920971900224686,35
+PME.AX,Health Information Services,False,False,-0.019103817641735077,32
+NET,Software - Infrastructure,False,False,-0.017442356795072556,20
+3690.HK,Internet Retail,False,False,-0.016460033133625984,17
+CRWD,Software - Infrastructure,False,False,-0.015361234545707703,35
+TEAM,Software - Application,False,False,-0.01434838492423296,20
+IOT,Software - Infrastructure,False,False,-0.014043791219592094,13
+8306.T,Banks - Diversified,False,False,-0.013121381402015686,33
+CCL,Travel Services,False,False,-0.01297768671065569,18
+YMM,Software - Application,False,False,-0.012953469529747963,35
+DASH,Internet Retail,False,False,-0.012599347159266472,35
+RKLB,Aerospace & Defense,False,False,-0.012348536401987076,11
+AXON,Aerospace & Defense,False,False,-0.011511196382343769,13
+MELI,Internet Retail,False,False,-0.010150525718927383,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009401469491422176,8
+D05.SI,Banks - Regional,False,False,-0.008999714627861977,34
+ZS,Software - Infrastructure,False,False,-0.008408516645431519,35
+WISE.L,Information Technology Services,False,False,-0.008336333557963371,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008288918063044548,7
+TOST,Software - Infrastructure,False,False,-0.00796740036457777,15
+8136.T,Specialty Retail,False,False,-0.007508238777518272,33
+NTRA,Diagnostics & Research,False,False,-0.006754900328814983,18
+RCL,Travel Services,False,False,-0.006616694387048483,20
+NTRS,Asset Management,False,False,-0.00514969089999795,21
+BCP.LS,Banks - Regional,False,False,-0.005123141221702099,35
+DDOG,Software - Application,False,False,-0.00481451116502285,7
+ANET,Computer Hardware,True,False,-0.004809151403605938,9
+RBA.TO,Specialty Business Services,False,False,-0.004701796919107437,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004110717214643955,4
+FIX,Engineering & Construction,False,False,-0.0008111392962746322,3

@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02330012246966362,35
+PME.AX,Health Information Services,False,False,-0.01848999783396721,32
+NET,Software - Infrastructure,False,False,-0.017431633546948433,20
+3690.HK,Internet Retail,False,False,-0.015384165570139885,17
+CRWD,Software - Infrastructure,False,False,-0.015118452720344067,35
+TEAM,Software - Application,False,False,-0.014452679082751274,20
+IOT,Software - Infrastructure,False,False,-0.013989927247166634,13
+RMS.PA,Luxury Goods,False,False,-0.013427827507257462,35
+RKLB,Aerospace & Defense,False,False,-0.012280703522264957,11
+DASH,Internet Retail,False,False,-0.01225442998111248,35
+8306.T,Banks - Diversified,False,False,-0.012128380127251148,33
+YMM,Software - Application,False,False,-0.01197904348373413,35
+AXON,Aerospace & Defense,False,False,-0.011474923230707645,13
+MELI,Internet Retail,False,False,-0.009479524567723274,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.00876891054213047,8
+D05.SI,Banks - Regional,False,False,-0.00842833612114191,34
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.00828053429722786,7
+ZS,Software - Infrastructure,False,False,-0.008151974529027939,35
+WISE.L,Information Technology Services,False,False,-0.008077211678028107,35
+TOST,Software - Infrastructure,False,False,-0.007943280041217804,15
+8136.T,Specialty Retail,False,False,-0.006778581067919731,33
+RCL,Travel Services,False,False,-0.006771717220544815,20
+NTRA,Diagnostics & Research,False,False,-0.0067360661923885345,18
+NTRS,Asset Management,False,False,-0.005212398245930672,21
+DDOG,Software - Application,False,False,-0.004791281186044216,7
+ANET,Computer Hardware,True,False,-0.004782761912792921,9
+BCP.LS,Banks - Regional,False,False,-0.0046245139092206955,35
+RBA.TO,Specialty Business Services,False,False,-0.004437185823917389,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004107627086341381,4
+FIX,Engineering & Construction,False,False,-0.0008100006962195039,3
