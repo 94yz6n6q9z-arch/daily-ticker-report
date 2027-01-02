@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.023386480286717415,17
+AFRM,Credit Services,False,False,-0.021716216579079628,21
+8306.T,Banks - Diversified,False,False,-0.019032970070838928,37
+NET,Software - Infrastructure,False,False,-0.01690884679555893,25
+YMM,Software - Application,False,False,-0.01665876992046833,40
+TEAM,Software - Application,False,False,-0.01461541187018156,25
+MELI,Internet Retail,False,False,-0.01448933407664299,8
+CCL,Travel Services,False,False,-0.01405680924654007,23
+CRWD,Software - Infrastructure,False,False,-0.014038837514817715,40
+SOFI,Credit Services,False,False,-0.012725470587611198,21
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012428948655724525,40
+RKLB,Aerospace & Defense,False,False,-0.01221566554158926,16
+AXON,Aerospace & Defense,False,False,-0.011719436384737492,18
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.01027626171708107,18
+WISE.L,Information Technology Services,False,False,-0.009983444586396217,40
+PGR,Insurance - Property & Casualty,False,False,-0.009914335794746876,29
+ANET,Computer Hardware,True,False,-0.009163690730929375,14
+ZS,Software - Infrastructure,False,False,-0.009113868698477745,40
+TOST,Software - Infrastructure,False,False,-0.008964862674474716,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008671185933053493,7
+DDOG,Software - Application,False,False,-0.008213290944695473,12
+STT,Asset Management,False,False,-0.00803232379257679,16
+FIX,Engineering & Construction,False,False,-0.007041433826088905,8
+NTRA,Diagnostics & Research,False,False,-0.0066076782532036304,23
+NTRS,Asset Management,False,False,-0.006128555629402399,26
+RCL,Travel Services,False,False,-0.006068306043744087,25
+H,Lodging,False,False,-0.006008909083902836,9
+RBA.TO,Specialty Business Services,False,False,-0.004746966063976288,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0042463624849915504,4
+PWR,Engineering & Construction,False,False,-0.0039700958877801895,8
+KKR,Asset Management,False,False,-0.003760621650144458,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006032446399331093,2

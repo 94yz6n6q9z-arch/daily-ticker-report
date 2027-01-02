@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+WISE.L,Information Technology Services,False,False,-0.02329391986131668,62
+SMCI,Computer Hardware,True,True,-0.021557467058300972,16
+ABNB,Travel Services,False,False,-0.02079317718744278,58
+FTNT,Software - Infrastructure,False,False,-0.019703978672623634,10
+DDOG,Software - Application,False,False,-0.01682088151574135,55
+SOFI,Credit Services,False,False,-0.015614445321261883,43
+TEAM,Software - Application,False,False,-0.015132339671254158,36
+OKTA,Software - Infrastructure,False,False,-0.01499930489808321,16
+BKNG,Travel Services,False,False,-0.014328457415103912,53
+IOT,Software - Infrastructure,False,False,-0.013581117615103722,62
+MPWR,Semiconductors,True,True,-0.013155033811926842,35
+DXCM,Medical Devices,False,False,-0.012393350712954998,12
+LYV,Entertainment,False,False,-0.01235573086887598,63
+MCHP,Semiconductors,True,True,-0.012015369720757008,17
+IBKR,Capital Markets,False,False,-0.01194023061543703,58
+FIX,Engineering & Construction,False,False,-0.01083710789680481,62
+WDAY,Software - Application,False,False,-0.010639539919793606,63
+MELI,Internet Retail,False,False,-0.009354292415082455,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008287499658763409,15
+ANET,Computer Hardware,True,False,-0.007376248016953468,56
+URI,Rental & Leasing Services,False,False,-0.007215464022010565,63
+ARGX.BR,Biotechnology,False,False,-0.00668963510543108,63
+TOST,Software - Infrastructure,False,False,-0.005604595877230167,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0054310280829668045,26
+PANW,Software - Infrastructure,False,False,-0.004620549269020557,63
+ON,Semiconductors,True,True,-0.004243317525833845,39
+NVDA,Semiconductors,True,True,-0.0014720180770382285,2
+NOW,Software - Application,False,False,-0.0010879617184400558,63
+NU,Banks - Regional,False,False,0.0015404613222926855,62
+ZS,Software - Infrastructure,False,False,0.002732926746830344,22
+FCNCA,Banks - Regional,False,False,0.005401134490966797,38
+CRWD,Software - Infrastructure,False,False,0.0089741675183177,63
+PDD,Internet Retail,False,False,0.010879595763981342,35
