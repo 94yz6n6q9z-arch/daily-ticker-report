@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+8306.T,Banks - Diversified,False,False,-0.02864408679306507,37
+PME.AX,Health Information Services,False,False,-0.025995060801506042,37
+AFRM,Credit Services,False,False,-0.02172910049557686,21
+MELI,Internet Retail,False,False,-0.01878807321190834,8
+CRWD,Software - Infrastructure,False,False,-0.018692810088396072,40
+RBLX,Electronic Gaming & Multimedia,False,False,-0.017666250467300415,40
+NET,Software - Infrastructure,False,False,-0.017006637528538704,25
+TEAM,Software - Application,False,False,-0.014603717252612114,25
+CCL,Travel Services,False,False,-0.01415061391890049,23
+ZS,Software - Infrastructure,False,False,-0.014148896560072899,40
+WISE.L,Information Technology Services,False,False,-0.014001261442899704,40
+SOFI,Credit Services,False,False,-0.012730149552226067,21
+RKLB,Aerospace & Defense,False,False,-0.012112883850932121,16
+AXON,Aerospace & Defense,False,False,-0.011540310457348824,18
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.010316405445337296,18
+ANET,Computer Hardware,True,False,-0.009073412045836449,14
+TOST,Software - Infrastructure,False,False,-0.008931750431656837,20
+RBA.TO,Specialty Business Services,False,False,-0.008885872550308704,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008672048337757587,7
+DDOG,Software - Application,False,False,-0.00818660482764244,12
+STT,Asset Management,False,False,-0.008142782375216484,16
+ARGX.BR,Biotechnology,False,False,-0.007502371910959482,37
+FIX,Engineering & Construction,False,False,-0.007016120944172144,8
+NTRA,Diagnostics & Research,False,False,-0.006605331785976887,23
+NTRS,Asset Management,False,False,-0.006051444448530674,26
+H,Lodging,False,False,-0.005983907729387283,9
+RCL,Travel Services,False,False,-0.0056076981127262115,25
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004267323762178421,4
+PWR,Engineering & Construction,False,False,-0.003953360952436924,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006030920194461942,2

@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+8306.T,Banks - Diversified,False,False,-0.028258012607693672,37
+AFRM,Credit Services,False,False,-0.022603552788496017,21
+MELI,Internet Retail,False,False,-0.019650034606456757,8
+CRWD,Software - Infrastructure,False,False,-0.018021544441580772,40
+NET,Software - Infrastructure,False,False,-0.017651181668043137,25
+RBLX,Electronic Gaming & Multimedia,False,False,-0.016486074775457382,40
+TEAM,Software - Application,False,False,-0.015154272317886353,25
+CCL,Travel Services,False,False,-0.014750760048627853,23
+SOFI,Credit Services,False,False,-0.013375680893659592,21
+ZS,Software - Infrastructure,False,False,-0.013195387087762356,40
+WISE.L,Information Technology Services,False,False,-0.013145523145794868,40
+RKLB,Aerospace & Defense,False,False,-0.01238660141825676,16
+AXON,Aerospace & Defense,False,False,-0.011881554499268532,18
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.010777579620480537,18
+TOST,Software - Infrastructure,False,False,-0.009252078831195831,20
+ANET,Computer Hardware,True,False,-0.009219001978635788,14
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.00889468751847744,7
+STT,Asset Management,False,False,-0.008541719987988472,16
+RBA.TO,Specialty Business Services,False,False,-0.008313445374369621,40
+DDOG,Software - Application,False,False,-0.008283907547593117,12
+ARGX.BR,Biotechnology,False,False,-0.008117230609059334,37
+FIX,Engineering & Construction,False,False,-0.007080524694174528,8
+NTRA,Diagnostics & Research,False,False,-0.0067671253345906734,23
+NTRS,Asset Management,False,False,-0.006279094144701958,26
+H,Lodging,False,False,-0.006043969187885523,9
+RCL,Travel Services,False,False,-0.005617647897452116,25
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004430402535945177,4
+PWR,Engineering & Construction,False,False,-0.003991801291704178,8
+KKR,Asset Management,False,False,-0.0037516027223318815,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006072357064113021,2
