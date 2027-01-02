@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.05084375664591789,102
+MTZ,Engineering & Construction,False,False,-0.04688182473182678,85
+MRO.L,Specialty Industrial Machinery,False,False,-0.03775465488433838,72
+MELI,Internet Retail,False,False,-0.02701578289270401,70
+NFLX,Entertainment,False,False,-0.025929121300578117,79
+TCL.AX,Infrastructure Operations,False,False,-0.01254624780267477,71
+ILMN,Diagnostics & Research,False,False,-0.011852242983877659,65
+AAPL,Consumer Electronics,False,False,-0.009772932156920433,77
+SPSN.SW,Real Estate - Diversified,False,False,-0.009170983918011189,103
+CRM,Software - Application,False,False,-0.00778300641104579,72
+PGHN.SW,Asset Management,False,False,-0.007476166822016239,40
+CRH,Building Materials,False,False,-0.0065038506872951984,34
+ADM.L,Insurance - Property & Casualty,False,False,-0.006286581978201866,50
+POLI.TA,Banks - Regional,False,False,-0.005920537281781435,34
+MU,Semiconductors,True,True,-0.0058921268209815025,17
+WBC.AX,Banks - Diversified,False,False,-0.005525466986000538,37
+REA.AX,Internet Content & Information,False,False,-0.005504978355020285,43
+CTSH,Information Technology Services,False,False,-0.005305493250489235,32
+SW,Packaging & Containers,False,False,-0.005113642197102308,3
+HNR1.DE,Insurance - Reinsurance,False,False,-0.004589620977640152,34
+H78.SI,Real Estate - Development,False,False,-0.004063177388161421,53
+SMCI,Computer Hardware,True,True,-0.0038864638190716505,30
+MCHP,Semiconductors,True,True,-0.0037176916375756264,30
+CSU.TO,Software - Application,False,False,-0.0028608604334294796,104
+INTC,Semiconductors,True,True,-0.002318622311577201,4
+ORA.PA,Telecom Services,False,False,-0.0021702051162719727,37
+QCOM,Semiconductors,True,True,-0.0017224019393324852,30
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0017005293630063534,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0016209534369409084,21
+ISRG,Medical Instruments & Supplies,False,False,0.0003680326044559479,101

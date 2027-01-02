@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MTZ,Engineering & Construction,False,False,-0.03807578980922699,85
+AMZN,Internet Retail,False,False,-0.03745648264884949,61
+BKNG,Travel Services,False,False,-0.035964567214250565,103
+TMUS,Telecom Services,False,False,-0.03460782766342163,70
+MRO.L,Specialty Industrial Machinery,False,False,-0.03420750051736832,72
+MELI,Internet Retail,False,False,-0.02442997507750988,70
+NFLX,Entertainment,False,False,-0.021263519302010536,79
+AAPL,Consumer Electronics,False,False,-0.02059181034564972,115
+TCL.AX,Infrastructure Operations,False,False,-0.011456196196377277,71
+FTNT,Software - Infrastructure,False,False,-0.00973953865468502,62
+ILMN,Diagnostics & Research,False,False,-0.009422065690159798,65
+PGHN.SW,Asset Management,False,False,-0.0069460198283195496,40
+CRM,Software - Application,False,False,-0.006742245517671108,72
+SPSN.SW,Real Estate - Diversified,False,False,-0.006578129716217518,103
+MU,Semiconductors,True,True,-0.005804713815450668,17
+POLI.TA,Banks - Regional,False,False,-0.005541375372558832,34
+WBC.AX,Banks - Diversified,False,False,-0.005537124816328287,37
+ADM.L,Insurance - Property & Casualty,False,False,-0.005460594780743122,50
+REA.AX,Internet Content & Information,False,False,-0.005282709375023842,43
+CTSH,Information Technology Services,False,False,-0.0052220821380615234,32
+HNR1.DE,Insurance - Reinsurance,False,False,-0.004519668873399496,34
+SMCI,Computer Hardware,True,True,-0.0037783614825457335,30
+MCHP,Semiconductors,True,True,-0.003580962074920535,30
+H78.SI,Real Estate - Development,False,False,-0.0035462668165564537,53
+CSU.TO,Software - Application,False,False,-0.003157265018671751,104
+ORA.PA,Telecom Services,False,False,-0.002321086125448346,37
+INTC,Semiconductors,True,True,-0.0019436539150774479,4
+QCOM,Semiconductors,True,True,-0.0016973045421764255,30
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0015686973929405212,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0012603155337274075,40
+REGN,Biotechnology,False,False,0.011802177876234055,121
+ISRG,Medical Instruments & Supplies,False,False,0.03942224010825157,139
