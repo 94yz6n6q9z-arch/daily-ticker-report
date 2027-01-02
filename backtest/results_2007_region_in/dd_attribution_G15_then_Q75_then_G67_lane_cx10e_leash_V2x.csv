@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.0239638090133667,35
+AFRM,Credit Services,False,False,-0.021639980375766754,15
+6857.T,Semiconductor Equipment & Materials,True,True,-0.017641142010688782,16
+GRAB,Software - Application,False,False,-0.017511887475848198,35
+NET,Software - Infrastructure,False,False,-0.015631258487701416,19
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.01487418357282877,17
+SOFI,Credit Services,False,False,-0.013986285775899887,15
+TEAM,Software - Application,False,False,-0.013769205659627914,19
+CRWD,Software - Infrastructure,False,False,-0.013653445988893509,35
+DASH,Internet Retail,False,False,-0.012280935421586037,35
+RKLB,Aerospace & Defense,False,False,-0.012190744280815125,10
+MELI,Internet Retail,False,False,-0.01164461113512516,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011056476272642612,35
+8306.T,Banks - Diversified,False,False,-0.011033602058887482,33
+IOT,Software - Infrastructure,False,False,-0.011031041853129864,12
+CCL,Travel Services,False,False,-0.010841798037290573,17
+YMM,Software - Application,False,False,-0.010095704346895218,35
+ZS,Software - Infrastructure,False,False,-0.009564372710883617,35
+RCL,Travel Services,False,False,-0.007461488246917725,19
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007290442008525133,14
+AXON,Aerospace & Defense,False,False,-0.007235552184283733,12
+WISE.L,Information Technology Services,False,False,-0.00717956991866231,35
+TOST,Software - Infrastructure,False,False,-0.005495959892868996,14
+NTRA,Diagnostics & Research,False,False,-0.005353187210857868,17
+AVGO,Semiconductors,True,True,-0.005039968062192202,7
+3690.HK,Internet Retail,False,False,-0.005030825734138489,17
+NTRS,Asset Management,False,False,-0.004754092078655958,20
+ANET,Computer Hardware,True,False,-0.004612185060977936,8
+RBA.TO,Specialty Business Services,False,False,-0.004277963191270828,35
+DDOG,Software - Application,False,False,-0.003863022429868579,6
+BSE.NS,Financial Data & Stock Exchanges,False,False,-0.0038092532195150852,2
+ARGX.BR,Biotechnology,False,False,-0.0034739456605166197,31
+NOW,Software - Application,False,False,-0.0022161202505230904,8
+MAXHEALTH.NS,Medical Care Facilities,False,False,-0.0010154575575143099,13
+FIX,Engineering & Construction,False,False,0.0003465015906840563,2
+INDHOTEL.NS,Lodging,False,False,0.00046273888438008726,1

@@ -1,0 +1,39 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.02209099382162094,17
+V,Credit Services,False,False,-0.020219173282384872,19
+REGN,Biotechnology,False,False,-0.017840972170233727,27
+ISRG,Medical Instruments & Supplies,False,False,-0.015534988604485989,49
+ICE,Financial Data & Stock Exchanges,False,False,-0.013673001900315285,44
+AMZN,Internet Retail,False,False,-0.012035622261464596,21
+TER,Semiconductor Equipment & Materials,True,True,-0.011596765369176865,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.010993560776114464,9
+MCHP,Semiconductors,True,True,-0.010412654839456081,17
+TDG,Aerospace & Defense,False,False,-0.010304122231900692,49
+MNST,Beverages - Non-Alcoholic,False,False,-0.01030065305531025,23
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.009793204255402088,19
+MU,Semiconductors,True,True,-0.009546421468257904,7
+AMD,Semiconductors,True,True,-0.009413816966116428,9
+MRVL,Semiconductors,True,True,-0.009304116480052471,9
+STMPA.PA,Semiconductors,True,True,-0.008826589211821556,9
+CTSH,Information Technology Services,False,False,-0.0085903974249959,49
+ON,Semiconductors,True,True,-0.008378144353628159,9
+INTC,Semiconductors,True,True,-0.008185332641005516,11
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.0077370647341012955,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.006806008517742157,8
+TRI.TO,Specialty Business Services,False,False,-0.006553496699780226,47
+RSG,Waste Management,False,False,-0.006171329412609339,49
+CMG,Restaurants,False,False,-0.005667423829436302,49
+AAPL,Consumer Electronics,False,False,-0.005666005425155163,49
+CNC,Healthcare Plans,False,False,-0.00530242919921875,49
+XPO,Trucking,False,False,-0.0047433264553546906,13
+ADI,Semiconductors,True,True,-0.0034723251592367887,3
+TXN,Semiconductors,True,True,-0.0033215563744306564,9
+NTAP,Software - Infrastructure,True,True,-0.0031493050046265125,7
+005930.KS,Consumer Electronics,True,True,-0.0030163240153342485,8
+HDFCBANK.NS,Banks - Regional,False,False,-0.002287429990246892,49
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.001329404884018004,3
+CRM,Software - Application,False,False,-0.0009691743762232363,49
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0008914082427509129,5
+MELI,Internet Retail,False,False,-2.7450849302113056e-05,49
+NFLX,Entertainment,False,False,0.004319505300372839,49
+ILMN,Diagnostics & Research,False,False,0.004963240586221218,49
