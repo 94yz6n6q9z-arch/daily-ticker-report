@@ -1,0 +1,43 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.027479223906993866,31
+PLTR,Software - Infrastructure,False,False,-0.026153158396482468,18
+SNOW,Software - Application,False,False,-0.01697218418121338,76
+6857.T,Semiconductor Equipment & Materials,True,True,-0.013768423348665237,15
+BE,Electrical Equipment & Parts,False,False,-0.013474353589117527,7
+MRVL,Semiconductors,True,True,-0.013309736736118793,7
+ENTG,Semiconductor Equipment & Materials,True,True,-0.012782122939825058,15
+WDC,Computer Hardware,True,True,-0.011036716401576996,11
+AFRM,Credit Services,False,False,-0.01031400728970766,61
+402340.KS,Asset Management,False,False,-0.010307089425623417,21
+1801.HK,Biotechnology,False,False,-0.010287424549460411,17
+8035.T,Semiconductor Equipment & Materials,True,True,-0.009399795904755592,23
+GVT&D.NS,Specialty Industrial Machinery,False,False,-0.009366626851260662,27
+APH,Electronic Components,True,False,-0.008854009211063385,108
+8306.T,Banks - Diversified,False,False,-0.008719694800674915,101
+CLS.TO,Electronic Components,True,False,-0.008568561635911465,18
+TER,Semiconductor Equipment & Materials,True,True,-0.007990851067006588,13
+005930.KS,Consumer Electronics,True,True,-0.007300454191863537,9
+ON,Semiconductors,True,True,-0.007279420271515846,9
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.0071806032210588455,25
+BEAN.SW,Building Products & Equipment,False,False,-0.006759339943528175,25
+INTC,Semiconductors,True,True,-0.005991918500512838,11
+CRDO,Semiconductors,True,True,-0.00572090782225132,13
+SNDK,Computer Hardware,True,True,-0.0054616667330265045,9
+DPLM.L,Industrial Distribution,False,False,-0.005405858624726534,106
+STMPA.PA,Semiconductors,True,True,-0.005311786662787199,11
+MCHP,Semiconductors,True,True,-0.004789823666214943,9
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.004630561452358961,9
+FIX,Engineering & Construction,False,False,-0.004477092530578375,34
+ADI,Semiconductors,True,True,-0.0040459344163537025,9
+BSE.NS,Financial Data & Stock Exchanges,False,False,-0.003808633890002966,35
+ARGX.BR,Biotechnology,False,False,-0.0036617934238165617,86
+AMAT,Semiconductor Equipment & Materials,True,True,-0.0033317820634692907,20
+MU,Semiconductors,True,True,-0.002244264353066683,8
+HSBA.L,Banks - Diversified,False,False,-0.00215905555523932,79
+000660.KS,Semiconductors,True,True,-0.0015355036593973637,8
+BIRG.IR,Banks - Regional,False,False,-0.0004360873717814684,108
+ASRNL.AS,Insurance - Diversified,False,False,0.0013827639631927013,25
+O39.SI,Banks - Regional,False,False,0.0025471337139606476,106
+ANET,Computer Hardware,True,False,0.004491540603339672,108
+LLY,Drug Manufacturers - General,False,False,0.01113704964518547,101
+NTAP,Software - Infrastructure,True,True,0.019362356513738632,93
