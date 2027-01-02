@@ -1,0 +1,24 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.039839353412389755,55
+MTZ,Engineering & Construction,False,False,-0.03334677219390869,39
+TMUS,Telecom Services,False,False,-0.0323513001203537,23
+2313.HK,Textile Manufacturing,False,False,-0.029028842225670815,51
+NFLX,Entertainment,False,False,-0.02732119709253311,32
+MELI,Internet Retail,False,False,-0.019343441352248192,23
+GFINBURO.MX,Banks - Regional,False,False,-0.018840381875634193,23
+FTNT,Software - Infrastructure,False,False,-0.016857463866472244,15
+2319.HK,Packaged Foods,False,False,-0.014102930203080177,14
+ILMN,Diagnostics & Research,False,False,-0.012872069142758846,18
+CRM,Software - Application,False,False,-0.011278700083494186,25
+TCL.AX,Infrastructure Operations,False,False,-0.009752639569342136,25
+FSR.JO,Banks - Diversified,False,False,-0.009140280075371265,23
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0077550336718559265,4
+ISRG,Medical Instruments & Supplies,False,False,-0.0073527018539607525,62
+AAPL,Consumer Electronics,False,False,-0.006436527706682682,46
+GAPB.MX,Airports & Air Services,False,False,-0.006091727409511805,25
+SPSN.SW,Real Estate - Diversified,False,False,-0.005648153834044933,58
+CSU.TO,Software - Application,False,False,-0.004100191872566938,59
+SIKA.SW,Specialty Chemicals,False,False,-0.003975355066359043,10
+ADM.L,Insurance - Property & Casualty,False,False,-0.0021653594449162483,4
+INTC,Semiconductors,True,True,-0.0018435809761285782,4
+REGN,Biotechnology,False,False,6.721820682287216e-05,62

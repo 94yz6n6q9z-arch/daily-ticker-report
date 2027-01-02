@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.017971398308873177,32
+3690.HK,Internet Retail,False,False,-0.016738200560212135,17
+NET,Software - Infrastructure,False,False,-0.016144726425409317,20
+CRWD,Software - Infrastructure,False,False,-0.015561893582344055,35
+RMS.PA,Luxury Goods,False,False,-0.014205340296030045,35
+SOFI,Credit Services,False,False,-0.01415134035050869,16
+YMM,Software - Application,False,False,-0.01396417710930109,35
+TEAM,Software - Application,False,False,-0.012997791171073914,20
+RKLB,Aerospace & Defense,False,False,-0.011991064995527267,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011918418109416962,35
+CCL,Travel Services,False,False,-0.011812517419457436,18
+AXON,Aerospace & Defense,False,False,-0.010976465418934822,13
+MELI,Internet Retail,False,False,-0.010422908701002598,8
+ZS,Software - Infrastructure,False,False,-0.009313488379120827,35
+WISE.L,Information Technology Services,False,False,-0.00864562951028347,35
+8136.T,Specialty Retail,False,False,-0.008450521156191826,33
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007821758277714252,7
+TOST,Software - Infrastructure,False,False,-0.007384916767477989,15
+STT,Asset Management,False,False,-0.0068716611713171005,16
+NTRA,Diagnostics & Research,False,False,-0.006510922685265541,18
+RCL,Travel Services,False,False,-0.0059499917551875114,20
+RBA.TO,Specialty Business Services,False,False,-0.005086302757263184,35
+OTP.BD,Banks - Regional,False,False,-0.004809848498553038,35
+OUT.JO,Insurance - Diversified,False,False,-0.0047358302399516106,34
+ANET,Computer Hardware,True,False,-0.004643848165869713,9
+DDOG,Software - Application,False,False,-0.004627041053026915,7
+ARGX.BR,Biotechnology,False,False,-0.004593623802065849,32
+NTRS,Asset Management,False,False,-0.004519103094935417,21
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003930428996682167,4
+1209.HK,Real Estate Services,False,False,-0.0031837052665650845,24
+FIX,Engineering & Construction,False,False,-0.000755509827286005,3
+H,Lodging,False,False,-0.0006193593144416809,4

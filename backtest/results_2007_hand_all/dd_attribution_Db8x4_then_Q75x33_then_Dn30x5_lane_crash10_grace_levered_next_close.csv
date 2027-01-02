@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REA.AX,Internet Content & Information,False,False,-0.023590613156557083,23
+DSY.JO,Insurance - Life,False,False,-0.02041412889957428,30
+2331.HK,Leisure,False,False,-0.01806669868528843,21
+CSL.AX,Biotechnology,False,False,-0.017376340925693512,19
+HDFCBANK.NS,Banks - Regional,False,False,-0.015162920579314232,30
+ISRG,Medical Instruments & Supplies,False,False,-0.015084418468177319,30
+SOON.SW,Medical Devices,False,False,-0.01261875405907631,16
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.010696289129555225,20
+2313.HK,Textile Manufacturing,False,False,-0.010689893737435341,13
+MU,Semiconductors,True,True,-0.01051664724946022,7
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010512378066778183,10
+AMZN,Internet Retail,False,False,-0.010244498029351234,22
+MRVL,Semiconductors,True,True,-0.00980355404317379,9
+MELI,Internet Retail,False,False,-0.009500213898718357,30
+ADM.L,Insurance - Property & Casualty,False,False,-0.0094609335064888,22
+TER,Semiconductor Equipment & Materials,True,True,-0.00930919498205185,10
+HARL.TA,Insurance - Diversified,False,False,-0.00916691031306982,17
+AMD,Semiconductors,True,True,-0.009061066433787346,10
+CTSH,Information Technology Services,False,False,-0.009017612785100937,5
+STMPA.PA,Semiconductors,True,True,-0.008824237622320652,10
+NTAP,Software - Infrastructure,True,True,-0.0075139375403523445,7
+2328.HK,Insurance - Property & Casualty,False,False,-0.007326225284487009,23
+ON,Semiconductors,True,True,-0.00709611177444458,10
+INTC,Semiconductors,True,True,-0.0070594362914562225,10
+AAPL,Consumer Electronics,False,False,-0.006074882112443447,30
+MCHP,Semiconductors,True,True,-0.0059828925877809525,10
+005930.KS,Consumer Electronics,True,True,-0.00542506342753768,9
+CRM,Software - Application,False,False,-0.00472838943824172,30
+TXN,Semiconductors,True,True,-0.004388864152133465,10
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0038834100123494864,6
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0010998006910085678,8
+REGN,Biotechnology,False,False,-0.0003311303735245019,3
+ENTG,Semiconductor Equipment & Materials,True,True,-0.00030495692044496536,10
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,2.9298593290150166e-05,4
+8697.T,Financial Data & Stock Exchanges,False,False,0.0011253454722464085,4
+CPI.JO,Banks - Regional,False,False,0.0015062924940139055,30

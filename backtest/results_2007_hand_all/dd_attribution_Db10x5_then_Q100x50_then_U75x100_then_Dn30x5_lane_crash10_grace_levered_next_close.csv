@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.033703286200761795,28
+BKNG,Travel Services,False,False,-0.027208473533391953,18
+DSY.JO,Insurance - Life,False,False,-0.01815241575241089,39
+TER,Semiconductor Equipment & Materials,True,True,-0.014963936060667038,13
+H78.SI,Real Estate - Development,False,False,-0.014189113862812519,40
+ISRG,Medical Instruments & Supplies,False,False,-0.013922718353569508,49
+ICE,Financial Data & Stock Exchanges,False,False,-0.013631517067551613,43
+HDFCBANK.NS,Banks - Regional,False,False,-0.012884636409580708,49
+MCHP,Semiconductors,True,True,-0.012231992557644844,18
+SOON.SW,Medical Devices,False,False,-0.011859198100864887,21
+2313.HK,Textile Manufacturing,False,False,-0.011404937133193016,13
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010782907716929913,10
+MU,Semiconductors,True,True,-0.01059219241142273,7
+HARL.TA,Insurance - Diversified,False,False,-0.01000244915485382,17
+MRVL,Semiconductors,True,True,-0.009954648092389107,9
+2328.HK,Insurance - Property & Casualty,False,False,-0.009548810310661793,23
+INTC,Semiconductors,True,True,-0.009377332404255867,12
+AMD,Semiconductors,True,True,-0.009151630103588104,10
+STMPA.PA,Semiconductors,True,True,-0.008975629694759846,10
+MELI,Internet Retail,False,False,-0.00778407184407115,49
+NTAP,Software - Infrastructure,True,True,-0.00753813236951828,7
+CTSH,Information Technology Services,False,False,-0.007457899861037731,24
+ON,Semiconductors,True,True,-0.007240056060254574,10
+AAPL,Consumer Electronics,False,False,-0.006775297224521637,49
+005930.KS,Consumer Electronics,True,True,-0.005479139741510153,9
+SPSN.SW,Real Estate - Diversified,False,False,-0.0051371436566114426,12
+CRM,Software - Application,False,False,-0.004855835344642401,49
+TXN,Semiconductors,True,True,-0.00436816830188036,10
+CSU.TO,Software - Application,False,False,-0.004008498042821884,14
+8035.T,Semiconductor Equipment & Materials,True,True,-0.003943837247788906,6
+ADI,Semiconductors,True,True,-0.0021964041516184807,3
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0010412218980491161,8
+ADM.L,Insurance - Property & Casualty,False,False,-0.0009415379608981311,41
+ENTG,Semiconductor Equipment & Materials,True,True,-9.031267836689949e-05,10
+SIKA.SW,Specialty Chemicals,False,False,4.9308728193864226e-05,47
+8697.T,Financial Data & Stock Exchanges,False,False,0.0012185400119051337,4
+CPI.JO,Banks - Regional,False,False,0.012994031421840191,49
