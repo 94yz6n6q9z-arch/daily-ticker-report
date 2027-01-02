@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+NET,Software - Infrastructure,False,False,-0.016778018325567245,24
+TEAM,Software - Application,False,False,-0.015987563878297806,24
+RKLB,Aerospace & Defense,False,False,-0.01391831785440445,15
+CCL,Travel Services,False,False,-0.013336427509784698,22
+CRWD,Software - Infrastructure,False,False,-0.013060564175248146,40
+SOFI,Credit Services,False,False,-0.012491349130868912,20
+MELI,Internet Retail,False,False,-0.012207116931676865,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011973077431321144,9
+RMS.PA,Luxury Goods,False,False,-0.010517289862036705,40
+8306.T,Banks - Diversified,False,False,-0.010169219225645065,37
+ANET,Computer Hardware,True,False,-0.00961797684431076,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009578367695212364,7
+YMM,Software - Application,False,False,-0.009087827056646347,40
+RCL,Travel Services,False,False,-0.00897971075028181,24
+WISE.L,Information Technology Services,False,False,-0.008389650844037533,40
+AXON,Aerospace & Defense,False,False,-0.008188718929886818,17
+ZS,Software - Infrastructure,False,False,-0.00808392371982336,40
+DDOG,Software - Application,False,False,-0.008072033524513245,11
+III.L,Asset Management,False,False,-0.00786404125392437,40
+STT,Asset Management,False,False,-0.0073102558963000774,16
+TOST,Software - Infrastructure,False,False,-0.0070166997611522675,19
+NTRA,Diagnostics & Research,False,False,-0.006811942905187607,22
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006748746149241924,4
+NTRS,Asset Management,False,False,-0.006114084739238024,25
+FIX,Engineering & Construction,False,False,-0.006048955954611301,7
+3690.HK,Internet Retail,False,False,-0.005887072533369064,17
+ARGX.BR,Biotechnology,False,False,-0.005170957650989294,36
+H,Lodging,False,False,-0.004737652372568846,8
+RBA.TO,Specialty Business Services,False,False,-0.002375895157456398,40
+BCP.LS,Banks - Regional,False,False,-0.00171001348644495,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00023246361524797976,1
+IDR.MC,Information Technology Services,False,False,0.0030219084583222866,23

@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+NET,Software - Infrastructure,False,False,-0.017581641674041748,20
+3690.HK,Internet Retail,False,False,-0.01754375919699669,17
+CRWD,Software - Infrastructure,False,False,-0.01588723063468933,35
+SOFI,Credit Services,False,False,-0.015468098223209381,16
+RMS.PA,Luxury Goods,False,False,-0.014798983931541443,35
+TEAM,Software - Application,False,False,-0.014109296724200249,20
+8306.T,Banks - Diversified,False,False,-0.014086594805121422,33
+YMM,Software - Application,False,False,-0.01403678860515356,35
+RKLB,Aerospace & Defense,False,False,-0.012930936180055141,11
+CCL,Travel Services,False,False,-0.012823563069105148,18
+AXON,Aerospace & Defense,False,False,-0.012065187096595764,13
+III.L,Asset Management,False,False,-0.010824006050825119,35
+MELI,Internet Retail,False,False,-0.010748127475380898,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010062901303172112,8
+ZS,Software - Infrastructure,False,False,-0.008800046518445015,35
+WISE.L,Information Technology Services,False,False,-0.008538249880075455,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008400200866162777,7
+TOST,Software - Infrastructure,False,False,-0.008127694018185139,15
+STT,Asset Management,False,False,-0.007504214998334646,16
+NTRA,Diagnostics & Research,False,False,-0.006893116980791092,18
+RCL,Travel Services,False,False,-0.00643849978223443,20
+BCP.LS,Banks - Regional,False,False,-0.0054438915103673935,35
+ARGX.BR,Biotechnology,False,False,-0.005148477852344513,32
+ANET,Computer Hardware,True,False,-0.005108360201120377,9
+DDOG,Software - Application,False,False,-0.0050071123987436295,7
+NTRS,Asset Management,False,False,-0.004950582981109619,21
+RBA.TO,Specialty Business Services,False,False,-0.00474278861656785,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004073948599398136,4
+FIX,Engineering & Construction,False,False,-0.0008311065612360835,3
+H,Lodging,False,False,-0.0007023047655820847,4
+KOG.OL,Aerospace & Defense,False,False,0.00526697002351284,30

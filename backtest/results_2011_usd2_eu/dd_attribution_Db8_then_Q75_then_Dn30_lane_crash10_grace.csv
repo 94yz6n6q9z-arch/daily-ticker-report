@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.022697648033499718,35
+ADYEN.AS,Software - Infrastructure,False,False,-0.01776805706322193,34
+NET,Software - Infrastructure,False,False,-0.017132636159658432,19
+TEAM,Software - Application,False,False,-0.015113764442503452,19
+SOFI,Credit Services,False,False,-0.01505933329463005,15
+CRWD,Software - Infrastructure,False,False,-0.014876981265842915,35
+RKLB,Aerospace & Defense,False,False,-0.013425376266241074,10
+DASH,Internet Retail,False,False,-0.01241561584174633,35
+IOT,Software - Infrastructure,False,False,-0.01206345297396183,12
+CCL,Travel Services,False,False,-0.011957995593547821,17
+RMS.PA,Luxury Goods,False,False,-0.011794193647801876,35
+MELI,Internet Retail,False,False,-0.010766654275357723,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010539652779698372,9
+YMM,Software - Application,False,False,-0.009802129119634628,35
+8306.T,Banks - Diversified,False,False,-0.009305527433753014,33
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008836338296532631,7
+RCL,Travel Services,False,False,-0.008472166955471039,19
+III.L,Asset Management,False,False,-0.00836807582527399,35
+ZS,Software - Infrastructure,False,False,-0.008357593789696693,35
+AXON,Aerospace & Defense,False,False,-0.007992609404027462,12
+WISE.L,Information Technology Services,False,False,-0.007244721986353397,35
+NTRA,Diagnostics & Research,False,False,-0.0064880698919296265,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006247440818697214,4
+3690.HK,Internet Retail,False,False,-0.005180276930332184,17
+ANET,Computer Hardware,True,False,-0.00503845838829875,8
+NTRS,Asset Management,False,False,-0.0049026524648070335,20
+DDOG,Software - Application,False,False,-0.004255006089806557,6
+HLMA.L,Conglomerates,False,False,-0.004064206033945084,31
+BCP.LS,Banks - Regional,False,False,-0.003887886181473732,35
+RBA.TO,Specialty Business Services,False,False,-0.00360485864803195,35
+FIX,Engineering & Construction,False,False,0.00039175109122879803,2

@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+NET,Software - Infrastructure,False,False,-0.0166054405272007,24
+TEAM,Software - Application,False,False,-0.015961211174726486,24
+MELI,Internet Retail,False,False,-0.01434430480003357,8
+CRWD,Software - Infrastructure,False,False,-0.014064956456422806,40
+8306.T,Banks - Diversified,False,False,-0.01330189686268568,37
+CCL,Travel Services,False,False,-0.013150245882570744,22
+RKLB,Aerospace & Defense,False,False,-0.012966109439730644,15
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012963701039552689,40
+SOFI,Credit Services,False,False,-0.01260489784181118,20
+RMS.PA,Luxury Goods,False,False,-0.012352543883025646,40
+YMM,Software - Application,False,False,-0.011846709996461868,40
+ZS,Software - Infrastructure,False,False,-0.009890574030578136,40
+WISE.L,Information Technology Services,False,False,-0.009176529943943024,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009063120931386948,7
+ANET,Computer Hardware,True,False,-0.008994607254862785,13
+RCL,Travel Services,False,False,-0.008681037463247776,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008258990943431854,18
+AXON,Aerospace & Defense,False,False,-0.007611135486513376,17
+DDOG,Software - Application,False,False,-0.007508258335292339,11
+STT,Asset Management,False,False,-0.007271497510373592,16
+TOST,Software - Infrastructure,False,False,-0.006682259030640125,19
+3690.HK,Internet Retail,False,False,-0.006426380481570959,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006355852819979191,4
+NTRA,Diagnostics & Research,False,False,-0.006351358722895384,22
+NTRS,Asset Management,False,False,-0.006138596683740616,25
+FIX,Engineering & Construction,False,False,-0.005621601361781359,7
+ARGX.BR,Biotechnology,False,False,-0.005321928299963474,36
+H,Lodging,False,False,-0.00443574134260416,8
+KKR,Asset Management,False,False,-0.0042997426353394985,11
+BCP.LS,Banks - Regional,False,False,-0.004013634752482176,40
+RBA.TO,Specialty Business Services,False,False,-0.003767311107367277,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00022539091878570616,1
