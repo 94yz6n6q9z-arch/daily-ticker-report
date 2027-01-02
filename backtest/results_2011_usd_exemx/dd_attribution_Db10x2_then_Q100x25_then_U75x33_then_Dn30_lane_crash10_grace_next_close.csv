@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.017094634473323822,17
+NET,Software - Infrastructure,False,False,-0.015529898926615715,20
+CRWD,Software - Infrastructure,False,False,-0.014599816873669624,35
+8306.T,Banks - Diversified,False,False,-0.014553055167198181,33
+SOFI,Credit Services,False,False,-0.013724176213145256,16
+YMM,Software - Application,False,False,-0.013549840077757835,35
+TEAM,Software - Application,False,False,-0.012607429176568985,20
+CCL,Travel Services,False,False,-0.011515986174345016,18
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011179567314684391,35
+RKLB,Aerospace & Defense,False,False,-0.01113487035036087,11
+MELI,Internet Retail,False,False,-0.010705379769206047,8
+AXON,Aerospace & Defense,False,False,-0.010241430252790451,13
+D05.SI,Banks - Regional,False,False,-0.009644892066717148,34
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009309785440564156,15
+ZS,Software - Infrastructure,False,False,-0.008650829084217548,35
+8136.T,Specialty Retail,False,False,-0.00862639769911766,33
+WISE.L,Information Technology Services,False,False,-0.008216455578804016,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007497888989746571,7
+TOST,Software - Infrastructure,False,False,-0.007166706025600433,15
+STT,Asset Management,False,False,-0.006847823970019817,16
+BCP.LS,Banks - Regional,False,False,-0.006128943525254726,35
+NTRA,Diagnostics & Research,False,False,-0.0059639159590005875,18
+RCL,Travel Services,False,False,-0.005558686330914497,20
+RBA.TO,Specialty Business Services,False,False,-0.005223345477133989,35
+ARGX.BR,Biotechnology,False,False,-0.004634462296962738,32
+NTRS,Asset Management,False,False,-0.004547224845737219,21
+ANET,Computer Hardware,True,False,-0.004330805502831936,9
+DDOG,Software - Application,False,False,-0.004286160226911306,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003772536525502801,4
+LUMI.TA,Banks - Regional,False,False,-0.0026368494145572186,28
+KKR,Asset Management,False,False,-0.0016114301979541779,7
+FIX,Engineering & Construction,False,False,-0.0006853023660369217,3
+H,Lodging,False,False,-0.0005998308188281953,4
+PWR,Engineering & Construction,False,False,-0.0004478569608181715,3

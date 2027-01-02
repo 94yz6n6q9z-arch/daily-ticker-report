@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TEAM,Software - Application,False,False,-0.045356642454862595,105
+OKTA,Software - Infrastructure,False,False,-0.034662313759326935,91
+MDB,Software - Infrastructure,False,False,-0.030448243021965027,59
+VEEV,Health Information Services,False,False,-0.02034653350710869,60
+PANW,Software - Infrastructure,False,False,-0.015448683872818947,66
+META,Internet Content & Information,False,False,-0.015077857300639153,135
+ADSK,Software - Application,False,False,-0.014627750962972641,30
+AXISBANK.NS,Banks - Regional,False,False,-0.014590276405215263,22
+PWR,Engineering & Construction,False,False,-0.013988427817821503,34
+TWLO,Software - Infrastructure,False,False,-0.013083485886454582,43
+SE,Internet Retail,False,False,-0.012400784529745579,90
+CRM,Software - Application,False,False,-0.012235427275300026,49
+AMAT,Semiconductor Equipment & Materials,True,True,-0.012140778824687004,23
+IBKR,Capital Markets,False,False,-0.011849017813801765,17
+INCY,Biotechnology,False,False,-0.011564773507416248,23
+AXON,Aerospace & Defense,False,False,-0.010206539183855057,4
+WDAY,Software - Application,False,False,-0.009890526533126831,36
+ICICIBANK.NS,Banks - Regional,False,False,-0.00978800654411316,51
+SHOP.TO,Software - Application,False,False,-0.009593198075890541,154
+8035.T,Semiconductor Equipment & Materials,True,True,-0.00890205055475235,18
+FTNT,Software - Infrastructure,False,False,-0.008173304609954357,76
+WAB,Railroads,False,False,-0.007415780797600746,72
+GMAB.CO,Biotechnology,False,False,-0.006516569294035435,41
+MCHP,Semiconductors,True,True,-0.004765715450048447,5
+GOOGL,Internet Content & Information,False,False,-0.004021774046123028,84
+HDFCBANK.NS,Banks - Regional,False,False,-0.0018039778806269169,65
+INTC,Semiconductors,True,True,-0.0015237140469253063,90
+NVDA,Semiconductors,True,True,-0.00040063168853521347,54
+KLAC,Semiconductor Equipment & Materials,True,True,0.0007151305908337235,50
+AMD,Semiconductors,True,True,0.022411299869418144,88
+QCOM,Semiconductors,True,True,0.041206665337085724,128
+PDD,Internet Retail,False,False,0.051346555352211,101
