@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TER,Semiconductor Equipment & Materials,True,True,-0.02521720714867115,48
+ENTG,Semiconductor Equipment & Materials,True,True,-0.023643627762794495,33
+REGN,Biotechnology,False,False,-0.02033829689025879,28
+INTC,Semiconductors,True,True,-0.017862528562545776,42
+AMD,Semiconductors,True,True,-0.01700003072619438,34
+BKNG,Travel Services,False,False,-0.016822632402181625,18
+V,Credit Services,False,False,-0.015499751083552837,20
+MU,Semiconductors,True,True,-0.013937017880380154,19
+LRCX,Semiconductor Equipment & Materials,True,True,-0.012931667268276215,46
+ULTA,Specialty Retail,False,False,-0.01117787603288889,49
+005930.KS,Consumer Electronics,True,True,-0.010608840733766556,22
+TDG,Aerospace & Defense,False,False,-0.010290415957570076,49
+ISRG,Medical Instruments & Supplies,False,False,-0.010241336189210415,49
+MELI,Internet Retail,False,False,-0.009928375482559204,49
+MCHP,Semiconductors,True,True,-0.009924144484102726,48
+ICE,Financial Data & Stock Exchanges,False,False,-0.008962685242295265,43
+AMZN,Internet Retail,False,False,-0.008953291922807693,22
+FFIV,Software - Infrastructure,False,False,-0.008894435130059719,49
+CTSH,Information Technology Services,False,False,-0.008415870368480682,49
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008294107392430305,12
+CMG,Restaurants,False,False,-0.007828247733414173,49
+STMPA.PA,Semiconductors,True,True,-0.007793840486556292,12
+MRVL,Semiconductors,True,True,-0.007670188322663307,19
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.0074898418970406055,20
+AAPL,Consumer Electronics,False,False,-0.007367805112153292,49
+CRM,Software - Application,False,False,-0.006786982528865337,49
+RMD,Medical Instruments & Supplies,False,False,-0.006762753240764141,49
+SWKS,Semiconductors,True,True,-0.005412172060459852,44
+ON,Semiconductors,True,True,-0.0052937669679522514,12
+MNST,Beverages - Non-Alcoholic,False,False,-0.0052495659328997135,15
+TRI.TO,Specialty Business Services,False,False,-0.005198249127715826,47
+RSG,Waste Management,False,False,-0.005109924357384443,49
+ADI,Semiconductors,True,True,-0.0032281246967613697,8
+NTAP,Software - Infrastructure,True,True,-0.0029498606454581022,46
+NFLX,Entertainment,False,False,-0.0017668658401817083,49
+ILMN,Diagnostics & Research,False,False,0.005236039403825998,49

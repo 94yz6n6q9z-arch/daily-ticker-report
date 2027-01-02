@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+ENTG,Semiconductor Equipment & Materials,True,True,-0.022836262360215187,32
+TER,Semiconductor Equipment & Materials,True,True,-0.02268032170832157,48
+INTC,Semiconductors,True,True,-0.01667739823460579,41
+BKNG,Travel Services,False,False,-0.016672756522893906,17
+V,Credit Services,False,False,-0.016362635418772697,19
+AMD,Semiconductors,True,True,-0.014621272683143616,33
+REGN,Biotechnology,False,False,-0.013678270392119884,27
+MRVL,Semiconductors,True,True,-0.013047982007265091,18
+005930.KS,Consumer Electronics,True,True,-0.012129426002502441,21
+ISRG,Medical Instruments & Supplies,False,False,-0.011977477930486202,49
+MU,Semiconductors,True,True,-0.011904478073120117,18
+ICE,Financial Data & Stock Exchanges,False,False,-0.010469913482666016,44
+AMZN,Internet Retail,False,False,-0.010326758027076721,21
+TDG,Aerospace & Defense,False,False,-0.008848128840327263,49
+CTSH,Information Technology Services,False,False,-0.008642753586173058,49
+LRCX,Semiconductor Equipment & Materials,True,True,-0.008639348670840263,47
+MCHP,Semiconductors,True,True,-0.008285925723612309,48
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.007528866641223431,19
+CMG,Restaurants,False,False,-0.007356604561209679,49
+STMPA.PA,Semiconductors,True,True,-0.007251354865729809,11
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.00725068524479866,11
+MNST,Beverages - Non-Alcoholic,False,False,-0.006969507783651352,15
+ULTA,Specialty Retail,False,False,-0.006299250293523073,49
+RMD,Medical Instruments & Supplies,False,False,-0.006262009963393211,49
+MELI,Internet Retail,False,False,-0.006107701919972897,49
+FFIV,Software - Infrastructure,False,False,-0.0059489053674042225,49
+AAPL,Consumer Electronics,False,False,-0.005732829682528973,49
+RSG,Waste Management,False,False,-0.005444217938929796,49
+ON,Semiconductors,True,True,-0.005233694799244404,11
+ADI,Semiconductors,True,True,-0.005027138628065586,9
+TRI.TO,Specialty Business Services,False,False,-0.004702722653746605,47
+CRM,Software - Application,False,False,-0.004180597141385078,49
+SWKS,Semiconductors,True,True,-0.003030866850167513,45
+NTAP,Software - Infrastructure,True,True,-0.0015417988179251552,47
+NFLX,Entertainment,False,False,-8.979544509202242e-05,49
+ILMN,Diagnostics & Research,False,False,0.004893830511718988,49
