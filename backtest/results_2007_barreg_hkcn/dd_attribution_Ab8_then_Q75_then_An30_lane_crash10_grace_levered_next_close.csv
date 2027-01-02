@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+2331.HK,Leisure,False,False,-0.05463028699159622,72
+1093.HK,Drug Manufacturers - General,False,False,-0.04180222749710083,45
+AMD,Semiconductors,True,True,-0.026751689612865448,32
+TER,Semiconductor Equipment & Materials,True,True,-0.026700619608163834,34
+MU,Semiconductors,True,True,-0.026635192334651947,26
+MRVL,Semiconductors,True,True,-0.020885974168777466,30
+STMPA.PA,Semiconductors,True,True,-0.0173649862408638,24
+AMZN,Internet Retail,False,False,-0.01712961681187153,28
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.017103316262364388,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.016685280948877335,58
+PRU.L,Insurance - Life,False,False,-0.01569953002035618,28
+ADI,Semiconductors,True,True,-0.015087997540831566,48
+GPN,Specialty Business Services,False,False,-0.012289507314562798,14
+AMAT,Semiconductor Equipment & Materials,True,True,-0.011525511741638184,15
+CME,Financial Data & Stock Exchanges,False,False,-0.01141875609755516,20
+MCHP,Semiconductors,True,True,-0.011318185366690159,83
+0763.HK,Communication Equipment,False,False,-0.0111581115052104,71
+NTAP,Software - Infrastructure,True,True,-0.00997018814086914,7
+ICE,Financial Data & Stock Exchanges,False,False,-0.009455598890781403,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008829299360513687,44
+8035.T,Semiconductor Equipment & Materials,True,True,-0.008035145699977875,15
+0966.HK,Insurance - Life,False,False,-0.007522176951169968,47
+0066.HK,Railroads,False,False,-0.0056302351877093315,20
+CTSH,Information Technology Services,False,False,-0.005240251775830984,25
+005930.KS,Consumer Electronics,True,True,-0.0033226367086172104,54
+2313.HK,Textile Manufacturing,False,False,-0.003296764101833105,86
+0175.HK,Auto Manufacturers,False,False,-0.0022754259407520294,68
+REGN,Biotechnology,False,False,-0.0022698212414979935,71
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0004354906268417835,8
+2328.HK,Insurance - Property & Casualty,False,False,0.00010671839118003845,96
+ISRG,Medical Instruments & Supplies,False,False,0.006823392119258642,126
+INTC,Semiconductors,True,True,0.0071147046983242035,64
+2018.HK,Communication Equipment,False,False,0.010094480589032173,87
+MELI,Internet Retail,False,False,0.011649683117866516,53
+AAPL,Consumer Electronics,False,False,0.033071599900722504,126
+CRM,Software - Application,False,False,0.03731035813689232,126

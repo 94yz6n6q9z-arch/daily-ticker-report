@@ -1,0 +1,22 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.04171368479728699,55
+MTZ,Engineering & Construction,False,False,-0.03851940482854843,39
+2313.HK,Textile Manufacturing,False,False,-0.031564634293317795,51
+NFLX,Entertainment,False,False,-0.02849484048783779,32
+0322.HK,Packaged Foods,False,False,-0.028220392763614655,58
+MELI,Internet Retail,False,False,-0.023237891495227814,23
+INCY,Biotechnology,False,False,-0.020110446959733963,21
+FTNT,Software - Infrastructure,False,False,-0.016982704401016235,15
+CRM,Software - Application,False,False,-0.013717424124479294,25
+ILMN,Diagnostics & Research,False,False,-0.013436335138976574,18
+ICE,Financial Data & Stock Exchanges,False,False,-0.012764300219714642,6
+2319.HK,Packaged Foods,False,False,-0.012035364285111427,48
+ISRG,Medical Instruments & Supplies,False,False,-0.010165324434638023,62
+ENTG,Semiconductor Equipment & Materials,True,True,-0.009577621705830097,10
+AVGO,Semiconductors,True,True,-0.008705312386155128,15
+AAPL,Consumer Electronics,False,False,-0.006763149052858353,46
+QCOM,Semiconductors,True,True,-0.0044809686951339245,15
+INTC,Semiconductors,True,True,-0.004178537055850029,17
+REGN,Biotechnology,False,False,-0.0038818055763840675,62
+SMCI,Computer Hardware,True,True,-0.00355032947845757,10
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0034895045682787895,8
