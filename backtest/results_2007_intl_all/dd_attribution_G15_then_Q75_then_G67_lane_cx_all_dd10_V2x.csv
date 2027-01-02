@@ -1,0 +1,70 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.023891398683190346,103
+MTZ,Engineering & Construction,False,False,-0.022107310593128204,85
+2313.HK,Textile Manufacturing,False,False,-0.018948111683130264,51
+AAPL,Consumer Electronics,False,False,-0.01770368590950966,115
+MRO.L,Specialty Industrial Machinery,False,False,-0.01648527942597866,72
+0322.HK,Packaged Foods,False,False,-0.014337505213916302,86
+000270.KS,Auto Manufacturers,False,False,-0.012910106219351292,27
+MELI,Internet Retail,False,False,-0.011324798688292503,70
+003670.KS,Electrical Equipment & Parts,False,False,-0.009636059403419495,137
+NFLX,Entertainment,False,False,-0.00883863028138876,79
+INCY,Biotechnology,False,False,-0.008593004196882248,59
+GFINBURO.MX,Banks - Regional,False,False,-0.008530819788575172,70
+068270.KS,Biotechnology,False,False,-0.007950184866786003,115
+CPR.MI,Beverages - Wineries & Distilleries,False,False,-0.007414913736283779,13
+2319.HK,Packaged Foods,False,False,-0.007088695652782917,48
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006845412310212851,68
+CIEN,Communication Equipment,False,False,-0.006641671061515808,31
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.006562096066772938,54
+BVI.PA,Consulting Services,False,False,-0.006392802111804485,7
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0063339537009596825,48
+BESI.AS,Semiconductor Equipment & Materials,True,True,-0.005822731181979179,52
+RHM.DE,Aerospace & Defense,False,False,-0.005694958381354809,69
+000660.KS,Semiconductors,True,True,-0.005255562253296375,31
+CMG,Restaurants,False,False,-0.005197626538574696,3
+TCL.AX,Infrastructure Operations,False,False,-0.0051460545510053635,71
+FSR.JO,Banks - Diversified,False,False,-0.005133967846632004,70
+HLMA.L,Conglomerates,False,False,-0.004969017114490271,81
+INTC,Semiconductors,True,True,-0.004536441061645746,23
+ILMN,Diagnostics & Research,False,False,-0.004305220674723387,65
+ITRK.L,Specialty Business Services,False,False,-0.003926565404981375,70
+FTNT,Software - Infrastructure,False,False,-0.0037519726902246475,62
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.003738918574526906,55
+MOTV3.SA,Infrastructure Operations,False,False,-0.0036387378349900246,70
+6920.T,Semiconductor Equipment & Materials,True,True,-0.003523973049595952,62
+CRH,Building Materials,False,False,-0.0033606754150241613,34
+SPSN.SW,Real Estate - Diversified,False,False,-0.0033515477553009987,103
+009540.KS,Aerospace & Defense,False,False,-0.0033229526598006487,14
+SMCI,Computer Hardware,True,True,-0.0032267775386571884,61
+GAPB.MX,Airports & Air Services,False,False,-0.0031761564314365387,60
+PRY.MI,Electrical Equipment & Parts,False,False,-0.002992887981235981,13
+MU,Semiconductors,True,True,-0.0029517419170588255,17
+QCOM,Semiconductors,True,True,-0.0028950548730790615,68
+REA.AX,Internet Content & Information,False,False,-0.002841491950675845,43
+CRM,Software - Application,False,False,-0.0028140912763774395,72
+WBC.AX,Banks - Diversified,False,False,-0.002804216928780079,37
+042700.KS,Semiconductor Equipment & Materials,True,True,-0.002798013621941209,21
+ADM.L,Insurance - Property & Casualty,False,False,-0.002717508003115654,50
+SIKA.SW,Specialty Chemicals,False,False,-0.0026865771505981684,55
+CTSH,Information Technology Services,False,False,-0.0026381134521216154,32
+MCHP,Semiconductors,True,True,-0.00229352293536067,34
+AMAT,Semiconductor Equipment & Materials,True,True,-0.002287080977112055,16
+CSU.TO,Software - Application,False,False,-0.0021084959153085947,104
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.0019065639935433865,21
+H78.SI,Real Estate - Development,False,False,-0.0018104265909641981,53
+CSL.AX,Biotechnology,False,False,-0.0016853453125804663,31
+ADDT-B.ST,Industrial Distribution,False,False,-0.0016101902583613992,36
+005935.KS,Consumer Electronics,False,False,-0.0015251776203513145,18
+NPN.JO,Internet Retail,False,False,-0.0014512111665681005,36
+2338.HK,Auto Manufacturers,False,False,-0.0013229261385276914,6
+SPX.L,Specialty Industrial Machinery,False,False,-0.0012731219176203012,58
+PSSA3.SA,Insurance - Diversified,False,False,-0.0012395856902003288,14
+RMS.PA,Luxury Goods,False,False,-0.001192597672343254,27
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0010441932827234268,16
+005930.KS,Consumer Electronics,True,True,-0.0009988797828555107,30
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0008064770372584462,21
+JMT.LS,Food Distribution,False,False,-0.0006479320582002401,98
+REGN,Biotechnology,False,False,-0.0003370111808180809,121
+TER,Semiconductor Equipment & Materials,True,True,6.812768697272986e-05,6
+ISRG,Medical Instruments & Supplies,False,False,0.020020250231027603,139
