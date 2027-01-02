@@ -1151,7 +1151,39 @@ _flicker("; leash-wait 2 sessions + re-buy", {"after": 2, "rebuy": True})
 for _t in (12, 15):
     _flicker("", rule=f"dd{_t}c10", name=crash_lane_name(10, 1).replace("breaker 10% ex", f"breaker {_t}% ex"))
 CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(FLICKER_CANDIDATES)
+# beat entries: the canon plus "bought on the first sessions after a report whose EPS beat the estimate by X% (revenue at or above
+# its own estimate), if the name is on the list and in a buy state that day" — no five-session wait for those
+BEAT_ENTRY_CANDIDATES = []
+for _thr, _win in ((0.15, 5), (0.05, 5), (0.15, 20)):
+    _v = _crash_lane(10, grace=1)
+    _v["beat_entry"] = (_thr, _win)
+    _nm = crash_lane_name(10, 1) + f"; beat entry {int(_thr * 100)}% within {_win} sessions"
+    CYC_VARIANTS[_nm] = _v
+    BEAT_ENTRY_CANDIDATES.append(_nm)
+CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(BEAT_ENTRY_CANDIDATES)
 DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_CHECK)
+
+
+# Raul, 1 Jan 2027 (21:43 MTY): "when they beat expectations, normally they tend to go up … have a look". The direct test in the
+# rule: a listed name that has just reported a beat is bought at once if it is in a buy state, without waiting five sessions.
+# ticker -> [(report day, EPS surprise, revenue at or above its estimate)]; filled by main() from the quarter records.
+EARN_EVENTS: Dict[str, List[Tuple[pd.Timestamp, float, bool]]] = {}
+
+
+def earnings_events(quarters: Dict[str, List[Dict[str, Any]]]) -> Dict[str, List[Tuple[pd.Timestamp, float, bool]]]:
+    out: Dict[str, List[Tuple[pd.Timestamp, float, bool]]] = {}
+    for t, qs in quarters.items():
+        ev = []
+        for q in qs:
+            d, e, a = q.get("report_date"), q.get("eps_estimate"), q.get("eps_actual")
+            if d is None or e is None or a is None or abs(e) < 1e-9:
+                continue
+            re_, ra = q.get("revenue_estimate"), (q.get("revenue_actual") or q.get("revenue"))
+            rev_ok = True if (re_ is None or ra is None or re_ <= 0) else bool(ra >= re_)
+            ev.append((pd.Timestamp(d), float((a - e) / abs(e)), rev_ok))
+        if ev:
+            out[t] = ev
+    return out
 
 
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
@@ -1584,6 +1616,24 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         v_trades_ix = []
         v_trades_bear = []
     tix = {t: k for k, t in enumerate(tickers)}
+    _beat_win_cache: Dict[Tuple[float, int], np.ndarray] = {}
+    def _beat_win(thr: float, win: int) -> np.ndarray:
+        """True on the first `win` sessions after a report whose EPS surprise is >= thr (revenue at or above its estimate)."""
+        key = (float(thr), int(win))
+        if key not in _beat_win_cache:
+            M = np.zeros((len(cal), len(tickers)), dtype=bool)
+            calv = cal.values.astype("datetime64[ns]")
+            n_ev = 0
+            for j_, t_ in enumerate(tickers):
+                for d_, s_, rev_ok in EARN_EVENTS.get(t_, ()):
+                    if s_ >= thr and rev_ok:
+                        i0 = int(np.searchsorted(calv, np.datetime64(d_), side="right"))      # first session after the report day
+                        if i0 < len(cal):
+                            M[i0:min(len(cal), i0 + int(win)), j_] = True
+                            n_ev += 1
+            print(f"[beat-entry] {n_ev} reports with an EPS surprise of {thr:.0%}+ on {int(M.any(axis=0).sum())} names (window {win} sessions)")
+            _beat_win_cache[key] = M
+        return _beat_win_cache[key]
     v_by_day_sets: Dict[str, Dict[int, List[Dict[str, Any]]]] = {"stock": {}, "index": {}, "bear": {}}
     for tr in v_trades:
         v_by_day_sets["stock"].setdefault(int(tr["entry_i"]), []).append(tr)
@@ -2092,6 +2142,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     cv = CYC_VARIANTS[exit_name]
                     ex = ex_base.copy()
                     entm = ent.copy()
+                    if cv.get("beat_entry"):
+                        _bt, _bw = cv["beat_entry"]
+                        entm = entm | (_beat_win(_bt, _bw) & (np.asarray(buy_run.values) >= 1) & np.asarray(mem.values, dtype=bool))
                     if cv.get("entry") == "excluded":
                         entm = entm & ~cyc[None, :]
                     elif cv.get("entry") == "turn add-on":
@@ -2805,6 +2858,7 @@ def run(args) -> None:
                      "RS + 2 of 3, top 8, stop -40%": franchise_flags(panel, 3, 9, 12, mode="relative", cap=8)}
         for k, v in franchise.items():
             print(f"[franchise] {k}: {int(v.any(axis=0).sum()) if len(v) else 0} names ever flagged; avg per month-end {float(v.sum(axis=1).mean()) if len(v) else 0:.1f}")
+        globals()["EARN_EVENTS"] = earnings_events(quarters)
         md += daily_event_sims(panel, tech, closes_ff, calendar, dates, regimes, spx_al, args.daily_vectors, bench_ndx=ndx_series, closes_local_ff=closes_local_ff,
                                cx_closes=(None if getattr(args, "cx_index", "live") == "old" else cx_closes),
                                us_days=spx.dropna().index, franchise=franchise, universe=args.universe, min_adv_usd=args.min_adv_usd,
