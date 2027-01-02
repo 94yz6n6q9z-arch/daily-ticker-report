@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.025796208530664444,17
+REA.AX,Internet Content & Information,False,False,-0.02473336085677147,22
+REGN,Biotechnology,False,False,-0.021334953606128693,27
+CSL.AX,Biotechnology,False,False,-0.01981186307966709,18
+CSU.TO,Software - Application,False,False,-0.018137119710445404,47
+ISRG,Medical Instruments & Supplies,False,False,-0.017960378900170326,49
+ICE,Financial Data & Stock Exchanges,False,False,-0.016941791400313377,44
+DSY.JO,Insurance - Life,False,False,-0.014089408330619335,39
+TER,Semiconductor Equipment & Materials,True,True,-0.013460386544466019,12
+2328.HK,Insurance - Property & Casualty,False,False,-0.013209949247539043,22
+MCHP,Semiconductors,True,True,-0.012304478324949741,17
+ENTG,Semiconductor Equipment & Materials,True,True,-0.012174450792372227,9
+SOON.SW,Medical Devices,False,False,-0.011225402355194092,21
+MU,Semiconductors,True,True,-0.010220328345894814,7
+AMD,Semiconductors,True,True,-0.010157860815525055,9
+MRVL,Semiconductors,True,True,-0.010013783350586891,9
+STMPA.PA,Semiconductors,True,True,-0.009472345933318138,9
+INTC,Semiconductors,True,True,-0.009411152452230453,11
+ON,Semiconductors,True,True,-0.009030277840793133,9
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008358331397175789,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0074456739239394665,8
+CTSH,Information Technology Services,False,False,-0.005589161068201065,25
+HARL.TA,Insurance - Diversified,False,False,-0.005024159327149391,16
+ADI,Semiconductors,True,True,-0.004677812568843365,3
+2313.HK,Textile Manufacturing,False,False,-0.004045075736939907,12
+AAPL,Consumer Electronics,False,False,-0.004029098432511091,49
+TXN,Semiconductors,True,True,-0.003628229722380638,9
+NTAP,Software - Infrastructure,True,True,-0.0034026685170829296,7
+005930.KS,Consumer Electronics,True,True,-0.003174919169396162,8
+ADM.L,Insurance - Property & Casualty,False,False,-0.0019026626832783222,41
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0009487873176112771,5
+HDFCBANK.NS,Banks - Regional,False,False,-0.0008154570823535323,49
+CRM,Software - Application,False,False,0.0012994917342439294,49
+8697.T,Financial Data & Stock Exchanges,False,False,0.0017972837667912245,3
+MELI,Internet Retail,False,False,0.003319459967315197,49
+CPI.JO,Banks - Regional,False,False,0.014540555886924267,49
