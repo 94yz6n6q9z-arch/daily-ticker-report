@@ -1,30 +1,36 @@
 ticker,industry,complex,cyclical,contribution,days_held
-SHOP.TO,Software - Application,False,False,-0.028163624927401543,41
-3690.HK,Internet Retail,False,False,-0.0253286212682724,17
-AFRM,Credit Services,False,False,-0.02171139046549797,21
-YMM,Software - Application,False,False,-0.01982586830854416,41
-NET,Software - Infrastructure,False,False,-0.01692965067923069,25
-RBLX,Electronic Gaming & Multimedia,False,False,-0.015709945932030678,41
-MELI,Internet Retail,False,False,-0.015508530661463737,8
-CRWD,Software - Infrastructure,False,False,-0.01499435119330883,41
-TEAM,Software - Application,False,False,-0.014649910852313042,25
-CCL,Travel Services,False,False,-0.014163360930979252,23
-SOFI,Credit Services,False,False,-0.012643265537917614,21
-RKLB,Aerospace & Defense,False,False,-0.012272361665964127,16
-ZS,Software - Infrastructure,False,False,-0.011822331696748734,41
-AXON,Aerospace & Defense,False,False,-0.011687352322041988,18
-SN,"Furnishings, Fixtures & Appliances",False,False,-0.010339362546801567,18
-ANET,Computer Hardware,True,False,-0.009242675267159939,14
-TOST,Software - Infrastructure,False,False,-0.00887939240783453,20
-NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008780652657151222,7
-WISE.L,Information Technology Services,False,False,-0.008701394312083721,41
-DDOG,Software - Application,False,False,-0.00834894459694624,12
-STT,Asset Management,False,False,-0.008066029287874699,16
-FIX,Engineering & Construction,False,False,-0.007269181311130524,8
-ARGX.BR,Biotechnology,False,False,-0.007133837323635817,37
-NTRA,Diagnostics & Research,False,False,-0.006649884860962629,23
-RBA.TO,Specialty Business Services,False,False,-0.0064774989150464535,41
-NTRS,Asset Management,False,False,-0.0061660101637244225,26
-H,Lodging,False,False,-0.006141115445643663,9
-RCL,Travel Services,False,False,-0.006017216481268406,25
-UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006238347850739956,2
+DDOG,Software - Application,False,False,-0.03806523233652115,85
+PLTR,Software - Infrastructure,False,False,-0.03539232909679413,18
+BE,Electrical Equipment & Parts,False,False,-0.03005213849246502,18
+VRT,Electrical Equipment & Parts,False,False,-0.028211884200572968,28
+SNOW,Software - Application,False,False,-0.02161812037229538,76
+APH,Electronic Components,True,False,-0.019422493875026703,77
+MRVL,Semiconductors,True,True,-0.015149290673434734,7
+WDC,Computer Hardware,True,True,-0.015125171281397343,11
+8035.T,Semiconductor Equipment & Materials,True,True,-0.013969118706882,23
+CLS.TO,Electronic Components,True,False,-0.011768734082579613,18
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010820554569363594,25
+TEAM,Software - Application,False,False,-0.010674439370632172,63
+LITE,Communication Equipment,False,False,-0.010360097512602806,20
+005930.KS,Consumer Electronics,True,True,-0.01018628291785717,9
+ON,Semiconductors,True,True,-0.010166220366954803,9
+TER,Semiconductor Equipment & Materials,True,True,-0.010140810161828995,13
+ENTG,Semiconductor Equipment & Materials,True,True,-0.008595459163188934,6
+SNDK,Computer Hardware,True,True,-0.0075777373276650906,9
+IHG.L,Lodging,False,False,-0.0074043599888682365,66
+CRDO,Semiconductors,True,True,-0.007365412078797817,13
+RKLB,Aerospace & Defense,False,False,-0.006775051821023226,5
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0065745096653699875,9
+ADI,Semiconductors,True,True,-0.005642331205308437,9
+FIX,Engineering & Construction,False,False,-0.005061228759586811,34
+NXPI,Semiconductors,True,True,-0.005033212248235941,9
+IOT,Software - Infrastructure,False,False,-0.004988361150026321,38
+AMAT,Semiconductor Equipment & Materials,True,True,-0.004867395386099815,20
+MU,Semiconductors,True,True,-0.0030228805262595415,8
+000660.KS,Semiconductors,True,True,-0.0020763997454196215,8
+ARGX.BR,Biotechnology,False,False,-0.001675434410572052,78
+PWR,Engineering & Construction,False,False,0.0024552568793296814,33
+LLY,Drug Manufacturers - General,False,False,0.008712423965334892,101
+ANET,Computer Hardware,True,False,0.010603083297610283,108
+NET,Software - Infrastructure,False,False,0.010812975466251373,78
+NTAP,Software - Infrastructure,True,True,0.032274652272462845,93
