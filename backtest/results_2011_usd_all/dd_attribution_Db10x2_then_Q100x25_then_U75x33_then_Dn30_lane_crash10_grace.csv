@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TEAM,Software - Application,False,False,-0.045739926397800446,105
+OKTA,Software - Infrastructure,False,False,-0.03502971678972244,91
+MDB,Software - Infrastructure,False,False,-0.029704812914133072,59
+VEEV,Health Information Services,False,False,-0.020676394924521446,60
+META,Internet Content & Information,False,False,-0.015115412883460522,135
+PANW,Software - Infrastructure,False,False,-0.014934444800019264,66
+ADSK,Software - Application,False,False,-0.014357480220496655,30
+AXISBANK.NS,Banks - Regional,False,False,-0.014328540302813053,22
+PWR,Engineering & Construction,False,False,-0.013797719031572342,34
+TWLO,Software - Infrastructure,False,False,-0.013022595085203648,43
+SE,Internet Retail,False,False,-0.01283998042345047,90
+AMAT,Semiconductor Equipment & Materials,True,True,-0.012054702267050743,23
+CRM,Software - Application,False,False,-0.011887520551681519,49
+INCY,Biotechnology,False,False,-0.011564773507416248,23
+IBKR,Capital Markets,False,False,-0.011431945487856865,17
+WDAY,Software - Application,False,False,-0.010287332348525524,36
+AXON,Aerospace & Defense,False,False,-0.010206739418208599,4
+ICICIBANK.NS,Banks - Regional,False,False,-0.010030742734670639,51
+EMIRATESNBD.AE,Banks - Regional,False,False,-0.009688323363661766,19
+SHOP.TO,Software - Application,False,False,-0.009586559608578682,154
+8035.T,Semiconductor Equipment & Materials,True,True,-0.00864049606025219,18
+FTNT,Software - Infrastructure,False,False,-0.007802704349160194,76
+WAB,Railroads,False,False,-0.007089000660926104,72
+GMAB.CO,Biotechnology,False,False,-0.006541364826261997,41
+MCHP,Semiconductors,True,True,-0.004765715450048447,5
+GOOGL,Internet Content & Information,False,False,-0.0037158464547246695,84
+HDFCBANK.NS,Banks - Regional,False,False,-0.0017388015985488892,65
+INTC,Semiconductors,True,True,-0.0014076558873057365,90
+NVDA,Semiconductors,True,True,-0.000633592251688242,54
+CPI.JO,Banks - Regional,False,False,0.00012438057456165552,15
+KLAC,Semiconductor Equipment & Materials,True,True,0.0010289645288139582,50
+AMD,Semiconductors,True,True,0.022441592067480087,88
+QCOM,Semiconductors,True,True,0.04153374582529068,128
+PDD,Internet Retail,False,False,0.05162364989519119,101

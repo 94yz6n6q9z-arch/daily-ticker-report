@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.020361686125397682,17
+NET,Software - Infrastructure,False,False,-0.01575551927089691,25
+YMM,Software - Application,False,False,-0.014636680483818054,40
+TEAM,Software - Application,False,False,-0.013834210112690926,25
+CRWD,Software - Infrastructure,False,False,-0.013578425161540508,40
+CCL,Travel Services,False,False,-0.01325208880007267,23
+MELI,Internet Retail,False,False,-0.012654589489102364,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012433461844921112,40
+SOFI,Credit Services,False,False,-0.011923769488930702,21
+RKLB,Aerospace & Defense,False,False,-0.011277863755822182,16
+AXON,Aerospace & Defense,False,False,-0.010857083834707737,18
+WISE.L,Information Technology Services,False,False,-0.009934401139616966,40
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009674923494458199,18
+8136.T,Specialty Retail,False,False,-0.009558700025081635,37
+ZS,Software - Infrastructure,False,False,-0.008721280843019485,40
+ANET,Computer Hardware,True,False,-0.008474446833133698,14
+TOST,Software - Infrastructure,False,False,-0.008370835334062576,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008122310042381287,7
+DDOG,Software - Application,False,False,-0.007609253283590078,12
+STT,Asset Management,False,False,-0.0075231678783893585,16
+FIX,Engineering & Construction,False,False,-0.006569265853613615,8
+ARGX.BR,Biotechnology,False,False,-0.006390812806785107,37
+NTRA,Diagnostics & Research,False,False,-0.0062562646344304085,23
+RCL,Travel Services,False,False,-0.00604283157736063,25
+NTRS,Asset Management,False,False,-0.005869266111403704,26
+OUT.JO,Insurance - Diversified,False,False,-0.0058502620086073875,39
+OTP.BD,Banks - Regional,False,False,-0.005635705776512623,40
+H,Lodging,False,False,-0.005579241551458836,9
+RBA.TO,Specialty Business Services,False,False,-0.00468438258394599,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004068206995725632,4
+PWR,Engineering & Construction,False,False,-0.00369794899597764,8
+KKR,Asset Management,False,False,-0.003471876960247755,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0005638888687826693,2
