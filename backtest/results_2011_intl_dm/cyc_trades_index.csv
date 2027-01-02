@@ -1,0 +1,11 @@
+variant,file,trades
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_e416a5.csv,1187
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse on every market fall",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_8290ba.csv,1187
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB without excuse",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_3adc55.csv,1191
+"Caution/Exit; lane; breaker 8% ex exogenous falls: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_8__ex_exogenous_falls__block___leash__50_day_6db038.csv,1203
+"Caution/Exit; lane; breaker 12% ex exogenous falls: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_12__ex_exogenous_falls__block___leash__50_da_1797e6.csv,1190
+Caution/Exit; lane; breaker 10% ex exogenous falls: block only,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block_only.csv,1171
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 10% only",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_2cb45a.csv,1190
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 10% only, 1-session grace",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_7116b6.csv,1187
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 8% only",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_a2b0df.csv,1189
+"Caution/Exit; lane; breaker 10% ex NASDAQ crashes 10%: block + leash (50-day), branded exempt; PCB excuse on exogenous falls",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_NASDAQ_crashes_10___block___leash__50_78f987.csv,1198
