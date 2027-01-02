@@ -22,6 +22,16 @@ Beats (Raul, 1 Jan 2027: "strong companies that start beating will accelerate"; 
 gc_score.fund_features): U = the earnings-quality sub-score on its own (average surprise, dual beats, latest surprise);
 W = beat-boosted growth (75% G + 25% U); J = growth with a bonus of 15 points for two or more beats in a row; N = growth with a
 bonus of 15 points for a name that has just started beating (beat at the latest report, none at the one before).
+A fixed bar instead of a quota (Raul, 2 Jan 2027: "move away from just 15% … define how the bar looks like, where in an average
+time that lands into 20 to 30 stocks … if there's only 10 that are great, then I'll pick 10 … not more than 30 for sure"):
+  A      = the growth composite on a fixed yardstick: each growth figure (latest quarter, trailing year, three-year rate,
+           acceleration) is ranked against the reference universe's values of all dates pooled, not against the names of that
+           month; the share of the last eight quarters growing 15%+ and the share growing at all enter as they are.
+  "Ab10" = a bar: A at or above the value that the top 10% of the reference universe's company-months clear. More names clear it
+           in a strong period, fewer in a weak one, and a name from any other market clears it or does not.
+  "An30" = at most the 30 highest by A among the survivors of that date ("Gn30": by the ordinary growth composite).
+  Example: "Ab10.Q75.An30" — clear the bar, drop the worst quarter by quality among those that did, never more than 30.
+The reference universe is the `ref_universe` column (1 = a name of today's universe); without it every row is the reference.
 """
 from __future__ import annotations
 
@@ -36,10 +46,11 @@ GROWTH_W = np.array([50.0, 50.0, 0.0, 0.0, 0.0, 0.0])
 QUALITY_W = np.array([0.0, 0.0, 25.0, 5.0, 5.0, 0.0])
 BLEND_W = np.array([30.0, 30.0, 25.0, 5.0, 5.0, 0.0])
 METRICS = {"G": GROWTH_W, "Q": QUALITY_W, "B": BLEND_W}
-_TOKEN = re.compile(r"^([GQBMVCPRHEKSUWJN])(\d+)$")
-_GATE = re.compile(r"^[GQBMVCPRHEKSUWJN]\d+(?:[.+][GQBMVCPRHEKSUWJN]\d+)*$")
+_TOKEN = re.compile(r"^([GQBMVCPRHEKSUWJNA])([bn]?)(\d+)$")
+_GATE = re.compile(r"^[GQBMVCPRHEKSUWJNA][bn]?\d+(?:[.+][GQBMVCPRHEKSUWJNA][bn]?\d+)*$")
+ABS_COLS = ("g_q", "g_ttm", "g_3y", "accel", "share15_8q", "consistency_8q", "ref_universe")
 EXTRA_COLS = ("mom12_1", "dd252", "ev_sales", "cash_conv", "gp_growth", "pt_rev_90", "grade_breadth_90", "rev_strong",
-              "beat_streak", "beat_start")
+              "beat_streak", "beat_start") + ABS_COLS
 
 
 def is_gated(spec: str) -> bool:
@@ -52,11 +63,14 @@ def parse(spec: str) -> Dict:
         if "+" in s and "." in s:
             raise ValueError(f"mix of . and + in {spec!r}")
         op = "+" if "+" in s else "."
-        stages = []
+        stages, modes = [], []
         for tok in re.split(r"[.+]", s):
             mt = _TOKEN.match(tok)
-            stages.append((mt.group(1), float(mt.group(2))))
-        return {"kind": "gate", "op": op, "stages": stages}
+            stages.append((mt.group(1), float(mt.group(3))))
+            modes.append(mt.group(2) or "p")             # p = top p% among the rows ranked; b = a fixed bar; n = at most n names
+        if op == "+" and any(m_ != "p" for m_ in modes):
+            raise ValueError(f"bars and caps chain with '.', not '+': {spec!r}")
+        return {"kind": "gate", "op": op, "stages": stages, "modes": modes}
     w = np.array([float(x) for x in s.split("/")], dtype=float)
     if len(w) != 6:
         raise ValueError(f"bad selection spec {spec!r}")
@@ -84,10 +98,57 @@ def _nanmean_rows(cols: List[np.ndarray]) -> np.ndarray:
         return np.nanmean(M, axis=1)
 
 
+def ref_mask(extra: Optional[Dict[str, np.ndarray]], n: int) -> np.ndarray:
+    """Rows of the reference universe (today's names); every row when the column is missing or empty."""
+    v = (extra or {}).get("ref_universe")
+    if v is None:
+        return np.ones(n, dtype=bool)
+    m = np.nan_to_num(np.asarray(v, dtype=float), nan=0.0) > 0
+    return m if m.any() else np.ones(n, dtype=bool)
+
+
+def _ecdf_ref(x: np.ndarray, ref: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    """Each value's percentile (0..100) in the reference rows' distribution, all dates pooled; NaN stays NaN."""
+    x = np.clip(np.asarray(x, dtype=float), lo, hi)
+    r = np.sort(x[ref & np.isfinite(x)])
+    if not len(r):
+        return np.full(len(x), np.nan)
+    return np.where(np.isfinite(x), np.searchsorted(r, x, side="right") / len(r) * 100.0, np.nan)
+
+
+def abs_growth(extra: Optional[Dict[str, np.ndarray]], n: int) -> np.ndarray:
+    """The growth composite on a fixed yardstick (metric A): gc_score's growth level and durability, 50/50, with every
+    within-month percentile replaced by the percentile in the reference universe's pooled distribution."""
+    ex = extra or {}
+    def col(name):
+        v = ex.get(name)
+        return np.asarray(v, dtype=float) if v is not None else np.full(n, np.nan)
+    ref = ref_mask(ex, n)
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", category=RuntimeWarning)
+        lvl = np.nanmean(np.column_stack([_ecdf_ref(col("g_q"), ref, -0.6, 3.0), _ecdf_ref(col("g_ttm"), ref, -0.6, 3.0),
+                                          _ecdf_ref(col("g_3y"), ref, -0.6, 2.0)]), axis=1)
+        parts = np.column_stack([col("share15_8q") * 100.0, _ecdf_ref(col("accel"), ref, -1.0, 1.0), col("consistency_8q") * 100.0])
+        w = np.array([0.5, 0.25, 0.25])
+        ok = np.isfinite(parts)
+        den = (ok * w).sum(axis=1)
+        dur = np.where(den > 0, (np.where(ok, parts, 0.0) * w).sum(axis=1) / np.where(den > 0, den, 1.0), np.nan)
+        return np.nanmean(np.column_stack([lvl, dur]), axis=1)
+
+
+def bar_value(values: np.ndarray, ref: np.ndarray, p: float) -> float:
+    """The bar 'top p% of the reference universe's company-months': the (100 - p)th percentile of the reference rows' values."""
+    base = values[ref & np.isfinite(values)]
+    return float(np.quantile(base, 1.0 - p / 100.0)) if len(base) else float("inf")
+
+
 def metric_values(letter: str, S0: np.ndarray, A: np.ndarray, dc: np.ndarray, extra: Optional[Dict[str, np.ndarray]]) -> np.ndarray:
     """Raw metric per row (higher = better). Composite metrics are built from universe-level percentiles."""
     if letter in METRICS:
         return composite(S0, A, METRICS[letter])
+    if letter == "A":
+        return abs_growth(extra, len(S0))
     ex = extra or {}
     def col(name):
         v = ex.get(name)
@@ -147,8 +208,16 @@ def member_mask(S: np.ndarray, date_codes: np.ndarray, spec: str, extra: Optiona
             keep &= np.isfinite(pc) & (pc >= 100.0 - p)
         return keep
     keep = np.ones(len(S), dtype=bool)                   # chain: each stage ranks among the survivors of the previous one
-    for metric, p in r["stages"]:
+    modes = r.get("modes") or ["p"] * len(r["stages"])
+    for (metric, p), mode in zip(r["stages"], modes):
         c = metric_values(metric, S0, A, date_codes, extra)
+        if mode == "b":                                  # a fixed bar: the same value on every date and for every market
+            keep = keep & np.isfinite(c) & (c >= bar_value(c, ref_mask(extra, len(c)), p))
+            continue
+        if mode == "n":                                  # at most p names per date: the highest among the survivors
+            rk = pd.Series(np.where(keep, c, np.nan)).groupby(date_codes).rank(ascending=False, method="first").values
+            keep = keep & np.isfinite(rk) & (rk <= p)
+            continue
         pc = np.full(len(c), np.nan)
         idx = np.flatnonzero(keep)
         if len(idx):

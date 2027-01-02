@@ -1238,6 +1238,58 @@ def earnings_events(quarters: Dict[str, List[Dict[str, Any]]]) -> Dict[str, List
     return out
 
 
+def _list_profile(core: pd.DataFrame, mm: np.ndarray, spec: str, S: np.ndarray, dcodes: np.ndarray, extra_cols: Dict[str, Optional[np.ndarray]]) -> None:
+    """How a list looks through time: its size per year (average / smallest / largest month-end), how many of its names are
+    outside today's universe and from where, the names at the last month-end, and — for a fixed bar — the bar's value and what a
+    company at the bar looks like (medians of the reference universe's rows near it). Names, our own score and aggregates only."""
+    d = pd.DataFrame({"date": pd.to_datetime(core["date"].values), "ticker": core["ticker"].values, "on": np.asarray(mm, dtype=bool)})
+    ref = selection.ref_mask(extra_cols, len(d))
+    d["ref"] = ref
+    d["region"] = [("today" if r_ else INTL_REGION_CODES.get(intl_region_code(t_), "US listing")) for t_, r_ in zip(d["ticker"], d["ref"])]
+    A_ok = np.isfinite(S)
+    a_val = selection.metric_values("A", np.where(A_ok, S, 0.0), A_ok, dcodes, extra_cols)
+    d["A"] = a_val
+    on = d[d["on"]]
+    per = on.groupby("date").agg(n=("ticker", "size"), n_other=("ref", lambda x: int((~x).sum())))
+    per = per.reindex(sorted(d["date"].unique()), fill_value=0)
+    yr = per.groupby(per.index.year).agg(average=("n", "mean"), smallest=("n", "min"), largest=("n", "max"), outside_today=("n_other", "mean"))
+    slug = selection.slug(spec)
+    lines = [f"# The list through time — `{spec}`\n",
+             f"Month-ends {per.index.min().date()} → {per.index.max().date()}: average {per['n'].mean():.1f} names, smallest {int(per['n'].min())}, largest {int(per['n'].max())}; "
+             f"month-ends with fewer than 15 names {int((per['n'] < 15).sum())} of {len(per)}, with more than 30 names {int((per['n'] > 30).sum())}; "
+             f"names from outside today's universe {per['n_other'].mean():.1f} on average.\n"]
+    r_ = selection.parse(spec)
+    for (metric, pv), mode in zip(r_["stages"], r_.get("modes", [])):
+        if mode == "b" and metric == "A":
+            thr = selection.bar_value(a_val, ref, pv)
+            near = ref & np.isfinite(a_val) & (np.abs(a_val - thr) <= 2.5)
+            def med(cn, mult=1.0):
+                v = extra_cols.get(cn)
+                return float(np.nanmedian(np.asarray(v, dtype=float)[near]) * mult) if (v is not None and near.any()) else float("nan")
+            share_ref = float((ref & np.isfinite(a_val) & (a_val >= thr)).sum() / max(1, (ref & np.isfinite(a_val)).sum()))
+            by_year = pd.Series((a_val >= thr) & ref & np.isfinite(a_val)).groupby(d["date"].dt.year.values).sum() / pd.Series(ref & np.isfinite(a_val)).groupby(d["date"].dt.year.values).sum()
+            lines.append(f"**Bar A{'b'}{pv:g}: growth score ≥ {thr:.1f} (of 100).** A company at the bar (medians of today's-universe rows within 2.5 points of it, "
+                         f"{int(near.sum())} company-months): revenue growth latest quarter {med('g_q', 100):.0f}%, trailing year {med('g_ttm', 100):.0f}%, three-year rate {med('g_3y', 100):.0f}% a year, "
+                         f"{med('share15_8q', 8):.1f} of the last 8 quarters at 15%+, {med('consistency_8q', 8):.1f} of 8 growing. "
+                         f"Cleared by {share_ref:.1%} of today's-universe company-months; by year, lowest {by_year.min():.1%} ({int(by_year.idxmin())}), highest {by_year.max():.1%} ({int(by_year.idxmax())}).\n")
+            print(f"[list] {spec}: bar {metric}b{pv:g} = {thr:.1f}; at the bar: latest quarter {med('g_q', 100):.0f}%, trailing year {med('g_ttm', 100):.0f}%, 3-year {med('g_3y', 100):.0f}%, {med('share15_8q', 8):.1f}/8 quarters 15%+")
+    lines.append("| Year | Average | Smallest | Largest | From outside today's universe (average) |\n|---|---|---|---|---|")
+    for y_, r in yr.iterrows():
+        lines.append(f"| {int(y_)} | {r['average']:.1f} | {int(r['smallest'])} | {int(r['largest'])} | {r['outside_today']:.1f} |")
+    reg = on[~on["ref"]].groupby("region").agg(names=("ticker", "nunique"), name_months=("ticker", "size"))
+    if len(reg):
+        lines.append("\n**Names from outside today's universe that were on the list, by region:**\n\n| Region | Names | Name-months |\n|---|---|---|")
+        for k_, r in reg.sort_values("name_months", ascending=False).iterrows():
+            lines.append(f"| {k_} | {int(r['names'])} | {int(r['name_months'])} |")
+        top = on[~on["ref"]].groupby("ticker").agg(months=("date", "size"), first=("date", "min"), last=("date", "max"), region=("region", "first")).sort_values("months", ascending=False).head(40)
+        lines.append("\n**The 40 that stayed longest:** " + "; ".join(f"{t_} ({r['region']}, {int(r['months'])} months, {r['first']:%b %Y}–{r['last']:%b %Y})" for t_, r in top.iterrows()))
+    last = on[on["date"] == per.index.max()].sort_values("A", ascending=False)
+    lines.append(f"\n**On the list at {per.index.max().date()} ({len(last)} names, growth score in brackets):** " + ", ".join(f"{t_} ({a_:.0f}{'' if r_ref else ', ' + rg})" for t_, a_, r_ref, rg in zip(last["ticker"], last["A"], last["ref"], last["region"])))
+    (RESULTS / f"list_profile_{slug}.md").write_text("\n".join(lines) + "\n")
+    per.assign(year=per.index.year).to_csv(RESULTS / f"list_size_{slug}.csv")
+    print(f"[list] {spec}: average {per['n'].mean():.1f} names (smallest {int(per['n'].min())}, largest {int(per['n'].max())}); outside today's universe {per['n_other'].mean():.1f} on average")
+
+
 def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_ff: pd.DataFrame, calendar: pd.DatetimeIndex,
                      dates: List[pd.Timestamp], regimes: Dict[str, pd.Series], spx_al: pd.Series, vectors_spec: str,
                      bench_ndx: Optional[pd.Series] = None, us_days: Optional[pd.DatetimeIndex] = None,
@@ -1702,6 +1754,11 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     crashes = [c for c in crashes if c["trough"] >= sim_start]
     for spec in [x.strip() for x in vectors_spec.split(",") if x.strip()]:
         mm = selection.member_mask(S, dcodes, spec, extra_cols)           # flat blend (top decile) or gated screen
+        if selection.is_gated(spec):
+            try:
+                _list_profile(core, mm, spec, S, dcodes, extra_cols)
+            except Exception as _e:
+                print(f"[list] profile for {spec} failed: {_e}")
         mem = core.assign(_m=mm.astype(float)).pivot_table(index="date", columns="ticker", values="_m", aggfunc="max")
         if addon_mask is not None:                                       # fintech add-on names join the month-end list
             cols = mem.columns.union(addon_mask.columns)
@@ -2607,6 +2664,8 @@ def run(args) -> None:
               f"({', '.join(f'{INTL_REGION_CODES[c_]} {int(((_code == c_) & ~_today).sum())}' for c_ in sorted(_want)) or 'none'}); {int((~keep_).sum())} left out")
         uni = uni[keep_].reset_index(drop=True)
     tickers = uni["Ticker"].tolist()
+    from universe import ADR_MAP as _AM_REF
+    _ref_set = set(uni.loc[uni["is_us"].astype(bool) | uni["Ticker"].isin(list(_AM_REF)), "Ticker"]) if "is_us" in uni.columns else set(tickers)
     download_prices(tickers + list(BENCH), skip_download=args.skip_download)
     # keep 3 years of history before the first simulation date (lookbacks need < 2y)
     prices = load_prices(tickers, since=f"{args.start_year - 3}-01-01")
@@ -2878,6 +2937,7 @@ def run(args) -> None:
                             "returns_on_capital": s.get("returns_on_capital", np.nan),
                             "balance_sheet": s.get("balance_sheet", np.nan),
                             "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "g_3y": s.get("g_3y", np.nan), "accel": s.get("accel", np.nan),
+                            "share15_8q": s.get("share15_8q", np.nan), "consistency_8q": s.get("consistency_8q", np.nan),
                             "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan), "dual4": s.get("dual4", np.nan),
                             "beat_streak": s.get("beat_streak", np.nan), "beat_start": float(bool(s.get("beat_start"))) if pd.notna(s.get("beat_start", np.nan)) else np.nan,
                             "n_rev_quarters": s.get("n_rev_quarters", np.nan),
@@ -2896,6 +2956,7 @@ def run(args) -> None:
                 rec.update({"score": np.nan, "score_pct": np.nan, "status": "no fundamentals", "lane": None, "coverage": np.nan,
                             "current_gates": False})
             rec["cyclical"] = gs.is_cyclical(industry_map.get(t), t)
+            rec["ref_universe"] = float(t in _ref_set)           # a name of today's universe (a US listing or a mapped foreign name)
             if rec["cyclical"] and t in quarters:
                 rec.update(gs.cyclical_features(quarters[t], asof))
             panel_rows.append(rec)
