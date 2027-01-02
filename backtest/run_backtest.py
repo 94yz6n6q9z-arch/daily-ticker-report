@@ -151,6 +151,17 @@ def build_universe(limit: int = 0, us_only: bool = False) -> pd.DataFrame:
     if limit:
         u = pd.concat([u[u["is_us"]].head(max(limit // 2, 1)), u[~u["is_us"]].head(limit // 2)])
     u = u.drop_duplicates("Ticker").reset_index(drop=True)
+    # one company, one position: the secondary share line of a pair is not bought (universe.SECONDARY_LINES); GC_KEEP_SECONDARY=1
+    # keeps them (how every run before 1 Jan 2027 18:20 MTY was made)
+    if os.environ.get("GC_KEEP_SECONDARY", "0") in ("0", "", "false", "no"):
+        try:
+            from universe import SECONDARY_LINES
+            sec_ = u["Ticker"].isin(list(SECONDARY_LINES))
+            if sec_.any():
+                print(f"[universe] secondary share lines left out: {sorted(u.loc[sec_, 'Ticker'])}")
+                u = u[~sec_].reset_index(drop=True)
+        except Exception as ex:  # noqa: BLE001
+            print(f"[universe] secondary-line filter not applied: {ex}")
     print(f"[universe] {len(u)} tickers ({int(u.is_us.sum())} US, {int(u.fmp_symbol.notna().sum())} with FMP symbol)")
     return u
 
@@ -858,14 +869,17 @@ PCB_CONFIG = dict(first_stop=0.30, start_speed=0.015, step=0.001, max_speed=0.07
 # strategy is in its structural-bear posture (CASH / SHORT)
 CANON_LANE = "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt"
 PREV_CANON_LANE = "Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt"      # the excuse on every market fall (until 17:13 MTY)
-CANON_LEVER = "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed"
+# … and since the sanity check of 1 Jan 2027 the leverage carries a limit per name: no levered name above 25% of the book
+PREV_CANON_LEVER = "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed"      # no limit per name
+CANON_LEVER = PREV_CANON_LEVER + f"; no levered name above {int(gv.NAME_CAP * 100)}% of the book"
+assert CANON_LEVER in NAME_CAP_LEVERS, "gc_leverage.NAME_CAP must be one of the tested caps"
 # lane variants that also run under the leverage rules (the decided one and the V windows alone)
 LEVERED_LANES = (CANON_LANE, PREV_CANON_LANE,
                  "Caution/Exit; lane; no cyclical entries while the complex is 10% under its high",
                  "Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)")
 # the unlevered configurations that also get an execution-delay curve (every trade one close later): a sanity check on timing
 DELAY_CHECK = (CANON_LANE, "Caution/Exit")
-LANE_LEVERS = ("storm, 2x in V windows", CANON_LEVER)
+LANE_LEVERS = ("storm, 2x in V windows", PREV_CANON_LEVER)
 # cyclicals lane variants (exit-name keyed; all with the 5-day confirmation, monthly EW, storm breaker)
 CYC_VARIANTS = {
     "Caution/Exit; cyclicals excluded": {"entry": "excluded"},
@@ -2019,10 +2033,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 else:
                     ex = ex_base
                 if cyc_use is not None and cyc_use.get("attrib") and brk != "storm":
-                    if brk in NAME_CAP_LEVERS:
-                        cyc_use["attrib"] = None                                                              # no attribution file for the cap variants
+                    if brk == CANON_LEVER:
+                        cyc_use["attrib"] = f'{cyc_use["attrib"]} levered'                                    # own attribution file per breaker
+                    elif brk == "storm, 2x in V windows":
+                        cyc_use["attrib"] = f'{cyc_use["attrib"]} V2x'
                     else:
-                        cyc_use["attrib"] = f'{cyc_use["attrib"]} {"levered" if brk == CANON_LEVER else "V2x"}'   # own attribution file per breaker
+                        cyc_use["attrib"] = None                                                              # no attribution file for the other leverage variants
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
@@ -2044,13 +2060,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
                 ncap = NAME_CAP_LEVERS.get(brk)
                 dg = ({"gross": np.zeros(n_d), "max_name": np.zeros(n_d), "n": np.zeros(n_d, dtype=int)}
-                      if (exit_name == CANON_LANE and cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and (brk == CANON_LEVER or brk in NAME_CAP_LEVERS)) else None)
+                      if (exit_name == CANON_LANE and cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and (brk == PREV_CANON_LEVER or brk in NAME_CAP_LEVERS)) else None)
                 r, tr, npos = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, name_cap=ncap, diag=dg)
                 if dg is not None:
                     try:
                         _lv = pd.DataFrame({"positions": dg["n"], "gross": dg["gross"], "largest_name": dg["max_name"], "return": r.reindex(cal).values}, index=cal).iloc[start_i:]
                         _lv = _lv[_lv["gross"] > 1.0 + 1e-9]
-                        _lv.to_csv(RESULTS / f"leverage_book_{'canon' if brk == CANON_LEVER else 'cap' + str(int(ncap * 100))}.csv")
+                        _lv.to_csv(RESULTS / f"leverage_book_{'nocap' if brk == PREV_CANON_LEVER else ('canon' if brk == CANON_LEVER else 'cap' + str(int(ncap * 100)))}.csv")
                     except Exception as _e:
                         print(f"[lever] book diagnostics not written: {_e}")
                 key = (spec, cadence, exit_name, rebal, brk)
@@ -2065,7 +2081,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 curves[key] = r
                 trade_logs[key] = tr
                 if (cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and exit_name in DELAY_CHECK
-                        and (brk == "storm" or ((brk == CANON_LEVER or brk in NAME_CAP_LEVERS) and exit_name == CANON_LANE))):
+                        and (brk == "storm" or ((brk == PREV_CANON_LEVER or brk in NAME_CAP_LEVERS) and exit_name == CANON_LANE))):
                     # sanity check: the same rule with every trade one close later than decided
                     r_d, tr_d, npos_d = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, delay=1, name_cap=ncap)
                     st_d = _dstats(r_d)

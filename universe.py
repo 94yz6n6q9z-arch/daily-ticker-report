@@ -116,6 +116,8 @@ TICKER_OVERRIDES: Dict[str, str] = {
     # US dual-class shares: MSCI CSVs use dot notation, Yahoo Finance uses dash
     "BRK.B":  "BRK-B",          # Berkshire Hathaway Class B (dot form)
     "BRKB":   "BRK-B",          # Berkshire Hathaway Class B (bare form — iShares XLS)
+    "BRK B":  "BRK-B",          # … and the form the holdings file carries since Dec 2026: a space (no Yahoo data under "BRK B")
+    "HEI A":  "HEI-A",          # Heico Class A, same spelling (sanity check 1 Jan 2027)
     "HEI.A":  "HEI-A",          # Heico Corporation Class A (dot form)
     "HEIA":   "HEI-A",          # Heico Corporation Class A (bare form — iShares XLS)
     "HEI.B":  "HEI",            # Heico Corporation Class B (listed as HEI)
@@ -450,6 +452,10 @@ def _normalize_ticker(t: str) -> str:
     if t in TICKER_OVERRIDES:
         return TICKER_OVERRIDES[t]
 
+    # 0b. a US ticker with a space is a share class (the holdings file's "BRK B"): Yahoo writes it with a dash
+    if " " in t and "." not in t:
+        t = "-".join(t.split())
+
     # 1. London double-dot: BA..L -> BA.L
     t = re.sub(r'\.\.[A-Z]', lambda m: '.' + m.group(0)[-1], t)
     t = re.sub(r'\.\.([A-Z]+)$', r'.\1', t)
@@ -471,6 +477,23 @@ def _normalize_ticker(t: str) -> str:
     t = re.sub(r'\*\.', '.', t)
 
     return t
+
+
+# One company, one position (sanity check, 1 Jan 2027): the index holds some companies under two share lines, and the rule
+# bought both — Alphabet as GOOG and GOOGL nine times between 2009 and 2022, a double weight. The secondary line of each pair
+# is left out of what the book (live and backtest) may buy; the data layer still follows it. Key = the line left out,
+# value = the line kept. Non-US pairs (Atlas Copco A/B, Maersk A/B, Itaú ON/PN, Bradesco, Epiroc, Lindt, Grupo Cibest …) are
+# not in the tested universe yet; they are settled with the symbol match before the international universe is tested.
+SECONDARY_LINES: Dict[str, str] = {
+    "GOOG": "GOOGL",        # Alphabet class C (non-voting; listed April 2014 — Yahoo back-fills it with class A's history)
+    "FOX": "FOXA",          # Fox Corp class B
+    "HEI-A": "HEI",         # Heico class A
+    "HEI A": "HEI",
+}
+
+
+def is_secondary_line(ticker: str) -> bool:
+    return ticker in SECONDARY_LINES
 
 
 # ── Universe loader ───────────────────────────────────────────────────────────

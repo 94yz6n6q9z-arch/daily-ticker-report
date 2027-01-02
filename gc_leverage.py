@@ -17,6 +17,11 @@ both opened by the NASDAQ-100, never by a single stock:
 Everything here is computed at a close from that close's data; the book applies it to the NEXT day's return.
 No position is ever scaled above CAP (2x): a fresh position inside a V window is 2x, not 4x.
 
+And no levered name may carry more than NAME_CAP (25%) of the book (sanity check, 1 Jan 2027): after a bear the book re-enters
+with a handful of names — in June 2009 with one — and without the limit the rule ran a single stock at 200% of the book. A
+levered position's multiplier is cut until weight x multiplier fits under the cap; a name already above the cap at 1x simply
+gets no leverage. Full 2x therefore needs a book of eight names or more.
+
 `windows(lev, ndx)` is the function the backtest calls (and checks against its own arrays) and the live book reads.
 """
 from __future__ import annotations
@@ -28,6 +33,7 @@ import numpy as np
 import pandas as pd
 
 CAP = 2.0                 # no position above 2x
+NAME_CAP = 0.25           # no levered name above this share of the book (weight x multiplier); 0 = no limit
 PEAK_WINDOW = 504         # the index's 2-year high (sessions)
 PEAK_MIN = 120
 MA_EXIT = 150             # the bear-recovery 2x is dropped on a close below this average …
@@ -134,14 +140,20 @@ class Lever:
             return None
         return self.w.index[int(r["bear_start"])].date()
 
-    def scale(self, d: dt.date, entry: str) -> float:
+    def scale(self, d: dt.date, entry: str, weight: Optional[float] = None, name_cap: Optional[float] = None) -> float:
         """Multiplier of one position's return on the day AFTER d: the book exposure, doubled for a fresh confirmation in an
-        armed bear-recovery window, never above CAP."""
+        armed bear-recovery window, never above CAP; and, given the position's weight in the book, cut so that a levered name
+        carries at most name_cap (default NAME_CAP) of the book."""
         e = self.book_expo(d)
+        e0 = min(e, 1.0)                                   # what the position would carry without any leverage rule
         bs = self.bear_start(d)
         if bs is not None and entry and entry >= bs.isoformat():
             e = 2.0 * e
-        return float(min(e, CAP))
+        e = float(min(e, CAP))
+        cap = NAME_CAP if name_cap is None else name_cap
+        if weight is not None and weight > 0 and cap and e > e0:
+            e = float(min(e, max(e0, cap / weight)))
+        return e
 
     def state(self, d: dt.date) -> Dict[str, Any]:
         """What the email prints at the close of d."""

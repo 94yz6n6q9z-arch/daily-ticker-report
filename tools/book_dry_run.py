@@ -106,19 +106,29 @@ def paired_trades(book: Dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def lever_check(out: Path, book_on: Dict[str, Any], ec, meta, ohlcv, spx, last_close, name_of) -> None:
-    """The leverage rules in the live book, checked day by day: the same replay without them must differ only where a window
-    says so — twice the unlevered return inside a V-shape window, the same return outside every window, and inside an armed
-    bear-recovery window exactly the names bought on or after its first day at 2x."""
+def lever_check(out: Path, book_capped: Dict[str, Any], ec, meta, ohlcv, spx, last_close, name_of) -> None:
+    """The leverage rules in the live book, checked day by day on three replays of the same period: without the rules, with
+    them and no limit per name (exact arithmetic: twice the unlevered return inside a V-shape window, the same return outside
+    every window, and inside an armed bear-recovery window exactly the names bought on or after its first day levered), and
+    with the 25% limit per name as the email runs it (no levered name above the limit, nothing above 2x)."""
+    import gc_leverage as gv  # noqa: PLC0415
+    cap = gv.NAME_CAP
+
+    def run(fname: str) -> Dict[str, Any]:
+        gb.BOOK_PATH = out / fname
+        if gb.BOOK_PATH.exists():
+            gb.BOOK_PATH.unlink()
+        return gb.build_sections(ec, meta, ohlcv, spx, last_close, name_of)["book"]
+    gv.NAME_CAP = 0.0
+    book_on = run("gc_book_nocap.json")
     gb.LEVERAGE_ON = False
-    gb.BOOK_PATH = out / "gc_book_nolev.json"
-    if gb.BOOK_PATH.exists():
-        gb.BOOK_PATH.unlink()
-    book_off = gb.build_sections(ec, meta, ohlcv, spx, last_close, name_of)["book"]
+    book_off = run("gc_book_nolev.json")
     gb.LEVERAGE_ON = True
+    gv.NAME_CAP = cap
     gb.BOOK_PATH = out / "gc_book.json"
     on = pd.DataFrame(book_on["curve"]).set_index("date")
     off = pd.DataFrame(book_off["curve"]).set_index("date")
+    capd = pd.DataFrame(book_capped["curve"]).set_index("date")
     df = on.join(off[["value", "exposure", "n"]], rsuffix="_off", how="inner")
     df["r_on"] = df["value"].pct_change()
     df["r_off"] = df["value_off"].pct_change()
@@ -135,7 +145,6 @@ def lever_check(out: Path, book_on: Dict[str, Any], ec, meta, ohlcv, spx, last_c
     df["v_prev"] = w["v_day"].shift(1).fillna(False).astype(bool)
     df["bear_prev"] = w["bear_on"].shift(1).fillna(False).astype(bool)
     df["bear_start"] = w["bear_start"]
-    # open positions per day from the levered book's log: entry date per name
     opened: Dict[str, Any] = {}                                    # name -> (entry date, bought by the initial fill)
     fresh_by_day: Dict[str, int] = {}
     log_by_day: Dict[str, List[Dict[str, Any]]] = {}
@@ -161,27 +170,37 @@ def lever_check(out: Path, book_on: Dict[str, Any], ec, meta, ohlcv, spx, last_c
     armed = df[w["bear_on"].astype(bool).values]
     n_mis = int((armed["n2x"] != armed["fresh_expected"]).sum()) if len(armed) else 0
     g_bad = int(((df["gross"] > 2.0 * df["exposure"].clip(lower=0) + 1e-6) | (df["gross"] > 2.0 + 1e-6)).sum())
-    lines.append(f"Replay {df.index[0]} → {df.index[-1]}: {len(df)} sessions; final value with the rules {on['value'].iloc[-1] - 1:+.1%}, without {off['value'].iloc[-1] - 1:+.1%}.\n")
+    lines.append(f"Replay {df.index[0]} → {df.index[-1]}: {len(df)} sessions. Final value: without the rules {off['value'].iloc[-1] - 1:+.1%}; with them and no limit per name "
+                 f"{on['value'].iloc[-1] - 1:+.1%}; with the {cap:.0%} limit per name (the live setting) {capd['value'].iloc[-1] - 1:+.1%}.\n")
+    lines.append("**Arithmetic (no limit per name)**\n")
     lines.append(f"- V-shape window sessions: {len(v)} — largest gap between the levered return and twice the unlevered one: {v_err:.2e} ({'PASS' if v_err <= tol else 'FAIL'})")
     lines.append(f"- sessions outside every window: {len(quiet)} — largest gap between the two returns: {q_err:.2e} ({'PASS' if q_err <= tol else 'FAIL'})")
-    lines.append(f"- armed bear-recovery sessions: {len(armed)} — days on which the names at 2x differ from the names bought on or after the window's first day: {n_mis} ({'PASS' if n_mis == 0 else 'FAIL'})")
+    lines.append(f"- armed bear-recovery sessions: {len(armed)} — days on which the levered names differ from the names bought on or after the window's first day: {n_mis} ({'PASS' if n_mis == 0 else 'FAIL'})")
     lines.append(f"- days with a gross exposure above 2x, or above twice the book exposure: {g_bad} ({'PASS' if g_bad == 0 else 'FAIL'})")
     if len(bear):
         extra = float((1 + bear["r_on"]).prod() / (1 + bear["r_off"]).prod() - 1)
         lines.append(f"- inside armed bear-recovery windows the rules added {extra:+.1%} ({len(bear)} sessions; gross exposure {bear['gross'].min():.2f}–{bear['gross'].max():.2f}, "
-                     f"names at 2x {int(bear['n2x'].min())}–{int(bear['n2x'].max())})")
+                     f"levered names {int(bear['n2x'].min())}–{int(bear['n2x'].max())}; largest single levered name {on['max_lev_name'].max():.0%} of the book)")
     if len(v):
         lines.append(f"- inside V-shape windows: book {float((1 + v['r_on']).prod() - 1):+.1%} with the rules, {float((1 + v['r_off']).prod() - 1):+.1%} without")
+    lines.append(f"\n**With the {cap:.0%} limit per name (the live setting)**\n")
+    c_bad = int((capd["max_lev_name"] > cap + 1e-6).sum()) if "max_lev_name" in capd.columns else -1
+    c_g = int((capd["gross"] > 2.0 + 1e-6).sum())
+    lev_days = capd[capd["gross"] > capd["exposure"].clip(upper=1.0) + 1e-6] if len(capd) else capd
+    lines.append(f"- days on which a levered name carried more than {cap:.0%} of the book: {c_bad} ({'PASS' if c_bad == 0 else 'FAIL'}); largest {capd['max_lev_name'].max():.1%}")
+    lines.append(f"- days with a gross exposure above 2x: {c_g} ({'PASS' if c_g == 0 else 'FAIL'}); levered days {len(lev_days)}, gross exposure on them {lev_days['gross'].min() if len(lev_days) else 0:.2f}–{lev_days['gross'].max() if len(lev_days) else 0:.2f} "
+                 f"(median {lev_days['gross'].median() if len(lev_days) else 0:.2f}), positions {int(lev_days['n'].min()) if len(lev_days) else 0}–{int(lev_days['n'].max()) if len(lev_days) else 0}")
     lines.append("\n## Windows in the replay\n")
     for col, lab in (("v_day", "V-shape"), ("bear_on", "bear recovery, armed")):
         for a_, b_ in gv_spells(lever.w, col):
             if b_.date().isoformat() >= df.index[0] and a_.date().isoformat() <= df.index[-1]:
                 lines.append(f"- {lab}: {a_.date()} → {b_.date()}")
-    lines.append("\n## Leverage and exposure lines in the log\n")
-    lines += [f"- {e['date']} **{e['action']}** — {e['detail']}" for e in book_on["log"] if e["action"] in ("LEVERAGE", "EXPOSURE")][:80]
+    lines.append("\n## Leverage and exposure lines in the log (live setting)\n")
+    lines += [f"- {e['date']} **{e['action']}** — {e['detail']}" for e in book_capped["log"] if e["action"] in ("LEVERAGE", "EXPOSURE")][:80]
     df.to_csv(out / "leverage_check.csv")
+    capd.to_csv(out / "leverage_check_capped_curve.csv")
     (out / "leverage_check.md").write_text("\n".join(lines), encoding="utf-8")
-    print("\n".join(lines)[:8000])
+    print("\n".join(lines)[:9000])
 
 
 def gv_spells(w: pd.DataFrame, col: str):
