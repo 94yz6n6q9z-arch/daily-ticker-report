@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 3080, in <module>
+    run(args)
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 2492, in run
+    f["excluded"] = gs.exclusion_reason(f["sector"], f["industry"], f)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/gc_score.py", line 607, in exclusion_reason
+    s = (sector or "").strip().lower()
+        ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'strip'
+[universe] Loaded  1211 tickers from WORLD CSV
+[universe] Loaded   722 tickers from EM CSV
+[universe] Normalized 71 tickers via _normalize_ticker (Turkey -E, Thailand .R, UAE .AD/.DU→.AE, class-share dots→dashes, double-dots)
+[universe] Dropped 7 tickers on dead-market exchanges (PS)
+[universe] Dropped 2 known-dead tickers (sanctioned / no Yahoo Finance support)
+[universe] Total: 1923 unique tickers (after ghost=0, dead_suffix=7, known_dead=2)
+[universe] secondary share lines left out: ['FOX', 'GOOG', 'HEI-A']
+[universe] 1920 tickers (511 US, 535 with FMP symbol)
+[prices] 1921 cached, downloading 1 (chunks of 50)
+[prices] chunk 1/1 done
+[prices] 1867 tickers with >= 300 bars
+[fx] 33 currencies; converting 1359 local listings to USD
+[fmp] 534 cached, fetching 1 symbols x 4 endpoints
+[fmp] coverage: symbols 535 | with >=8 quarters: 526 | median first income date: 1997-01-31
+[fund] 530 tickers with >= 4 quarters of FMP fundamentals
+[fx] reporting currencies: {'USD': 499, 'JPY': 12, 'CNY': 10, 'TWD': 3, 'EUR': 2, 'SGD': 1, 'HKD': 1, 'PEN': 1}
+[tech] frames for 1867 tickers in 46s
+[complex] index inputs: 63 cyclical names on their own tape
+[prices] dropping 155 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', '2330.TW', '2454.TW', '2317.TW', 'RELIANCE.NS'] …
+[sim] 229 month-ends from 2007-12-31 to 2026-12-31
+[regime] ndxsw: forward returns with daily exposure in 40s; share of days fully invested 88%, out 11%
+[regime] ndxsw_bin: forward returns with daily exposure in 38s; share of days fully invested 89%, out 11%
+[fmp-rev] revision features for 0 tickers in 0s; 0% of rows with a target revision
+Traceback (most recent call last):
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 3080, in <module>
+    run(args)
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/backtest/run_backtest.py", line 2492, in run
+    f["excluded"] = gs.exclusion_reason(f["sector"], f["industry"], f)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/daily-ticker-report/daily-ticker-report/gc_score.py", line 607, in exclusion_reason
+    s = (sector or "").strip().lower()
+        ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'strip'
