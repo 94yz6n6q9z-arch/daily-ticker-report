@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.023481106385588646,16
+WISE.L,Information Technology Services,False,False,-0.023303940892219543,62
+FTNT,Software - Infrastructure,False,False,-0.02154507488012314,10
+DDOG,Software - Application,False,False,-0.018403857946395874,55
+LRCX,Semiconductor Equipment & Materials,True,True,-0.017637405544519424,63
+SOFI,Credit Services,False,False,-0.016569362953305244,43
+TEAM,Software - Application,False,False,-0.013948224484920502,36
+DXCM,Medical Devices,False,False,-0.013561943545937538,12
+BKNG,Travel Services,False,False,-0.013485747389495373,53
+IOT,Software - Infrastructure,False,False,-0.01321561262011528,62
+OKTA,Software - Infrastructure,False,False,-0.012701851315796375,16
+LYV,Entertainment,False,False,-0.01234566792845726,63
+IBKR,Capital Markets,False,False,-0.011117545887827873,58
+ON,Semiconductors,True,True,-0.009916681796312332,61
+FIX,Engineering & Construction,False,False,-0.009561154060065746,62
+NVDA,Semiconductors,True,True,-0.009506935253739357,18
+MELI,Internet Retail,False,False,-0.009450925514101982,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009072849527001381,15
+KLAC,Semiconductor Equipment & Materials,True,True,-0.008808372542262077,63
+URI,Rental & Leasing Services,False,False,-0.006510821171104908,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006133836694061756,26
+TOST,Software - Infrastructure,False,False,-0.005921888165175915,21
+ARGX.BR,Biotechnology,False,False,-0.005730560980737209,63
+ANET,Computer Hardware,True,False,-0.005319688469171524,56
+PANW,Software - Infrastructure,False,False,-0.0045922440476715565,63
+NOW,Software - Application,False,False,-0.001244694460183382,63
+NU,Banks - Regional,False,False,-0.00016144756227731705,62
+ZS,Software - Infrastructure,False,False,0.0031602613162249327,22
+FCNCA,Banks - Regional,False,False,0.004247390199452639,38
+CRWD,Software - Infrastructure,False,False,0.009444236755371094,63
+PDD,Internet Retail,False,False,0.009929552674293518,35

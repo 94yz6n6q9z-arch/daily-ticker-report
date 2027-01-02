@@ -1,0 +1,58 @@
+# worst drawdown -28.5%: 2023-07-31 → 2023-10-26
+
+sum of daily contributions over the episode -27.6% (arithmetic; the compounded fall is -28.5%)
+
+semis complex -8.7% (8 names), everything else -18.9% (23 names)
+
+| industry | contribution | names |
+|---|---:|---:|
+| Software - Infrastructure | -4.5% | 7 |
+| Semiconductor Equipment & Materials | -4.2% | 4 |
+| Software - Application | -3.6% | 3 |
+| Computer Hardware | -2.8% | 2 |
+| Information Technology Services | -2.2% | 1 |
+| Semiconductors | -1.7% | 2 |
+| Credit Services | -1.4% | 1 |
+| Entertainment | -1.3% | 1 |
+| Medical Devices | -1.2% | 1 |
+| Travel Services | -1.2% | 1 |
+| Capital Markets | -0.8% | 1 |
+| Rental & Leasing Services | -0.8% | 1 |
+| Engineering & Construction | -0.8% | 1 |
+| Internet Retail | -0.7% | 2 |
+| Biotechnology | -0.6% | 1 |
+| Banks - Regional | +0.2% | 2 |
+
+| ticker | industry | cyclical | contribution | days held |
+|---|---|---|---:|---:|
+| SMCI | Computer Hardware | yes | -2.7% | 15 |
+| WISE.L | Information Technology Services |  | -2.2% | 62 |
+| FTNT | Software - Infrastructure |  | -2.1% | 9 |
+| DDOG | Software - Application |  | -2.0% | 54 |
+| LRCX | Semiconductor Equipment & Materials | yes | -1.8% | 62 |
+| SOFI | Credit Services |  | -1.4% | 42 |
+| OKTA | Software - Infrastructure |  | -1.4% | 17 |
+| TEAM | Software - Application |  | -1.3% | 37 |
+| LYV | Entertainment |  | -1.3% | 62 |
+| DXCM | Medical Devices |  | -1.2% | 11 |
+| MELI | Internet Retail |  | -1.2% | 20 |
+| BKNG | Travel Services |  | -1.2% | 53 |
+| ON | Semiconductors | yes | -1.1% | 60 |
+| IOT | Software - Infrastructure |  | -1.1% | 61 |
+| ASML.AS | Semiconductor Equipment & Materials | yes | -1.0% | 14 |
+| TOST | Software - Infrastructure |  | -0.9% | 21 |
+| KLAC | Semiconductor Equipment & Materials | yes | -0.9% | 63 |
+| IBKR | Capital Markets |  | -0.8% | 58 |
+| URI | Rental & Leasing Services |  | -0.8% | 62 |
+| FIX | Engineering & Construction |  | -0.8% | 61 |
+| NVDA | Semiconductors | yes | -0.6% | 19 |
+| ARGX.BR | Biotechnology |  | -0.6% | 63 |
+| ENTG | Semiconductor Equipment & Materials | yes | -0.5% | 25 |
+| NOW | Software - Application |  | -0.3% | 63 |
+| PANW | Software - Infrastructure |  | -0.3% | 63 |
+| ANET | Computer Hardware |  | -0.1% | 57 |
+| NU | Banks - Regional |  | -0.0% | 62 |
+| FCNCA | Banks - Regional |  | +0.2% | 39 |
+| ZS | Software - Infrastructure |  | +0.3% | 23 |
+| PDD | Internet Retail |  | +0.5% | 36 |
+| CRWD | Software - Infrastructure |  | +1.0% | 63 |
