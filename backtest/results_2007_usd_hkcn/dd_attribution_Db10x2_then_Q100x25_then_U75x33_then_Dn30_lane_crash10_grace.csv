@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.023465771228075027,20
+MELI,Internet Retail,False,False,-0.019245225936174393,8
+NET,Software - Infrastructure,False,False,-0.018472112715244293,24
+YMM,Software - Application,False,False,-0.01828840561211109,41
+TEAM,Software - Application,False,False,-0.017751330509781837,24
+RBLX,Electronic Gaming & Multimedia,False,False,-0.017628369852900505,41
+CRWD,Software - Infrastructure,False,False,-0.016346082091331482,41
+CCL,Travel Services,False,False,-0.014391278848052025,22
+SOFI,Credit Services,False,False,-0.014165973290801048,20
+ZS,Software - Infrastructure,False,False,-0.013983571901917458,41
+RKLB,Aerospace & Defense,False,False,-0.013788159936666489,15
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009873995557427406,7
+ANET,Computer Hardware,True,False,-0.009489546529948711,13
+RCL,Travel Services,False,False,-0.009290734305977821,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009013006463646889,18
+3690.HK,Internet Retail,False,False,-0.00892252940684557,17
+WISE.L,Information Technology Services,False,False,-0.008303927257657051,41
+STT,Asset Management,False,False,-0.008137696422636509,16
+DDOG,Software - Application,False,False,-0.007930150255560875,11
+AXON,Aerospace & Defense,False,False,-0.007903635501861572,17
+TOST,Software - Infrastructure,False,False,-0.0071246689185500145,19
+6857.T,Semiconductor Equipment & Materials,True,True,-0.007090375758707523,5
+NTRS,Asset Management,False,False,-0.006856144405901432,25
+RBA.TO,Specialty Business Services,False,False,-0.006800726056098938,41
+NTRA,Diagnostics & Research,False,False,-0.006244606338441372,22
+ARGX.BR,Biotechnology,False,False,-0.006097739562392235,36
+FIX,Engineering & Construction,False,False,-0.005770938005298376,7
+H,Lodging,False,False,-0.0045756264589726925,8
+KKR,Asset Management,False,False,-0.004523395095020533,11
+PWR,Engineering & Construction,False,False,-0.0026033837348222733,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00023175605747383088,1
