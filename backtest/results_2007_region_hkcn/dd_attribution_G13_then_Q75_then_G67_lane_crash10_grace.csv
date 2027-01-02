@@ -1,0 +1,16 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.042502086609601974,55
+MTZ,Engineering & Construction,False,False,-0.03954540938138962,39
+2313.HK,Textile Manufacturing,False,False,-0.0333574004471302,51
+NFLX,Entertainment,False,False,-0.03247356414794922,32
+0322.HK,Packaged Foods,False,False,-0.028364678844809532,58
+MELI,Internet Retail,False,False,-0.02827865071594715,23
+FTNT,Software - Infrastructure,False,False,-0.02506835386157036,15
+ILMN,Diagnostics & Research,False,False,-0.019073083996772766,18
+CRM,Software - Application,False,False,-0.016366176307201385,25
+ENTG,Semiconductor Equipment & Materials,True,True,-0.01291580405086279,4
+2319.HK,Packaged Foods,False,False,-0.012507729232311249,48
+ISRG,Medical Instruments & Supplies,False,False,-0.010598879307508469,62
+REGN,Biotechnology,False,False,-0.007992500439286232,62
+AAPL,Consumer Electronics,False,False,-0.007881682366132736,46
+INTC,Semiconductors,True,True,-0.003064418211579323,4

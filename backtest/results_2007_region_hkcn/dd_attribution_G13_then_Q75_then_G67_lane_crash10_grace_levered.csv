@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.03477175533771515,34
+1093.HK,Drug Manufacturers - General,False,False,-0.03253379836678505,46
+2331.HK,Leisure,False,False,-0.031818315386772156,34
+V,Credit Services,False,False,-0.02785731479525566,26
+ISRG,Medical Instruments & Supplies,False,False,-0.02526264451444149,57
+2328.HK,Insurance - Property & Casualty,False,False,-0.023277848958969116,29
+AMZN,Internet Retail,False,False,-0.017008669674396515,28
+STMPA.PA,Semiconductors,True,True,-0.01690298318862915,16
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.015129697509109974,26
+MCHP,Semiconductors,True,True,-0.014215593226253986,24
+MU,Semiconductors,True,True,-0.01167523767799139,7
+CTSH,Information Technology Services,False,False,-0.011263459920883179,57
+TER,Semiconductor Equipment & Materials,True,True,-0.011034570634365082,15
+ON,Semiconductors,True,True,-0.01098841242492199,12
+0966.HK,Insurance - Life,False,False,-0.010437495075166225,14
+MRVL,Semiconductors,True,True,-0.010224136523902416,12
+AMD,Semiconductors,True,True,-0.009808007627725601,13
+INTC,Semiconductors,True,True,-0.008922507986426353,18
+LRCX,Semiconductor Equipment & Materials,True,True,-0.008861546404659748,8
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008556126616895199,16
+ENTG,Semiconductor Equipment & Materials,True,True,-0.008537360467016697,12
+8035.T,Semiconductor Equipment & Materials,True,True,-0.006214412394911051,12
+ADI,Semiconductors,True,True,-0.005612267181277275,3
+005930.KS,Consumer Electronics,True,True,-0.005442299880087376,15
+0763.HK,Communication Equipment,False,False,-0.004912662319839001,4
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.004826153162866831,7
+NTAP,Software - Infrastructure,True,True,-0.003933785483241081,7
+2313.HK,Textile Manufacturing,False,False,-0.003647884353995323,19
+0175.HK,Auto Manufacturers,False,False,-0.0007843945641070604,1
+0066.HK,Railroads,False,False,-0.00035186181776225567,5
+ILMN,Diagnostics & Research,False,False,0.0029818573966622353,57
+AAPL,Consumer Electronics,False,False,0.004874721169471741,57
+CRM,Software - Application,False,False,0.010464577935636044,57
+MELI,Internet Retail,False,False,0.01827569492161274,54

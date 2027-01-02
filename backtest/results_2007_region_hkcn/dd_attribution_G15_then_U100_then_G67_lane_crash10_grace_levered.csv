@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.02556983195245266,17
+V,Credit Services,False,False,-0.022996436804533005,19
+REGN,Biotechnology,False,False,-0.022310379892587662,27
+ISRG,Medical Instruments & Supplies,False,False,-0.018336016684770584,49
+ICE,Financial Data & Stock Exchanges,False,False,-0.01696181669831276,44
+AMZN,Internet Retail,False,False,-0.013521254062652588,21
+TER,Semiconductor Equipment & Materials,True,True,-0.013221826404333115,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.012555252760648727,9
+MCHP,Semiconductors,True,True,-0.012213856913149357,17
+2328.HK,Insurance - Property & Casualty,False,False,-0.012136311270296574,22
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.011319849640130997,19
+MU,Semiconductors,True,True,-0.01034456118941307,7
+AMD,Semiconductors,True,True,-0.010127621702849865,9
+MRVL,Semiconductors,True,True,-0.009998328983783722,9
+CTSH,Information Technology Services,False,False,-0.009644103236496449,49
+STMPA.PA,Semiconductors,True,True,-0.009499989449977875,9
+INTC,Semiconductors,True,True,-0.00919353123754263,11
+ON,Semiconductors,True,True,-0.009078769013285637,9
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.00828855112195015,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.007578819990158081,8
+RSG,Waste Management,False,False,-0.007071531377732754,49
+CMG,Restaurants,False,False,-0.006198426242917776,49
+AAPL,Consumer Electronics,False,False,-0.005783142521977425,49
+CNC,Healthcare Plans,False,False,-0.00511356582865119,49
+ADI,Semiconductors,True,True,-0.004378805868327618,3
+0966.HK,Insurance - Life,False,False,-0.004022031091153622,7
+TXN,Semiconductors,True,True,-0.0035951922181993723,9
+NTAP,Software - Infrastructure,True,True,-0.003417724510654807,7
+005930.KS,Consumer Electronics,True,True,-0.0032889717258512974,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.001417070860043168,3
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0009571090922690928,5
+CRM,Software - Application,False,False,-0.00010124468826688826,49
+MELI,Internet Retail,False,False,0.001511685666628182,49
+ILMN,Diagnostics & Research,False,False,0.005428468808531761,49
+NFLX,Entertainment,False,False,0.005559558980166912,49

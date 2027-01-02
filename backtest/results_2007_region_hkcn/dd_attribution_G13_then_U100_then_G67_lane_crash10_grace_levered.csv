@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AMD,Semiconductors,True,True,-0.028306594118475914,28
+REGN,Biotechnology,False,False,-0.027312735095620155,96
+ICE,Financial Data & Stock Exchanges,False,False,-0.027096480131149292,60
+MRVL,Semiconductors,True,True,-0.026138436049222946,27
+ENTG,Semiconductor Equipment & Materials,True,True,-0.025669502094388008,54
+TER,Semiconductor Equipment & Materials,True,True,-0.023701895028352737,30
+ADI,Semiconductors,True,True,-0.019765904173254967,44
+0966.HK,Insurance - Life,False,False,-0.018780386075377464,43
+AMZN,Internet Retail,False,False,-0.017270900309085846,28
+MU,Semiconductors,True,True,-0.016919616609811783,15
+MELI,Internet Retail,False,False,-0.016340456902980804,76
+STMPA.PA,Semiconductors,True,True,-0.013724958524107933,24
+000660.KS,Semiconductors,True,True,-0.013660573400557041,17
+ON,Semiconductors,True,True,-0.01190902478992939,12
+V,Credit Services,False,False,-0.011722148396074772,92
+CME,Financial Data & Stock Exchanges,False,False,-0.010869531892240047,16
+GPN,Specialty Business Services,False,False,-0.01072547398507595,10
+AMAT,Semiconductor Equipment & Materials,True,True,-0.010710292495787144,15
+2328.HK,Insurance - Property & Casualty,False,False,-0.009754739701747894,92
+PRU.L,Insurance - Life,False,False,-0.00962389912456274,24
+LRCX,Semiconductor Equipment & Materials,True,True,-0.009528683498501778,8
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008746150881052017,44
+NTAP,Software - Infrastructure,True,True,-0.004250520374625921,7
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0031381151638925076,15
+MCHP,Semiconductors,True,True,-0.00205060001462698,69
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0016716578975319862,76
+ISRG,Medical Instruments & Supplies,False,False,-0.0010248355101794004,122
+CNC,Healthcare Plans,False,False,7.490464486181736e-05,71
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,0.0012178581673651934,92
+005930.KS,Consumer Electronics,True,True,0.0014165735337883234,54
+ILMN,Diagnostics & Research,False,False,0.0023391093127429485,68
+INTC,Semiconductors,True,True,0.013335649855434895,60
+CTSH,Information Technology Services,False,False,0.01747637800872326,120
+AAPL,Consumer Electronics,False,False,0.030976437032222748,122
+CRM,Software - Application,False,False,0.03535030782222748,122

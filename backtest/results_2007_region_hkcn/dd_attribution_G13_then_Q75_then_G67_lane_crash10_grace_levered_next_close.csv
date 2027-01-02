@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.05589642375707626,35
+1093.HK,Drug Manufacturers - General,False,False,-0.036784470081329346,45
+2331.HK,Leisure,False,False,-0.03271332383155823,34
+V,Credit Services,False,False,-0.02603081427514553,27
+ISRG,Medical Instruments & Supplies,False,False,-0.019210029393434525,57
+2328.HK,Insurance - Property & Casualty,False,False,-0.017026538029313087,30
+MCHP,Semiconductors,True,True,-0.015900801867246628,25
+STMPA.PA,Semiconductors,True,True,-0.015430270694196224,16
+TER,Semiconductor Equipment & Materials,True,True,-0.014631818979978561,15
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.014078821986913681,27
+AMZN,Internet Retail,False,False,-0.013658072799444199,28
+CTSH,Information Technology Services,False,False,-0.013532208278775215,57
+2313.HK,Textile Manufacturing,False,False,-0.012538351118564606,20
+MU,Semiconductors,True,True,-0.01238342747092247,7
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.011179465800523758,17
+0966.HK,Insurance - Life,False,False,-0.010850074701011181,15
+AMD,Semiconductors,True,True,-0.010677801445126534,13
+MRVL,Semiconductors,True,True,-0.010052532888948917,11
+8035.T,Semiconductor Equipment & Materials,True,True,-0.009544948115944862,13
+INTC,Semiconductors,True,True,-0.009107660502195358,19
+NTAP,Software - Infrastructure,True,True,-0.00885759200900793,7
+ON,Semiconductors,True,True,-0.007679047994315624,12
+005930.KS,Consumer Electronics,True,True,-0.007404566276818514,16
+0763.HK,Communication Equipment,False,False,-0.004123041871935129,5
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.003605670528486371,7
+ADI,Semiconductors,True,True,-0.0032719066366553307,3
+0175.HK,Auto Manufacturers,False,False,-0.0009868061169981956,2
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0006985440850257874,8
+0066.HK,Railroads,False,False,7.087714038789272e-05,4
+MELI,Internet Retail,False,False,0.00015093828551471233,53
+CRM,Software - Application,False,False,0.0011208050418645144,57
+AAPL,Consumer Electronics,False,False,0.0026456755585968494,57
+ILMN,Diagnostics & Research,False,False,0.0029617520049214363,57
+ENTG,Semiconductor Equipment & Materials,True,True,0.005621394142508507,12

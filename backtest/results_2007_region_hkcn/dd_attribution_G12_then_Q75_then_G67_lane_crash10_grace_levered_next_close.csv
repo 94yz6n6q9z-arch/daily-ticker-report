@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.057347021996974945,35
+1093.HK,Drug Manufacturers - General,False,False,-0.03876274451613426,45
+2331.HK,Leisure,False,False,-0.03609900549054146,34
+V,Credit Services,False,False,-0.028057442978024483,27
+ISRG,Medical Instruments & Supplies,False,False,-0.01931193843483925,57
+2328.HK,Insurance - Property & Casualty,False,False,-0.018033787608146667,30
+MCHP,Semiconductors,True,True,-0.01717032864689827,25
+STMPA.PA,Semiconductors,True,True,-0.015995699912309647,16
+TER,Semiconductor Equipment & Materials,True,True,-0.01572849601507187,15
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.015171419829130173,27
+AMZN,Internet Retail,False,False,-0.014464872889220715,28
+MU,Semiconductors,True,True,-0.012870830483734608,7
+2313.HK,Textile Manufacturing,False,False,-0.012849212624132633,20
+CTSH,Information Technology Services,False,False,-0.011919636279344559,57
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.011578336358070374,17
+0966.HK,Insurance - Life,False,False,-0.011307777836918831,15
+AMD,Semiconductors,True,True,-0.011094952002167702,13
+MRVL,Semiconductors,True,True,-0.010451838374137878,11
+8035.T,Semiconductor Equipment & Materials,True,True,-0.009966637007892132,13
+INTC,Semiconductors,True,True,-0.009598461911082268,19
+NTAP,Software - Infrastructure,True,True,-0.009215876460075378,7
+ON,Semiconductors,True,True,-0.007981711998581886,12
+005930.KS,Consumer Electronics,True,True,-0.007700255140662193,16
+0763.HK,Communication Equipment,False,False,-0.004338311497122049,5
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.003774256445467472,7
+ADI,Semiconductors,True,True,-0.0036489684134721756,3
+0175.HK,Auto Manufacturers,False,False,-0.0010386047651991248,2
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0004557119682431221,8
+0066.HK,Railroads,False,False,0.00016078026965260506,4
+AAPL,Consumer Electronics,False,False,0.003354293294250965,57
+CRM,Software - Application,False,False,0.004264911636710167,57
+MELI,Internet Retail,False,False,0.005355487577617168,53
+ENTG,Semiconductor Equipment & Materials,True,True,0.006209013983607292,12
