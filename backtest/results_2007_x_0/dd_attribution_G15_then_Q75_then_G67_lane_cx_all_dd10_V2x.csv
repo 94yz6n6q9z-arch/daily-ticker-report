@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MRVL,Semiconductors,True,True,-0.03671449050307274,20
+BE,Electrical Equipment & Parts,False,False,-0.02738642692565918,18
+PLTR,Software - Infrastructure,False,False,-0.027201279997825623,18
+DDOG,Software - Application,False,False,-0.025497669354081154,85
+TER,Semiconductor Equipment & Materials,True,True,-0.025252945721149445,27
+VRT,Electrical Equipment & Parts,False,False,-0.02064500004053116,28
+WDC,Computer Hardware,True,True,-0.018757175654172897,11
+SNOW,Software - Application,False,False,-0.016228005290031433,76
+MCHP,Semiconductors,True,True,-0.015286372974514961,28
+8035.T,Semiconductor Equipment & Materials,True,True,-0.014825034886598587,54
+APH,Electronic Components,True,False,-0.014457711949944496,77
+KLAC,Semiconductor Equipment & Materials,True,True,-0.013065509498119354,28
+LRCX,Semiconductor Equipment & Materials,True,True,-0.01151135005056858,29
+AFRM,Credit Services,False,False,-0.01124782208353281,61
+SNDK,Computer Hardware,True,True,-0.010027269832789898,9
+ENTG,Semiconductor Equipment & Materials,True,True,-0.009843616746366024,24
+STX,Computer Hardware,True,True,-0.00877159833908081,63
+AMAT,Semiconductor Equipment & Materials,True,True,-0.008145734667778015,46
+RKLB,Aerospace & Defense,False,False,-0.007945485413074493,5
+LITE,Communication Equipment,False,False,-0.007644675672054291,20
+FIX,Engineering & Construction,False,False,-0.006461633834987879,34
+ADI,Semiconductors,True,True,-0.0062651135958731174,33
+MU,Semiconductors,True,True,-0.004015433136373758,8
+TEAM,Software - Application,False,False,-0.0029449686408042908,63
+IOT,Software - Infrastructure,False,False,-0.0026940517127513885,38
+AMD,Semiconductors,True,True,-0.002064339816570282,108
+NTAP,Software - Infrastructure,True,True,0.006141975522041321,108
+ANET,Computer Hardware,True,False,0.00675105769187212,108
+LLY,Drug Manufacturers - General,False,False,0.007710237987339497,101
+CRWD,Software - Infrastructure,False,False,0.028784530237317085,87
