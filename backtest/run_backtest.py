@@ -1164,6 +1164,15 @@ CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(BEAT_ENTRY_CANDIDATES)
 DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_CHECK)
 
 
+# exact names for the lane filter (--cyc-filter / --lane-extra): a token that starts with "=" selects one variant, not every name
+# that contains it
+CYC_EXACT = {"=canon": CANON_LANE, "=wait2": CANON_LANE + "; leash-wait 2 sessions"}
+
+
+def _cyc_match(name: str, tokens: List[str]) -> bool:
+    return any((name == CYC_EXACT[f_]) if f_ in CYC_EXACT else (f_ in name) for f_ in tokens)
+
+
 # Raul, 1 Jan 2027 (21:43 MTY): "when they beat expectations, normally they tend to go up … have a look". The direct test in the
 # rule: a listed name that has just reported a beat is bought at once if it is in a buy state, without waiting five sessions.
 # ticker -> [(report day, EPS surprise, revenue at or above its estimate)]; filled by main() from the quarter records.
@@ -1176,11 +1185,14 @@ def earnings_events(quarters: Dict[str, List[Dict[str, Any]]]) -> Dict[str, List
         ev = []
         for q in qs:
             d, e, a = q.get("report_date"), q.get("eps_estimate"), q.get("eps_actual")
-            if d is None or e is None or a is None or abs(e) < 1e-9:
+            if d is None or e is None or a is None or abs(e) <= 0.005:
+                continue
+            s_ = float((a - e) / abs(e))
+            if abs(s_) >= 3.0:                                  # a unit or currency mismatch, not a surprise (as gc_score.beat_flags)
                 continue
             re_, ra = q.get("revenue_estimate"), (q.get("revenue_actual") or q.get("revenue"))
             rev_ok = True if (re_ is None or ra is None or re_ <= 0) else bool(ra >= re_)
-            ev.append((pd.Timestamp(d), float((a - e) / abs(e)), rev_ok))
+            ev.append((pd.Timestamp(d), s_, rev_ok))
         if ev:
             out[t] = ev
     return out
@@ -2117,7 +2129,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 # cyclicals lane (Raul, 1 Jan 2027): cyclical names excluded / let in by the turn gate (added to the list, or instead of it) /
                 # taken out by the fundamental peak signature and by the parabolic stop
                 _cf = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
-                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS if not _cf or any((x == CANON_LANE) if f_ == "=canon" else (f_ in x) for f_ in _cf)]
+                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS if not _cf or _cyc_match(x, _cf)]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
@@ -2132,10 +2144,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 configs += [(x, "monthly EW", b) for x in LEVERED_LANES for b in LANE_LEVERS]
                 configs += [(CANON_LANE, "monthly EW", b) for b in NAME_CAP_LEVERS]
                 _cf2 = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
-                configs += [(x, "monthly EW", CANON_LEVER) for x in CRASH_CANDIDATES if not _cf2 or any((x == CANON_LANE) if f_ == "=canon" else (f_ in x) for f_ in _cf2)]
+                configs += [(x, "monthly EW", CANON_LEVER) for x in CRASH_CANDIDATES if not _cf2 or _cyc_match(x, _cf2)]
             if cadence == "daily, 5-day confirmation" and spec not in HEADLINE_SPECS and spec in [x_ for x_ in os.environ.get("GC_LANE_SPECS", "").split(",") if x_]:
                 # a selection variant under the rule as live: the canon lane, unlevered and with the canon leverage
                 configs += [(CANON_LANE, "monthly EW", "storm")] + ([(CANON_LANE, "monthly EW", CANON_LEVER)] if v_trades else [])
+                for _lx in [CYC_EXACT[f_] for f_ in os.environ.get("GC_LANE_EXTRA", "").split(",") if f_ in CYC_EXACT and CYC_EXACT[f_] != CANON_LANE]:
+                    configs += [(_lx, "monthly EW", "storm")] + ([(_lx, "monthly EW", CANON_LEVER)] if v_trades else [])
             for exit_name, rebal, brk in configs:
                 ent_use, cap_use, cyc_use = ent, None, None
                 if exit_name in CYC_VARIANTS:
@@ -3347,7 +3361,8 @@ if __name__ == "__main__":
     ap.add_argument("--results-dir", default=str(RESULTS), help="where summary.md / CSVs / PNGs go")
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
-    ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them")
+    ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them; =canon / =wait2 select exactly that variant")
+    ap.add_argument("--lane-extra", default="", help="comma-separated exact variants (=wait2) that the --lane-specs screens also run, unlevered and with the canon leverage")
     ap.add_argument("--lane-specs", default="", help="comma-separated selection specs (from --daily-vectors) that also run under the canon lane and the canon leverage")
     ap.add_argument("--beats", action="store_true", help="write the earnings-beats study (backtest/beats_study.py) for this run's universe")
     ap.add_argument("--fetch-only", action="store_true", help="download prices, FX and FMP statements for the universe, then stop (the private store's downloader)")
@@ -3367,6 +3382,8 @@ if __name__ == "__main__":
         os.environ["GC_CYC_FILTER"] = args.cyc_filter
     if getattr(args, "lane_specs", ""):
         os.environ["GC_LANE_SPECS"] = args.lane_specs
+    if getattr(args, "lane_extra", ""):
+        os.environ["GC_LANE_EXTRA"] = args.lane_extra
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
     FMP_LIMIT = int(args.fmp_limit)
