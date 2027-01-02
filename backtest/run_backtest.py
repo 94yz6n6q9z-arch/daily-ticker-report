@@ -235,6 +235,21 @@ def backtest_fmp_symbol(t: str) -> str:
     return _yahoo_to_fmp(t)
 
 
+def load_symbol_map(path: Optional[Path] = None) -> Dict[str, str]:
+    """{universe ticker: verified FMP symbol} from config/symbol_map.csv (tools/match_symbols.py → reviewed → committed).
+    Only rows the matcher accepted on identity and that returned statements (fmp_usable) are read."""
+    f = path or (ROOT / "config" / "symbol_map.csv")
+    if not f.exists():
+        return {}
+    try:
+        d = pd.read_csv(f, dtype=str)
+        ok = d[d["fmp_usable"].astype(str).str.lower().isin(["true", "1"])]
+        return {str(t): str(s_) for t, s_ in zip(ok["Ticker"], ok["fmp_symbol"]) if isinstance(s_, str) and s_}
+    except Exception as ex:  # noqa: BLE001
+        print(f"[fmp] symbol map unreadable: {ex}")
+        return {}
+
+
 def load_fx(ccys: List[str], skip_download: bool = False) -> Dict[str, pd.Series]:
     """USD per unit of each currency (Yahoo '<CCY>USD=X'), cached in backtest/cache/fx/. GBp = GBP / 100."""
     FX_DIR.mkdir(parents=True, exist_ok=True)
@@ -2295,6 +2310,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
 def run(args) -> None:
     t_all = time.time()
     uni = build_universe(limit=args.limit, us_only=args.us_only)
+    if getattr(args, "intl_set", "all") == "dm" and "SourceFund" in uni.columns:
+        # international test, developed markets only: the canon names (US listings + mapped ADRs) plus the MSCI World names on
+        # their home listings; emerging-market home listings (India, Taiwan, Korea, China, Brazil …) stay out
+        from universe import ADR_MAP as _AM
+        keep_ = uni["is_us"] | uni["Ticker"].isin(list(_AM)) | (uni["SourceFund"].astype(str) == "IWDA")
+        print(f"[universe] --intl-set dm: {int((~keep_).sum())} emerging-market home listings left out, {int(keep_.sum())} names kept")
+        uni = uni[keep_].reset_index(drop=True)
     tickers = uni["Ticker"].tolist()
     download_prices(tickers + list(BENCH), skip_download=args.skip_download)
     # keep 3 years of history before the first simulation date (lookbacks need < 2y)
@@ -2302,9 +2324,20 @@ def run(args) -> None:
     intl = args.fmp_scope == "all"
     fxon = intl or bool(getattr(args, "usd", True))       # 1 Jan 2027: every non-USD listing in USD (ADR-mapped names included), unless --no-usd
     fx: Dict[str, pd.Series] = {}
+    smap: Dict[str, str] = {}
     if intl:
-        # local listings get their FMP statement symbol
-        uni["fmp_symbol"] = [fs if isinstance(fs, str) and fs else backtest_fmp_symbol(t) for t, fs in zip(uni["Ticker"], uni["fmp_symbol"])]
+        # local listings get their FMP statement symbol. With the verified map (config/symbol_map.csv, written by tools/match_symbols.py
+        # and reviewed: identity by ISIN, or by name and price) a name takes the symbol that was matched to it and a name without a
+        # verified match gets NO fundamentals — never a symbol that might be another company's. Without the map: the suffix rule,
+        # as before 1 Jan 2027 (Raul: the index's codes do not always match FMP's or Yahoo's).
+        smap = load_symbol_map()
+        if smap:
+            uni["fmp_symbol"] = [smap.get(t) or (fs if isinstance(fs, str) and fs else None) for t, fs in zip(uni["Ticker"], uni["fmp_symbol"])]
+            print(f"[fmp] verified symbol map: {len(smap)} names; universe names with a symbol {int(uni['fmp_symbol'].notna().sum())} of {len(uni)}; "
+                  f"without a verified match (no fundamentals) {int(uni['fmp_symbol'].isna().sum())}")
+        else:
+            print("[fmp] NO verified symbol map (config/symbol_map.csv): FMP symbols by the suffix rule — unverified")
+            uni["fmp_symbol"] = [fs if isinstance(fs, str) and fs else backtest_fmp_symbol(t) for t, fs in zip(uni["Ticker"], uni["fmp_symbol"])]
     closes_local: Optional[pd.DataFrame] = None
     if fxon:
         fx = load_fx(sorted({ticker_ccy(t) for t in tickers}), skip_download=args.skip_download)
@@ -2325,7 +2358,7 @@ def run(args) -> None:
 
     # fundamentals
     fmp_syms = sorted(set(uni.loc[uni["fmp_symbol"].notna(), "fmp_symbol"]))
-    if intl:
+    if intl and not smap:
         fmp_syms = sorted(set(fmp_syms) | {backtest_fmp_symbol(t) for t in tickers})
     fund_raw = fetch_fundamentals(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download)
     rev_raw = fetch_revisions(fmp_syms, os.environ.get("FMP_API_KEY", "").strip(), skip_download=args.skip_download) if not args.no_revisions else {}
@@ -2458,6 +2491,11 @@ def run(args) -> None:
 
     # a missing label is None, never NaN: a name the nightly layer has not described yet (BRK-B, new on 1 Jan 2027) crashed the
     # exclusion test with a float, and NaN is truthy in "a or b"
+    try:
+        from universe import ADR_MAP as _AM2
+        _canon_mapped = set(_AM2)
+    except Exception:  # noqa: BLE001
+        _canon_mapped = set()
     _lab = lambda v: v if isinstance(v, str) and v.strip() else None          # noqa: E731
     sector_map = {t: _lab(v) for t, v in zip(uni["Ticker"], uni["Sector"])}
     ysector_map = {t: _lab(v) for t, v in zip(uni["Ticker"], uni["yf_sector"])}
@@ -2484,6 +2522,9 @@ def run(args) -> None:
             f = gs.fundamental_features(qs, asof)
             if f.get("n_rev_quarters", 0) < 4 and f.get("n_sur", 0) < 4:
                 continue
+            if intl and industry_map.get(t) is None and "." in t and t not in _canon_mapped:
+                continue        # international test: a home listing the nightly layer has not described (no industry label) cannot be
+                                # screened for banks, insurers, utilities … — it is left unscored rather than scored as a core name
             f["ticker"] = t
             f["sector"] = ysector_map.get(t) or sector_map.get(t)
             f["industry"] = industry_map.get(t)
@@ -3070,6 +3111,8 @@ if __name__ == "__main__":
     ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,
                     help="convert every non-USD listing (ADR-mapped names included) to USD with Yahoo FX; --no-usd keeps local currencies (the pre-2027 convention)")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
+    ap.add_argument("--intl-set", choices=["all", "dm"], default="all",
+                    help="with --fmp-scope all: all = every index name with a verified FMP symbol; dm = the canon names plus MSCI World home listings only")
     ap.add_argument("--min-adv-usd", type=float, default=0.0, help="liquidity floor for the daily engine: 60-day median dollar volume in USD (0 = off)")
     ap.add_argument("--adv-exception-growth-pct", type=float, default=0.0, help="with --min-adv-usd: keep an illiquid name if its growth composite percentile is at least this (e.g. 95)")
     ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon", "us"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")

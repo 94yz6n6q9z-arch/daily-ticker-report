@@ -121,6 +121,32 @@ TICKER_OVERRIDES: Dict[str, str] = {
     "HEI.A":  "HEI-A",          # Heico Corporation Class A (dot form)
     "HEIA":   "HEI-A",          # Heico Corporation Class A (bare form — iShares XLS)
     "HEI.B":  "HEI",            # Heico Corporation Class B (listed as HEI)
+    # Malaysia and India (symbol match of 1 Jan 2027, tools/match_symbols.py): the holdings file carries Bursa Malaysia's short names and
+    # two Indian codes Yahoo does not know — no prices, so the names were silently absent. Each replacement was confirmed by ISIN on
+    # FMP and by price (Yahoo's close for the new ticker = FMP's close for that ISIN the same day).
+    "PBBANK.KL": "1295.KL",         # Public Bank
+    "CIMB.KL": "1023.KL",           # Cimb Group Holdings
+    "MAYBANK.KL": "1155.KL",        # Malayan Banking
+    "CIFC.NS": "CHOLAFIN.NS",       # Cholamandalam Investment And Finan
+    "TENAGA.KL": "5347.KL",         # Tenaga Nasional
+    "PMETAL.KL": "8869.KL",         # Press Metal Aluminium Holdings
+    "534091.BO": "MCX.NS",          # Multi Commodity Exchange Of India
+    "GAMUDA.KL": "5398.KL",         # Gamuda
+    "AMBANK.KL": "1015.KL",         # Ammb Holdings
+    "PETGAS.KL": "6033.KL",         # Petronas Gas
+    "RHBBANK.KL": "1066.KL",        # Rhb Bank
+    "SDG.KL": "5285.KL",            # Sd Guthrie
+    "IHH.KL": "5225.KL",            # Ihh Healthcare
+    "HLBANK.KL": "5819.KL",         # Hong Leong Bank
+    "YTLPOWR.KL": "6742.KL",        # Ytl Power International
+    "SWB.KL": "5211.KL",            # Sunway Bhd
+    "KLK.KL": "2445.KL",            # Kuala Lumpur Kepong
+    "MAXIS.KL": "6012.KL",          # Maxis
+    "IOICORP.KL": "1961.KL",        # Ioi Corporation
+    "PCHEM.KL": "5183.KL",          # Petronas Chemicals Group
+    "CDB.KL": "6947.KL",            # Celcomdigi
+    "TM.KL": "4863.KL",             # Telekom Malaysia
+    "MISC.KL": "3816.KL",           # MISC Bhd — by the code inside its ISIN (MYL3816OO005); price check not available
     # EU renamed / restructured tickers
     "TITIM.MI": "TIT.MI",       # Telecom Italia — renamed on Borsa Italiana
     # Singapore: CapitaLand ICIT — Yahoo Finance uses US OTC ticker CPAMF
