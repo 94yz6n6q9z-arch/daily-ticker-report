@@ -1,0 +1,19 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.04213671758770943,63
+P,Computer Hardware,True,False,-0.0313674621284008,29
+CVNA,Auto & Truck Dealerships,False,False,-0.025885291397571564,23
+TSLA,Auto Manufacturers,False,False,-0.025549540296196938,9
+DXCM,Medical Devices,False,False,-0.02349245548248291,69
+TEAM,Software - Application,False,False,-0.02318917214870453,44
+AMZN,Internet Retail,False,False,-0.01883678324520588,35
+CNC,Healthcare Plans,False,False,-0.01826951652765274,67
+PANW,Software - Infrastructure,False,False,-0.017717787995934486,27
+AMD,Semiconductors,True,True,-0.015555018559098244,19
+KKR,Asset Management,False,False,-0.01410551555454731,29
+ATD.TO,Specialty Retail,False,False,-0.011127352714538574,13
+RBA.TO,Specialty Business Services,False,False,-0.01008484698832035,22
+VEEV,Health Information Services,False,False,-0.009853245690464973,32
+ANET,Computer Hardware,True,False,-0.0038258880376815796,13
+NVDA,Semiconductors,True,True,-0.002331690862774849,17
+NFLX,Entertainment,False,False,-0.00015071965754032135,4
+TWLO,Software - Infrastructure,False,False,0.03052426315844059,36

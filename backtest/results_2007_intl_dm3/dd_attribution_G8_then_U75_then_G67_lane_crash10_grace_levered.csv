@@ -1,0 +1,40 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.022233979776501656,15
+8136.T,Specialty Retail,False,False,-0.020421314984560013,50
+WTC.AX,Software - Application,False,False,-0.01926491968333721,24
+DASH,Internet Retail,False,False,-0.018845470622181892,64
+FTNT,Software - Infrastructure,False,False,-0.017696047201752663,9
+DDOG,Software - Application,False,False,-0.016112195327878,54
+TSLA,Auto Manufacturers,False,False,-0.014093305915594101,57
+TEAM,Software - Application,False,False,-0.01279513631016016,38
+IFX.DE,Semiconductors,True,True,-0.012415221892297268,9
+LYV,Entertainment,False,False,-0.012224193662405014,62
+SOFI,Credit Services,False,False,-0.011689825914800167,42
+MELI,Internet Retail,False,False,-0.010743155144155025,20
+IOT,Software - Infrastructure,False,False,-0.010551277548074722,61
+NTRA,Diagnostics & Research,False,False,-0.010484890080988407,7
+BKNG,Travel Services,False,False,-0.010469190776348114,53
+7735.T,Semiconductor Equipment & Materials,True,True,-0.009725727140903473,25
+IBKR,Capital Markets,False,False,-0.008221322670578957,58
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008147861808538437,14
+BPE.MI,Banks - Regional,False,False,-0.007893684320151806,63
+LSEG.L,Financial Data & Stock Exchanges,False,False,-0.006991053465753794,43
+CSU.TO,Software - Application,False,False,-0.006831348408013582,62
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.006086664739996195,37
+ARGX.BR,Biotechnology,False,False,-0.0058769769966602325,64
+TOST,Software - Infrastructure,False,False,-0.00501095037907362,35
+RBA.TO,Specialty Business Services,False,False,-0.004506916739046574,34
+NVDA,Semiconductors,True,True,-0.004495133645832539,15
+ON,Semiconductors,True,True,-0.004252410493791103,37
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0040911841206252575,25
+III.L,Asset Management,False,False,-0.0032467106357216835,24
+FCNCA,Banks - Regional,False,False,-0.001710264477878809,40
+NET,Software - Infrastructure,False,False,-0.001138522056862712,26
+METSO.HE,Farm & Heavy Construction Machinery,False,False,-0.0005572474910877645,7
+ANET,Computer Hardware,True,False,3.445148468017578e-05,58
+ZS,Software - Infrastructure,False,False,0.002096771262586117,24
+NU,Banks - Regional,False,False,0.002422691322863102,63
+PME.AX,Health Information Services,False,False,0.004661163315176964,62
+PDD,Internet Retail,False,False,0.006738497409969568,37
+CRWD,Software - Infrastructure,False,False,0.009304775856435299,64
+PANW,Software - Infrastructure,False,False,0.012406006455421448,50

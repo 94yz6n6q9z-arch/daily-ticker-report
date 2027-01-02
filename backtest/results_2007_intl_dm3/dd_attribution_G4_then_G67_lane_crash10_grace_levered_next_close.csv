@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+CSL.AX,Biotechnology,False,False,-0.031205259263515472,25
+REA.AX,Internet Content & Information,False,False,-0.022380447015166283,25
+AMZN,Internet Retail,False,False,-0.01894828863441944,25
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.01880992017686367,17
+ITRK.L,Specialty Business Services,False,False,-0.017711568623781204,22
+STMPA.PA,Semiconductors,True,True,-0.015374291688203812,16
+6146.T,Semiconductor Equipment & Materials,True,True,-0.014959119260311127,11
+H78.SI,Real Estate - Development,False,False,-0.013713698834180832,26
+CSU.TO,Software - Application,False,False,-0.013291758485138416,26
+BESI.AS,Semiconductor Equipment & Materials,True,True,-0.01327469665557146,17
+ADM.L,Insurance - Property & Casualty,False,False,-0.012998593971133232,25
+WES.AX,Home Improvement Retail,False,False,-0.0124974912032485,18
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.011166534386575222,17
+AMD,Semiconductors,True,True,-0.010760108940303326,13
+MRVL,Semiconductors,True,True,-0.010216664522886276,11
+IFX.DE,Semiconductors,True,True,-0.00979622919112444,3
+8035.T,Semiconductor Equipment & Materials,True,True,-0.009252232499420643,13
+HARL.TA,Insurance - Diversified,False,False,-0.009081860072910786,21
+NTAP,Software - Infrastructure,True,True,-0.00891174003481865,7
+ON,Semiconductors,True,True,-0.007681205868721008,12
+005930.KS,Consumer Electronics,True,True,-0.007233798038214445,16
+MCHP,Semiconductors,True,True,-0.006784278433769941,17
+BNZL.L,Specialty Business Services,False,False,-0.006754504516720772,3
+TER,Semiconductor Equipment & Materials,True,True,-0.006618708372116089,12
+REGN,Biotechnology,False,False,-0.006391487084329128,10
+MELI,Internet Retail,False,False,-0.005856437608599663,22
+INTC,Semiconductors,True,True,-0.005820830352604389,17
+TXN,Semiconductors,True,True,-0.004527476150542498,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.003990240395069122,11
+AAPL,Consumer Electronics,False,False,-0.0019590305164456367,26
+8697.T,Financial Data & Stock Exchanges,False,False,-0.0011915722861886024,11
+ENTG,Semiconductor Equipment & Materials,True,True,0.006771496497094631,12

@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AMZN,Internet Retail,False,False,-0.04594990983605385,143
+MTZ,Engineering & Construction,False,False,-0.04413903132081032,85
+AAPL,Consumer Electronics,False,False,-0.0372074618935585,115
+BKNG,Travel Services,False,False,-0.03663471341133118,62
+MELI,Internet Retail,False,False,-0.019207462668418884,29
+NFLX,Entertainment,False,False,-0.01907116174697876,79
+TCL.AX,Infrastructure Operations,False,False,-0.010888617485761642,71
+F34.SI,Packaged Foods,False,False,-0.010466743260622025,13
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.009491056203842163,55
+BESI.AS,Semiconductor Equipment & Materials,True,True,-0.008286572992801666,30
+MU,Semiconductors,True,True,-0.0066233230754733086,17
+ADM.L,Insurance - Property & Casualty,False,False,-0.006425265222787857,50
+CRM,Software - Application,False,False,-0.006385406479239464,72
+WBC.AX,Banks - Diversified,False,False,-0.006339259445667267,37
+REA.AX,Internet Content & Information,False,False,-0.0062265279702842236,43
+CTSH,Information Technology Services,False,False,-0.006127148866653442,32
+POLI.TA,Banks - Regional,False,False,-0.006019398104399443,34
+CSU.TO,Software - Application,False,False,-0.005567362532019615,104
+HNR1.DE,Insurance - Reinsurance,False,False,-0.005223084706813097,34
+SMCI,Computer Hardware,True,True,-0.00431001465767622,30
+H78.SI,Real Estate - Development,False,False,-0.004233574029058218,53
+MCHP,Semiconductors,True,True,-0.004017381463199854,30
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.0034024412743747234,30
+JMT.LS,Food Distribution,False,False,-0.003181888721883297,98
+INTC,Semiconductors,True,True,-0.00214567594230175,4
+IFT.NZ,Conglomerates,False,False,-0.002088661305606365,73
+QCOM,Semiconductors,True,True,-0.001935719745233655,30
+6920.T,Semiconductor Equipment & Materials,True,True,-0.001853371039032936,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0017268869560211897,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.00030319904908537865,40
+REGN,Biotechnology,False,False,0.0024576308205723763,121

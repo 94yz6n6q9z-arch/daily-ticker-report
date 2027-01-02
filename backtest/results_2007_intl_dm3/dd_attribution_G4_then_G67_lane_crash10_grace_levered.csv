@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+CSL.AX,Biotechnology,False,False,-0.033067282289266586,25
+REA.AX,Internet Content & Information,False,False,-0.02696811780333519,28
+H78.SI,Real Estate - Development,False,False,-0.021336406469345093,29
+ITRK.L,Specialty Business Services,False,False,-0.021183956414461136,24
+AMZN,Internet Retail,False,False,-0.018047010526061058,28
+CSU.TO,Software - Application,False,False,-0.017911940813064575,28
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.01660918816924095,16
+STMPA.PA,Semiconductors,True,True,-0.016591500490903854,16
+ADM.L,Insurance - Property & Casualty,False,False,-0.013587374240159988,27
+6146.T,Semiconductor Equipment & Materials,True,True,-0.012853533029556274,11
+BESI.AS,Semiconductor Equipment & Materials,True,True,-0.01109418086707592,16
+ON,Semiconductors,True,True,-0.0109628364443779,12
+MRVL,Semiconductors,True,True,-0.010461407713592052,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.010177122429013252,12
+AMD,Semiconductors,True,True,-0.010106462053954601,13
+BNZL.L,Specialty Business Services,False,False,-0.0093058031052351,6
+HARL.TA,Insurance - Diversified,False,False,-0.008588064461946487,21
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.00850202888250351,16
+WES.AX,Home Improvement Retail,False,False,-0.008435525000095367,17
+MCHP,Semiconductors,True,True,-0.006408293731510639,16
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0062367538921535015,12
+REGN,Biotechnology,False,False,-0.00605042465031147,9
+INTC,Semiconductors,True,True,-0.0053557464852929115,16
+005930.KS,Consumer Electronics,True,True,-0.005281636957079172,15
+IFX.DE,Semiconductors,True,True,-0.005232461728155613,3
+TER,Semiconductor Equipment & Materials,True,True,-0.005187259055674076,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.004912038799375296,10
+TXN,Semiconductors,True,True,-0.004155462607741356,12
+NTAP,Software - Infrastructure,True,True,-0.004094759467989206,7
+AAPL,Consumer Electronics,False,False,-0.0022063064388930798,29
+8697.T,Financial Data & Stock Exchanges,False,False,-0.0005226194625720382,10
+MELI,Internet Retail,False,False,0.0024009153712540865,26

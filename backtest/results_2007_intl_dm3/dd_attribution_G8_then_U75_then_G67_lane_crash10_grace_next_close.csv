@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.01758849248290062,32
+NET,Software - Infrastructure,False,False,-0.016423046588897705,20
+3690.HK,Internet Retail,False,False,-0.015948282554745674,17
+CRWD,Software - Infrastructure,False,False,-0.015044987201690674,35
+SOFI,Credit Services,False,False,-0.014428403228521347,16
+RMS.PA,Luxury Goods,False,False,-0.013633277267217636,35
+TEAM,Software - Application,False,False,-0.013431193307042122,20
+8306.T,Banks - Diversified,False,False,-0.013112039305269718,33
+YMM,Software - Application,False,False,-0.012682519853115082,35
+RKLB,Aerospace & Defense,False,False,-0.01176377758383751,11
+AXON,Aerospace & Defense,False,False,-0.011023018509149551,13
+III.L,Asset Management,False,False,-0.010000718757510185,35
+MELI,Internet Retail,False,False,-0.00972731038928032,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.00942015741020441,8
+D05.SI,Banks - Regional,False,False,-0.008843894116580486,34
+ZS,Software - Infrastructure,False,False,-0.008449247106909752,35
+WISE.L,Information Technology Services,False,False,-0.008188154548406601,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007909119129180908,7
+TOST,Software - Infrastructure,False,False,-0.007549061439931393,15
+8136.T,Specialty Retail,False,False,-0.007530864328145981,33
+STT,Asset Management,False,False,-0.0071089547127485275,16
+NTRA,Diagnostics & Research,False,False,-0.006395842880010605,18
+RCL,Travel Services,False,False,-0.0061874836683273315,20
+BCP.LS,Banks - Regional,False,False,-0.005273538641631603,35
+NTRS,Asset Management,False,False,-0.004764307290315628,21
+RBA.TO,Specialty Business Services,False,False,-0.004749308805912733,35
+ARGX.BR,Biotechnology,False,False,-0.004658984951674938,32
+ANET,Computer Hardware,True,False,-0.004609687719494104,9
+DDOG,Software - Application,False,False,-0.0045526656322181225,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003941512666642666,4
+FIX,Engineering & Construction,False,False,-0.0007548995781689882,3
+H,Lodging,False,False,-0.0006293043261393905,4
+KOG.OL,Aerospace & Defense,False,False,0.0027348671574145555,1

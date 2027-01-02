@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.019826415926218033,35
+ADYEN.AS,Software - Infrastructure,False,False,-0.01609034091234207,35
+NET,Software - Infrastructure,False,False,-0.01576872542500496,20
+PME.AX,Health Information Services,False,False,-0.015348335728049278,32
+CRWD,Software - Infrastructure,False,False,-0.01299973763525486,35
+TEAM,Software - Application,False,False,-0.012907076627016068,20
+3690.HK,Internet Retail,False,False,-0.011646469123661518,17
+RKLB,Aerospace & Defense,False,False,-0.01129942387342453,11
+RMS.PA,Luxury Goods,False,False,-0.011031249538064003,35
+AXON,Aerospace & Defense,False,False,-0.010752968490123749,13
+8306.T,Banks - Diversified,False,False,-0.008783256635069847,33
+YMM,Software - Application,False,False,-0.00867941603064537,35
+III.L,Asset Management,False,False,-0.007806099019944668,35
+INSM,Biotechnology,False,False,-0.00763123482465744,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007598212454468012,7
+MELI,Internet Retail,False,False,-0.007302774582058191,8
+TOST,Software - Infrastructure,False,False,-0.007230719551444054,15
+RBLX,Electronic Gaming & Multimedia,False,False,-0.006981217302381992,8
+STT,Asset Management,False,False,-0.006784740369766951,16
+WISE.L,Information Technology Services,False,False,-0.006760386750102043,35
+D05.SI,Banks - Regional,False,False,-0.006351734045892954,34
+NTRA,Diagnostics & Research,False,False,-0.006199515424668789,18
+LSEG.L,Financial Data & Stock Exchanges,False,False,-0.004845054354518652,35
+NTRS,Asset Management,False,False,-0.004519271198660135,21
+ANET,Computer Hardware,True,False,-0.004410778172314167,9
+DDOG,Software - Application,False,False,-0.00440262071788311,7
+ARGX.BR,Biotechnology,False,False,-0.003917170688509941,32
+8136.T,Specialty Retail,False,False,-0.003914381377398968,33
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003784480504691601,4
+SAAB-B.ST,Aerospace & Defense,False,False,-0.0032939512748271227,6
+RBA.TO,Specialty Business Services,False,False,-0.0031977465841919184,35
+BCP.LS,Banks - Regional,False,False,-0.0028029857203364372,35
+FIX,Engineering & Construction,False,False,-0.0007331341039389372,3
+AYV.PA,Rental & Leasing Services,False,False,0.00034613345633260906,35
