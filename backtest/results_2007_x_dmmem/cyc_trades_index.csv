@@ -1,0 +1,64 @@
+variant,file,trades
+"Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__upcycle__bare_read____PCB_on_the_local_tape__shock___5eadfa.csv,781
+Caution/Exit; lane PCB local + re-entries; complex cap 50%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_50.csv,778
+Caution/Exit; lane PCB local + re-entries; complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_40.csv,732
+Caution/Exit; lane PCB local + re-entries; complex cap 30%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_30.csv,678
+Caution/Exit; lane PCB local + re-entries; complex cap 40% + trim any name at 2x its share,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_40____trim_any_na_e51a61.csv,732
+Caution/Exit; complex cap 40% (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_cap_40___no_lane.csv,556
+Caution/Exit; complex cap 40% (no lane) [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_cap_40___no_lane___attributed.csv,556
+Caution/Exit; lane PCB local + re-entries; complex cap 40% [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_40___attributed.csv,732
+Caution/Exit; lane PCB local + re-entries; complex cap 30% [attributed],cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane_PCB_local___re_entries__complex_cap_30___attributed.csv,678
+Caution/Exit; lane; no lane entries while the complex is 10% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_10__under_its_high.csv,754
+Caution/Exit; lane; no lane entries while the complex is 15% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_15__under_its_high.csv,762
+Caution/Exit; lane; no lane entries while the complex is 20% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_20__under_its_high.csv,771
+Caution/Exit; lane; no lane entries while the complex is under its 150-day,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_lane_entries_while_the_complex_is_under_its_150_day.csv,761
+Caution/Exit; lane; no cyclical entries while the complex is 10% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_10__under_its_high.csv,743
+Caution/Exit; lane; no cyclical entries while the complex is 15% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_15__under_its_high.csv,758
+Caution/Exit; lane; no cyclical entries while the complex is 20% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_20__under_its_high.csv,769
+Caution/Exit; lane; no cyclical entries while the complex is 25% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_25__under_its_high.csv,774
+Caution/Exit; lane; no cyclical entries while the complex is under its 150-day,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_under_its_150_day.csv,759
+Caution/Exit; lane; no cyclical entries while the complex is 15% under its high and under its 150-day,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_15__under_i_3d3025.csv,765
+Caution/Exit; no cyclical entries while the complex is 15% under its high (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__no_cyclical_entries_while_the_complex_is_15__under_its_hig_48f873.csv,558
+Caution/Exit; no cyclical entries while the complex is under its 150-day (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__no_cyclical_entries_while_the_complex_is_under_its_150_day_33ffd0.csv,561
+Caution/Exit; lane; no cyclical entries while the complex is 8% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_8__under_its_high.csv,734
+Caution/Exit; lane; no cyclical entries while the complex is 12% under its high,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__no_cyclical_entries_while_the_complex_is_12__under_its_high.csv,753
+Caution/Exit; lane; complex breaker 10% + complex cap 50%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_50.csv,744
+Caution/Exit; lane; complex breaker 10% + complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_40.csv,705
+Caution/Exit; lane; complex breaker 10% + complex cap 30%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_30.csv,652
+Caution/Exit; lane; complex breaker 10% + complex cap 25%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____complex_cap_25.csv,624
+Caution/Exit; lane; PCB lock 126 + complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__PCB_lock_126___complex_cap_40.csv,732
+Caution/Exit; lane; complex breaker 15% + complex cap 40%,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_15____complex_cap_40.csv,714
+Caution/Exit; lane; complex breaker 10% + PCB lock 126,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10____PCB_lock_126.csv,740
+Caution/Exit; complex breaker 10% + complex cap 40% (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_breaker_10____complex_cap_40___no_lane.csv,549
+Caution/Exit; no cyclical entries while the complex is 10% under its high (no lane),cyc_trades_G15_then_Q75_then_G67_Caution_Exit__no_cyclical_entries_while_the_complex_is_10__under_its_hig_7fdceb.csv,555
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out on the first Caution day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__0b45e0.csv,757
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__c8b36a.csv,801
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out below the 20-day EMA",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__e344d3.csv,806
+"Caution/Exit; lane; complex breaker 10%: no entries, held cyclicals out 15% under their high",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__held_cyclicals_out__4eabd2.csv,777
+"Caution/Exit; lane; complex breaker 10%: no entries, all cyclicals sold",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_10___no_entries__all_cyclicals_sold.csv,807
+"Caution/Exit; lane; complex breaker 15%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_15___no_entries__held_cyclicals_out__cf918d.csv,775
+"Caution/Exit; lane; complex breaker 15%: no entries, all cyclicals sold",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_15___no_entries__all_cyclicals_sold.csv,777
+"Caution/Exit; lane; complex breaker 12%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_12___no_entries__held_cyclicals_out__701f96.csv,787
+"Caution/Exit; lane; complex breaker 8%: no entries, held cyclicals out below the 50-day",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__complex_breaker_8___no_entries__held_cyclicals_out_b_5990fa.csv,808
+"Caution/Exit; complex breaker 10%: no entries, held cyclicals out below the 50-day (no lane)",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__complex_breaker_10___no_entries__held_cyclicals_out_below__9fe466.csv,562
+"Caution/Exit; lane; breaker 10%: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10___block___leash__50_day___branded_exempt.csv,797
+Caution/Exit; lane; breaker 10% ex shocks: block only,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block_only.csv,754
+"Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block___leash__50_day___brand_25e8c5.csv,773
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_e416a5.csv,774
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse on every market fall",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_8290ba.csv,774
+"Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB without excuse",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block___leash__50_da_3adc55.csv,778
+"Caution/Exit; lane; breaker 10% ex falls outside the storm latch: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_falls_outside_the_storm_latch__block__6ab645.csv,785
+"Caution/Exit; lane; breaker 8% ex exogenous falls: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_8__ex_exogenous_falls__block___leash__50_day_6db038.csv,778
+"Caution/Exit; lane; breaker 12% ex exogenous falls: block + leash (50-day), branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_12__ex_exogenous_falls__block___leash__50_da_1797e6.csv,765
+Caution/Exit; lane; breaker 10% ex exogenous falls: block only,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_exogenous_falls__block_only.csv,753
+"Caution/Exit; lane; breaker 10%: block + leash after 10 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10___block___leash_after_10_sessions__branded_exempt.csv,749
+"Caution/Exit; lane; breaker 10% ex shocks: block + leash after 10 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block___leash_after_10_sessio_af5b26.csv,757
+"Caution/Exit; lane; breaker 10% ex shocks: block + leash after 5 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block___leash_after_5_session_e27471.csv,757
+"Caution/Exit; lane; breaker 10% ex shocks: block + leash after 20 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block___leash_after_20_sessio_82cb04.csv,754
+"Caution/Exit; lane; breaker 10% ex shocks: block + first-Caution leash after 10 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block___first_Caution_leash_a_79b0c8.csv,754
+"Caution/Exit; lane; breaker 10% ex shocks: block + leash after 10 sessions, branded too",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_10__ex_shocks__block___leash_after_10_sessio_5ec900.csv,757
+"Caution/Exit; lane; breaker 8% ex shocks: block + leash after 10 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_8__ex_shocks__block___leash_after_10_session_1cabf1.csv,747
+"Caution/Exit; lane; breaker 12% ex shocks: block + leash after 10 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_12__ex_shocks__block___leash_after_10_sessio_7c2439.csv,763
+"Caution/Exit; lane; breaker 15% ex shocks: block + leash after 10 sessions, branded exempt",cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_15__ex_shocks__block___leash_after_10_sessio_7e7abc.csv,770
+Caution/Exit; lane; breaker 8% ex shocks: block only,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_8__ex_shocks__block_only.csv,746
+Caution/Exit; lane; breaker 12% ex shocks: block only,cyc_trades_G15_then_Q75_then_G67_Caution_Exit__lane__breaker_12__ex_shocks__block_only.csv,763
