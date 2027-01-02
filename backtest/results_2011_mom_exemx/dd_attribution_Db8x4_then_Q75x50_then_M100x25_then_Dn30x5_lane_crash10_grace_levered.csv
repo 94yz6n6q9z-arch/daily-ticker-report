@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.025301869958639145,35
+PME.AX,Health Information Services,False,False,-0.020979110151529312,31
+NET,Software - Infrastructure,False,False,-0.018766120076179504,19
+TEAM,Software - Application,False,False,-0.01677972823381424,19
+CRWD,Software - Infrastructure,False,False,-0.016383804380893707,35
+RKLB,Aerospace & Defense,False,False,-0.014211555942893028,10
+DASH,Internet Retail,False,False,-0.013754084706306458,35
+CCL,Travel Services,False,False,-0.01320566888898611,17
+IOT,Software - Infrastructure,False,False,-0.01282053254544735,12
+MELI,Internet Retail,False,False,-0.012369353324174881,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012154443189501762,9
+YMM,Software - Application,False,False,-0.011387305334210396,35
+8306.T,Banks - Diversified,False,False,-0.010617028921842575,33
+ZS,Software - Infrastructure,False,False,-0.009489061310887337,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009465627372264862,7
+RCL,Travel Services,False,False,-0.009226713329553604,19
+AXON,Aerospace & Defense,False,False,-0.00836295448243618,12
+WISE.L,Information Technology Services,False,False,-0.007976909168064594,35
+NTRA,Diagnostics & Research,False,False,-0.007074350491166115,17
+D05.SI,Banks - Regional,False,False,-0.006731028668582439,34
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006655355915427208,4
+TOST,Software - Infrastructure,False,False,-0.006563912145793438,14
+3690.HK,Internet Retail,False,False,-0.005992270540446043,17
+NTRS,Asset Management,False,False,-0.005444847512990236,20
+ANET,Computer Hardware,True,False,-0.005296315066516399,8
+BCP.LS,Banks - Regional,False,False,-0.004792408086359501,35
+DDOG,Software - Application,False,False,-0.004467496648430824,6
+RBA.TO,Specialty Business Services,False,False,-0.004245182499289513,35
+NOW,Software - Application,False,False,-0.002551908604800701,8
+FIX,Engineering & Construction,False,False,0.00041228035115636885,2

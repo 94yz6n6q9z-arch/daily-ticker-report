@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02514997124671936,35
+PME.AX,Health Information Services,False,False,-0.02020966447889805,32
+NET,Software - Infrastructure,False,False,-0.018063457682728767,20
+3690.HK,Internet Retail,False,False,-0.017860861495137215,17
+CRWD,Software - Infrastructure,False,False,-0.016027815639972687,35
+TEAM,Software - Application,False,False,-0.014937723986804485,20
+IOT,Software - Infrastructure,False,False,-0.01443317998200655,13
+8306.T,Banks - Diversified,False,False,-0.014237895607948303,33
+YMM,Software - Application,False,False,-0.014003431424498558,35
+CCL,Travel Services,False,False,-0.013506609946489334,18
+DASH,Internet Retail,False,False,-0.013262392021715641,35
+RKLB,Aerospace & Defense,False,False,-0.012594152241945267,11
+AXON,Aerospace & Defense,False,False,-0.011745451018214226,13
+MELI,Internet Retail,False,False,-0.010943719185888767,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010153180919587612,8
+D05.SI,Banks - Regional,False,False,-0.009735781699419022,34
+ZS,Software - Infrastructure,False,False,-0.008855271153151989,35
+WISE.L,Information Technology Services,False,False,-0.008756890892982483,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008487731218338013,7
+TOST,Software - Infrastructure,False,False,-0.008308671414852142,15
+NTRA,Diagnostics & Research,False,False,-0.006926408037543297,18
+RCL,Travel Services,False,False,-0.006793016102164984,20
+BCP.LS,Banks - Regional,False,False,-0.0056150490418076515,35
+NTRS,Asset Management,False,False,-0.005407903343439102,21
+RBA.TO,Specialty Business Services,False,False,-0.005160083994269371,35
+ANET,Computer Hardware,True,False,-0.004881822969764471,9
+DDOG,Software - Application,False,False,-0.004876537248492241,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0041015539318323135,4
+NOW,Software - Application,False,False,-0.0021869423799216747,9
+FIX,Engineering & Construction,False,False,-0.0008210316300392151,3

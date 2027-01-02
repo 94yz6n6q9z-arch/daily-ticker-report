@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02286534756422043,35
+PME.AX,Health Information Services,False,False,-0.01804206892848015,32
+NET,Software - Infrastructure,False,False,-0.01689814403653145,20
+3690.HK,Internet Retail,False,False,-0.015306555666029453,17
+CRWD,Software - Infrastructure,False,False,-0.014798699878156185,35
+TEAM,Software - Application,False,False,-0.01385862473398447,20
+IOT,Software - Infrastructure,False,False,-0.013654899783432484,13
+CCL,Travel Services,False,False,-0.012575525790452957,18
+RMS.PA,Luxury Goods,False,False,-0.012215454131364822,31
+8306.T,Banks - Diversified,False,False,-0.012160373851656914,33
+RKLB,Aerospace & Defense,False,False,-0.012101508677005768,11
+YMM,Software - Application,False,False,-0.01208554208278656,35
+DASH,Internet Retail,False,False,-0.012057255953550339,35
+AXON,Aerospace & Defense,False,False,-0.011421174742281437,13
+MELI,Internet Retail,False,False,-0.009479569271206856,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.008768908679485321,8
+D05.SI,Banks - Regional,False,False,-0.008299414068460464,34
+ZS,Software - Infrastructure,False,False,-0.008067470975220203,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007959596812725067,7
+WISE.L,Information Technology Services,False,False,-0.007930248975753784,35
+TOST,Software - Infrastructure,False,False,-0.0077314660884439945,15
+NTRA,Diagnostics & Research,False,False,-0.006604168098419905,18
+8136.T,Specialty Retail,False,False,-0.006586152128875256,33
+RCL,Travel Services,False,False,-0.006534723564982414,20
+NTRS,Asset Management,False,False,-0.004889064468443394,21
+DDOG,Software - Application,False,False,-0.004747509025037289,7
+ANET,Computer Hardware,True,False,-0.004735677968710661,9
+BCP.LS,Banks - Regional,False,False,-0.004637997597455978,35
+RBA.TO,Specialty Business Services,False,False,-0.004245867021381855,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003950908780097961,4
+FIX,Engineering & Construction,False,False,-0.0008111392962746322,3

@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.021725011989474297,38
+TSLA,Auto Manufacturers,False,False,-0.020396020263433456,9
+DXCM,Medical Devices,False,False,-0.019960541278123856,77
+WDAY,Software - Application,False,False,-0.01979522407054901,42
+ULTA,Specialty Retail,False,False,-0.014994446188211441,66
+CNC,Healthcare Plans,False,False,-0.01470351591706276,75
+WTC.AX,Software - Application,False,False,-0.014399810694158077,39
+CVNA,Auto & Truck Dealerships,False,False,-0.013237965293228626,31
+P,Computer Hardware,True,False,-0.012845772318542004,37
+FTNT,Software - Infrastructure,False,False,-0.012266953475773335,59
+VEEV,Health Information Services,False,False,-0.011620819568634033,77
+TEAM,Software - Application,False,False,-0.01069422997534275,52
+VRTX,Biotechnology,False,False,-0.010524132288992405,56
+AMZN,Internet Retail,False,False,-0.00847725011408329,43
+PANW,Software - Infrastructure,False,False,-0.008125285618007183,35
+CRM,Software - Application,False,False,-0.008117452263832092,53
+DELL,Computer Hardware,True,False,-0.006586729548871517,77
+PYPL,Credit Services,False,False,-0.006574597209692001,10
+2313.HK,Textile Manufacturing,False,False,-0.006089814472943544,27
+ANET,Computer Hardware,True,False,-0.0054303864017128944,21
+KKR,Asset Management,False,False,-0.005323183257132769,37
+KLAC,Semiconductor Equipment & Materials,True,True,-0.003788977861404419,4
+ALL.AX,Gambling,False,False,-0.0033633627463132143,10
+PGHN.SW,Asset Management,False,False,-0.003284582868218422,31
+MPWR,Semiconductors,True,True,-0.003230459988117218,8
+ADBE,Software - Application,False,False,-0.0031904252246022224,43
+GOOGL,Internet Content & Information,False,False,-0.002959340810775757,31
+NVDA,Semiconductors,True,True,-0.002312474185600877,25
+MONC.MI,Apparel Manufacturing,False,False,-0.0014852574095129967,5
+NFLX,Entertainment,False,False,0.00012715207412838936,12
+AMD,Semiconductors,True,True,0.00012787256855517626,27
+NAUKRI.NS,Internet Content & Information,False,False,0.0007009541150182486,4
+TWLO,Software - Infrastructure,False,False,0.013409063220024109,78

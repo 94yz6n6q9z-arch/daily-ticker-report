@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.01584823802113533,32
+NET,Software - Infrastructure,False,False,-0.014978302642703056,20
+3690.HK,Internet Retail,False,False,-0.013743300922214985,17
+CRWD,Software - Infrastructure,False,False,-0.013415258377790451,35
+SOFI,Credit Services,False,False,-0.013096070848405361,16
+TEAM,Software - Application,False,False,-0.01201409287750721,20
+8306.T,Banks - Diversified,False,False,-0.01123462338000536,33
+RKLB,Aerospace & Defense,False,False,-0.01121492125093937,11
+YMM,Software - Application,False,False,-0.011058850213885307,35
+RMS.PA,Luxury Goods,False,False,-0.010967768728733063,31
+CCL,Travel Services,False,False,-0.01096004992723465,18
+AXON,Aerospace & Defense,False,False,-0.010429298505187035,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.00885561853647232,15
+MELI,Internet Retail,False,False,-0.008487990126013756,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.008195883594453335,8
+ZS,Software - Infrastructure,False,False,-0.007555514574050903,35
+D05.SI,Banks - Regional,False,False,-0.007535585202276707,34
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007255062460899353,7
+WISE.L,Information Technology Services,False,False,-0.007223053835332394,35
+TOST,Software - Infrastructure,False,False,-0.006877698935568333,15
+STT,Asset Management,False,False,-0.0063481563702225685,16
+9926.HK,Biotechnology,False,False,-0.006083005107939243,17
+NTRA,Diagnostics & Research,False,False,-0.005934332963079214,18
+RCL,Travel Services,False,False,-0.00571108516305685,20
+8136.T,Specialty Retail,False,False,-0.00569301238283515,33
+ANET,Computer Hardware,True,False,-0.004358879290521145,9
+DDOG,Software - Application,False,False,-0.004352680407464504,7
+BCP.LS,Banks - Regional,False,False,-0.004314202815294266,35
+NTRS,Asset Management,False,False,-0.0041837492026388645,21
+ARGX.BR,Biotechnology,False,False,-0.004022625274956226,32
+RBA.TO,Specialty Business Services,False,False,-0.003850641194730997,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0036580939777195454,4
+1209.HK,Real Estate Services,False,False,-0.0023026438429951668,24
+LUMI.TA,Banks - Regional,False,False,-0.0015897185076028109,28
+FIX,Engineering & Construction,False,False,-0.0007195502985268831,3
+H,Lodging,False,False,-0.0005844784900546074,4
