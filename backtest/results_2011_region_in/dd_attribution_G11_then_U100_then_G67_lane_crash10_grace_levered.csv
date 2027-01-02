@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.022231755778193474,40
+NET,Software - Infrastructure,False,False,-0.0187449399381876,24
+TEAM,Software - Application,False,False,-0.01813424378633499,24
+CCL,Travel Services,False,False,-0.014686847105622292,22
+SOFI,Credit Services,False,False,-0.014619937166571617,20
+RKLB,Aerospace & Defense,False,False,-0.014342089183628559,15
+CRWD,Software - Infrastructure,False,False,-0.013062761165201664,40
+MELI,Internet Retail,False,False,-0.01254564244300127,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012371116317808628,9
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.010172033682465553,7
+ANET,Computer Hardware,True,False,-0.009403269737958908,13
+8306.T,Banks - Diversified,False,False,-0.008700673468410969,37
+WISE.L,Information Technology Services,False,False,-0.00847216323018074,40
+STT,Asset Management,False,False,-0.008294010534882545,16
+AXON,Aerospace & Defense,False,False,-0.008203299716114998,17
+YMM,Software - Application,False,False,-0.008168322965502739,40
+INSM,Biotechnology,False,False,-0.00795994233340025,14
+DDOG,Software - Application,False,False,-0.007853846065700054,11
+TOST,Software - Infrastructure,False,False,-0.007546312175691128,19
+ZS,Software - Infrastructure,False,False,-0.007526817731559277,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.007120282854884863,4
+NTRA,Diagnostics & Research,False,False,-0.0070485565811395645,22
+NTRS,Asset Management,False,False,-0.006835713516920805,25
+3690.HK,Internet Retail,False,False,-0.005863248370587826,17
+MAXHEALTH.NS,Medical Care Facilities,False,False,-0.005649739410728216,18
+FIX,Engineering & Construction,False,False,-0.005583724472671747,7
+ARGX.BR,Biotechnology,False,False,-0.005321871489286423,36
+PERSISTENT.NS,Information Technology Services,False,False,-0.004858812317252159,12
+H,Lodging,False,False,-0.0043662614189088345,8
+INDHOTEL.NS,Lodging,False,False,-0.003071084851399064,6
+RBA.TO,Specialty Business Services,False,False,-0.002716755960136652,40
+DIXON.NS,Consumer Electronics,False,False,-0.002502735238522291,5
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00021440221462398767,1
+BAJFINANCE.NS,Credit Services,False,False,0.004784382879734039,37

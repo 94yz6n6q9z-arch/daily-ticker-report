@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024410048499703407,35
+GRAB,Software - Application,False,False,-0.020320584997534752,35
+3690.HK,Internet Retail,False,False,-0.01685192435979843,17
+NET,Software - Infrastructure,False,False,-0.016667049378156662,20
+CRWD,Software - Infrastructure,False,False,-0.014951080083847046,35
+SOFI,Credit Services,False,False,-0.014789916574954987,16
+8306.T,Banks - Diversified,False,False,-0.013729255646467209,33
+YMM,Software - Application,False,False,-0.013664516620337963,35
+TEAM,Software - Application,False,False,-0.013620184734463692,20
+IOT,Software - Infrastructure,False,False,-0.013436844572424889,13
+DASH,Internet Retail,False,False,-0.013017444871366024,35
+CCL,Travel Services,False,False,-0.012412641197443008,18
+RKLB,Aerospace & Defense,False,False,-0.0117372777312994,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011176732368767262,35
+MELI,Internet Retail,False,False,-0.01081887912005186,8
+AXON,Aerospace & Defense,False,False,-0.010735372081398964,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009990416467189789,15
+ZS,Software - Infrastructure,False,False,-0.008973583579063416,35
+WISE.L,Information Technology Services,False,False,-0.008126896806061268,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007835953496396542,7
+TOST,Software - Infrastructure,False,False,-0.007637060713022947,15
+NTRA,Diagnostics & Research,False,False,-0.006162684410810471,18
+RCL,Travel Services,False,False,-0.0059351189993321896,20
+RBA.TO,Specialty Business Services,False,False,-0.005283257458359003,35
+NTRS,Asset Management,False,False,-0.005025920458137989,21
+ARGX.BR,Biotechnology,False,False,-0.004927888512611389,32
+DDOG,Software - Application,False,False,-0.004569667391479015,7
+ANET,Computer Hardware,True,False,-0.004549688193947077,9
+BSE.NS,Financial Data & Stock Exchanges,False,False,-0.004530175123363733,1
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0037707833107560873,4
+MAXHEALTH.NS,Medical Care Facilities,False,False,-0.002599921077489853,13
+FIX,Engineering & Construction,False,False,-0.0007807139190845191,3
+INDHOTEL.NS,Lodging,False,False,0.0014901752583682537,2

@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024184955283999443,35
+GRAB,Software - Application,False,False,-0.02029319666326046,35
+3690.HK,Internet Retail,False,False,-0.018173737451434135,17
+NET,Software - Infrastructure,False,False,-0.017374083399772644,20
+SOFI,Credit Services,False,False,-0.01542541291564703,16
+CRWD,Software - Infrastructure,False,False,-0.014865397475659847,35
+TEAM,Software - Application,False,False,-0.014196589589118958,20
+IOT,Software - Infrastructure,False,False,-0.013944178819656372,13
+YMM,Software - Application,False,False,-0.013901918195188046,35
+8306.T,Banks - Diversified,False,False,-0.013620618730783463,33
+CCL,Travel Services,False,False,-0.01295363251119852,18
+DASH,Internet Retail,False,False,-0.012822920456528664,35
+RKLB,Aerospace & Defense,False,False,-0.012141816318035126,11
+AXON,Aerospace & Defense,False,False,-0.011133672669529915,13
+MELI,Internet Retail,False,False,-0.010966877453029156,8
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.01043551042675972,15
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010254627093672752,8
+ZS,Software - Infrastructure,False,False,-0.008363882079720497,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008158877491950989,7
+WISE.L,Information Technology Services,False,False,-0.008144010789692402,35
+TOST,Software - Infrastructure,False,False,-0.007960237562656403,15
+NTRA,Diagnostics & Research,False,False,-0.00634855218231678,18
+RCL,Travel Services,False,False,-0.006118842400610447,20
+NTRS,Asset Management,False,False,-0.005251842085272074,21
+RBA.TO,Specialty Business Services,False,False,-0.005250520072877407,35
+ARGX.BR,Biotechnology,False,False,-0.005176353268325329,32
+DDOG,Software - Application,False,False,-0.004724140278995037,7
+ANET,Computer Hardware,True,False,-0.004703445825725794,9
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003917193040251732,4
+MAXHEALTH.NS,Medical Care Facilities,False,False,-0.0030056103132665157,13
+FIX,Engineering & Construction,False,False,-0.0008067050948739052,3
+INDHOTEL.NS,Lodging,False,False,0.0015398800605908036,2
