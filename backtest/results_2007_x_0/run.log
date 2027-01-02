@@ -16,8 +16,8 @@
 [complex] index inputs: 63 cyclical names on their own tape
 [prices] dropping 155 tickers with price glitches: ['8766.T', 'MRNA', '7832.T', 'TSEM.TA', 'AGS.BR', 'ENLT.TA', 'EQX.TO', 'BKT.MC', '6823.HK', 'ABVX.PA', 'ICL.TA', '2330.TW', '2454.TW', '2317.TW', 'RELIANCE.NS'] …
 [sim] 229 month-ends from 2007-12-31 to 2026-12-31
-[regime] ndxsw: forward returns with daily exposure in 39s; share of days fully invested 88%, out 11%
-[regime] ndxsw_bin: forward returns with daily exposure in 37s; share of days fully invested 89%, out 11%
+[regime] ndxsw: forward returns with daily exposure in 38s; share of days fully invested 88%, out 11%
+[regime] ndxsw_bin: forward returns with daily exposure in 36s; share of days fully invested 89%, out 11%
 [fmp-rev] revision features for 0 tickers in 0s; 0% of rows with a target revision
 [sim] 12/229 dates | scored names at 2008-11-30: 307 | 7s
 [sim] 24/229 dates | scored names at 2009-11-30: 316 | 13s
@@ -26,14 +26,14 @@
 [sim] 60/229 dates | scored names at 2012-11-30: 339 | 33s
 [sim] 72/229 dates | scored names at 2013-11-29: 348 | 40s
 [sim] 84/229 dates | scored names at 2014-11-30: 361 | 47s
-[sim] 96/229 dates | scored names at 2015-11-30: 371 | 55s
-[sim] 108/229 dates | scored names at 2016-11-30: 373 | 62s
+[sim] 96/229 dates | scored names at 2015-11-30: 371 | 54s
+[sim] 108/229 dates | scored names at 2016-11-30: 373 | 61s
 [sim] 120/229 dates | scored names at 2017-11-30: 380 | 70s
 [sim] 132/229 dates | scored names at 2018-11-30: 388 | 77s
 [sim] 144/229 dates | scored names at 2019-11-29: 394 | 84s
 [sim] 156/229 dates | scored names at 2020-11-30: 410 | 93s
 [sim] 168/229 dates | scored names at 2021-11-30: 416 | 101s
-[sim] 180/229 dates | scored names at 2022-11-30: 423 | 109s
+[sim] 180/229 dates | scored names at 2022-11-30: 423 | 108s
 [sim] 192/229 dates | scored names at 2023-11-30: 425 | 118s
 [sim] 204/229 dates | scored names at 2024-11-29: 427 | 126s
 [sim] 216/229 dates | scored names at 2025-11-30: 433 | 134s
@@ -51,11 +51,11 @@
 [complex] index: 63 names (live definition: own tape, bad prints masked by day)
 [lever] gc_leverage.windows against the engine: {'V days': True, 'bear-recovery days': True, 'bear window start': True, 'book exposure': True}
 [daily] V-shape stock signals: 2763 candidate trades (2763 with the index exit; 2061 bear-recovery trades) in 5s
-[daily] G15.Q75.G67 done 101s
-[daily] all vectors done in 105s
+[daily] G15.Q75.G67 done 106s
+[daily] all vectors done in 111s
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2027-01-01 23:58 UTC · 229 month-ends 2007-12-31 → 2026-12-31 · 1713 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2027-01-02 00:15 UTC · 229 month-ends 2007-12-31 → 2026-12-31 · 1713 tickers with prices · 531 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -362,6 +362,10 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day | +30.7% | -35.5% | 2009-07-08 | 1.16 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break | +33.2% | -35.5% | 2009-07-08 | 1.16 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed | +35.6% | -35.5% | 2009-07-08 | 1.20 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 10% of the book | +27.4% | -30.2% | 2026-11-20 | 1.09 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 15% of the book | +31.0% | -30.7% | 2023-10-26 | 1.14 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 20% of the book | +33.3% | -30.7% | 2023-10-26 | 1.18 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 25% of the book | +34.8% | -30.7% | 2023-10-26 | 1.21 | 491 | 48% | +17.4% | -0.8% | 14% | 2% | 128 / 180 | 13.0 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm, 2x in V windows | +35.6% | -29.9% | 2025-04-07 | 1.32 | 669 | 50% | +20.3% | +0.0% | 14% | 1% | 129 / 174 | 17.2 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed | +40.1% | -35.5% | 2009-07-08 | 1.32 | 669 | 50% | +20.3% | +0.0% | 14% | 1% | 129 / 174 | 17.2 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed [executed one close later] | +38.4% | -41.4% | 2009-07-08 | 1.27 | 669 | 50% | +20.4% | +0.1% | 14% | 1% | 129 / 174 | 17.2 | 25 |
@@ -371,6 +375,14 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; no cyclical entries while the complex is 10% under its high | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed | +39.8% | -35.5% | 2009-07-08 | 1.30 | 644 | 50% | +20.5% | +0.1% | 15% | 1% | 137 / 184 | 17.5 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%) | monthly EW | storm, 2x in V windows | +34.4% | -34.8% | 2026-11-20 | 1.28 | 675 | 49% | +19.8% | -0.6% | 14% | 1% | 134 / 180 | 18.0 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane: upcycle (bare read) + PCB on the local tape, shock + new-high re-entry + cap max(4, 25%) | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed | +38.0% | -35.5% | 2009-07-08 | 1.27 | 675 | 49% | +19.8% | -0.6% | 14% | 1% | 134 / 180 | 18.0 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 10% of the book | +32.2% | -30.5% | 2010-07-02 | 1.20 | 669 | 50% | +20.3% | +0.0% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 10% of the book [executed one close later] | +30.9% | -32.1% | 2010-07-02 | 1.15 | 669 | 50% | +20.4% | +0.1% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 15% of the book | +36.0% | -31.5% | 2023-10-26 | 1.27 | 669 | 50% | +20.3% | +0.0% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 15% of the book [executed one close later] | +34.3% | -33.0% | 2010-07-02 | 1.21 | 669 | 50% | +20.4% | +0.1% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 20% of the book | +38.3% | -31.5% | 2023-10-26 | 1.31 | 669 | 50% | +20.3% | +0.0% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 20% of the book [executed one close later] | +36.6% | -33.0% | 2010-07-02 | 1.25 | 669 | 50% | +20.4% | +0.1% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 25% of the book | +39.8% | -31.5% | 2023-10-26 | 1.33 | 669 | 50% | +20.3% | +0.0% | 14% | 1% | 129 / 174 | 17.2 | 25 |
+| G15.Q75.G67 | daily, 5-day confirmation | Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 25% of the book [executed one close later] | +38.2% | -33.0% | 2010-07-02 | 1.28 | 669 | 50% | +20.4% | +0.1% | 14% | 1% | 129 / 174 | 17.2 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation, list join | Caution/Exit | drift | storm | +27.2% | -34.4% | 2026-11-20 | 1.11 | 582 | 47% | +16.8% | -2.1% | 13% | 3% | 132 / 181 | 15.5 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation, list join | Caution/Exit | monthly EW | storm | +26.6% | -32.7% | 2026-11-20 | 1.11 | 582 | 47% | +16.8% | -2.1% | 13% | 3% | 132 / 181 | 15.5 | 25 |
 | G15.Q75.G67 | daily, 5-day confirmation, list join | Caution/Exit or TCB L3 | monthly EW | storm | +26.3% | -34.1% | 2025-04-08 | 1.11 | 592 | 46% | +14.5% | -2.5% | 12% | 1% | 123 / 167 | 14.6 | 25 |
@@ -516,6 +528,10 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day | -2.7% | +93.6% | +194.3% | +52.7% | +106.0% |  | +88.8% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break | +38.1% | +93.6% | +194.3% | +47.2% | +106.0% |  | +95.8% |
 | G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed | +38.1% | +93.6% | +194.3% | +83.2% | +106.0% |  | +103.0% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 10% of the book | +25.8% | +56.2% | +132.1% | +50.3% | +55.0% |  | +63.9% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 15% of the book | +43.9% | +59.0% | +150.4% | +72.2% | +62.2% |  | +77.5% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 20% of the book | +49.9% | +70.2% | +163.2% | +81.4% | +77.8% |  | +88.5% |
+| G15.Q75.G67 | daily, 5-day confirmation | monthly EW | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 25% of the book | +52.0% | +81.6% | +171.9% | +83.0% | +93.3% |  | +96.3% |
 | G15.Q75.G67 | daily, 5-day confirmation, list join | drift | storm | +21.8% | +49.0% | +124.0% | +47.9% | +69.4% |  | +62.4% |
 | G15.Q75.G67 | daily, 5-day confirmation, list join | monthly EW | storm | +21.7% | +50.2% | +117.3% | +49.4% | +66.4% |  | +61.0% |
 | G15.Q75.G67 | daily, 5-day confirmation, list join | monthly EW | none | +22.3% | +59.5% | +144.5% | +57.2% | +76.8% |  | +72.1% |
@@ -577,6 +593,10 @@ Membership = top decile of the Compounder Score at the last month-end (core lane
 | G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
 | G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
 | G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
+| G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 10% of the book | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
+| G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 15% of the book | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
+| G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 20% of the book | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
+| G15.Q75.G67 | storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed; no levered name above 25% of the book | -4.4% | -24.8% | -24.9% | -22.0% | -28.2% | -28.4% |
 | exposure: storm (mean in window) | | 0.16 | 0.98 | 0.63 | 0.15 | 0.96 | 0.99 |
 | exposure: storm + trend half (mean in window) | | 0.11 | 0.73 | 0.49 | 0.15 | 0.69 | 0.93 |
 | exposure: trend half (mean in window) | | 0.52 | 0.73 | 0.67 | 0.62 | 0.71 | 0.94 |
@@ -1188,4 +1208,4 @@ The trades, G15.Q75.G67 (multiplier under '2x top-quartile'):
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 454s
+[done] 462s
