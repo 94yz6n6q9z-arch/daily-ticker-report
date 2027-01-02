@@ -1,0 +1,53 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.01889924518764019,73
+OMAB.MX,Airports & Air Services,False,False,-0.01812027208507061,53
+WDAY,Software - Application,False,False,-0.01590433157980442,44
+DXCM,Medical Devices,False,False,-0.015224019065499306,79
+AMD,Semiconductors,True,True,-0.01476229913532734,43
+NTAP,Software - Infrastructure,True,True,-0.012853831984102726,12
+1099.HK,Medical Distribution,False,False,-0.012711997143924236,21
+GAPB.MX,Airports & Air Services,False,False,-0.012511254288256168,30
+CNC,Healthcare Plans,False,False,-0.012194223701953888,77
+LONN.SW,Diagnostics & Research,False,False,-0.010504605248570442,16
+WTC.AX,Software - Application,False,False,-0.010017151944339275,41
+VEEV,Health Information Services,False,False,-0.009109381586313248,79
+DELL,Computer Hardware,True,False,-0.008587030693888664,79
+FTNT,Software - Infrastructure,False,False,-0.00858289748430252,61
+SOBI.ST,Drug Manufacturers - Specialty & Generic,False,False,-0.008456873707473278,40
+XYZ,Software - Infrastructure,False,False,-0.008201546967029572,61
+P,Computer Hardware,True,False,-0.00807562842965126,39
+TEAM,Software - Application,False,False,-0.008061115629971027,54
+BAJFINANCE.NS,Credit Services,False,False,-0.0075360010378062725,19
+VRTX,Biotechnology,False,False,-0.007248427718877792,56
+PAGEIND.NS,Apparel Manufacturing,False,False,-0.00724614504724741,31
+NEM.DE,Software - Application,False,False,-0.006449767854064703,43
+NOW,Software - Application,False,False,-0.006157022435218096,43
+CRM,Software - Application,False,False,-0.005730095319449902,55
+2313.HK,Textile Manufacturing,False,False,-0.0052916547283530235,39
+PANW,Software - Infrastructure,False,False,-0.00524801854044199,37
+STMN.SW,Medical Instruments & Supplies,False,False,-0.004866948816925287,29
+PYPL,Credit Services,False,False,-0.004837339278310537,30
+AMZN,Internet Retail,False,False,-0.004704487044364214,45
+DPLM.L,Industrial Distribution,False,False,-0.004262136295437813,38
+IPN.PA,Drug Manufacturers - Specialty & Generic,False,False,-0.004234365187585354,31
+MC.PA,Luxury Goods,False,False,-0.004176469519734383,9
+MPWR,Semiconductors,True,True,-0.00404570484533906,22
+KKR,Asset Management,False,False,-0.0038831420242786407,39
+ANET,Computer Hardware,True,False,-0.003751731477677822,23
+RMS.PA,Luxury Goods,False,False,-0.0033327480778098106,9
+NVDA,Semiconductors,True,True,-0.003172975964844227,33
+HLMA.L,Conglomerates,False,False,-0.0031454237177968025,32
+AXON,Aerospace & Defense,False,False,-0.00287351431325078,24
+KLAC,Semiconductor Equipment & Materials,True,True,-0.002843454945832491,9
+SSNC,Software - Application,False,False,-0.002801096998155117,33
+ADBE,Software - Application,False,False,-0.0024272692389786243,45
+ALL.AX,Gambling,False,False,-0.0024172249250113964,12
+GOOGL,Internet Content & Information,False,False,-0.002368928398936987,33
+ADI,Semiconductors,True,True,-0.0020116951782256365,12
+KRX.IR,Building Products & Equipment,False,False,-0.0018719576764851809,32
+PGHN.SW,Asset Management,False,False,-0.0018084390321746469,33
+MONC.MI,Apparel Manufacturing,False,False,-0.0014910110039636493,7
+2588.HK,Rental & Leasing Services,False,False,-0.0007898444309830666,77
+NFLX,Entertainment,False,False,6.946013309061527e-05,14
+NAUKRI.NS,Internet Content & Information,False,False,0.0006714306073263288,4
+MDB,Software - Infrastructure,False,False,0.0074315303936600685,41
