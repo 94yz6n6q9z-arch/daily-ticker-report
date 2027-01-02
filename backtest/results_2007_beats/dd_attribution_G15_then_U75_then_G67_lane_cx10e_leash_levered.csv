@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TER,Semiconductor Equipment & Materials,True,True,-0.027270587161183357,48
+ENTG,Semiconductor Equipment & Materials,True,True,-0.025932449847459793,33
+REGN,Biotechnology,False,False,-0.021229155361652374,28
+BKNG,Travel Services,False,False,-0.01932252198457718,18
+INTC,Semiconductors,True,True,-0.019268939271569252,42
+AMD,Semiconductors,True,True,-0.018488502129912376,34
+V,Credit Services,False,False,-0.01741364784538746,20
+MU,Semiconductors,True,True,-0.015302293002605438,19
+LRCX,Semiconductor Equipment & Materials,True,True,-0.014041935093700886,46
+005930.KS,Consumer Electronics,True,True,-0.012191981077194214,22
+ULTA,Specialty Retail,False,False,-0.011531648226082325,49
+ISRG,Medical Instruments & Supplies,False,False,-0.01142782624810934,49
+TDG,Aerospace & Defense,False,False,-0.01125292293727398,49
+MCHP,Semiconductors,True,True,-0.010791190899908543,48
+MELI,Internet Retail,False,False,-0.010546292178332806,49
+AMZN,Internet Retail,False,False,-0.010018975473940372,22
+FFIV,Software - Infrastructure,False,False,-0.009551042690873146,49
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009149167686700821,12
+STMPA.PA,Semiconductors,True,True,-0.008714430034160614,12
+MRVL,Semiconductors,True,True,-0.00838047731667757,19
+CMG,Restaurants,False,False,-0.008159095421433449,49
+AAPL,Consumer Electronics,False,False,-0.00797419622540474,49
+RMD,Medical Instruments & Supplies,False,False,-0.00768363056704402,49
+CRM,Software - Application,False,False,-0.007229974959045649,49
+MNST,Beverages - Non-Alcoholic,False,False,-0.00599046191200614,15
+RSG,Waste Management,False,False,-0.005785082001239061,49
+ON,Semiconductors,True,True,-0.005775929428637028,12
+TRI.TO,Specialty Business Services,False,False,-0.0056655313819646835,47
+CTSH,Information Technology Services,False,False,-0.004812645725905895,24
+ADI,Semiconductors,True,True,-0.0033727106638252735,8
+NTAP,Software - Infrastructure,True,True,-0.0029566853772848845,46
+NFLX,Entertainment,False,False,-0.0015243527013808489,49
+SWKS,Semiconductors,True,True,0.0005659479647874832,23
+ILMN,Diagnostics & Research,False,False,0.005365270655602217,49

@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TER,Semiconductor Equipment & Materials,True,True,-0.0264273751527071,48
+ENTG,Semiconductor Equipment & Materials,True,True,-0.025713156908750534,33
+REGN,Biotechnology,False,False,-0.020352423191070557,25
+BKNG,Travel Services,False,False,-0.019059179350733757,18
+INTC,Semiconductors,True,True,-0.01878073439002037,42
+AMD,Semiconductors,True,True,-0.018114455044269562,34
+V,Credit Services,False,False,-0.017141684889793396,20
+MU,Semiconductors,True,True,-0.01496887393295765,19
+LRCX,Semiconductor Equipment & Materials,True,True,-0.013477833941578865,46
+005930.KS,Consumer Electronics,True,True,-0.012106487527489662,22
+PSON.L,Publishing,False,False,-0.011286559514701366,19
+ULTA,Specialty Retail,False,False,-0.011088328436017036,49
+ISRG,Medical Instruments & Supplies,False,False,-0.01108530443161726,49
+TDG,Aerospace & Defense,False,False,-0.011054452508687973,49
+MCHP,Semiconductors,True,True,-0.010391811840236187,48
+AMZN,Internet Retail,False,False,-0.009814904071390629,22
+MELI,Internet Retail,False,False,-0.009783457033336163,49
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008996495977044106,12
+STMPA.PA,Semiconductors,True,True,-0.00846165046095848,12
+MRVL,Semiconductors,True,True,-0.008097372017800808,19
+000660.KS,Semiconductors,True,True,-0.008039980195462704,11
+CMG,Restaurants,False,False,-0.007760099601000547,49
+RMD,Medical Instruments & Supplies,False,False,-0.007579553872346878,49
+AAPL,Consumer Electronics,False,False,-0.00757443206384778,49
+CRM,Software - Application,False,False,-0.006709662266075611,49
+ON,Semiconductors,True,True,-0.005540201906114817,12
+RSG,Waste Management,False,False,-0.005533513147383928,49
+TRI.TO,Specialty Business Services,False,False,-0.005532971583306789,47
+CTSH,Information Technology Services,False,False,-0.004616511985659599,24
+ADI,Semiconductors,True,True,-0.0032300620805472136,8
+NTAP,Software - Infrastructure,True,True,-0.002173489658161998,46
+NFLX,Entertainment,False,False,-0.0008351930882781744,49
+ORLY,Auto Parts,False,False,-0.000794232590124011,49
+SWKS,Semiconductors,True,True,0.0007059277850203216,23
+ILMN,Diagnostics & Research,False,False,0.005426091607660055,49

@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02407589741051197,36
+AFRM,Credit Services,False,False,-0.022626828402280807,16
+BZ,Internet Content & Information,False,False,-0.021291490644216537,14
+APP,Advertising Agencies,False,False,-0.020023450255393982,12
+CLS.TO,Electronic Components,True,False,-0.017983514815568924,15
+NET,Software - Infrastructure,False,False,-0.016248712316155434,20
+3690.HK,Internet Retail,False,False,-0.014692340046167374,17
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.014010973274707794,17
+CRWD,Software - Infrastructure,False,False,-0.013971418142318726,36
+IOT,Software - Infrastructure,False,False,-0.013307612389326096,13
+TEAM,Software - Application,False,False,-0.013196533545851707,20
+YMM,Software - Application,False,False,-0.012291614897549152,36
+DASH,Internet Retail,False,False,-0.012216229923069477,36
+RKLB,Aerospace & Defense,False,False,-0.011857666075229645,11
+FTNT,Software - Infrastructure,False,False,-0.011627539061009884,36
+AXON,Aerospace & Defense,False,False,-0.010791949927806854,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009761284105479717,15
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009706953540444374,9
+MELI,Internet Retail,False,False,-0.009527402929961681,8
+8306.T,Banks - Diversified,False,False,-0.009226324036717415,34
+ZS,Software - Infrastructure,False,False,-0.00895433034747839,36
+STT,Asset Management,False,False,-0.006796845234930515,18
+WISE.L,Information Technology Services,False,False,-0.0066755665466189384,36
+NTRA,Diagnostics & Research,False,False,-0.006265191361308098,18
+RCL,Travel Services,False,False,-0.005881713703274727,20
+OKTA,Software - Infrastructure,False,False,-0.005495340097695589,36
+PGR,Insurance - Property & Casualty,False,False,-0.005485136061906815,30
+AVGO,Semiconductors,True,True,-0.005300803110003471,7
+RBA.TO,Specialty Business Services,False,False,-0.005027320701628923,36
+ANET,Computer Hardware,True,False,-0.004611440002918243,9
+DDOG,Software - Application,False,False,-0.004604939371347427,7
+ARGX.BR,Biotechnology,False,False,-0.004241190385073423,32
+FIX,Engineering & Construction,False,False,-0.0007713933009654284,3

@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TER,Semiconductor Equipment & Materials,True,True,-0.025717483833432198,48
+ENTG,Semiconductor Equipment & Materials,True,True,-0.02431630529463291,33
+REGN,Biotechnology,False,False,-0.020357385277748108,28
+INTC,Semiconductors,True,True,-0.01814635470509529,42
+BKNG,Travel Services,False,False,-0.017804188653826714,18
+AMD,Semiconductors,True,True,-0.017150260508060455,34
+V,Credit Services,False,False,-0.016188275068998337,20
+MU,Semiconductors,True,True,-0.014342553913593292,19
+LRCX,Semiconductor Equipment & Materials,True,True,-0.013175657019019127,46
+BN.TO,Asset Management,False,False,-0.012748455628752708,47
+005930.KS,Consumer Electronics,True,True,-0.011240489780902863,22
+ULTA,Specialty Retail,False,False,-0.011125645600259304,49
+ISRG,Medical Instruments & Supplies,False,False,-0.010679635219275951,49
+TDG,Aerospace & Defense,False,False,-0.010533818043768406,49
+MCHP,Semiconductors,True,True,-0.010115714743733406,48
+MELI,Internet Retail,False,False,-0.00982623640447855,49
+PSON.L,Publishing,False,False,-0.009386483579874039,17
+AMZN,Internet Retail,False,False,-0.009260892868041992,22
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008529866114258766,12
+STMPA.PA,Semiconductors,True,True,-0.008024407550692558,12
+MRVL,Semiconductors,True,True,-0.007783565204590559,19
+CMG,Restaurants,False,False,-0.007763491477817297,49
+AAPL,Consumer Electronics,False,False,-0.007559309713542461,49
+RMD,Medical Instruments & Supplies,False,False,-0.007282865233719349,49
+CRM,Software - Application,False,False,-0.006806720979511738,49
+SWKS,Semiconductors,True,True,-0.00562738161534071,44
+TRI.TO,Specialty Business Services,False,False,-0.005453018471598625,47
+RSG,Waste Management,False,False,-0.005377179943025112,49
+ON,Semiconductors,True,True,-0.005338114220649004,12
+CTSH,Information Technology Services,False,False,-0.004565761424601078,24
+ADI,Semiconductors,True,True,-0.0032297533471137285,8
+NTAP,Software - Infrastructure,True,True,-0.0026269240770488977,46
+NFLX,Entertainment,False,False,-0.0013460663612931967,49
+ORLY,Auto Parts,False,False,-0.0009643903467804193,49
+ILMN,Diagnostics & Research,False,False,0.005198728758841753,49
