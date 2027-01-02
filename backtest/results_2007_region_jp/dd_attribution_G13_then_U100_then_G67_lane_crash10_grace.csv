@@ -1,0 +1,40 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.021401572972536087,35
+AFRM,Credit Services,False,False,-0.019829967990517616,15
+GRAB,Software - Application,False,False,-0.015697963535785675,35
+NET,Software - Infrastructure,False,False,-0.014402682892978191,19
+CRWD,Software - Infrastructure,False,False,-0.013104895129799843,35
+TEAM,Software - Application,False,False,-0.012774663977324963,19
+SOFI,Credit Services,False,False,-0.012745462357997894,15
+RKLB,Aerospace & Defense,False,False,-0.011213024146854877,10
+MELI,Internet Retail,False,False,-0.011167094111442566,8
+CCL,Travel Services,False,False,-0.010036896914243698,17
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009957253001630306,35
+YMM,Software - Application,False,False,-0.009676095098257065,35
+8306.T,Banks - Diversified,False,False,-0.009365075267851353,33
+ZS,Software - Infrastructure,False,False,-0.008557504042983055,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007455008570104837,7
+INSM,Biotechnology,False,False,-0.007439326494932175,35
+RCL,Travel Services,False,False,-0.006863788235932589,19
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.006793147884309292,14
+WISE.L,Information Technology Services,False,False,-0.006463066674768925,35
+AXP,Credit Services,False,False,-0.006446240469813347,17
+AXON,Aerospace & Defense,False,False,-0.0064215287566185,12
+STT,Asset Management,False,False,-0.005884312558919191,16
+PGR,Insurance - Property & Casualty,False,False,-0.005320781376212835,30
+6857.T,Semiconductor Equipment & Materials,True,True,-0.005265375599265099,4
+NTRA,Diagnostics & Research,False,False,-0.005207267124205828,17
+3690.HK,Internet Retail,False,False,-0.005046939942985773,17
+TOST,Software - Infrastructure,False,False,-0.004994725342839956,14
+NTRS,Asset Management,False,False,-0.004207956604659557,20
+ANET,Computer Hardware,True,False,-0.004190019331872463,8
+RBA.TO,Specialty Business Services,False,False,-0.00384111562743783,35
+DDOG,Software - Application,False,False,-0.003554600290954113,6
+ARGX.BR,Biotechnology,False,False,-0.0032954327762126923,31
+CCEP,Beverages - Non-Alcoholic,False,False,-0.0029982945416122675,5
+8136.T,Specialty Retail,False,False,-0.0027641747146844864,33
+NOW,Software - Application,False,False,-0.002030192408710718,8
+7550.T,Restaurants,False,False,2.0978302927687764e-05,5
+FIX,Engineering & Construction,False,False,0.00032320243190042675,2
+H,Lodging,False,False,0.0005800228100270033,3
+PWR,Engineering & Construction,False,False,0.0006415636744350195,2

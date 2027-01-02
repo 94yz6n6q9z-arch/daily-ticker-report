@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.023087894544005394,35
+GRAB,Software - Application,False,False,-0.017199145630002022,35
+NET,Software - Infrastructure,False,False,-0.015545664355158806,19
+CRWD,Software - Infrastructure,False,False,-0.014387577772140503,35
+TEAM,Software - Application,False,False,-0.013770838268101215,19
+SOFI,Credit Services,False,False,-0.013769719749689102,15
+RKLB,Aerospace & Defense,False,False,-0.012111103162169456,10
+MELI,Internet Retail,False,False,-0.01144875306636095,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011038906872272491,35
+CCL,Travel Services,False,False,-0.01089182123541832,17
+YMM,Software - Application,False,False,-0.010536618530750275,35
+8306.T,Banks - Diversified,False,False,-0.01032133586704731,33
+ZS,Software - Infrastructure,False,False,-0.009246701374650002,35
+INSM,Biotechnology,False,False,-0.008102665655314922,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007996651344001293,7
+RCL,Travel Services,False,False,-0.007506778463721275,19
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007307618390768766,14
+WISE.L,Information Technology Services,False,False,-0.007143854163587093,35
+AXON,Aerospace & Defense,False,False,-0.007014470174908638,12
+STT,Asset Management,False,False,-0.006346879526972771,16
+PGR,Insurance - Property & Casualty,False,False,-0.005815695505589247,30
+NTRA,Diagnostics & Research,False,False,-0.005759379360824823,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.00562859745696187,4
+TOST,Software - Infrastructure,False,False,-0.005392679013311863,14
+3690.HK,Internet Retail,False,False,-0.005049197003245354,17
+NTRS,Asset Management,False,False,-0.004533888306468725,20
+ANET,Computer Hardware,True,False,-0.004519104957580566,8
+RBA.TO,Specialty Business Services,False,False,-0.004217968322336674,35
+DDOG,Software - Application,False,False,-0.0038333330303430557,6
+ARGX.BR,Biotechnology,False,False,-0.003550639608874917,31
+8136.T,Specialty Retail,False,False,-0.0034228647127747536,33
+NOW,Software - Application,False,False,-0.0021787218283861876,8
+7550.T,Restaurants,False,False,4.503718810155988e-05,5
+FIX,Engineering & Construction,False,False,0.0003586369566619396,2
+H,Lodging,False,False,0.0006516520516015589,3
