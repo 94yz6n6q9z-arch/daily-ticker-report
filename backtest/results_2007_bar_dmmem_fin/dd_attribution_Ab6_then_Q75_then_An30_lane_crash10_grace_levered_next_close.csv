@@ -1,0 +1,10 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MNST,Beverages - Non-Alcoholic,False,False,-0.11679857969284058,3
+ICE,Financial Data & Stock Exchanges,False,False,-0.10581006109714508,34
+AMD,Semiconductors,True,True,-0.0746079683303833,33
+AMZN,Internet Retail,False,False,-0.06726096570491791,2
+REGN,Biotechnology,False,False,-0.06602223962545395,60
+CME,Financial Data & Stock Exchanges,False,False,-0.01947283186018467,4
+TDG,Aerospace & Defense,False,False,-0.005158016458153725,1
+CRH,Building Materials,False,False,-0.004361197352409363,36
+ISRG,Medical Instruments & Supplies,False,False,0.03728953003883362,62
