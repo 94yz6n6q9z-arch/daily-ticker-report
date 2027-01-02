@@ -1,0 +1,26 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.03278151527047157,35
+PME.AX,Health Information Services,False,False,-0.026982255280017853,32
+NET,Software - Infrastructure,False,False,-0.022570110857486725,20
+CRWD,Software - Infrastructure,False,False,-0.020500127226114273,35
+8306.T,Banks - Diversified,False,False,-0.02011195383965969,33
+TEAM,Software - Application,False,False,-0.01852313056588173,20
+IOT,Software - Infrastructure,False,False,-0.017648231238126755,13
+DASH,Internet Retail,False,False,-0.017617518082261086,35
+CCL,Travel Services,False,False,-0.017058290541172028,18
+MELI,Internet Retail,False,False,-0.01577015593647957,8
+RKLB,Aerospace & Defense,False,False,-0.015310389921069145,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.014787975698709488,8
+AXON,Aerospace & Defense,False,False,-0.014340689405798912,13
+ZS,Software - Infrastructure,False,False,-0.011496905237436295,35
+AXP,Credit Services,False,False,-0.011288110166788101,18
+WISE.L,Information Technology Services,False,False,-0.011269383132457733,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.010261429473757744,7
+NTRA,Diagnostics & Research,False,False,-0.00881602056324482,18
+RCL,Travel Services,False,False,-0.007642865180969238,20
+RBA.TO,Specialty Business Services,False,False,-0.007175125181674957,35
+ANET,Computer Hardware,True,False,-0.005919796414673328,9
+DDOG,Software - Application,False,False,-0.005896339658647776,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004897684790194035,4
+NOW,Software - Application,False,False,-0.0026471144519746304,9
+FIX,Engineering & Construction,False,False,-0.0009874856332316995,3
