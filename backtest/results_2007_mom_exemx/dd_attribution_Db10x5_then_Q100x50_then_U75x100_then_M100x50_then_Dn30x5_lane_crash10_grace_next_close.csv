@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+WDAY,Software - Application,False,False,-0.025508064776659012,42
+DXCM,Medical Devices,False,False,-0.020835425704717636,78
+ULTA,Specialty Retail,False,False,-0.019183961674571037,66
+TSLA,Auto Manufacturers,False,False,-0.018236525356769562,8
+CNC,Healthcare Plans,False,False,-0.017216669395565987,76
+VEEV,Health Information Services,False,False,-0.01580376923084259,78
+OKTA,Software - Infrastructure,False,False,-0.015470308251678944,37
+WTC.AX,Software - Application,False,False,-0.014308929443359375,40
+CVNA,Auto & Truck Dealerships,False,False,-0.013352637179195881,32
+P,Computer Hardware,True,False,-0.011805742047727108,38
+FTNT,Software - Infrastructure,False,False,-0.010563662275671959,60
+TEAM,Software - Application,False,False,-0.010433202609419823,52
+VRTX,Biotechnology,False,False,-0.009678353555500507,56
+AMZN,Internet Retail,False,False,-0.008621071465313435,43
+CRM,Software - Application,False,False,-0.007819865830242634,54
+2313.HK,Textile Manufacturing,False,False,-0.007707408629357815,28
+PANW,Software - Infrastructure,False,False,-0.007627891842275858,36
+KKR,Asset Management,False,False,-0.007094641216099262,38
+ADBE,Software - Application,False,False,-0.005129931960254908,44
+ANET,Computer Hardware,True,False,-0.004712832160294056,22
+PYPL,Credit Services,False,False,-0.00418129051104188,10
+ALL.AX,Gambling,False,False,-0.003903887700289488,11
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0033308793790638447,5
+PGHN.SW,Asset Management,False,False,-0.003289344720542431,32
+GOOGL,Internet Content & Information,False,False,-0.003131314180791378,32
+DELL,Computer Hardware,True,False,-0.0031223557889461517,77
+MPWR,Semiconductors,True,True,-0.002859576139599085,9
+NVDA,Semiconductors,True,True,-0.0021265202667564154,26
+MONC.MI,Apparel Manufacturing,False,False,-0.001391321886330843,6
+NAUKRI.NS,Internet Content & Information,False,False,-0.001265408005565405,3
+NFLX,Entertainment,False,False,-8.23483569547534e-05,13
+AMD,Semiconductors,True,True,0.0010476745665073395,28
+TWLO,Software - Infrastructure,False,False,0.013068031519651413,78
