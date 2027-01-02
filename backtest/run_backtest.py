@@ -1132,6 +1132,25 @@ for _n in (2, 3, 5):
     CYC_VARIANTS[_nm] = _v
     LEASH_WAIT_CANDIDATES.append(_nm)
 CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(LEASH_WAIT_CANDIDATES)
+# Raul, 1 Jan 2027 (21:43 MTY): "if we need to make the cycle a little bit more lenient to make sure that we don't sell them, then just
+# do that. But tell me what you propose." Other ways to keep the names the one-session flicker sold, next to the leash-wait:
+#   spare  — the leash never sells a cyclical whose up-cycle gate is open (the cycle is up: hold it)
+#   re-buy — what the leash sold is bought back once the breaker is off, the close is above the 50-day and the buy state still holds
+#   12% / 15% — a deeper breaker threshold (the Nov 2025 dip took the cyclical index to -10.4%)
+FLICKER_CANDIDATES = []
+def _flicker(suffix: str, leash_extra: Optional[Dict[str, object]] = None, rule: Optional[str] = None, name: Optional[str] = None) -> None:
+    v = _crash_lane(10, grace=1, rule=rule)
+    if leash_extra:
+        v["leash"] = {**v["leash"], **leash_extra}
+    nm = name or (crash_lane_name(10, 1) + suffix)
+    CYC_VARIANTS[nm] = v
+    FLICKER_CANDIDATES.append(nm)
+_flicker("; leash spares open gates", {"spare_gate": True})
+_flicker("; leash re-buy", {"rebuy": True})
+_flicker("; leash-wait 2 sessions + re-buy", {"after": 2, "rebuy": True})
+for _t in (12, 15):
+    _flicker("", rule=f"dd{_t}c10", name=crash_lane_name(10, 1).replace("breaker 10% ex", f"breaker {_t}% ex"))
+CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(FLICKER_CANDIDATES)
 DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_CHECK)
 
 
@@ -1341,6 +1360,8 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_ok_by["dd10l"] = ~_cx_latch(0.10, excuse_latch)
     for _c in CRASH_LEVELS:
         cx_ok_by[f"dd10c{_c}"] = ~_cx_latch(0.10, excuse_by[f"cr{_c}"])
+    for _thr, _lab in ((0.12, "dd12c10"), (0.15, "dd15c10")):        # a deeper breaker threshold under the canon's crash excuse
+        cx_ok_by[_lab] = ~_cx_latch(_thr, excuse_by["cr10"])
     def _runlen1(b: np.ndarray) -> np.ndarray:
         out = np.zeros(len(b), dtype=int); n_ = 0
         for i_ in range(len(b)):
@@ -1666,6 +1687,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             wts = np.zeros(n_t)                       # capital shares of the invested book (sum 1 when any position)
             attrib = np.zeros((n_d, n_t), dtype="float32") if (cyc_rule and cyc_rule.get("attrib")) else None   # per-name contribution by day
             leash = cyc_rule.get("leash") if cyc_rule else None            # {"on": bool per day, "mode": "sma50" | "caution1", "exempt_branded": True}
+            leash_sold = np.zeros(n_t, dtype=bool)                         # sold by the leash and not yet back (the "rebuy" option)
             pcb_lock = cyc_rule.get("pcb_lock") if cyc_rule else None      # {"n": 2, "window": 20, "days": 126}
             pcb_exit_days: List[int] = []
             lock_until = -1
@@ -1745,6 +1767,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     lz = pos & cyc & np.nan_to_num(lcond, nan=False).astype(bool) & (vm <= 0)
                     if leash.get("exempt_branded", True):
                         lz &= ~cyc_armed
+                    if leash.get("spare") is not None:
+                        lz &= ~leash["spare"][i]
+                    if leash.get("rebuy_ok") is not None:
+                        leash_sold |= lz
                     xo = xo | lz
                 para_hit = np.zeros(n_t, dtype=bool)
                 if cyc_k is not None:                                   # parabolic circuit breaker for cyclical names
@@ -1912,6 +1938,12 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     eo = eo & ~cyc_spent
                     if pcb is not None and (shock_reenter or cyc_reenter_high):
                         eo = eo | (reclaim_now & (wts <= 0) & cyc_scope)
+                leash_rb = None
+                if leash is not None and leash.get("rebuy_ok") is not None:
+                    leash_sold &= leash["rebuy_ok"][i] & (wts <= 0)          # the buy state broke (the 5-day rule takes over) or it is held again
+                    if not leash["breaker_on"][i]:
+                        leash_rb = leash_sold & ~ex[i] & np.nan_to_num(px_d[i] > sma50_d[i], nan=False)
+                        eo = eo | leash_rb
                 if wide is not None:                           # ent was built on the list; add re-entries of recent holdings still in the wide screen
                     eo = eo | (ent_raw[i] & (wts <= 0) & ~ex[i] & wide[i] & (i - last_exit <= 252))
                 if frm is not None:                            # franchise names are eligible whether or not they are on the list
@@ -1939,6 +1971,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     if cyc_k is not None:
                         for j in np.flatnonzero(eo):
                             entry_channel[j] = "re-entry (new high)" if (i - cyc_high_day[j]) <= 126 else ("re-entry (shock reclaim)" if (pcb is not None and shock_reenter and reclaim_now[j]) else None)
+                            if leash_rb is not None and leash_rb[j] and not ent[i, j]:
+                                entry_channel[j] = "re-entry (after the breaker)"
+                    leash_sold[eo] = False
                 # V-shape entries at today's close: list names whose own confirmation printed today under the credit gate
                 if vmult is not None and i in v_by_day:
                     new_v = []
@@ -2116,6 +2151,14 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         lz_ = cv["leash"]
                         cyc_use["leash"] = {"on": (cx_run_by[lz_["rule"]] >= int(lz_.get("after", 1))), "mode": lz_.get("mode", "sma50"),
                                             "exempt_branded": bool(lz_.get("exempt_branded", True))}
+                        _gate_d = cyc_upcycle_by_proven.get(cv.get("proven", 0.20), cyc_upcycle_m)
+                        if lz_.get("spare_gate"):
+                            cyc_use["leash"]["spare"] = np.asarray(_gate_d, dtype=bool)          # the up-cycle gate is open: the leash does not sell
+                        if lz_.get("rebuy"):
+                            # a name the leash sold comes back once the breaker is off and the close is above the 50-day, while it is still
+                            # 5+ sessions into a buy state and still on the list or through the gate
+                            cyc_use["leash"]["rebuy_ok"] = (np.asarray(buy_run.values) >= 5) & (np.asarray(mem.values, dtype=bool) | np.asarray(_gate_d, dtype=bool))
+                            cyc_use["leash"]["breaker_on"] = ~np.asarray(cx_ok_by[lz_["rule"]], dtype=bool)
                     if cv.get("cap_complex"):
                         cap_use = (cx_codes, (float(cv["cap_complex"]), int(cv.get("cap_complex_min", 4))))
                     elif cv.get("cap_industry") and cv.get("cap_share"):
