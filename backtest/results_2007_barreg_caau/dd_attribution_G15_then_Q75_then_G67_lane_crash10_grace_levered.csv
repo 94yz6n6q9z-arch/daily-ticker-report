@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.023331839591264725,17
+REA.AX,Internet Content & Information,False,False,-0.021834511309862137,22
+V,Credit Services,False,False,-0.021031606942415237,19
+REGN,Biotechnology,False,False,-0.020836789160966873,27
+CSL.AX,Biotechnology,False,False,-0.017050394788384438,18
+ISRG,Medical Instruments & Supplies,False,False,-0.01686789281666279,49
+CSU.TO,Software - Application,False,False,-0.01623590663075447,47
+ICE,Financial Data & Stock Exchanges,False,False,-0.015608083456754684,44
+TER,Semiconductor Equipment & Materials,True,True,-0.012534433975815773,12
+AMZN,Internet Retail,False,False,-0.01246840413659811,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.011625509709119797,9
+MCHP,Semiconductors,True,True,-0.011477077379822731,17
+TDG,Aerospace & Defense,False,False,-0.011226456612348557,49
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.010470069944858551,19
+MU,Semiconductors,True,True,-0.009758096188306808,7
+AMD,Semiconductors,True,True,-0.009623685851693153,9
+MRVL,Semiconductors,True,True,-0.009479576721787453,9
+STMPA.PA,Semiconductors,True,True,-0.009036535397171974,9
+CTSH,Information Technology Services,False,False,-0.008977465331554413,49
+INTC,Semiconductors,True,True,-0.008680194616317749,11
+ON,Semiconductors,True,True,-0.008559882640838623,9
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.0078458646312356,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0070845624431967735,8
+RSG,Waste Management,False,False,-0.006627001333981752,49
+CMG,Restaurants,False,False,-0.006081832107156515,49
+AAPL,Consumer Electronics,False,False,-0.00533977011218667,49
+ADI,Semiconductors,True,True,-0.004109723959118128,3
+TXN,Semiconductors,True,True,-0.003422084730118513,9
+NTAP,Software - Infrastructure,True,True,-0.0032454831525683403,7
+005930.KS,Consumer Electronics,True,True,-0.003097249660640955,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.001299359486438334,3
+ASX.AX,Financial Data & Stock Exchanges,False,False,-0.0011137370020151138,5
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0009098691516555846,5
+CRM,Software - Application,False,False,-0.0002950164780486375,49
+MELI,Internet Retail,False,False,0.0010064379312098026,49
+NFLX,Entertainment,False,False,0.005126252770423889,49
+ILMN,Diagnostics & Research,False,False,0.005140496417880058,49
