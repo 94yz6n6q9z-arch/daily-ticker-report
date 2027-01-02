@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.023928523063659668,16
+AFRM,Credit Services,False,False,-0.023196060210466385,36
+FTNT,Software - Infrastructure,False,False,-0.021963663399219513,10
+LRCX,Semiconductor Equipment & Materials,True,True,-0.01882205717265606,63
+DDOG,Software - Application,False,False,-0.017764586955308914,55
+SOFI,Credit Services,False,False,-0.016026008874177933,43
+NTRA,Diagnostics & Research,False,False,-0.0158655047416687,7
+IOT,Software - Infrastructure,False,False,-0.015429645776748657,62
+TEAM,Software - Application,False,False,-0.01432875171303749,37
+BKNG,Travel Services,False,False,-0.014209933578968048,53
+DXCM,Medical Devices,False,False,-0.013739164918661118,12
+LYV,Entertainment,False,False,-0.012907929718494415,63
+IBKR,Capital Markets,False,False,-0.011806577444076538,58
+FIX,Engineering & Construction,False,False,-0.011079967953264713,62
+ON,Semiconductors,True,True,-0.010757861658930779,61
+NVDA,Semiconductors,True,True,-0.00978524424135685,19
+MELI,Internet Retail,False,False,-0.009463855065405369,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.00932752713561058,15
+KLAC,Semiconductor Equipment & Materials,True,True,-0.00912697147578001,64
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006582229398190975,26
+ARGX.BR,Biotechnology,False,False,-0.0065171364694833755,64
+TOST,Software - Infrastructure,False,False,-0.006095932796597481,21
+RBA.TO,Specialty Business Services,False,False,-0.00553357508033514,33
+ANET,Computer Hardware,True,False,-0.0028682523407042027,57
+PANW,Software - Infrastructure,False,False,-0.0018705655820667744,64
+FCNCA,Banks - Regional,False,False,0.0011046798899769783,39
+NU,Banks - Regional,False,False,0.0025917813181877136,63
+ZS,Software - Infrastructure,False,False,0.0038566021248698235,23
+PDD,Internet Retail,False,False,0.01112090889364481,36
+CRWD,Software - Infrastructure,False,False,0.011938799172639847,64

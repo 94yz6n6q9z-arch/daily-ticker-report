@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.023573104292154312,16
+WISE.L,Information Technology Services,False,False,-0.02273031882941723,62
+FTNT,Software - Infrastructure,False,False,-0.02154507488012314,10
+DDOG,Software - Application,False,False,-0.01838730275630951,55
+LRCX,Semiconductor Equipment & Materials,True,True,-0.017699267715215683,63
+SOFI,Credit Services,False,False,-0.015310636721551418,43
+IOT,Software - Infrastructure,False,False,-0.014061253517866135,62
+TEAM,Software - Application,False,False,-0.013948224484920502,36
+DXCM,Medical Devices,False,False,-0.01349419541656971,12
+BKNG,Travel Services,False,False,-0.013484500348567963,53
+OKTA,Software - Infrastructure,False,False,-0.012701851315796375,16
+LYV,Entertainment,False,False,-0.012286371551454067,63
+IBKR,Capital Markets,False,False,-0.011049684137105942,58
+FIX,Engineering & Construction,False,False,-0.010187081061303616,62
+ON,Semiconductors,True,True,-0.00994564313441515,61
+MELI,Internet Retail,False,False,-0.009450925514101982,20
+NVDA,Semiconductors,True,True,-0.00944953877478838,18
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.00905467476695776,15
+KLAC,Semiconductor Equipment & Materials,True,True,-0.008960006758570671,63
+URI,Rental & Leasing Services,False,False,-0.0067032715305686,63
+ARGX.BR,Biotechnology,False,False,-0.006235081236809492,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0061346981674432755,26
+TOST,Software - Infrastructure,False,False,-0.005921888165175915,21
+ANET,Computer Hardware,True,False,-0.004756949841976166,56
+PANW,Software - Infrastructure,False,False,-0.004097843077033758,63
+NOW,Software - Application,False,False,-0.0016872766427695751,63
+NU,Banks - Regional,False,False,0.0002885973372031003,62
+ZS,Software - Infrastructure,False,False,0.003288468113169074,22
+FCNCA,Banks - Regional,False,False,0.0037089413963258266,38
+CRWD,Software - Infrastructure,False,False,0.009698341600596905,63
+PDD,Internet Retail,False,False,0.009915716014802456,35

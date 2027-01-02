@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.020028678700327873,21
+SHOP.TO,Software - Application,False,False,-0.016491280868649483,40
+NET,Software - Infrastructure,False,False,-0.01586226373910904,25
+TEAM,Software - Application,False,False,-0.013990487903356552,25
+CCL,Travel Services,False,False,-0.01315731555223465,23
+RKLB,Aerospace & Defense,False,False,-0.011673538014292717,16
+SOFI,Credit Services,False,False,-0.01159210130572319,21
+AXON,Aerospace & Defense,False,False,-0.01115554291754961,18
+3690.HK,Internet Retail,False,False,-0.010448790155351162,17
+CRWD,Software - Infrastructure,False,False,-0.01012424100190401,40
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009482283145189285,18
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009389457292854786,40
+8306.T,Banks - Diversified,False,False,-0.008955656550824642,37
+ANET,Computer Hardware,True,False,-0.008870991878211498,14
+TOST,Software - Infrastructure,False,False,-0.008313154801726341,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008202112279832363,7
+DDOG,Software - Application,False,False,-0.007990843616425991,12
+WISE.L,Information Technology Services,False,False,-0.007657262962311506,40
+STT,Asset Management,False,False,-0.007279837504029274,16
+MELI,Internet Retail,False,False,-0.007078118622303009,8
+FIX,Engineering & Construction,False,False,-0.006986191496253014,8
+NTRA,Diagnostics & Research,False,False,-0.006876654922962189,23
+RCL,Travel Services,False,False,-0.006604613270610571,25
+YMM,Software - Application,False,False,-0.006206117104738951,40
+H,Lodging,False,False,-0.005900045856833458,9
+NTRS,Asset Management,False,False,-0.005889850668609142,26
+ARGX.BR,Biotechnology,False,False,-0.005425488576292992,37
+ZS,Software - Infrastructure,False,False,-0.005237633362412453,40
+PGR,Insurance - Property & Casualty,False,False,-0.004055145662277937,29
+RBA.TO,Specialty Business Services,False,False,-0.0011888564331457019,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006000009016133845,2

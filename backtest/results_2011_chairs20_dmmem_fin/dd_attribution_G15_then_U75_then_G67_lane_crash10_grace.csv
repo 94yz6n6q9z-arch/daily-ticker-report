@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.02075810730457306,20
+SHOP.TO,Software - Application,False,False,-0.01695902645587921,40
+NET,Software - Infrastructure,False,False,-0.01614081673324108,24
+TEAM,Software - Application,False,False,-0.015123652294278145,24
+RKLB,Aerospace & Defense,False,False,-0.013030096888542175,15
+CCL,Travel Services,False,False,-0.012810281477868557,22
+SOFI,Credit Services,False,False,-0.012203079648315907,20
+CRWD,Software - Infrastructure,False,False,-0.010696250014007092,40
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009467343799769878,40
+ANET,Computer Hardware,True,False,-0.009187967516481876,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009027011692523956,7
+RCL,Travel Services,False,False,-0.008701197803020477,24
+MELI,Internet Retail,False,False,-0.008468148298561573,8
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008064894936978817,18
+AXON,Aerospace & Defense,False,False,-0.00785830058157444,17
+DDOG,Software - Application,False,False,-0.007676216773688793,11
+STT,Asset Management,False,False,-0.006936912424862385,16
+WISE.L,Information Technology Services,False,False,-0.006930212024599314,40
+TOST,Software - Infrastructure,False,False,-0.0065958378836512566,19
+NTRA,Diagnostics & Research,False,False,-0.006547699216753244,22
+8306.T,Banks - Diversified,False,False,-0.0065191807225346565,37
+ZS,Software - Infrastructure,False,False,-0.005857291165739298,40
+NTRS,Asset Management,False,False,-0.005845321342349052,25
+FIX,Engineering & Construction,False,False,-0.005735564976930618,7
+ARGX.BR,Biotechnology,False,False,-0.004796615801751614,36
+YMM,Software - Application,False,False,-0.004546093288809061,40
+H,Lodging,False,False,-0.004533769562840462,8
+3690.HK,Internet Retail,False,False,-0.0040106261149048805,17
+PGR,Insurance - Property & Casualty,False,False,-0.003030473366379738,30
+RBA.TO,Specialty Business Services,False,False,-0.0008590706856921315,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0002310270065208897,1

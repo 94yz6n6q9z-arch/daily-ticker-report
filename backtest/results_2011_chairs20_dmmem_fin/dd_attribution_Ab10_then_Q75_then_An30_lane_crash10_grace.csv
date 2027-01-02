@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTAI,Aerospace & Defense,False,False,-0.018358783796429634,17
+FTNT,Software - Infrastructure,False,False,-0.013629700988531113,17
+CVNA,Auto & Truck Dealerships,False,False,-0.013355042785406113,13
+AMD,Semiconductors,True,True,-0.012393014505505562,17
+MELI,Internet Retail,False,False,-0.012065732851624489,17
+ADSK,Software - Application,False,False,-0.011706072837114334,17
+INTC,Semiconductors,True,True,-0.011395137757062912,17
+AMAT,Semiconductor Equipment & Materials,True,True,-0.010970191098749638,17
+XYZ,Software - Infrastructure,False,False,-0.01093975454568863,17
+BN.TO,Asset Management,False,False,-0.01092070247977972,17
+SHOP.TO,Software - Application,False,False,-0.010830668732523918,17
+CRM,Software - Application,False,False,-0.00988269504159689,17
+GOOGL,Internet Content & Information,False,False,-0.009640506468713284,17
+NVDA,Semiconductors,True,True,-0.00957410130649805,17
+NOW,Software - Application,False,False,-0.009310661815106869,17
+ADBE,Software - Application,False,False,-0.009135618805885315,17
+META,Internet Content & Information,False,False,-0.008696909993886948,14
+PANW,Software - Infrastructure,False,False,-0.00853248592466116,9
+OKTA,Software - Infrastructure,False,False,-0.008182174526154995,16
+GMAB.CO,Biotechnology,False,False,-0.00770849222317338,17
+IBKR,Capital Markets,False,False,-0.007668310310691595,16
+TEAM,Software - Application,False,False,-0.006514649838209152,17
+SE,Internet Retail,False,False,-0.0053495666943490505,17
+RBA.TO,Specialty Business Services,False,False,-0.004850408993661404,16
+8035.T,Semiconductor Equipment & Materials,True,True,-0.004156316630542278,16
+3690.HK,Internet Retail,False,False,-0.0032607698813080788,17
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0028171835001558065,4
+QCOM,Semiconductors,True,True,-0.0027389745227992535,9
+PDD,Internet Retail,False,False,-0.00224472233094275,6
+SPOT,Internet Content & Information,False,False,-0.001889977604150772,10
