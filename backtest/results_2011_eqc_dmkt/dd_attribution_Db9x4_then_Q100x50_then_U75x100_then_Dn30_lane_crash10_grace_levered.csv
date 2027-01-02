@@ -1,0 +1,43 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.022639771923422813,15
+AFRM,Credit Services,False,False,-0.02102496847510338,37
+WTC.AX,Software - Application,False,False,-0.01908969134092331,24
+FTNT,Software - Infrastructure,False,False,-0.016106830909848213,9
+DDOG,Software - Application,False,False,-0.01578686013817787,54
+ABNB,Travel Services,False,False,-0.014836928807199001,57
+TSLA,Auto Manufacturers,False,False,-0.012580297887325287,57
+SOFI,Credit Services,False,False,-0.012226631864905357,42
+TEAM,Software - Application,False,False,-0.011530809104442596,38
+MPWR,Semiconductors,True,True,-0.011499129235744476,34
+LYV,Entertainment,False,False,-0.011468591168522835,62
+MELI,Internet Retail,False,False,-0.010252510197460651,20
+NTRA,Diagnostics & Research,False,False,-0.010101471096277237,7
+DXCM,Medical Devices,False,False,-0.009786871261894703,11
+BKNG,Travel Services,False,False,-0.009754080325365067,53
+PLTR,Software - Infrastructure,False,False,-0.009591713547706604,62
+ON,Semiconductors,True,True,-0.009401682764291763,60
+WDAY,Software - Application,False,False,-0.008450650610029697,62
+IOT,Software - Infrastructure,False,False,-0.008274640887975693,61
+BPE.MI,Banks - Regional,False,False,-0.00820584874600172,63
+URI,Rental & Leasing Services,False,False,-0.007826845161616802,62
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.007819019258022308,14
+TOST,Software - Infrastructure,False,False,-0.0078027332201600075,21
+FIX,Engineering & Construction,False,False,-0.007402526214718819,61
+IBKR,Capital Markets,False,False,-0.007239194121211767,58
+323410.KS,Banks - Regional,False,False,-0.006437257863581181,7
+NVDA,Semiconductors,True,True,-0.005635364912450314,20
+ARGX.BR,Biotechnology,False,False,-0.005260162055492401,64
+PME.AX,Health Information Services,False,False,-0.00468424940481782,23
+AMD,Semiconductors,True,True,-0.004647823050618172,23
+RBA.TO,Specialty Business Services,False,False,-0.004317806102335453,34
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0036727702245116234,25
+INDU-A.ST,Asset Management,False,False,-0.0029585035517811775,6
+INDU-C.ST,Asset Management,False,False,-0.002892766147851944,6
+PANW,Software - Infrastructure,False,False,-0.001806844025850296,64
+FCNCA,Banks - Regional,False,False,-0.0013327687047421932,40
+NET,Software - Infrastructure,False,False,-0.0012573637068271637,26
+ANET,Computer Hardware,True,False,0.00011378270573914051,58
+NU,Banks - Regional,False,False,0.001411505974829197,63
+ZS,Software - Infrastructure,False,False,0.0018056496046483517,24
+PDD,Internet Retail,False,False,0.005340638104826212,37
+CRWD,Software - Infrastructure,False,False,0.008881373330950737,64
