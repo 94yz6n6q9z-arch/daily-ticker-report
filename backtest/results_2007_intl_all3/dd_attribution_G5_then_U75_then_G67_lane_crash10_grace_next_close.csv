@@ -1,0 +1,22 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.05688554421067238,62
+AAPL,Consumer Electronics,False,False,-0.044326722621917725,119
+NFLX,Entertainment,False,False,-0.032011210918426514,84
+MTZ,Engineering & Construction,False,False,-0.029763033613562584,90
+GFINBURO.MX,Banks - Regional,False,False,-0.025450369343161583,75
+FSR.JO,Banks - Diversified,False,False,-0.016728341579437256,75
+WBC.AX,Banks - Diversified,False,False,-0.011421747505664825,40
+MU,Semiconductors,True,True,-0.010332991369068623,22
+ADM.L,Insurance - Property & Casualty,False,False,-0.009249778464436531,54
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.007317611947655678,31
+PSSA3.SA,Insurance - Diversified,False,False,-0.006692356429994106,19
+SMCI,Computer Hardware,True,True,-0.005081222392618656,35
+CSU.TO,Software - Application,False,False,-0.005035363137722015,109
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00498628057539463,26
+CRM,Software - Application,False,False,-0.004805125296115875,73
+MCHP,Semiconductors,True,True,-0.004166581202298403,35
+6920.T,Semiconductor Equipment & Materials,True,True,-0.004066242836415768,40
+QCOM,Semiconductors,True,True,-0.002546932315453887,34
+INTC,Semiconductors,True,True,-0.0020416961051523685,4
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0006920583546161652,5
+ENTG,Semiconductor Equipment & Materials,True,True,0.0008863899856805801,40

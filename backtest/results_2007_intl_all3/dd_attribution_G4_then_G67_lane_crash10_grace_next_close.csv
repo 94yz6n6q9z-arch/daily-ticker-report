@@ -1,0 +1,24 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DXCM,Medical Devices,False,False,-0.052230969071388245,70
+TSLA,Auto Manufacturers,False,False,-0.05183029547333717,8
+XYZ,Software - Infrastructure,False,False,-0.03252425044775009,52
+NEM.DE,Software - Application,False,False,-0.022770527750253677,34
+P,Computer Hardware,True,False,-0.021319471299648285,30
+OKTA,Software - Infrastructure,False,False,-0.020644981414079666,52
+CVNA,Auto & Truck Dealerships,False,False,-0.02020517736673355,24
+WTC.AX,Software - Application,False,False,-0.0199519582092762,27
+KKR,Asset Management,False,False,-0.013642869889736176,30
+PANW,Software - Infrastructure,False,False,-0.012320493347942829,28
+AMD,Semiconductors,True,True,-0.010896831750869751,20
+AMZN,Internet Retail,False,False,-0.01060421485453844,35
+TEAM,Software - Application,False,False,-0.008641762658953667,34
+2313.HK,Textile Manufacturing,False,False,-0.00664416141808033,20
+PGHN.SW,Asset Management,False,False,-0.006283252965658903,24
+NAUKRI.NS,Internet Content & Information,False,False,-0.003331739455461502,3
+NOW,Software - Application,False,False,-0.00291098072193563,34
+NVDA,Semiconductors,True,True,-0.0016436022706329823,18
+ANET,Computer Hardware,True,False,-0.0016250668559223413,14
+ALL.AX,Gambling,False,False,-0.0008644787012599409,3
+NFLX,Entertainment,False,False,-0.00036527280462905765,5
+MPWR,Semiconductors,True,True,0.0004972767201252282,1
+TWLO,Software - Infrastructure,False,False,0.040034204721450806,35
