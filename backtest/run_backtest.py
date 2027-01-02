@@ -2812,6 +2812,11 @@ def run(args) -> None:
     # quarter's revenue converted at that quarter's end, so that growth made of its currency's inflation does not count
     quarters_usd: Dict[str, List[Dict[str, Any]]] = {}
     if fxon:
+        # exchange rates for reporting currencies that are not a listing's own (a Chinese company listed in New York reports in yuan)
+        _miss = sorted({("GBP" if c_ == "GBp" else c_) for c_ in rep_ccy.values() if c_ not in ("USD", "", None)} - set(fx))
+        if _miss:
+            fx.update(load_fx(_miss, skip_download=args.skip_download))
+            print(f"[fx] reporting currencies without a listing of their own: {_miss}; loaded {[c_ for c_ in _miss if c_ in fx]}")
         for t_, qs_ in quarters.items():
             ccy_ = rep_ccy.get(t_, ticker_ccy(t_))
             if ccy_ in ("USD", "", None):

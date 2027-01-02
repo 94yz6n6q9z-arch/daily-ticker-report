@@ -38,7 +38,8 @@ and quality … we may only add a handful and that's ok"):
            company growing on its currency's inflation does not clear the bar; for a dollar reporter D equals A.
   "x"    = a second, stricter number for the names outside the reference universe: "Db10x4" — today's names clear the top-10%
            bar, every other name the top-4% bar; "Q100x50" — no quality cut for today's names, the others must be in the top
-           half of the survivors by quality; "U75x50" likewise for the beat score.
+           half of the survivors by quality; "U75x50" likewise for the beat score; "U75x100" — the beats cut applies to today's
+           names only (most foreign names have no analyst estimates on file, so a beat score would shut them all out).
 """
 from __future__ import annotations
 
@@ -241,7 +242,10 @@ def member_mask(S: np.ndarray, date_codes: np.ndarray, spec: str, extra: Optiona
         if len(idx):
             pc[idx] = _pct(c[idx], date_codes[idx])
         cut = np.full(len(c), 100.0 - p) if alt is None else np.where(ref, 100.0 - p, 100.0 - alt)
-        keep = np.isfinite(pc) & (pc >= cut)
+        ok = np.isfinite(pc) & (pc >= cut)
+        if alt is not None and alt >= 100.0:             # "x100": the stage does not apply to names outside today's universe,
+            ok = ok | (keep & ~ref)                      # even where they have no value for it (no analyst estimates on file)
+        keep = ok
     return keep
 
 
