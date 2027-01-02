@@ -724,7 +724,8 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
         key, ls = lever_key(d)
         # names levered by the bear-recovery rule (bought inside the armed window), and every position's multiplier for tomorrow
         two_x = sorted(t for t, p_ in pos.items() if pos_scale(d, p_) > e_now + 1e-9) if key == "bear" else []
-        mult = {t: round(pos_scale(d, p_), 3) for t, p_ in pos.items() if pos_scale(d, p_) > min(e_now, 1.0) + 1e-9} if lever_live(d) else {}
+        mult_raw = {t: pos_scale(d, p_) for t, p_ in pos.items() if pos_scale(d, p_) > min(e_now, 1.0) + 1e-9} if lever_live(d) else {}
+        mult = {t: round(v_, 3) for t, v_ in mult_raw.items()}
         if key != prev_key and "off" not in (key, prev_key):
             det = ""
             if key == "bear":
@@ -752,11 +753,11 @@ def replay(book: Dict[str, Any], ec: Dict[str, Any], meta: Dict[str, Dict[str, s
             _log(book, d, "LEVERAGE", "", det)
             todays.append({"action": "LEVERAGE", "ticker": "", "detail": det})
         gross = float(sum(p_["weight"] * pos_scale(d, p_) for p_ in pos.values())) if pos else e_now
-        max_lev = max([pos[t]["weight"] * m_ for t, m_ in mult.items()] or [0.0])
+        max_lev = max([pos[t]["weight"] * m_ for t, m_ in mult_raw.items()] or [0.0])
         book["leverage"] = {"state": key, "two_x": two_x, "mult": mult, "v": bool(ls.get("v")) if ls else False,
                             "bear_start": str(ls.get("bear_start")) if ls and ls.get("bear_start") else None}
         book["curve"].append({"date": d.isoformat(), "value": round(book["value"], 8), "n": len(pos), "exposure": e_now, "gross": round(gross, 4),
-                              "n2x": len(two_x), "max_lev_name": round(float(max_lev), 4)})
+                              "n2x": len(two_x), "max_lev_name": round(float(max_lev), 6)})
         prev_expo, prev_d, prev_key = e_now, d, key
         book["as_of"] = d.isoformat()
     book["today"] = {"date": book["as_of"], "actions": todays}

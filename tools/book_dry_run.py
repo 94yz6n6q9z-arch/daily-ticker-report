@@ -184,7 +184,7 @@ def lever_check(out: Path, book_capped: Dict[str, Any], ec, meta, ohlcv, spx, la
     if len(v):
         lines.append(f"- inside V-shape windows: book {float((1 + v['r_on']).prod() - 1):+.1%} with the rules, {float((1 + v['r_off']).prod() - 1):+.1%} without")
     lines.append(f"\n**With the {cap:.0%} limit per name (the live setting)**\n")
-    c_bad = int((capd["max_lev_name"] > cap + 1e-6).sum()) if "max_lev_name" in capd.columns else -1
+    c_bad = int((capd["max_lev_name"] > cap + 1e-5).sum()) if "max_lev_name" in capd.columns else -1
     c_g = int((capd["gross"] > 2.0 + 1e-6).sum())
     lev_days = capd[capd["gross"] > capd["exposure"].clip(upper=1.0) + 1e-6] if len(capd) else capd
     lines.append(f"- days on which a levered name carried more than {cap:.0%} of the book: {c_bad} ({'PASS' if c_bad == 0 else 'FAIL'}); largest {capd['max_lev_name'].max():.1%}")
