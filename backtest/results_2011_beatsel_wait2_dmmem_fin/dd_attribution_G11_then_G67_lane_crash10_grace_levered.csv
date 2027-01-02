@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.052152737975120544,85
+PLTR,Software - Infrastructure,False,False,-0.04095377400517464,18
+BE,Electrical Equipment & Parts,False,False,-0.03268269822001457,18
+SNOW,Software - Application,False,False,-0.02435210347175598,76
+VRT,Electrical Equipment & Parts,False,False,-0.023673560470342636,25
+MRVL,Semiconductors,True,True,-0.017997145652770996,7
+WDC,Computer Hardware,True,True,-0.01733921840786934,11
+8306.T,Banks - Diversified,False,False,-0.015857620164752007,101
+AFRM,Credit Services,False,False,-0.014522699639201164,61
+8035.T,Semiconductor Equipment & Materials,True,True,-0.014500097371637821,23
+LITE,Communication Equipment,False,False,-0.012796367518603802,20
+NET,Software - Infrastructure,False,False,-0.012612489052116871,2
+CLS.TO,Electronic Components,True,False,-0.012209532782435417,18
+TER,Semiconductor Equipment & Materials,True,True,-0.011593114584684372,13
+005930.KS,Consumer Electronics,True,True,-0.011378724128007889,9
+ON,Semiconductors,True,True,-0.011371287517249584,9
+ENTG,Semiconductor Equipment & Materials,True,True,-0.010139424353837967,6
+SNDK,Computer Hardware,True,True,-0.00882428977638483,9
+CRDO,Semiconductors,True,True,-0.007782721891999245,13
+IHG.L,Lodging,False,False,-0.007628901395946741,66
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0076178922317922115,9
+ADI,Semiconductors,True,True,-0.006394296884536743,9
+FIX,Engineering & Construction,False,False,-0.006365872919559479,34
+AMAT,Semiconductor Equipment & Materials,True,True,-0.004746438004076481,20
+IOT,Software - Infrastructure,False,False,-0.004314149729907513,38
+MU,Semiconductors,True,True,-0.0035318084992468357,8
+000660.KS,Semiconductors,True,True,-0.002315725199878216,8
+ARGX.BR,Biotechnology,False,False,-0.00014280807226896286,78
+LLY,Drug Manufacturers - General,False,False,0.014684336259961128,101
+ANET,Computer Hardware,True,False,0.014748575165867805,108
+NTAP,Software - Infrastructure,True,True,0.03157429024577141,93
