@@ -109,35 +109,70 @@ def yahoo_snapshot(sym: str) -> Dict[str, Any]:
     return out
 
 
-def record(limit: int = 0, symbols: Optional[List[str]] = None) -> Path:
+def _rule_universe(symbols: List[str]) -> List[str]:
+    """Keep the names the rule can buy: US listings and the mapped non-US names (gc_book.in_universe)."""
+    try:
+        import gc_book  # noqa: PLC0415
+        return [s for s in symbols if gc_book.in_universe(s)]
+    except Exception as ex:  # noqa: BLE001 — never lose a night over the filter
+        print(f"[estimates] rule-universe filter unavailable ({repr(ex)[:80]}); recording every scored name")
+        return symbols
+
+
+def _fmp_symbol(sym: str) -> str:
+    """FMP serves a mapped non-US name under its US listing on the standing key (ASML.AS -> ASML)."""
+    if "." not in sym:
+        return sym
+    try:
+        import universe  # noqa: PLC0415
+        return universe.ADR_MAP.get(sym, sym)
+    except Exception:  # noqa: BLE001
+        return sym
+
+
+def record(limit: int = 0, symbols: Optional[List[str]] = None, rule_universe: bool = False) -> Path:
     key = os.environ.get("FMP_API_KEY", "").strip()
     if symbols is None:
         d = json.loads(SCORES.read_text()) if SCORES.exists() else {"rows": {}}
         symbols = sorted(d.get("rows", {}).keys())
+        if rule_universe:
+            symbols = _rule_universe(symbols)
     if limit:
         symbols = symbols[:limit]
     SNAP_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
-    rows = {}
+    rows: Dict[str, Dict[str, Any]] = {}
     t0 = time.time()
     n_err = 0
-    for i, sym in enumerate(symbols):
-        rec: Dict[str, Any] = {"asof": today}
-        try:
-            if key:
-                rec.update(fmp_snapshot(sym, key))
-            rec.update(yahoo_snapshot(sym))
-        except Exception as ex:  # noqa: BLE001 — one name never stops the night's snapshot
-            rec["error"] = repr(ex)[:160]; n_err += 1
-        rows[sym] = rec
-        if (i + 1) % 50 == 0:
-            print(f"[estimates] {i + 1}/{len(symbols)} in {time.time() - t0:.0f}s", flush=True)
+    # Yahoo in a few threads while FMP is paced in this one: the night's run stays short (it runs on a private repository's minutes)
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+    workers = max(1, int(os.environ.get("GC_EST_YAHOO_WORKERS", "4") or 4))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        yfut = {sym: pool.submit(yahoo_snapshot, sym) for sym in symbols}
+        for i, sym in enumerate(symbols):
+            rec: Dict[str, Any] = {"asof": today}
+            try:
+                if key:
+                    fs = _fmp_symbol(sym)
+                    rec.update(fmp_snapshot(fs, key))
+                    if fs != sym:
+                        rec["fmp_symbol"] = fs
+            except Exception as ex:  # noqa: BLE001 — one name never stops the night's snapshot
+                rec["error"] = repr(ex)[:160]; n_err += 1
+            rows[sym] = rec
+            if (i + 1) % 50 == 0:
+                print(f"[estimates] FMP {i + 1}/{len(symbols)} in {time.time() - t0:.0f}s", flush=True)
+        for sym, fut in yfut.items():
+            try:
+                rows[sym].update(fut.result(timeout=120))
+            except Exception as ex:  # noqa: BLE001
+                rows[sym]["y_error"] = repr(ex)[:120]
     path = SNAP_DIR / f"{today}.json.gz"
     with gzip.open(path, "wt", encoding="utf-8") as f:
         json.dump({"asof": today, "n": len(rows), "rows": rows}, f)
     n_fmp = sum(1 for r in rows.values() if r.get("fmp_quarters") or r.get("fmp_years"))
     n_y = sum(1 for r in rows.values() if r.get("y_eps_trend"))
-    print(f"[estimates] wrote {path} ({len(rows)} names; FMP consensus for {n_fmp}, Yahoo trend for {n_y}, errors {n_err}; {time.time() - t0:.0f}s)")
+    print(f"[estimates] wrote {path.name} ({len(rows)} names; FMP consensus for {n_fmp}, Yahoo trend for {n_y}, errors {n_err}; {time.time() - t0:.0f}s)")
     return path
 
 
@@ -242,11 +277,12 @@ def main() -> None:
     ap.add_argument("--summarize", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--symbols", default="", help="comma-separated override")
+    ap.add_argument("--rule-universe", action="store_true", help="record only the names the rule can buy (US listings and mapped non-US names)")
     args = ap.parse_args()
     if not (args.record or args.summarize):
         ap.print_help(); sys.exit(1)
     if args.record:
-        record(limit=args.limit, symbols=[s for s in args.symbols.split(",") if s] or None)
+        record(limit=args.limit, symbols=[s for s in args.symbols.split(",") if s] or None, rule_universe=args.rule_universe)
     if args.summarize:
         summarize()
 
