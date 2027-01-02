@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.021034058183431625,17
+AFRM,Credit Services,False,False,-0.020518124103546143,21
+8306.T,Banks - Diversified,False,False,-0.01707109995186329,37
+NET,Software - Infrastructure,False,False,-0.016074642539024353,25
+YMM,Software - Application,False,False,-0.014699049293994904,40
+TEAM,Software - Application,False,False,-0.014006596058607101,25
+CCL,Travel Services,False,False,-0.013561172410845757,23
+MELI,Internet Retail,False,False,-0.013133212924003601,8
+CRWD,Software - Infrastructure,False,False,-0.012983208522200584,40
+SOFI,Credit Services,False,False,-0.011991473846137524,21
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011735108681023121,40
+RKLB,Aerospace & Defense,False,False,-0.011581921018660069,16
+AXON,Aerospace & Defense,False,False,-0.011428015306591988,18
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009782050736248493,18
+WISE.L,Information Technology Services,False,False,-0.009378436952829361,40
+ANET,Computer Hardware,True,False,-0.008898801170289516,14
+PGR,Insurance - Property & Casualty,False,False,-0.008880569599568844,29
+8136.T,Specialty Retail,False,False,-0.008687613531947136,37
+TOST,Software - Infrastructure,False,False,-0.00857827439904213,20
+ZS,Software - Infrastructure,False,False,-0.008308489806950092,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008298104628920555,7
+DDOG,Software - Application,False,False,-0.00791669636964798,12
+STT,Asset Management,False,False,-0.0076433527283370495,16
+FIX,Engineering & Construction,False,False,-0.0070622581988573074,8
+NTRA,Diagnostics & Research,False,False,-0.006360985338687897,23
+RCL,Travel Services,False,False,-0.00605649221688509,25
+H,Lodging,False,False,-0.005934400949627161,9
+NTRS,Asset Management,False,False,-0.005891213659197092,26
+7550.T,Restaurants,False,False,-0.004455951973795891,10
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004112909082323313,4
+RBA.TO,Specialty Business Services,False,False,-0.004090638365596533,40
