@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.03018064796924591,15
+WISE.L,Information Technology Services,False,False,-0.023380883038043976,62
+FTNT,Software - Infrastructure,False,False,-0.022968225181102753,9
+DDOG,Software - Application,False,False,-0.02122633531689644,54
+SOFI,Credit Services,False,False,-0.014685415662825108,42
+OKTA,Software - Infrastructure,False,False,-0.014662018045783043,17
+LYV,Entertainment,False,False,-0.014109665527939796,62
+TEAM,Software - Application,False,False,-0.013958191499114037,37
+DXCM,Medical Devices,False,False,-0.01387898251414299,11
+MELI,Internet Retail,False,False,-0.012660278007388115,20
+BKNG,Travel Services,False,False,-0.012002010829746723,53
+ON,Semiconductors,True,True,-0.011484868824481964,60
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010742999613285065,14
+IOT,Software - Infrastructure,False,False,-0.010701778344810009,61
+TOST,Software - Infrastructure,False,False,-0.009949769824743271,21
+323410.KS,Banks - Regional,False,False,-0.008651791140437126,7
+IBKR,Capital Markets,False,False,-0.00825513619929552,58
+FIX,Engineering & Construction,False,False,-0.007905006408691406,61
+URI,Rental & Leasing Services,False,False,-0.007752743549644947,62
+NVDA,Semiconductors,True,True,-0.006789106875658035,19
+ARGX.BR,Biotechnology,False,False,-0.005753626581281424,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005316999740898609,25
+RBA.TO,Specialty Business Services,False,False,-0.004884341731667519,33
+PANW,Software - Infrastructure,False,False,-0.0034418990835547447,63
+NOW,Software - Application,False,False,-0.002789710182696581,63
+ANET,Computer Hardware,True,False,-0.001091598067432642,57
+NU,Banks - Regional,False,False,-0.000860242173075676,62
+FCNCA,Banks - Regional,False,False,0.001601275522261858,39
+ZS,Software - Infrastructure,False,False,0.002658978570252657,23
+PDD,Internet Retail,False,False,0.005232830997556448,36
+CRWD,Software - Infrastructure,False,False,0.010602101683616638,63
