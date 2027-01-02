@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.024421513080596924,20
+NET,Software - Infrastructure,False,False,-0.019192442297935486,24
+TEAM,Software - Application,False,False,-0.018505685031414032,24
+MELI,Internet Retail,False,False,-0.017293548211455345,8
+8306.T,Banks - Diversified,False,False,-0.015951959416270256,37
+CRWD,Software - Infrastructure,False,False,-0.01578928530216217,40
+CCL,Travel Services,False,False,-0.014962857589125633,22
+RBLX,Electronic Gaming & Multimedia,False,False,-0.014837710186839104,40
+RKLB,Aerospace & Defense,False,False,-0.014763176441192627,15
+SOFI,Credit Services,False,False,-0.014674797654151917,20
+YMM,Software - Application,False,False,-0.014281894080340862,40
+ZS,Software - Infrastructure,False,False,-0.011213934980332851,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.010429499670863152,7
+WISE.L,Information Technology Services,False,False,-0.010186834260821342,40
+ANET,Computer Hardware,True,False,-0.009907526895403862,13
+RCL,Travel Services,False,False,-0.009782299399375916,24
+STT,Asset Management,False,False,-0.008443953469395638,16
+DDOG,Software - Application,False,False,-0.00831703469157219,11
+AXON,Aerospace & Defense,False,False,-0.008199438452720642,17
+3690.HK,Internet Retail,False,False,-0.008087718859314919,17
+TOST,Software - Infrastructure,False,False,-0.007579699158668518,19
+6857.T,Semiconductor Equipment & Materials,True,True,-0.007247167639434338,4
+NTRS,Asset Management,False,False,-0.007021788507699966,25
+NTRA,Diagnostics & Research,False,False,-0.0068729473277926445,22
+FIX,Engineering & Construction,False,False,-0.006029709242284298,7
+ARGX.BR,Biotechnology,False,False,-0.005376637913286686,8
+RBA.TO,Specialty Business Services,False,False,-0.004887817893177271,40
+H,Lodging,False,False,-0.004757135175168514,8
+KKR,Asset Management,False,False,-0.0047013587318360806,11
+PWR,Engineering & Construction,False,False,-0.0027081994339823723,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00023173521913122386,1

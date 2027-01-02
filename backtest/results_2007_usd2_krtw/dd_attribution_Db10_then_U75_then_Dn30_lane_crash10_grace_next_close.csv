@@ -1,0 +1,30 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.02513228729367256,17
+8306.T,Banks - Diversified,False,False,-0.021426474675536156,37
+YMM,Software - Application,False,False,-0.01879468932747841,40
+NET,Software - Infrastructure,False,False,-0.018610505387187004,25
+CRWD,Software - Infrastructure,False,False,-0.01673928275704384,40
+TEAM,Software - Application,False,False,-0.01621769368648529,25
+CCL,Travel Services,False,False,-0.015413176268339157,23
+MELI,Internet Retail,False,False,-0.01538095809519291,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.015048138797283173,40
+SOFI,Credit Services,False,False,-0.014008941128849983,21
+RKLB,Aerospace & Defense,False,False,-0.01339284423738718,16
+AXON,Aerospace & Defense,False,False,-0.012645450420677662,18
+WISE.L,Information Technology Services,False,False,-0.011929832398891449,40
+ZS,Software - Infrastructure,False,False,-0.010804517194628716,40
+ANET,Computer Hardware,True,False,-0.00995318777859211,14
+TOST,Software - Infrastructure,False,False,-0.009775552898645401,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009470408782362938,7
+DDOG,Software - Application,False,False,-0.009035376831889153,12
+STT,Asset Management,False,False,-0.008732970803976059,16
+ARGX.BR,Biotechnology,False,False,-0.0077597601339221,37
+FIX,Engineering & Construction,False,False,-0.007596729323267937,8
+NTRA,Diagnostics & Research,False,False,-0.007497015409171581,23
+RCL,Travel Services,False,False,-0.006993901915848255,25
+NTRS,Asset Management,False,False,-0.00674468744546175,26
+H,Lodging,False,False,-0.00650964817032218,9
+RBA.TO,Specialty Business Services,False,False,-0.00572175020352006,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0046251495368778706,4
+PWR,Engineering & Construction,False,False,-0.004282436333596706,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006325581925921142,2

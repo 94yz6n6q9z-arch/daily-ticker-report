@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.02866799756884575,15
+WISE.L,Information Technology Services,False,False,-0.02255186252295971,62
+FTNT,Software - Infrastructure,False,False,-0.02179994061589241,9
+DDOG,Software - Application,False,False,-0.020618297159671783,54
+OKTA,Software - Infrastructure,False,False,-0.014641040936112404,17
+SOFI,Credit Services,False,False,-0.014506394043564796,42
+TEAM,Software - Application,False,False,-0.014033250510692596,37
+LYV,Entertainment,False,False,-0.013610194437205791,62
+DXCM,Medical Devices,False,False,-0.013171028345823288,11
+MELI,Internet Retail,False,False,-0.012670129537582397,20
+BKNG,Travel Services,False,False,-0.01191814336925745,53
+IOT,Software - Infrastructure,False,False,-0.01140209287405014,61
+ON,Semiconductors,True,True,-0.011363418772816658,60
+WDAY,Software - Application,False,False,-0.01037129107862711,62
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010195387527346611,14
+TOST,Software - Infrastructure,False,False,-0.009560294449329376,21
+IBKR,Capital Markets,False,False,-0.008577287197113037,58
+FIX,Engineering & Construction,False,False,-0.008404350839555264,61
+323410.KS,Banks - Regional,False,False,-0.00823730044066906,7
+URI,Rental & Leasing Services,False,False,-0.008116820827126503,62
+NVDA,Semiconductors,True,True,-0.006995449773967266,19
+ARGX.BR,Biotechnology,False,False,-0.0060916380025446415,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005073754582554102,25
+PANW,Software - Infrastructure,False,False,-0.0037243501283228397,63
+NOW,Software - Application,False,False,-0.0029342344496399164,63
+ANET,Computer Hardware,True,False,-0.002150125801563263,57
+NU,Banks - Regional,False,False,3.505115455482155e-05,62
+FCNCA,Banks - Regional,False,False,0.002202142495661974,39
+ZS,Software - Infrastructure,False,False,0.002568802796304226,23
+PDD,Internet Retail,False,False,0.0055586001835763454,36
+CRWD,Software - Infrastructure,False,False,0.009960881434381008,63
