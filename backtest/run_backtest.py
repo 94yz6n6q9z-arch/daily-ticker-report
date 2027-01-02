@@ -1863,6 +1863,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
             pcb_lock = cyc_rule.get("pcb_lock") if cyc_rule else None      # {"n": 2, "window": 20, "days": 126}
             pcb_exit_days: List[int] = []
             lock_until = -1
+            chair_w = (1.0 / float(os.environ["GC_CHAIRS"])) if os.environ.get("GC_CHAIRS") else None
             trim_mult = float(cyc_rule["trim_mult"]) if (cyc_rule and cyc_rule.get("trim_mult")) else None
             trim_scope = (cyc if (cyc_rule and cyc_rule.get("trim_scope") == "cyclicals") else None) if trim_mult is not None else None
             n_trims = 0
@@ -1885,6 +1886,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         # no levered name above name_cap of the book: the multiplier of a levered position is cut until weight x multiplier fits
                         e0 = min(float(expo_prev[i]), 1.0)
                         scale = np.where(scale > e0, np.minimum(scale, np.maximum(e0, name_cap / wts[pos])), scale)
+                    if chair_w is not None:
+                        # a chair is at most chair_w of the book (Raul, 2 Jan 2027: "if there's only 10 that are great, then I'll pick 10 …
+                        # it could even be cash"): with few positions each one keeps its chair's size and the empty chairs stay in cash
+                        scale = scale * np.minimum(1.0, chair_w / wts[pos])
                     if diag is not None:
                         ex_i = wts[pos] * scale
                         diag["gross"][i] = float(ex_i.sum()); diag["max_name"][i] = float(ex_i.max()); diag["n"][i] = int(pos.sum())
@@ -3487,6 +3492,7 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them; =canon / =wait2 select exactly that variant")
+    ap.add_argument("--chairs", type=float, default=0.0, help="a position is at most 1/N of the book; with fewer than N positions the rest stays in cash (0 = off: positions share the whole book)")
     ap.add_argument("--gate-ref-only", action="store_true", help="international runs: the cyclicals lane's up-cycle gate admits today's universe names only")
     ap.add_argument("--lane-extra", default="", help="comma-separated exact variants (=wait2) that the --lane-specs screens also run, unlevered and with the canon leverage")
     ap.add_argument("--lane-specs", default="", help="comma-separated selection specs (from --daily-vectors) that also run under the canon lane and the canon leverage")
@@ -3512,6 +3518,8 @@ if __name__ == "__main__":
         os.environ["GC_LANE_EXTRA"] = args.lane_extra
     if getattr(args, "gate_ref_only", False):
         os.environ["GC_GATE_REF_ONLY"] = "1"
+    if getattr(args, "chairs", 0.0):
+        os.environ["GC_CHAIRS"] = str(float(args.chairs))
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
     FMP_LIMIT = int(args.fmp_limit)
