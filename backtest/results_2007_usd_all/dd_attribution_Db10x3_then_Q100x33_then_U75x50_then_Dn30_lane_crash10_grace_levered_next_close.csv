@@ -1,0 +1,29 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.0404009073972702,28
+BKNG,Travel Services,False,False,-0.03498445823788643,18
+DSY.JO,Insurance - Life,False,False,-0.02010483667254448,39
+TER,Semiconductor Equipment & Materials,True,True,-0.019008975476026535,13
+ICE,Financial Data & Stock Exchanges,False,False,-0.01741660386323929,43
+ISRG,Medical Instruments & Supplies,False,False,-0.016258614137768745,49
+MCHP,Semiconductors,True,True,-0.015776101499795914,18
+HDFCBANK.NS,Banks - Regional,False,False,-0.014320853166282177,49
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.013885317370295525,10
+MRVL,Semiconductors,True,True,-0.012893280014395714,9
+HARL.TA,Insurance - Diversified,False,False,-0.012025585398077965,17
+INTC,Semiconductors,True,True,-0.011956406757235527,12
+AMD,Semiconductors,True,True,-0.011869859881699085,10
+2328.HK,Insurance - Property & Casualty,False,False,-0.011629555374383926,23
+STMPA.PA,Semiconductors,True,True,-0.01152665726840496,10
+NTAP,Software - Infrastructure,True,True,-0.009713641367852688,7
+ON,Semiconductors,True,True,-0.00940035656094551,10
+CTSH,Information Technology Services,False,False,-0.008805702440440655,24
+MELI,Internet Retail,False,False,-0.008659017272293568,49
+AAPL,Consumer Electronics,False,False,-0.007152925711125135,49
+005930.KS,Consumer Electronics,True,True,-0.006946383509784937,9
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0050527434796094894,6
+CRM,Software - Application,False,False,-0.004747320897877216,49
+ADI,Semiconductors,True,True,-0.0027763759717345238,3
+ADM.L,Insurance - Property & Casualty,False,False,-0.000995700596831739,41
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0009509706869721413,8
+ENTG,Semiconductor Equipment & Materials,True,True,0.0005280841141939163,10
+CPI.JO,Banks - Regional,False,False,0.016222864389419556,49

@@ -1,0 +1,64 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AKBNK.IS,Banks - Regional,False,False,-0.0576191209256649,29
+YKBNK.IS,Banks - Regional,False,False,-0.03380848467350006,15
+CRDO,Semiconductors,True,True,-0.032630641013383865,11
+PDD,Internet Retail,False,False,-0.02413114905357361,6
+ISCTR.IS,Banks - Regional,False,False,-0.021315762773156166,56
+PME.AX,Health Information Services,False,False,-0.020429713651537895,75
+EQT.ST,Asset Management,False,False,-0.013949504122138023,41
+DDOG,Software - Application,False,False,-0.013093065470457077,41
+2331.HK,Leisure,False,False,-0.012898335233330727,39
+ZS,Software - Infrastructure,False,False,-0.012557610869407654,41
+NVDA,Semiconductors,True,True,-0.01202470250427723,43
+AMD,Semiconductors,True,True,-0.010536563582718372,42
+ALNY,Biotechnology,False,False,-0.01042080670595169,14
+ENTG,Semiconductor Equipment & Materials,True,True,-0.009928395971655846,43
+KLAC,Semiconductor Equipment & Materials,True,True,-0.009099893271923065,46
+IOT,Software - Infrastructure,False,False,-0.009046575054526329,23
+STMPA.PA,Semiconductors,True,True,-0.007892535999417305,106
+6920.T,Semiconductor Equipment & Materials,True,True,-0.007366746198385954,39
+AMAT,Semiconductor Equipment & Materials,True,True,-0.007092694751918316,43
+MPWR,Semiconductors,True,True,-0.007056230213493109,36
+SHOP.TO,Software - Application,False,False,-0.007041336037218571,20
+MCHP,Semiconductors,True,True,-0.006715238094329834,64
+DXCM,Medical Devices,False,False,-0.0065588681027293205,30
+ADI,Semiconductors,True,True,-0.006550145801156759,43
+STMN.SW,Medical Instruments & Supplies,False,False,-0.006426890846341848,38
+2020.HK,Leisure,False,False,-0.006356651894748211,51
+TEAM,Software - Application,False,False,-0.006085388362407684,20
+NOW,Software - Application,False,False,-0.005565096624195576,35
+KCHOL.IS,Conglomerates,False,False,-0.004924311768263578,23
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.004800792317837477,35
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.004785212688148022,89
+STX,Computer Hardware,True,True,-0.004671548027545214,35
+BPE.MI,Banks - Regional,False,False,-0.004456595983356237,9
+DPLM.L,Industrial Distribution,False,False,-0.004425974562764168,5
+0669.HK,Tools & Accessories,False,False,-0.004351692274212837,27
+CRWD,Software - Infrastructure,False,False,-0.004004159476608038,6
+AVGO,Semiconductors,True,True,-0.00366338063031435,43
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0035370150581002235,39
+NTAP,Software - Infrastructure,True,True,-0.002882765606045723,42
+MRVL,Semiconductors,True,True,-0.0027180593460798264,43
+PGHN.SW,Asset Management,False,False,-0.002662344602867961,19
+TER,Semiconductor Equipment & Materials,True,True,-0.0024743014946579933,38
+EVO.ST,Gambling,False,False,-0.0021915994584560394,5
+ARGX.BR,Biotechnology,False,False,-0.00193012657109648,12
+SE,Internet Retail,False,False,-0.0018468687776476145,7
+REGN,Biotechnology,False,False,-0.00144164077937603,43
+TXN,Semiconductors,True,True,-0.001128010917454958,23
+FTNT,Software - Infrastructure,False,False,-0.0007246420718729496,57
+SBILIFE.NS,Insurance - Life,False,False,-0.0006549196550622582,14
+EL.PA,Medical Instruments & Supplies,False,False,-0.0002913380740210414,73
+WEGE3.SA,Electrical Equipment & Parts,False,False,0.0004945133114233613,35
+ON,Semiconductors,True,True,0.0009986998047679663,75
+1209.HK,Real Estate Services,False,False,0.0010884935036301613,23
+LRCX,Semiconductor Equipment & Materials,True,True,0.0011119687696918845,6
+AXON,Aerospace & Defense,False,False,0.0011149424826726317,60
+SIKA.SW,Specialty Chemicals,False,False,0.0039009766187518835,51
+RMS.PA,Luxury Goods,False,False,0.004879197105765343,73
+MONC.MI,Apparel Manufacturing,False,False,0.005664766300469637,73
+INDU-A.ST,Asset Management,False,False,0.008803034201264381,38
+INDU-C.ST,Asset Management,False,False,0.008987976238131523,38
+ANET,Computer Hardware,True,False,0.013862977735698223,64
+WTC.AX,Software - Application,False,False,0.01430480182170868,112
+SMCI,Computer Hardware,True,True,0.07184021174907684,69
