@@ -1,0 +1,112 @@
+symbol,endpoint,params,ok,rows,first,last,filingDate,acceptedDate,currency,keys,note
+NVDA,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,114,2000-01-30,2030-01-25,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+NVDA,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,26,2001-01-28,2031-01-25,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+NVDA,/earnings,{'limit': 200},True,112,1999-05-18,2027-02-24,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+NVDA,/grades,{'limit': 1000},True,1228,2012-02-13,2026-12-23,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+NVDA,/grades-historical,{'limit': 1000},True,94,2019-01-01,2026-12-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+NVDA,/grades-consensus,{},True,1,,,False,False,,"buy, consensus, hold, sell, strongBuy, strongSell, symbol",
+NVDA,/price-target-news,"{'limit': 100, 'page': 0}",True,100,2026-02-11,2026-12-14,False,False,,"adjPriceTarget, analystCompany, analystName, newsBaseURL, newsPublisher, newsTitle, newsURL, priceTarget, priceWhenPosted, publishedDate, symbol",
+NVDA,/price-target-summary,{},True,1,,,False,False,,"allTimeAvgPriceTarget, allTimeCount, lastMonthAvgPriceTarget, lastMonthCount, lastQuarterAvgPriceTarget, lastQuarterCount, lastYearAvgPriceTarget, lastYearCount, publishers, symbol",
+NVDA,/price-target-consensus,{},True,1,,,False,False,,"symbol, targetConsensus, targetHigh, targetLow, targetMedian",
+NVDA,/ratings-historical,{'limit': 2000},True,2000,2018-12-04,2026-12-31,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+NVDA,/ratings-snapshot,{},True,1,,,False,False,,"debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+NVDA,/historical-analyst-estimates,"{'period': 'quarter', 'limit': 200}",False,0,,,,,,,http 404
+NVDA,/analyst-estimates-historical,"{'period': 'quarter', 'limit': 200}",False,0,,,,,,,http 404
+NVDA,/estimates-revisions,{'limit': 200},False,0,,,,,,,http 404
+NVDA,/earnings-surprises,{},False,0,,,,,,,http 404
+NVDA,/financial-scores,{},True,1,,,False,False,USD,"altmanZScore, ebit, marketCap, piotroskiScore, reportedCurrency, retainedEarnings, revenue, symbol, totalAssets, totalLiabilities, workingCapital",
+CRWD,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,41,2019-01-31,2029-01-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+CRWD,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,13,2019-01-31,2031-01-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+CRWD,/earnings,{'limit': 200},True,32,2019-07-18,2027-03-02,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+CRWD,/grades,{'limit': 1000},True,866,2019-07-08,2026-12-18,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+CRWD,/grades-historical,{'limit': 1000},True,88,2019-07-01,2027-01-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+CRWD,/price-target-news,"{'limit': 100, 'page': 0}",True,100,2026-05-27,2026-12-16,False,False,,"adjPriceTarget, analystCompany, analystName, newsBaseURL, newsPublisher, newsTitle, newsURL, priceTarget, priceWhenPosted, publishedDate, symbol",
+CRWD,/price-target-summary,{},True,1,,,False,False,,"allTimeAvgPriceTarget, allTimeCount, lastMonthAvgPriceTarget, lastMonthCount, lastQuarterAvgPriceTarget, lastQuarterCount, lastYearAvgPriceTarget, lastYearCount, publishers, symbol",
+CRWD,/price-target-consensus,{},True,1,,,False,False,,"symbol, targetConsensus, targetHigh, targetLow, targetMedian",
+CRWD,/ratings-historical,{'limit': 2000},True,1810,2019-06-12,2026-12-31,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+MU,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,94,1996-08-29,2029-09-03,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+MU,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,22,1997-08-28,2031-09-03,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+MU,/earnings,{'limit': 200},True,167,1985-08-31,2027-03-24,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+MU,/grades,{'limit': 1000},True,971,2012-02-10,2026-12-21,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+MU,/grades-historical,{'limit': 1000},True,93,2019-01-01,2027-01-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+MU,/price-target-news,"{'limit': 100, 'page': 0}",True,100,2025-12-15,2026-12-18,False,False,,"adjPriceTarget, analystCompany, analystName, newsBaseURL, newsPublisher, newsTitle, newsURL, priceTarget, priceWhenPosted, publishedDate, symbol",
+MU,/price-target-summary,{},True,1,,,False,False,,"allTimeAvgPriceTarget, allTimeCount, lastMonthAvgPriceTarget, lastMonthCount, lastQuarterAvgPriceTarget, lastQuarterCount, lastYearAvgPriceTarget, lastYearCount, publishers, symbol",
+MU,/price-target-consensus,{},True,1,,,False,False,,"symbol, targetConsensus, targetHigh, targetLow, targetMedian",
+MU,/ratings-historical,{'limit': 2000},True,2000,2018-12-04,2026-12-31,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+6857.T,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,41,2019-03-29,2029-03-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+6857.T,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,17,2015-03-30,2031-03-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+6857.T,/earnings,{'limit': 200},True,50,2014-10-28,2027-02-03,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+6857.T,/grades,{'limit': 1000},False,0,,,,,,,empty
+6857.T,/grades-historical,{'limit': 1000},True,65,2021-08-01,2026-12-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+6857.T,/grades-consensus,{},False,0,,,,,,,empty
+6857.T,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+6857.T,/price-target-summary,{},False,0,,,,,,,empty
+6857.T,/price-target-consensus,{},False,0,,,,,,,empty
+6857.T,/ratings-historical,{'limit': 2000},True,1182,2021-11-19,2026-12-30,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+6857.T,/ratings-snapshot,{},True,1,,,False,False,,"debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+6857.T,/historical-analyst-estimates,"{'period': 'quarter', 'limit': 200}",False,0,,,,,,,http 404
+6857.T,/analyst-estimates-historical,"{'period': 'quarter', 'limit': 200}",False,0,,,,,,,http 404
+6857.T,/estimates-revisions,{'limit': 200},False,0,,,,,,,http 404
+6857.T,/earnings-surprises,{},False,0,,,,,,,http 404
+6857.T,/financial-scores,{},True,1,,,False,False,JPY,"altmanZScore, ebit, marketCap, piotroskiScore, reportedCurrency, retainedEarnings, revenue, symbol, totalAssets, totalLiabilities, workingCapital",
+ASML.AS,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,105,2003-12-29,2029-12-27,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+ASML.AS,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,35,1996-12-30,2030-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+ASML.AS,/earnings,{'limit': 200},True,52,2007-01-17,2027-01-27,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+ASML.AS,/grades,{'limit': 1000},True,117,2012-06-21,2023-10-18,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+ASML.AS,/grades-historical,{'limit': 1000},True,92,2019-01-01,2027-01-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+ASML.AS,/grades-consensus,{},True,1,,,False,False,,"buy, consensus, hold, sell, strongBuy, strongSell, symbol",
+ASML.AS,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+ASML.AS,/price-target-summary,{},False,0,,,,,,,empty
+ASML.AS,/price-target-consensus,{},False,0,,,,,,,empty
+ASML.AS,/ratings-historical,{'limit': 2000},True,1543,2020-11-10,2026-12-31,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+ASML.AS,/ratings-snapshot,{},True,1,,,False,False,,"debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+ASML.AS,/historical-analyst-estimates,"{'period': 'quarter', 'limit': 200}",False,0,,,,,,,http 404
+ASML.AS,/analyst-estimates-historical,"{'period': 'quarter', 'limit': 200}",False,0,,,,,,,http 404
+ASML.AS,/estimates-revisions,{'limit': 200},False,0,,,,,,,http 404
+ASML.AS,/earnings-surprises,{},False,0,,,,,,,http 404
+ASML.AS,/financial-scores,{},True,1,,,False,False,EUR,"altmanZScore, ebit, marketCap, piotroskiScore, reportedCurrency, retainedEarnings, revenue, symbol, totalAssets, totalLiabilities, workingCapital",
+000660.KS,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,40,2019-03-29,2028-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+000660.KS,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,16,2015-12-30,2030-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+000660.KS,/earnings,{'limit': 200},True,80,2007-03-31,2027-01-28,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+000660.KS,/grades,{'limit': 1000},False,0,,,,,,,empty
+000660.KS,/grades-historical,{'limit': 1000},True,65,2021-09-01,2027-01-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+000660.KS,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+000660.KS,/price-target-summary,{},False,0,,,,,,,empty
+000660.KS,/price-target-consensus,{},False,0,,,,,,,empty
+000660.KS,/ratings-historical,{'limit': 2000},True,1190,2022-01-21,2026-12-30,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+SAP.DE,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,109,2003-12-29,2030-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+SAP.DE,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,35,1996-12-30,2030-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+SAP.DE,/earnings,{'limit': 200},True,20,2022-04-22,2027-01-28,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+SAP.DE,/grades,{'limit': 1000},True,122,2012-03-14,2024-04-02,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+SAP.DE,/grades-historical,{'limit': 1000},True,65,2021-08-01,2026-12-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+SAP.DE,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+SAP.DE,/price-target-summary,{},False,0,,,,,,,empty
+SAP.DE,/price-target-consensus,{},False,0,,,,,,,empty
+SAP.DE,/ratings-historical,{'limit': 2000},True,1527,2020-11-11,2026-12-30,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+0700.HK,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,36,2019-03-31,2027-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+0700.HK,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,16,2015-12-31,2030-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+0700.HK,/earnings,{'limit': 200},True,66,2009-06-30,2027-03-17,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+0700.HK,/grades,{'limit': 1000},True,17,2017-08-09,2023-01-24,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+0700.HK,/grades-historical,{'limit': 1000},True,65,2021-08-01,2026-12-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+0700.HK,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+0700.HK,/price-target-summary,{},False,0,,,,,,,empty
+0700.HK,/price-target-consensus,{},False,0,,,,,,,empty
+0700.HK,/ratings-historical,{'limit': 2000},True,1415,2021-01-12,2026-12-31,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+NOVO-B.CO,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,40,2019-03-29,2028-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+NOVO-B.CO,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,16,2015-12-30,2030-12-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+NOVO-B.CO,/earnings,{'limit': 200},True,166,1985-12-31,2027-02-03,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+NOVO-B.CO,/grades,{'limit': 1000},True,52,2012-11-05,2023-03-27,False,False,,"action, date, gradingCompany, newGrade, previousGrade, symbol",
+NOVO-B.CO,/grades-historical,{'limit': 1000},True,65,2021-09-01,2027-01-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+NOVO-B.CO,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+NOVO-B.CO,/price-target-summary,{},False,0,,,,,,,empty
+NOVO-B.CO,/price-target-consensus,{},False,0,,,,,,,empty
+NOVO-B.CO,/ratings-historical,{'limit': 2000},True,1247,2021-12-13,2026-12-30,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
+RELIANCE.NS,/analyst-estimates,"{'period': 'quarter', 'limit': 200, 'page': 0}",True,65,2007-12-29,2028-03-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+RELIANCE.NS,/analyst-estimates,"{'period': 'annual', 'limit': 40, 'page': 0}",True,34,1996-03-30,2030-03-31,False,False,,"date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow, netIncomeAvg, netIncomeHigh, netIncomeLow, numAnalystsEps, numAnalystsRevenue, revenueAvg, revenueHigh, revenueLow, sgaExpenseAvg, sgaExpenseHigh, sgaExpenseLow, symbol",
+RELIANCE.NS,/earnings,{'limit': 200},True,20,2022-05-06,2027-01-15,False,False,,"date, epsActual, epsEstimated, lastUpdated, revenueActual, revenueEstimated, symbol",
+RELIANCE.NS,/grades,{'limit': 1000},False,0,,,,,,,empty
+RELIANCE.NS,/grades-historical,{'limit': 1000},True,66,2021-08-01,2027-01-01,False,False,,"analystRatingsBuy, analystRatingsHold, analystRatingsSell, analystRatingsStrongBuy, analystRatingsStrongSell, date, symbol",
+RELIANCE.NS,/price-target-news,"{'limit': 100, 'page': 0}",False,0,,,,,,,empty
+RELIANCE.NS,/price-target-summary,{},False,0,,,,,,,empty
+RELIANCE.NS,/price-target-consensus,{},False,0,,,,,,,empty
+RELIANCE.NS,/ratings-historical,{'limit': 2000},True,1496,2020-11-11,2027-01-01,False,False,,"date, debtToEquityScore, discountedCashFlowScore, overallScore, priceToBookScore, priceToEarningsScore, rating, returnOnAssetsScore, returnOnEquityScore, symbol",
