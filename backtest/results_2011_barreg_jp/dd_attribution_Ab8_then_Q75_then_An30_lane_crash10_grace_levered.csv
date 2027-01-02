@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.028593532741069794,15
+8136.T,Specialty Retail,False,False,-0.023641930893063545,50
+WISE.L,Information Technology Services,False,False,-0.02337774448096752,62
+FTNT,Software - Infrastructure,False,False,-0.023151321336627007,9
+DDOG,Software - Application,False,False,-0.020389467477798462,54
+OKTA,Software - Infrastructure,False,False,-0.017119189724326134,17
+TEAM,Software - Application,False,False,-0.015025042928755283,37
+LYV,Entertainment,False,False,-0.014203489758074284,62
+SOFI,Credit Services,False,False,-0.013638202100992203,42
+DXCM,Medical Devices,False,False,-0.013611095026135445,11
+MELI,Internet Retail,False,False,-0.01237119734287262,20
+BKNG,Travel Services,False,False,-0.011754030361771584,53
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010557303205132484,14
+IOT,Software - Infrastructure,False,False,-0.010543589480221272,61
+TOST,Software - Infrastructure,False,False,-0.009800775907933712,21
+6301.T,Farm & Heavy Construction Machinery,False,False,-0.009253269992768764,55
+IBKR,Capital Markets,False,False,-0.008502461016178131,58
+8473.T,Financial Conglomerates,False,False,-0.00844433344900608,27
+URI,Rental & Leasing Services,False,False,-0.00831038411706686,62
+FIX,Engineering & Construction,False,False,-0.007633229251950979,61
+ON,Semiconductors,True,True,-0.006175012793391943,38
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005163334310054779,25
+NVDA,Semiconductors,True,True,-0.004810474347323179,15
+PANW,Software - Infrastructure,False,False,-0.004269519820809364,63
+NOW,Software - Application,False,False,-0.0032318229787051678,63
+ANET,Computer Hardware,True,False,-0.00235856045037508,57
+NU,Banks - Regional,False,False,-0.0006476131966337562,62
+ZS,Software - Infrastructure,False,False,0.0014643347822129726,23
+FCNCA,Banks - Regional,False,False,0.0022792150266468525,39
+PDD,Internet Retail,False,False,0.006509839091449976,36
+CRWD,Software - Infrastructure,False,False,0.009321838617324829,63
