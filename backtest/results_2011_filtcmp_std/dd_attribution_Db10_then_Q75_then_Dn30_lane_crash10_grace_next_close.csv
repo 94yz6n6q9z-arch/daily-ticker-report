@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024792328476905823,35
+AFRM,Credit Services,False,False,-0.02359817735850811,16
+GRAB,Software - Application,False,False,-0.02085430547595024,35
+3690.HK,Internet Retail,False,False,-0.017304513603448868,17
+NET,Software - Infrastructure,False,False,-0.016925938427448273,20
+CRWD,Software - Infrastructure,False,False,-0.015327950939536095,35
+8306.T,Banks - Diversified,False,False,-0.01447518914937973,33
+YMM,Software - Application,False,False,-0.013996055349707603,35
+TEAM,Software - Application,False,False,-0.013749669305980206,20
+IOT,Software - Infrastructure,False,False,-0.01373402588069439,13
+DASH,Internet Retail,False,False,-0.01299888826906681,35
+CCL,Travel Services,False,False,-0.012564264237880707,18
+RKLB,Aerospace & Defense,False,False,-0.012185754254460335,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011830490082502365,35
+AXON,Aerospace & Defense,False,False,-0.011127689853310585,13
+MELI,Internet Retail,False,False,-0.010911723598837852,8
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.01019824855029583,15
+ZS,Software - Infrastructure,False,False,-0.009080503135919571,35
+WISE.L,Information Technology Services,False,False,-0.008622543886303902,35
+AXP,Credit Services,False,False,-0.008250038139522076,18
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008050128817558289,7
+PGR,Insurance - Property & Casualty,False,False,-0.007532370276749134,29
+NTRA,Diagnostics & Research,False,False,-0.006618191953748465,18
+RCL,Travel Services,False,False,-0.006054223980754614,20
+RBA.TO,Specialty Business Services,False,False,-0.005190704017877579,35
+ARGX.BR,Biotechnology,False,False,-0.0048065390437841415,32
+DDOG,Software - Application,False,False,-0.004717288538813591,7
+ANET,Computer Hardware,True,False,-0.004716904833912849,9
+NOW,Software - Application,False,False,-0.0021097001153975725,9
+FIX,Engineering & Construction,False,False,-0.0007904750527814031,3
