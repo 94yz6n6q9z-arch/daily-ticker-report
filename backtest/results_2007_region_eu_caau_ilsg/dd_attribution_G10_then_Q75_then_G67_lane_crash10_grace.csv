@@ -1,0 +1,39 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MTZ,Engineering & Construction,False,False,-0.04243265837430954,85
+BKNG,Travel Services,False,False,-0.04127168655395508,102
+MRO.L,Specialty Industrial Machinery,False,False,-0.03365511819720268,72
+MELI,Internet Retail,False,False,-0.022455468773841858,70
+NFLX,Entertainment,False,False,-0.022272784262895584,79
+RHM.DE,Aerospace & Defense,False,False,-0.01224734727293253,69
+BVI.PA,Consulting Services,False,False,-0.012114550918340683,7
+TCL.AX,Infrastructure Operations,False,False,-0.010661231353878975,71
+CPR.MI,Beverages - Wineries & Distilleries,False,False,-0.009789370000362396,9
+ILMN,Diagnostics & Research,False,False,-0.008973938412964344,65
+FTNT,Software - Infrastructure,False,False,-0.007615598849952221,62
+ITRK.L,Specialty Business Services,False,False,-0.007259293459355831,70
+SPSN.SW,Real Estate - Diversified,False,False,-0.007213216740638018,103
+CRM,Software - Application,False,False,-0.007006933446973562,72
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.006691088434308767,55
+AAPL,Consumer Electronics,False,False,-0.006604103837162256,77
+BESI.AS,Semiconductor Equipment & Materials,True,True,-0.006205878686159849,30
+POLI.TA,Banks - Regional,False,False,-0.005377401597797871,34
+CRH,Building Materials,False,False,-0.00537465512752533,34
+MU,Semiconductors,True,True,-0.004815711639821529,17
+ADM.L,Insurance - Property & Casualty,False,False,-0.004723995923995972,50
+WBC.AX,Banks - Diversified,False,False,-0.004669373854994774,37
+SIKA.SW,Specialty Chemicals,False,False,-0.004666857421398163,55
+CSU.TO,Software - Application,False,False,-0.004464408848434687,104
+REA.AX,Internet Content & Information,False,False,-0.004458173178136349,43
+CTSH,Information Technology Services,False,False,-0.0044026668183505535,32
+JMT.LS,Food Distribution,False,False,-0.0034323520958423615,98
+SMCI,Computer Hardware,True,True,-0.003170798998326063,30
+H78.SI,Real Estate - Development,False,False,-0.0030495834071189165,53
+MCHP,Semiconductors,True,True,-0.0030414669308811426,30
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.0027434173971414566,30
+CSL.AX,Biotechnology,False,False,-0.002669884590432048,31
+SPX.L,Specialty Industrial Machinery,False,False,-0.0019030978437513113,58
+INTC,Semiconductors,True,True,-0.0016013768035918474,4
+ISRG,Medical Instruments & Supplies,False,False,-0.001496526412665844,101
+QCOM,Semiconductors,True,True,-0.0014097653329372406,30
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0013274501543492079,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0006974255666136742,40

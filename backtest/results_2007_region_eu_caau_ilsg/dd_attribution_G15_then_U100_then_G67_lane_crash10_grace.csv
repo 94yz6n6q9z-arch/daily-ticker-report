@@ -1,0 +1,28 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TMUS,Telecom Services,False,False,-0.029132001101970673,22
+NFLX,Entertainment,False,False,-0.0222315713763237,31
+MELI,Internet Retail,False,False,-0.019778799265623093,22
+XPO,Trucking,False,False,-0.017363106831908226,32
+INCY,Biotechnology,False,False,-0.0168207548558712,20
+ULTA,Specialty Retail,False,False,-0.01501716859638691,5
+BKNG,Travel Services,False,False,-0.014857141301035881,32
+MTZ,Engineering & Construction,False,False,-0.013799113221466541,23
+FTNT,Software - Infrastructure,False,False,-0.013658806681632996,14
+AMZN,Internet Retail,False,False,-0.01319152396172285,32
+CMG,Restaurants,False,False,-0.012341678142547607,32
+TSLA,Auto Manufacturers,False,False,-0.011684994213283062,23
+CRM,Software - Application,False,False,-0.011218750849366188,24
+ICE,Financial Data & Stock Exchanges,False,False,-0.01029268279671669,6
+ILMN,Diagnostics & Research,False,False,-0.009639431722462177,17
+CHKP,Software - Infrastructure,False,False,-0.009519160725176334,3
+ISRG,Medical Instruments & Supplies,False,False,-0.008158853277564049,32
+CSU.TO,Software - Application,False,False,-0.0070749628357589245,31
+POLI.TA,Banks - Regional,False,False,-0.00634909700602293,17
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005968844052404165,3
+MSCI,Financial Data & Stock Exchanges,False,False,-0.005675188731402159,18
+AAPL,Consumer Electronics,False,False,-0.005136206746101379,17
+GIL.TO,Apparel Manufacturing,False,False,-0.004732524510473013,14
+BN.TO,Asset Management,False,False,-0.002061878563836217,16
+ADM.L,Insurance - Property & Casualty,False,False,-0.0017940625548362732,3
+INTC,Semiconductors,True,True,-0.0015999993775039911,4
+REGN,Biotechnology,False,False,0.00417756475508213,32

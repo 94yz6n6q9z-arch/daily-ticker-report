@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.051923301070928574,102
+MTZ,Engineering & Construction,False,False,-0.047627031803131104,85
+MELI,Internet Retail,False,False,-0.027599865570664406,70
+ISRG,Medical Instruments & Supplies,False,False,-0.026038669049739838,21
+NFLX,Entertainment,False,False,-0.025587519630789757,79
+TCL.AX,Infrastructure Operations,False,False,-0.01293920911848545,71
+ILMN,Diagnostics & Research,False,False,-0.012136586010456085,65
+AAPL,Consumer Electronics,False,False,-0.011077435687184334,77
+ITRK.L,Specialty Business Services,False,False,-0.008818889036774635,70
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.008612814359366894,55
+CRM,Software - Application,False,False,-0.008355667814612389,72
+SPSN.SW,Real Estate - Diversified,False,False,-0.007703959476202726,103
+BESI.AS,Semiconductor Equipment & Materials,True,True,-0.007451049983501434,30
+POLI.TA,Banks - Regional,False,False,-0.006538900546729565,34
+ADM.L,Insurance - Property & Casualty,False,False,-0.006095076911151409,50
+MU,Semiconductors,True,True,-0.005775843281298876,17
+WBC.AX,Banks - Diversified,False,False,-0.0057255905121564865,37
+REA.AX,Internet Content & Information,False,False,-0.005412475671619177,43
+CTSH,Information Technology Services,False,False,-0.005385661963373423,32
+CSU.TO,Software - Application,False,False,-0.005250315181910992,104
+H78.SI,Real Estate - Development,False,False,-0.003870172891765833,53
+SMCI,Computer Hardware,True,True,-0.0038614217191934586,30
+MCHP,Semiconductors,True,True,-0.003738749073818326,30
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.003343248274177313,30
+CSL.AX,Biotechnology,False,False,-0.003238704986870289,31
+SPX.L,Specialty Industrial Machinery,False,False,-0.002306542359292507,58
+JMT.LS,Food Distribution,False,False,-0.002217109315097332,98
+INTC,Semiconductors,True,True,-0.0020573653746396303,4
+QCOM,Semiconductors,True,True,-0.0017270613461732864,30
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0015910447109490633,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0008940761908888817,40
