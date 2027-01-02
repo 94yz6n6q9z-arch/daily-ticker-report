@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.024760054424405098,20
+MELI,Internet Retail,False,False,-0.021058958023786545,8
+NET,Software - Infrastructure,False,False,-0.019536370411515236,24
+TEAM,Software - Application,False,False,-0.018816564232110977,24
+YMM,Software - Application,False,False,-0.018232082948088646,41
+RBLX,Electronic Gaming & Multimedia,False,False,-0.016599683091044426,41
+CRWD,Software - Infrastructure,False,False,-0.015906188637018204,41
+CCL,Travel Services,False,False,-0.015176661312580109,22
+SOFI,Credit Services,False,False,-0.015018604695796967,20
+RKLB,Aerospace & Defense,False,False,-0.014372272416949272,15
+ZS,Software - Infrastructure,False,False,-0.013473591767251492,41
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.01036172267049551,7
+3690.HK,Internet Retail,False,False,-0.010208738036453724,17
+ANET,Computer Hardware,True,False,-0.009876265190541744,13
+RCL,Travel Services,False,False,-0.009721275418996811,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.00948494765907526,18
+STT,Asset Management,False,False,-0.008627833798527718,16
+DDOG,Software - Application,False,False,-0.008253594860434532,11
+AXON,Aerospace & Defense,False,False,-0.00818035751581192,17
+WISE.L,Information Technology Services,False,False,-0.007563533261418343,41
+TOST,Software - Infrastructure,False,False,-0.0074623627588152885,19
+6857.T,Semiconductor Equipment & Materials,True,True,-0.007415568456053734,5
+NTRS,Asset Management,False,False,-0.007227279245853424,25
+NTRA,Diagnostics & Research,False,False,-0.006433612201362848,22
+RBA.TO,Specialty Business Services,False,False,-0.006277144420892,41
+FIX,Engineering & Construction,False,False,-0.00599720748141408,7
+H,Lodging,False,False,-0.0047589936293661594,8
+KKR,Asset Management,False,False,-0.004704790189862251,11
+PWR,Engineering & Construction,False,False,-0.0027074934914708138,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00024105563352350146,1

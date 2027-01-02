@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.022246669977903366,17
+NET,Software - Infrastructure,False,False,-0.01737035997211933,25
+YMM,Software - Application,False,False,-0.01658911071717739,40
+CRWD,Software - Infrastructure,False,False,-0.015025625936686993,40
+TEAM,Software - Application,False,False,-0.015003815293312073,25
+CCL,Travel Services,False,False,-0.014297754503786564,23
+MELI,Internet Retail,False,False,-0.013671964406967163,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.013479053974151611,40
+RKLB,Aerospace & Defense,False,False,-0.013341475278139114,16
+SOFI,Credit Services,False,False,-0.01279634889215231,21
+AXON,Aerospace & Defense,False,False,-0.01239626295864582,18
+WISE.L,Information Technology Services,False,False,-0.010828725062310696,40
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.010362915694713593,18
+ANET,Computer Hardware,True,False,-0.009987677447497845,14
+ZS,Software - Infrastructure,False,False,-0.009835874661803246,40
+TOST,Software - Infrastructure,False,False,-0.009141149930655956,20
+DDOG,Software - Application,False,False,-0.009004950523376465,12
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008974272757768631,7
+9926.HK,Biotechnology,False,False,-0.00882294774055481,25
+STT,Asset Management,False,False,-0.007900954224169254,16
+FIX,Engineering & Construction,False,False,-0.007695547305047512,8
+NTRA,Diagnostics & Research,False,False,-0.007212049327790737,23
+ARGX.BR,Biotechnology,False,False,-0.00719631789252162,37
+H,Lodging,False,False,-0.006559457629919052,9
+RCL,Travel Services,False,False,-0.006440313067287207,25
+NTRS,Asset Management,False,False,-0.0062484899535775185,26
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006093871314078569,5
+RBA.TO,Specialty Business Services,False,False,-0.004464726895093918,40
+PWR,Engineering & Construction,False,False,-0.004332605749368668,8
+1209.HK,Real Estate Services,False,False,-0.003941768780350685,24
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006591093260794878,2

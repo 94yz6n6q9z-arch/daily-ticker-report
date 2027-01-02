@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+NET,Software - Infrastructure,False,False,-0.018258051946759224,24
+TEAM,Software - Application,False,False,-0.017220020294189453,24
+MELI,Internet Retail,False,False,-0.015435617417097092,8
+CRWD,Software - Infrastructure,False,False,-0.015326867811381817,40
+RKLB,Aerospace & Defense,False,False,-0.014571672305464745,15
+CCL,Travel Services,False,False,-0.014243939891457558,22
+RBLX,Electronic Gaming & Multimedia,False,False,-0.013759072870016098,40
+SOFI,Credit Services,False,False,-0.013532503508031368,20
+YMM,Software - Application,False,False,-0.013117361813783646,40
+ZS,Software - Infrastructure,False,False,-0.0107033746317029,40
+ANET,Computer Hardware,True,False,-0.010341423563659191,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009948598220944405,7
+WISE.L,Information Technology Services,False,False,-0.009934406727552414,40
+RCL,Travel Services,False,False,-0.009420252405107021,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008891483768820763,18
+AXON,Aerospace & Defense,False,False,-0.008824359625577927,17
+DDOG,Software - Application,False,False,-0.008656181395053864,11
+STT,Asset Management,False,False,-0.007716464344412088,16
+6857.T,Semiconductor Equipment & Materials,True,True,-0.007344337180256844,5
+TOST,Software - Infrastructure,False,False,-0.0072532836347818375,19
+3690.HK,Internet Retail,False,False,-0.007202487904578447,17
+NTRA,Diagnostics & Research,False,False,-0.006934822537004948,22
+NTRS,Asset Management,False,False,-0.006605913862586021,25
+FIX,Engineering & Construction,False,False,-0.006300952285528183,7
+ARGX.BR,Biotechnology,False,False,-0.005946025252342224,36
+H,Lodging,False,False,-0.0049874065443873405,8
+9926.HK,Biotechnology,False,False,-0.003926675766706467,26
+RBA.TO,Specialty Business Services,False,False,-0.003737481776624918,40
+PWR,Engineering & Construction,False,False,-0.0028414130210876465,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0002528349868953228,1
+1209.HK,Real Estate Services,False,False,0.00033845636062324047,25
