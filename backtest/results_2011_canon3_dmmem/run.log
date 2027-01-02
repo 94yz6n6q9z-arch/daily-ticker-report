@@ -14,12 +14,12 @@
 [fmp] coverage: symbols 640 | with >=8 quarters: 630 | median first income date: 1997-01-31
 [fund] 635 tickers with >= 4 quarters of FMP fundamentals
 [fx] reporting currencies: {'USD': 546, 'CAD': 23, 'JPY': 20, 'EUR': 17, 'CNY': 10, 'GBP': 8, 'TWD': 3, 'KRW': 2}
-[tech] frames for 1890 tickers in 65s
+[tech] frames for 1890 tickers in 64s
 [complex] index inputs: 63 cyclical names on their own tape
 [prices] dropping 122 tickers with price glitches: ['MRNA', 'TSEM.TA', 'ENLT.TA', 'EQX.TO', '6823.HK', 'ABVX.PA', '2330.TW', '2454.TW', '2317.TW', '2308.TW', '3711.TW', '1120.SR', '2881.TW', '2891.TW', '2383.TW'] …
 [sim] 181 month-ends from 2011-12-30 to 2026-12-31
-[regime] ndxsw: forward returns with daily exposure in 35s; share of days fully invested 90%, out 8%
-[regime] ndxsw_bin: forward returns with daily exposure in 34s; share of days fully invested 92%, out 8%
+[regime] ndxsw: forward returns with daily exposure in 34s; share of days fully invested 90%, out 8%
+[regime] ndxsw_bin: forward returns with daily exposure in 33s; share of days fully invested 92%, out 8%
 [fmp-rev] revision features for 0 tickers in 0s; 0% of rows with a target revision
 [sim] 12/181 dates | scored names at 2012-11-30: 401 | 12s
 [sim] 24/181 dates | scored names at 2013-11-29: 411 | 24s
@@ -60,11 +60,11 @@
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
 [daily] G15.U75.G67 done 127s
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
-[daily] G11.G67 done 140s
+[daily] G11.G67 done 141s
 [daily] all vectors done in 146s
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2027-01-02 02:06 UTC · 181 month-ends 2011-12-30 → 2026-12-31 · 1768 tickers with prices · 635 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2027-01-02 02:35 UTC · 181 month-ends 2011-12-30 → 2026-12-31 · 1768 tickers with prices · 635 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -1291,4 +1291,4 @@ The trades, G15.Q75.G67 (multiplier under '2x top-quartile'):
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 584s
+[done] 577s

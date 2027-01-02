@@ -1,36 +1,36 @@
 ticker,industry,complex,cyclical,contribution,days_held
-FTNT,Software - Infrastructure,False,False,-0.021779168397188187,10
-SMCI,Computer Hardware,True,True,-0.021112874150276184,16
-AFRM,Credit Services,False,False,-0.02031833864748478,35
-ABNB,Travel Services,False,False,-0.019817236810922623,58
-DASH,Internet Retail,False,False,-0.019562238827347755,63
-LRCX,Semiconductor Equipment & Materials,True,True,-0.01706908643245697,63
-DDOG,Software - Application,False,False,-0.016553301364183426,55
-TSLA,Auto Manufacturers,False,False,-0.015777967870235443,57
-SOFI,Credit Services,False,False,-0.015415593050420284,43
-NTRA,Diagnostics & Research,False,False,-0.01429281197488308,7
-MPWR,Semiconductors,True,True,-0.013342308811843395,35
-TEAM,Software - Application,False,False,-0.01330589223653078,36
-IOT,Software - Infrastructure,False,False,-0.013207407668232918,62
-BKNG,Travel Services,False,False,-0.013090170919895172,53
-DXCM,Medical Devices,False,False,-0.01288983691483736,12
-LYV,Entertainment,False,False,-0.011813651770353317,63
-ON,Semiconductors,True,True,-0.009672241285443306,61
-WDAY,Software - Application,False,False,-0.009599416516721249,63
-FIX,Engineering & Construction,False,False,-0.009274677373468876,62
-NVDA,Semiconductors,True,True,-0.009270349517464638,18
-MELI,Internet Retail,False,False,-0.008603217080235481,20
-ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008445043116807938,15
-KLAC,Semiconductor Equipment & Materials,True,True,-0.008226592093706131,63
-URI,Rental & Leasing Services,False,False,-0.006700282916426659,63
-NET,Software - Infrastructure,False,False,-0.006413114257156849,22
-ENTG,Semiconductor Equipment & Materials,True,True,-0.005939542315900326,26
-ARGX.BR,Biotechnology,False,False,-0.005770998075604439,63
-TOST,Software - Infrastructure,False,False,-0.00545047502964735,21
-ANET,Computer Hardware,True,False,-0.005412138998508453,56
-RBA.TO,Specialty Business Services,False,False,-0.005043025128543377,32
-PANW,Software - Infrastructure,False,False,-0.00462820939719677,63
-AXON,Aerospace & Defense,False,False,-0.003922789823263884,2
-ZS,Software - Infrastructure,False,False,0.0029137241654098034,22
-CRWD,Software - Infrastructure,False,False,0.008906451985239983,63
-PDD,Internet Retail,False,False,0.010225407779216766,35
+SMCI,Computer Hardware,True,True,-0.025218959897756577,15
+AFRM,Credit Services,False,False,-0.0207607951015234,36
+FTNT,Software - Infrastructure,False,False,-0.020026547834277153,9
+DASH,Internet Retail,False,False,-0.01901252381503582,63
+DDOG,Software - Application,False,False,-0.01782904751598835,54
+ABNB,Travel Services,False,False,-0.017566649243235588,57
+LRCX,Semiconductor Equipment & Materials,True,True,-0.017301170155405998,62
+TSLA,Auto Manufacturers,False,False,-0.014462781138718128,57
+SOFI,Credit Services,False,False,-0.013401205651462078,42
+LYV,Entertainment,False,False,-0.01292266882956028,62
+TEAM,Software - Application,False,False,-0.012683838605880737,37
+MPWR,Semiconductors,True,True,-0.012656977400183678,34
+DXCM,Medical Devices,False,False,-0.011650819331407547,11
+MELI,Internet Retail,False,False,-0.011232715100049973,20
+BKNG,Travel Services,False,False,-0.011067383922636509,53
+NTRA,Diagnostics & Research,False,False,-0.010966184549033642,7
+ON,Semiconductors,True,True,-0.01050817221403122,60
+IOT,Software - Infrastructure,False,False,-0.009602315723896027,61
+WDAY,Software - Application,False,False,-0.009469917044043541,62
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009351564571261406,14
+TOST,Software - Infrastructure,False,False,-0.008785463869571686,21
+URI,Rental & Leasing Services,False,False,-0.00826391950249672,62
+KLAC,Semiconductor Equipment & Materials,True,True,-0.008150972425937653,63
+FIX,Engineering & Construction,False,False,-0.007831483148038387,61
+NVDA,Semiconductors,True,True,-0.006528432480990887,19
+ARGX.BR,Biotechnology,False,False,-0.005862359888851643,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.00458759069442749,25
+RBA.TO,Specialty Business Services,False,False,-0.004441431723535061,33
+PANW,Software - Infrastructure,False,False,-0.003293208545073867,63
+ANET,Computer Hardware,True,False,-0.0023330566473305225,57
+AXON,Aerospace & Defense,False,False,-0.002325979992747307,3
+NET,Software - Infrastructure,False,False,0.00125803891569376,22
+ZS,Software - Infrastructure,False,False,0.0023398189805448055,23
+PDD,Internet Retail,False,False,0.005687413737177849,36
+CRWD,Software - Infrastructure,False,False,0.009190984070301056,63
