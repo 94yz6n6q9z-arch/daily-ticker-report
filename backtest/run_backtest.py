@@ -1206,7 +1206,9 @@ DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_
 
 # exact names for the lane filter (--cyc-filter / --lane-extra): a token that starts with "=" selects one variant, not every name
 # that contains it
-CYC_EXACT = {"=canon": CANON_LANE, "=wait2": CANON_LANE + "; leash-wait 2 sessions"}
+CYC_EXACT = {"=canon": CANON_LANE, "=wait2": CANON_LANE + "; leash-wait 2 sessions",
+             "=share20": CANON_LANE + "; room: sells a share 20% under its high", "=share25": CANON_LANE + "; room: sells a share 25% under its high",
+             "=basket15": CANON_LANE + "; room: sells only once the basket is 15% down", "=basket20": CANON_LANE + "; room: sells only once the basket is 20% down"}
 
 
 def _cyc_match(name: str, tokens: List[str]) -> bool:
