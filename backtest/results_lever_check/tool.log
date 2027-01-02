@@ -1,7 +1,7 @@
 [universe] ADR_MAP: +101 mappings from config/adr_map_auto.csv (129 total)
 [dry-run] 119 names to price (64 cyclical); ADR map 129; prices: cache
 [dry-run] prices for 118 of 119 names; missing: ['^NDX']
-[dry-run] book 2022-12-30 -> 2025-07-31 in 22s: value +120.4%, 26 positions, 59 buys, 33 sells; lane on: True
+[dry-run] book 2022-12-30 -> 2025-07-31 in 23s: value +120.4%, 26 positions, 59 buys, 33 sells; lane on: True
 /home/runner/work/daily-ticker-report/daily-ticker-report/tools/book_dry_run.py:132: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
   df = on.join(off[["value", "exposure", "n"]], rsuffix="_off", how="inner")
 # Leverage check — the live book with and without the leverage rules
@@ -19,7 +19,7 @@ Replay 2022-12-30 → 2025-07-31: 648 sessions. Final value: without the rules +
 
 **With the 25% limit per name (the live setting)**
 
-- days on which a levered name carried more than 25% of the book: 26 (FAIL); largest 25.0%
+- days on which a levered name carried more than 25% of the book: 0 (PASS); largest 25.0%
 - days with a gross exposure above 2x: 0 (PASS); levered days 75, gross exposure on them 1.01–2.00 (median 1.11), positions 4–14
 
 ## Windows in the replay

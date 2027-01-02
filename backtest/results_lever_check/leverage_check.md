@@ -13,7 +13,7 @@ Replay 2022-12-30 → 2025-07-31: 648 sessions. Final value: without the rules +
 
 **With the 25% limit per name (the live setting)**
 
-- days on which a levered name carried more than 25% of the book: 26 (FAIL); largest 25.0%
+- days on which a levered name carried more than 25% of the book: 0 (PASS); largest 25.0%
 - days with a gross exposure above 2x: 0 (PASS); levered days 75, gross exposure on them 1.01–2.00 (median 1.11), positions 4–14
 
 ## Windows in the replay

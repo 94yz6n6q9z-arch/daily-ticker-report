@@ -706,7 +706,7 @@
    "exposure": 1.0,
    "gross": 1.4034,
    "n2x": 2,
-   "max_lev_name": 0.4068
+   "max_lev_name": 0.406833
   },
   {
    "date": "2023-03-23",
@@ -715,7 +715,7 @@
    "exposure": 1.0,
    "gross": 1.401,
    "n2x": 2,
-   "max_lev_name": 0.4037
+   "max_lev_name": 0.403749
   },
   {
    "date": "2023-03-24",
@@ -724,7 +724,7 @@
    "exposure": 1.0,
    "gross": 1.406,
    "n2x": 2,
-   "max_lev_name": 0.4086
+   "max_lev_name": 0.408612
   },
   {
    "date": "2023-03-27",
@@ -733,7 +733,7 @@
    "exposure": 1.0,
    "gross": 1.4104,
    "n2x": 2,
-   "max_lev_name": 0.4105
+   "max_lev_name": 0.410461
   },
   {
    "date": "2023-03-28",
@@ -742,7 +742,7 @@
    "exposure": 1.0,
    "gross": 1.4062,
    "n2x": 2,
-   "max_lev_name": 0.4091
+   "max_lev_name": 0.409147
   },
   {
    "date": "2023-03-29",
@@ -751,7 +751,7 @@
    "exposure": 1.0,
    "gross": 1.3968,
    "n2x": 2,
-   "max_lev_name": 0.4026
+   "max_lev_name": 0.402626
   },
   {
    "date": "2023-03-30",
@@ -760,7 +760,7 @@
    "exposure": 1.0,
    "gross": 1.3958,
    "n2x": 2,
-   "max_lev_name": 0.4051
+   "max_lev_name": 0.405121
   },
   {
    "date": "2023-03-31",
@@ -778,7 +778,7 @@
    "exposure": 1.0,
    "gross": 1.4017,
    "n2x": 2,
-   "max_lev_name": 0.4041
+   "max_lev_name": 0.404118
   },
   {
    "date": "2023-04-04",
@@ -787,7 +787,7 @@
    "exposure": 1.0,
    "gross": 1.4068,
    "n2x": 2,
-   "max_lev_name": 0.4091
+   "max_lev_name": 0.409128
   },
   {
    "date": "2023-04-05",
@@ -796,7 +796,7 @@
    "exposure": 1.0,
    "gross": 1.4119,
    "n2x": 2,
-   "max_lev_name": 0.4183
+   "max_lev_name": 0.418284
   },
   {
    "date": "2023-04-06",
@@ -805,7 +805,7 @@
    "exposure": 1.0,
    "gross": 1.4135,
    "n2x": 2,
-   "max_lev_name": 0.4192
+   "max_lev_name": 0.419208
   },
   {
    "date": "2023-04-10",
@@ -814,7 +814,7 @@
    "exposure": 1.0,
    "gross": 1.4075,
    "n2x": 2,
-   "max_lev_name": 0.4104
+   "max_lev_name": 0.410417
   },
   {
    "date": "2023-04-11",
@@ -823,7 +823,7 @@
    "exposure": 1.0,
    "gross": 1.4067,
    "n2x": 2,
-   "max_lev_name": 0.4069
+   "max_lev_name": 0.40692
   },
   {
    "date": "2023-04-12",
@@ -832,7 +832,7 @@
    "exposure": 1.0,
    "gross": 1.41,
    "n2x": 2,
-   "max_lev_name": 0.4141
+   "max_lev_name": 0.41411
   },
   {
    "date": "2023-04-13",
@@ -841,7 +841,7 @@
    "exposure": 1.0,
    "gross": 1.4054,
    "n2x": 2,
-   "max_lev_name": 0.4076
+   "max_lev_name": 0.407607
   },
   {
    "date": "2023-04-14",
@@ -850,7 +850,7 @@
    "exposure": 1.0,
    "gross": 1.4061,
    "n2x": 2,
-   "max_lev_name": 0.4062
+   "max_lev_name": 0.406173
   },
   {
    "date": "2023-04-17",
@@ -859,7 +859,7 @@
    "exposure": 1.0,
    "gross": 1.402,
    "n2x": 2,
-   "max_lev_name": 0.4128
+   "max_lev_name": 0.412809
   },
   {
    "date": "2023-04-18",
@@ -868,7 +868,7 @@
    "exposure": 1.0,
    "gross": 1.4019,
    "n2x": 2,
-   "max_lev_name": 0.411
+   "max_lev_name": 0.410993
   },
   {
    "date": "2023-04-19",
@@ -877,7 +877,7 @@
    "exposure": 1.0,
    "gross": 1.4008,
    "n2x": 2,
-   "max_lev_name": 0.4139
+   "max_lev_name": 0.413897
   },
   {
    "date": "2023-04-20",
@@ -886,7 +886,7 @@
    "exposure": 1.0,
    "gross": 1.4087,
    "n2x": 2,
-   "max_lev_name": 0.4177
+   "max_lev_name": 0.417736
   },
   {
    "date": "2023-04-21",
@@ -895,7 +895,7 @@
    "exposure": 1.0,
    "gross": 1.4103,
    "n2x": 2,
-   "max_lev_name": 0.4145
+   "max_lev_name": 0.414455
   },
   {
    "date": "2023-04-24",
@@ -904,7 +904,7 @@
    "exposure": 1.0,
    "gross": 1.4079,
    "n2x": 2,
-   "max_lev_name": 0.4124
+   "max_lev_name": 0.412443
   },
   {
    "date": "2023-04-25",
@@ -913,7 +913,7 @@
    "exposure": 1.0,
    "gross": 1.4118,
    "n2x": 2,
-   "max_lev_name": 0.4152
+   "max_lev_name": 0.415184
   },
   {
    "date": "2023-04-26",
@@ -922,7 +922,7 @@
    "exposure": 1.0,
    "gross": 1.4077,
    "n2x": 2,
-   "max_lev_name": 0.4133
+   "max_lev_name": 0.413261
   },
   {
    "date": "2023-04-27",
@@ -931,7 +931,7 @@
    "exposure": 1.0,
    "gross": 1.4225,
    "n2x": 2,
-   "max_lev_name": 0.4274
+   "max_lev_name": 0.427355
   },
   {
    "date": "2023-04-28",
@@ -949,7 +949,7 @@
    "exposure": 1.0,
    "gross": 1.3905,
    "n2x": 2,
-   "max_lev_name": 0.3905
+   "max_lev_name": 0.390528
   },
   {
    "date": "2023-05-02",
@@ -958,7 +958,7 @@
    "exposure": 1.0,
    "gross": 1.3894,
    "n2x": 2,
-   "max_lev_name": 0.3926
+   "max_lev_name": 0.392558
   },
   {
    "date": "2023-05-03",
@@ -967,7 +967,7 @@
    "exposure": 1.0,
    "gross": 1.486,
    "n2x": 2,
-   "max_lev_name": 0.4894
+   "max_lev_name": 0.489432
   },
   {
    "date": "2023-05-04",
@@ -976,7 +976,7 @@
    "exposure": 1.0,
    "gross": 1.4873,
    "n2x": 2,
-   "max_lev_name": 0.4884
+   "max_lev_name": 0.488379
   },
   {
    "date": "2023-05-05",
@@ -985,7 +985,7 @@
    "exposure": 1.0,
    "gross": 1.4848,
    "n2x": 2,
-   "max_lev_name": 0.4874
+   "max_lev_name": 0.487401
   },
   {
    "date": "2023-05-08",
@@ -994,7 +994,7 @@
    "exposure": 1.0,
    "gross": 1.4896,
    "n2x": 2,
-   "max_lev_name": 0.4926
+   "max_lev_name": 0.492629
   },
   {
    "date": "2023-05-09",
@@ -1003,7 +1003,7 @@
    "exposure": 1.0,
    "gross": 1.4934,
    "n2x": 2,
-   "max_lev_name": 0.4938
+   "max_lev_name": 0.493807
   },
   {
    "date": "2023-05-10",
@@ -1012,7 +1012,7 @@
    "exposure": 1.0,
    "gross": 1.4912,
    "n2x": 2,
-   "max_lev_name": 0.5004
+   "max_lev_name": 0.500396
   },
   {
    "date": "2023-05-11",
@@ -1021,7 +1021,7 @@
    "exposure": 1.0,
    "gross": 1.646,
    "n2x": 2,
-   "max_lev_name": 0.6563
+   "max_lev_name": 0.656271
   },
   {
    "date": "2023-05-12",
@@ -1030,7 +1030,7 @@
    "exposure": 1.0,
    "gross": 1.6426,
    "n2x": 2,
-   "max_lev_name": 0.6579
+   "max_lev_name": 0.657887
   },
   {
    "date": "2023-05-15",
@@ -1039,7 +1039,7 @@
    "exposure": 1.0,
    "gross": 1.638,
    "n2x": 2,
-   "max_lev_name": 0.6567
+   "max_lev_name": 0.656654
   },
   {
    "date": "2023-05-16",
@@ -1048,7 +1048,7 @@
    "exposure": 1.0,
    "gross": 1.6395,
    "n2x": 2,
-   "max_lev_name": 0.6582
+   "max_lev_name": 0.65817
   },
   {
    "date": "2023-05-17",
@@ -1057,7 +1057,7 @@
    "exposure": 1.0,
    "gross": 1.6343,
    "n2x": 2,
-   "max_lev_name": 0.6521
+   "max_lev_name": 0.652056
   },
   {
    "date": "2023-05-18",
@@ -1066,7 +1066,7 @@
    "exposure": 1.0,
    "gross": 1.6403,
    "n2x": 2,
-   "max_lev_name": 0.6686
+   "max_lev_name": 0.668598
   },
   {
    "date": "2023-05-19",
@@ -1075,7 +1075,7 @@
    "exposure": 1.0,
    "gross": 1.6461,
    "n2x": 2,
-   "max_lev_name": 0.6774
+   "max_lev_name": 0.677357
   },
   {
    "date": "2023-05-22",
@@ -1084,7 +1084,7 @@
    "exposure": 1.0,
    "gross": 1.6413,
    "n2x": 2,
-   "max_lev_name": 0.6793
+   "max_lev_name": 0.679304
   },
   {
    "date": "2023-05-23",
@@ -1093,7 +1093,7 @@
    "exposure": 1.0,
    "gross": 1.6471,
    "n2x": 2,
-   "max_lev_name": 0.6813
+   "max_lev_name": 0.681336
   },
   {
    "date": "2023-05-24",
@@ -1102,7 +1102,7 @@
    "exposure": 1.0,
    "gross": 1.6528,
    "n2x": 2,
-   "max_lev_name": 0.6788
+   "max_lev_name": 0.678828
   },
   {
    "date": "2023-05-25",
@@ -1111,7 +1111,7 @@
    "exposure": 1.0,
    "gross": 1.6519,
    "n2x": 2,
-   "max_lev_name": 0.6953
+   "max_lev_name": 0.695261
   },
   {
    "date": "2023-05-26",
@@ -1120,7 +1120,7 @@
    "exposure": 1.0,
    "gross": 1.648,
    "n2x": 2,
-   "max_lev_name": 0.6956
+   "max_lev_name": 0.695623
   },
   {
    "date": "2023-05-30",
@@ -1129,7 +1129,7 @@
    "exposure": 1.0,
    "gross": 1.6577,
    "n2x": 2,
-   "max_lev_name": 0.6988
+   "max_lev_name": 0.698817
   },
   {
    "date": "2023-05-31",
@@ -1138,7 +1138,7 @@
    "exposure": 1.0,
    "gross": 1.6667,
    "n2x": 2,
-   "max_lev_name": 0.6667
+   "max_lev_name": 0.666667
   },
   {
    "date": "2023-06-01",
@@ -1147,7 +1147,7 @@
    "exposure": 1.0,
    "gross": 1.6541,
    "n2x": 2,
-   "max_lev_name": 0.6632
+   "max_lev_name": 0.663214
   },
   {
    "date": "2023-06-02",
@@ -1156,7 +1156,7 @@
    "exposure": 1.0,
    "gross": 1.6578,
    "n2x": 2,
-   "max_lev_name": 0.6619
+   "max_lev_name": 0.661905
   },
   {
    "date": "2023-06-05",
@@ -1165,7 +1165,7 @@
    "exposure": 1.0,
    "gross": 1.66,
    "n2x": 2,
-   "max_lev_name": 0.6676
+   "max_lev_name": 0.667577
   },
   {
    "date": "2023-06-06",
@@ -1174,7 +1174,7 @@
    "exposure": 1.0,
    "gross": 1.6507,
    "n2x": 2,
-   "max_lev_name": 0.6578
+   "max_lev_name": 0.657837
   },
   {
    "date": "2023-06-07",
@@ -1183,7 +1183,7 @@
    "exposure": 1.0,
    "gross": 1.6503,
    "n2x": 2,
-   "max_lev_name": 0.6517
+   "max_lev_name": 0.651699
   },
   {
    "date": "2023-06-08",
@@ -1192,7 +1192,7 @@
    "exposure": 1.0,
    "gross": 1.6479,
    "n2x": 2,
-   "max_lev_name": 0.6503
+   "max_lev_name": 0.650332
   },
   {
    "date": "2023-06-09",
@@ -1201,7 +1201,7 @@
    "exposure": 1.0,
    "gross": 1.6528,
    "n2x": 2,
-   "max_lev_name": 0.6584
+   "max_lev_name": 0.658357
   },
   {
    "date": "2023-06-12",
@@ -1210,7 +1210,7 @@
    "exposure": 1.0,
    "gross": 1.6492,
    "n2x": 2,
-   "max_lev_name": 0.6541
+   "max_lev_name": 0.654138
   },
   {
    "date": "2023-06-13",
@@ -1219,7 +1219,7 @@
    "exposure": 1.0,
    "gross": 1.648,
    "n2x": 2,
-   "max_lev_name": 0.6523
+   "max_lev_name": 0.652273
   },
   {
    "date": "2023-06-14",
@@ -1228,7 +1228,7 @@
    "exposure": 1.0,
    "gross": 1.6487,
    "n2x": 2,
-   "max_lev_name": 0.6542
+   "max_lev_name": 0.654234
   },
   {
    "date": "2023-06-15",
@@ -1237,7 +1237,7 @@
    "exposure": 1.0,
    "gross": 1.6538,
    "n2x": 2,
-   "max_lev_name": 0.6693
+   "max_lev_name": 0.669276
   },
   {
    "date": "2023-06-16",
@@ -1246,7 +1246,7 @@
    "exposure": 1.0,
    "gross": 1.6536,
    "n2x": 2,
-   "max_lev_name": 0.6759
+   "max_lev_name": 0.675944
   },
   {
    "date": "2023-06-20",
@@ -1255,7 +1255,7 @@
    "exposure": 1.0,
    "gross": 1.6533,
    "n2x": 2,
-   "max_lev_name": 0.6724
+   "max_lev_name": 0.672441
   },
   {
    "date": "2023-06-21",
@@ -1264,7 +1264,7 @@
    "exposure": 1.0,
    "gross": 1.6553,
    "n2x": 2,
-   "max_lev_name": 0.681
+   "max_lev_name": 0.680974
   },
   {
    "date": "2023-06-22",
@@ -1273,7 +1273,7 @@
    "exposure": 1.0,
    "gross": 1.654,
    "n2x": 2,
-   "max_lev_name": 0.6767
+   "max_lev_name": 0.676698
   },
   {
    "date": "2023-06-23",
@@ -1282,7 +1282,7 @@
    "exposure": 1.0,
    "gross": 1.6558,
    "n2x": 2,
-   "max_lev_name": 0.6842
+   "max_lev_name": 0.684181
   },
   {
    "date": "2023-06-26",
@@ -1291,7 +1291,7 @@
    "exposure": 1.0,
    "gross": 1.6528,
    "n2x": 2,
-   "max_lev_name": 0.6741
+   "max_lev_name": 0.674071
   },
   {
    "date": "2023-06-27",
@@ -1300,7 +1300,7 @@
    "exposure": 1.0,
    "gross": 1.6434,
    "n2x": 2,
-   "max_lev_name": 0.659
+   "max_lev_name": 0.659033
   },
   {
    "date": "2023-06-28",
@@ -1309,7 +1309,7 @@
    "exposure": 1.0,
    "gross": 1.6478,
    "n2x": 2,
-   "max_lev_name": 0.6564
+   "max_lev_name": 0.656376
   },
   {
    "date": "2023-06-29",
@@ -1318,7 +1318,7 @@
    "exposure": 1.0,
    "gross": 1.6448,
    "n2x": 2,
-   "max_lev_name": 0.6476
+   "max_lev_name": 0.647624
   },
   {
    "date": "2023-06-30",
@@ -1336,7 +1336,7 @@
    "exposure": 1.0,
    "gross": 1.6611,
    "n2x": 2,
-   "max_lev_name": 0.6651
+   "max_lev_name": 0.665054
   },
   {
    "date": "2023-07-05",
@@ -1345,7 +1345,7 @@
    "exposure": 1.0,
    "gross": 1.6663,
    "n2x": 2,
-   "max_lev_name": 0.6753
+   "max_lev_name": 0.675251
   },
   {
    "date": "2023-07-06",
@@ -1354,7 +1354,7 @@
    "exposure": 1.0,
    "gross": 1.6628,
    "n2x": 2,
-   "max_lev_name": 0.6647
+   "max_lev_name": 0.664704
   },
   {
    "date": "2023-07-07",
@@ -1363,7 +1363,7 @@
    "exposure": 1.0,
    "gross": 1.6607,
    "n2x": 2,
-   "max_lev_name": 0.6644
+   "max_lev_name": 0.664442
   },
   {
    "date": "2023-07-10",
@@ -1372,7 +1372,7 @@
    "exposure": 1.0,
    "gross": 1.6569,
    "n2x": 2,
-   "max_lev_name": 0.6581
+   "max_lev_name": 0.658081
   },
   {
    "date": "2023-07-11",
@@ -1381,7 +1381,7 @@
    "exposure": 1.0,
    "gross": 1.653,
    "n2x": 2,
-   "max_lev_name": 0.6554
+   "max_lev_name": 0.65541
   },
   {
    "date": "2023-07-12",
@@ -1390,7 +1390,7 @@
    "exposure": 1.0,
    "gross": 1.6523,
    "n2x": 2,
-   "max_lev_name": 0.6578
+   "max_lev_name": 0.657813
   },
   {
    "date": "2023-07-13",
@@ -1399,7 +1399,7 @@
    "exposure": 1.0,
    "gross": 1.6513,
    "n2x": 2,
-   "max_lev_name": 0.656
+   "max_lev_name": 0.656009
   },
   {
    "date": "2023-07-14",
@@ -1408,7 +1408,7 @@
    "exposure": 1.0,
    "gross": 1.6554,
    "n2x": 2,
-   "max_lev_name": 0.6756
+   "max_lev_name": 0.675568
   },
   {
    "date": "2023-07-17",
@@ -1417,7 +1417,7 @@
    "exposure": 1.0,
    "gross": 1.6458,
    "n2x": 2,
-   "max_lev_name": 0.6476
+   "max_lev_name": 0.647602
   },
   {
    "date": "2023-07-18",
@@ -1426,7 +1426,7 @@
    "exposure": 1.0,
    "gross": 1.6434,
    "n2x": 2,
-   "max_lev_name": 0.6446
+   "max_lev_name": 0.64464
   },
   {
    "date": "2023-07-19",
@@ -1435,7 +1435,7 @@
    "exposure": 1.0,
    "gross": 1.6455,
    "n2x": 2,
-   "max_lev_name": 0.647
+   "max_lev_name": 0.647033
   },
   {
    "date": "2023-07-20",
@@ -1444,7 +1444,7 @@
    "exposure": 1.0,
    "gross": 1.645,
    "n2x": 2,
-   "max_lev_name": 0.6454
+   "max_lev_name": 0.645435
   },
   {
    "date": "2023-07-21",
@@ -1453,7 +1453,7 @@
    "exposure": 1.0,
    "gross": 1.6437,
    "n2x": 2,
-   "max_lev_name": 0.6439
+   "max_lev_name": 0.643853
   },
   {
    "date": "2023-07-24",
@@ -1462,7 +1462,7 @@
    "exposure": 1.0,
    "gross": 1.6448,
    "n2x": 2,
-   "max_lev_name": 0.6508
+   "max_lev_name": 0.650824
   },
   {
    "date": "2023-07-25",
@@ -1471,7 +1471,7 @@
    "exposure": 1.0,
    "gross": 1.6422,
    "n2x": 2,
-   "max_lev_name": 0.6433
+   "max_lev_name": 0.64332
   },
   {
    "date": "2023-07-26",
@@ -1480,7 +1480,7 @@
    "exposure": 1.0,
    "gross": 1.6409,
    "n2x": 2,
-   "max_lev_name": 0.6446
+   "max_lev_name": 0.64458
   },
   {
    "date": "2023-07-27",
@@ -1489,7 +1489,7 @@
    "exposure": 1.0,
    "gross": 1.6434,
    "n2x": 2,
-   "max_lev_name": 0.6505
+   "max_lev_name": 0.650525
   },
   {
    "date": "2023-07-28",
@@ -1498,7 +1498,7 @@
    "exposure": 1.0,
    "gross": 1.6387,
    "n2x": 2,
-   "max_lev_name": 0.6406
+   "max_lev_name": 0.640556
   },
   {
    "date": "2023-07-31",
@@ -1507,7 +1507,7 @@
    "exposure": 1.0,
    "gross": 1.6667,
    "n2x": 2,
-   "max_lev_name": 0.6667
+   "max_lev_name": 0.666667
   },
   {
    "date": "2023-08-01",
@@ -1516,7 +1516,7 @@
    "exposure": 1.0,
    "gross": 1.6629,
    "n2x": 2,
-   "max_lev_name": 0.6657
+   "max_lev_name": 0.66567
   },
   {
    "date": "2023-08-02",
@@ -1525,7 +1525,7 @@
    "exposure": 1.0,
    "gross": 1.6654,
    "n2x": 2,
-   "max_lev_name": 0.6729
+   "max_lev_name": 0.672916
   },
   {
    "date": "2023-08-03",
@@ -1534,7 +1534,7 @@
    "exposure": 1.0,
    "gross": 1.6646,
    "n2x": 2,
-   "max_lev_name": 0.6697
+   "max_lev_name": 0.669689
   },
   {
    "date": "2023-08-04",
@@ -1543,7 +1543,7 @@
    "exposure": 1.0,
    "gross": 1.664,
    "n2x": 2,
-   "max_lev_name": 0.6755
+   "max_lev_name": 0.675547
   },
   {
    "date": "2023-08-07",
@@ -1552,7 +1552,7 @@
    "exposure": 1.0,
    "gross": 1.6641,
    "n2x": 2,
-   "max_lev_name": 0.6714
+   "max_lev_name": 0.671438
   },
   {
    "date": "2023-08-08",
@@ -1561,7 +1561,7 @@
    "exposure": 1.0,
    "gross": 1.6655,
    "n2x": 2,
-   "max_lev_name": 0.6718
+   "max_lev_name": 0.671834
   },
   {
    "date": "2023-08-09",
@@ -1570,7 +1570,7 @@
    "exposure": 1.0,
    "gross": 1.6686,
    "n2x": 2,
-   "max_lev_name": 0.6801
+   "max_lev_name": 0.680131
   },
   {
    "date": "2023-08-10",
@@ -1579,7 +1579,7 @@
    "exposure": 1.0,
    "gross": 1.6735,
    "n2x": 2,
-   "max_lev_name": 0.6906
+   "max_lev_name": 0.690618
   },
   {
    "date": "2023-08-11",
@@ -1588,7 +1588,7 @@
    "exposure": 1.0,
    "gross": 1.6733,
    "n2x": 2,
-   "max_lev_name": 0.693
+   "max_lev_name": 0.692979
   },
   {
    "date": "2023-08-14",
@@ -1597,7 +1597,7 @@
    "exposure": 1.0,
    "gross": 1.6699,
    "n2x": 2,
-   "max_lev_name": 0.6813
+   "max_lev_name": 0.681278
   },
   {
    "date": "2023-08-15",
@@ -1606,7 +1606,7 @@
    "exposure": 1.0,
    "gross": 1.6729,
    "n2x": 2,
-   "max_lev_name": 0.691
+   "max_lev_name": 0.690957
   },
   {
    "date": "2023-08-16",
@@ -1615,7 +1615,7 @@
    "exposure": 1.0,
    "gross": 1.6762,
    "n2x": 2,
-   "max_lev_name": 0.7002
+   "max_lev_name": 0.700219
   },
   {
    "date": "2023-08-17",
@@ -1624,7 +1624,7 @@
    "exposure": 1.0,
    "gross": 1.5065,
    "n2x": 1,
-   "max_lev_name": 1.0131
+   "max_lev_name": 1.013071
   },
   {
    "date": "2023-08-18",
@@ -1633,7 +1633,7 @@
    "exposure": 1.0,
    "gross": 1.5066,
    "n2x": 1,
-   "max_lev_name": 1.0131
+   "max_lev_name": 1.013119
   },
   {
    "date": "2023-08-21",
@@ -1642,7 +1642,7 @@
    "exposure": 1.0,
    "gross": 1.5086,
    "n2x": 1,
-   "max_lev_name": 1.0172
+   "max_lev_name": 1.017157
   },
   {
    "date": "2023-08-22",
@@ -1651,7 +1651,7 @@
    "exposure": 1.0,
    "gross": 1.5085,
    "n2x": 1,
-   "max_lev_name": 1.017
+   "max_lev_name": 1.016977
   },
   {
    "date": "2023-08-23",
@@ -1660,7 +1660,7 @@
    "exposure": 1.0,
    "gross": 1.5118,
    "n2x": 1,
-   "max_lev_name": 1.0237
+   "max_lev_name": 1.023697
   },
   {
    "date": "2023-08-24",
@@ -1669,7 +1669,7 @@
    "exposure": 1.0,
    "gross": 1.5098,
    "n2x": 1,
-   "max_lev_name": 1.0196
+   "max_lev_name": 1.019642
   },
   {
    "date": "2023-08-25",
@@ -1678,7 +1678,7 @@
    "exposure": 1.0,
    "gross": 1.5067,
    "n2x": 1,
-   "max_lev_name": 1.0135
+   "max_lev_name": 1.013479
   },
   {
    "date": "2023-08-28",
@@ -1687,7 +1687,7 @@
    "exposure": 1.0,
    "gross": 1.505,
    "n2x": 1,
-   "max_lev_name": 1.0099
+   "max_lev_name": 1.009946
   },
   {
    "date": "2023-08-29",
@@ -1696,7 +1696,7 @@
    "exposure": 1.0,
    "gross": 1.5027,
    "n2x": 1,
-   "max_lev_name": 1.0054
+   "max_lev_name": 1.005434
   },
   {
    "date": "2023-08-30",
@@ -1705,7 +1705,7 @@
    "exposure": 1.0,
    "gross": 1.5001,
    "n2x": 1,
-   "max_lev_name": 1.0001
+   "max_lev_name": 1.000117
   },
   {
    "date": "2023-08-31",
@@ -1903,7 +1903,7 @@
    "exposure": 1.0,
    "gross": 1.5061,
    "n2x": 1,
-   "max_lev_name": 1.0123
+   "max_lev_name": 1.012279
   },
   {
    "date": "2023-10-03",
@@ -1912,7 +1912,7 @@
    "exposure": 1.0,
    "gross": 1.5088,
    "n2x": 1,
-   "max_lev_name": 1.0177
+   "max_lev_name": 1.017666
   },
   {
    "date": "2023-10-04",
@@ -1921,7 +1921,7 @@
    "exposure": 1.0,
    "gross": 1.5112,
    "n2x": 1,
-   "max_lev_name": 1.0224
+   "max_lev_name": 1.022369
   },
   {
    "date": "2023-10-05",
@@ -1930,7 +1930,7 @@
    "exposure": 1.0,
    "gross": 1.5199,
    "n2x": 1,
-   "max_lev_name": 1.0399
+   "max_lev_name": 1.03986
   },
   {
    "date": "2023-10-06",
@@ -1939,7 +1939,7 @@
    "exposure": 1.0,
    "gross": 1.5182,
    "n2x": 1,
-   "max_lev_name": 1.0363
+   "max_lev_name": 1.036328
   },
   {
    "date": "2023-10-09",
@@ -1948,7 +1948,7 @@
    "exposure": 1.0,
    "gross": 1.5155,
    "n2x": 1,
-   "max_lev_name": 1.031
+   "max_lev_name": 1.030962
   },
   {
    "date": "2023-10-10",
@@ -1957,7 +1957,7 @@
    "exposure": 1.0,
    "gross": 1.5119,
    "n2x": 1,
-   "max_lev_name": 1.0238
+   "max_lev_name": 1.02376
   },
   {
    "date": "2023-10-11",
@@ -1966,7 +1966,7 @@
    "exposure": 1.0,
    "gross": 1.5125,
    "n2x": 1,
-   "max_lev_name": 1.025
+   "max_lev_name": 1.024988
   },
   {
    "date": "2023-10-12",
@@ -1975,7 +1975,7 @@
    "exposure": 1.0,
    "gross": 1.5188,
    "n2x": 1,
-   "max_lev_name": 1.0376
+   "max_lev_name": 1.037564
   },
   {
    "date": "2023-10-13",
@@ -1984,7 +1984,7 @@
    "exposure": 1.0,
    "gross": 1.5215,
    "n2x": 1,
-   "max_lev_name": 1.043
+   "max_lev_name": 1.042959
   },
   {
    "date": "2023-10-16",
@@ -1993,7 +1993,7 @@
    "exposure": 1.0,
    "gross": 1.5179,
    "n2x": 1,
-   "max_lev_name": 1.0358
+   "max_lev_name": 1.035792
   },
   {
    "date": "2023-10-17",
@@ -2002,7 +2002,7 @@
    "exposure": 1.0,
    "gross": 1.5059,
    "n2x": 1,
-   "max_lev_name": 1.0118
+   "max_lev_name": 1.011844
   },
   {
    "date": "2023-10-18",
@@ -2011,7 +2011,7 @@
    "exposure": 1.0,
    "gross": 1.5016,
    "n2x": 1,
-   "max_lev_name": 1.0032
+   "max_lev_name": 1.003203
   },
   {
    "date": "2023-10-19",
@@ -2020,7 +2020,7 @@
    "exposure": 1.0,
    "gross": 1.5083,
    "n2x": 1,
-   "max_lev_name": 1.0167
+   "max_lev_name": 1.016684
   },
   {
    "date": "2023-10-20",
@@ -2029,7 +2029,7 @@
    "exposure": 1.0,
    "gross": 1.5104,
    "n2x": 1,
-   "max_lev_name": 1.0208
+   "max_lev_name": 1.020818
   },
   {
    "date": "2023-10-23",
@@ -2038,7 +2038,7 @@
    "exposure": 1.0,
    "gross": 1.5234,
    "n2x": 1,
-   "max_lev_name": 1.0469
+   "max_lev_name": 1.046855
   },
   {
    "date": "2023-10-24",
@@ -2047,7 +2047,7 @@
    "exposure": 1.0,
    "gross": 1.523,
    "n2x": 1,
-   "max_lev_name": 1.046
+   "max_lev_name": 1.046025
   },
   {
    "date": "2023-10-25",
@@ -2119,7 +2119,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0111
+   "max_lev_name": 1.011135
   },
   {
    "date": "2023-11-06",
@@ -2128,7 +2128,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0202
+   "max_lev_name": 1.020208
   },
   {
    "date": "2023-11-07",
@@ -2137,7 +2137,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0117
+   "max_lev_name": 1.011747
   },
   {
    "date": "2023-11-08",
@@ -2146,7 +2146,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0295
+   "max_lev_name": 1.029513
   },
   {
    "date": "2023-11-09",
@@ -2155,7 +2155,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0351
+   "max_lev_name": 1.035112
   },
   {
    "date": "2023-11-10",
@@ -2164,7 +2164,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0358
+   "max_lev_name": 1.035819
   },
   {
    "date": "2023-11-13",
@@ -2173,7 +2173,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0469
+   "max_lev_name": 1.046912
   },
   {
    "date": "2023-11-14",
@@ -2182,7 +2182,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0423
+   "max_lev_name": 1.042264
   },
   {
    "date": "2023-11-15",
@@ -2191,7 +2191,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0195
+   "max_lev_name": 1.019496
   },
   {
    "date": "2023-11-16",
@@ -2200,7 +2200,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0071
+   "max_lev_name": 1.00713
   },
   {
    "date": "2023-11-17",
@@ -2209,7 +2209,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0142
+   "max_lev_name": 1.014249
   },
   {
    "date": "2023-11-20",
@@ -2218,7 +2218,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0136
+   "max_lev_name": 1.013609
   },
   {
    "date": "2023-11-21",
@@ -2227,7 +2227,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0058
+   "max_lev_name": 1.005797
   },
   {
    "date": "2023-11-22",
@@ -2236,7 +2236,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0186
+   "max_lev_name": 1.018586
   },
   {
    "date": "2023-11-24",
@@ -2245,7 +2245,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0316
+   "max_lev_name": 1.031629
   },
   {
    "date": "2023-11-27",
@@ -2254,7 +2254,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0281
+   "max_lev_name": 1.028141
   },
   {
    "date": "2023-11-28",
@@ -2263,7 +2263,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0342
+   "max_lev_name": 1.034217
   },
   {
    "date": "2023-11-29",
@@ -2272,7 +2272,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0388
+   "max_lev_name": 1.038849
   },
   {
    "date": "2023-11-30",
@@ -2290,7 +2290,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0108
+   "max_lev_name": 1.010801
   },
   {
    "date": "2023-12-04",
@@ -2299,7 +2299,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0133
+   "max_lev_name": 1.013347
   },
   {
    "date": "2023-12-05",
@@ -2308,7 +2308,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.03
+   "max_lev_name": 1.029955
   },
   {
    "date": "2023-12-06",
@@ -2317,7 +2317,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0262
+   "max_lev_name": 1.026225
   },
   {
    "date": "2023-12-07",
@@ -2326,7 +2326,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0275
+   "max_lev_name": 1.027543
   },
   {
    "date": "2023-12-08",
@@ -2335,7 +2335,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0307
+   "max_lev_name": 1.030729
   },
   {
    "date": "2023-12-11",
@@ -2344,7 +2344,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 2,
-   "max_lev_name": 1.0003
+   "max_lev_name": 1.000306
   },
   {
    "date": "2023-12-12",
@@ -2353,7 +2353,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 3,
-   "max_lev_name": 0.6779
+   "max_lev_name": 0.677916
   },
   {
    "date": "2023-12-13",
@@ -2362,7 +2362,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 3,
-   "max_lev_name": 0.6783
+   "max_lev_name": 0.678339
   },
   {
    "date": "2023-12-14",
@@ -2371,7 +2371,7 @@
    "exposure": 1.0,
    "gross": 2.0,
    "n2x": 3,
-   "max_lev_name": 0.678
+   "max_lev_name": 0.678039
   },
   {
    "date": "2023-12-15",
@@ -5422,7 +5422,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 1.0307
+   "max_lev_name": 1.030741
   },
   {
    "date": "2025-04-24",
@@ -5431,7 +5431,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 1.0315
+   "max_lev_name": 1.031482
   },
   {
    "date": "2025-04-25",
@@ -5440,7 +5440,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 1.0368
+   "max_lev_name": 1.036765
   },
   {
    "date": "2025-04-28",
@@ -5449,7 +5449,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.5177
+   "max_lev_name": 0.51766
   },
   {
    "date": "2025-04-29",
@@ -5458,7 +5458,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.5133
+   "max_lev_name": 0.513341
   },
   {
    "date": "2025-04-30",
@@ -5476,7 +5476,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.4094
+   "max_lev_name": 0.409433
   },
   {
    "date": "2025-05-02",
@@ -5485,7 +5485,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.4186
+   "max_lev_name": 0.418583
   },
   {
    "date": "2025-05-05",
@@ -5494,7 +5494,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.4078
+   "max_lev_name": 0.407793
   },
   {
    "date": "2025-05-06",
@@ -5503,7 +5503,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.4211
+   "max_lev_name": 0.421065
   },
   {
    "date": "2025-05-07",
@@ -5512,7 +5512,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.4238
+   "max_lev_name": 0.423845
   },
   {
    "date": "2025-05-08",
@@ -5521,7 +5521,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2951
+   "max_lev_name": 0.295058
   },
   {
    "date": "2025-05-09",
@@ -5530,7 +5530,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.3052
+   "max_lev_name": 0.305176
   },
   {
    "date": "2025-05-12",
@@ -5539,7 +5539,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.301
+   "max_lev_name": 0.301007
   },
   {
    "date": "2025-05-13",
@@ -5548,7 +5548,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.3026
+   "max_lev_name": 0.302612
   },
   {
    "date": "2025-05-14",
@@ -5557,7 +5557,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2718
+   "max_lev_name": 0.271806
   },
   {
    "date": "2025-05-15",
@@ -5566,7 +5566,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2794
+   "max_lev_name": 0.279364
   },
   {
    "date": "2025-05-16",
@@ -5575,7 +5575,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2775
+   "max_lev_name": 0.277478
   },
   {
    "date": "2025-05-19",
@@ -5584,7 +5584,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2759
+   "max_lev_name": 0.275896
   },
   {
    "date": "2025-05-20",
@@ -5593,7 +5593,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2772
+   "max_lev_name": 0.277206
   },
   {
    "date": "2025-05-21",
@@ -5602,7 +5602,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2794
+   "max_lev_name": 0.279387
   },
   {
    "date": "2025-05-22",
@@ -5611,7 +5611,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2499
+   "max_lev_name": 0.249917
   },
   {
    "date": "2025-05-23",
@@ -5620,7 +5620,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.25
+   "max_lev_name": 0.249967
   },
   {
    "date": "2025-05-27",
@@ -5629,7 +5629,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2295
+   "max_lev_name": 0.229503
   },
   {
    "date": "2025-05-28",
@@ -5638,7 +5638,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2276
+   "max_lev_name": 0.227647
   },
   {
    "date": "2025-05-29",
@@ -5647,7 +5647,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.2081
+   "max_lev_name": 0.208084
   },
   {
    "date": "2025-05-30",
@@ -5656,7 +5656,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1818
+   "max_lev_name": 0.181818
   },
   {
    "date": "2025-06-02",
@@ -5665,7 +5665,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1885
+   "max_lev_name": 0.188523
   },
   {
    "date": "2025-06-03",
@@ -5674,7 +5674,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1901
+   "max_lev_name": 0.190122
   },
   {
    "date": "2025-06-04",
@@ -5683,7 +5683,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1913
+   "max_lev_name": 0.191276
   },
   {
    "date": "2025-06-05",
@@ -5692,7 +5692,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1751
+   "max_lev_name": 0.175113
   },
   {
    "date": "2025-06-06",
@@ -5701,7 +5701,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1793
+   "max_lev_name": 0.179271
   },
   {
    "date": "2025-06-09",
@@ -5710,7 +5710,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1752
+   "max_lev_name": 0.175181
   },
   {
    "date": "2025-06-10",
@@ -5719,7 +5719,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.174
+   "max_lev_name": 0.173977
   },
   {
    "date": "2025-06-11",
@@ -5728,7 +5728,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.177
+   "max_lev_name": 0.177004
   },
   {
    "date": "2025-06-12",
@@ -5737,7 +5737,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1757
+   "max_lev_name": 0.175669
   },
   {
    "date": "2025-06-13",
@@ -5746,7 +5746,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1627
+   "max_lev_name": 0.162663
   },
   {
    "date": "2025-06-16",
@@ -5755,7 +5755,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1708
+   "max_lev_name": 0.170777
   },
   {
    "date": "2025-06-17",
@@ -5764,7 +5764,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1689
+   "max_lev_name": 0.168863
   },
   {
    "date": "2025-06-18",
@@ -5773,7 +5773,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1823
+   "max_lev_name": 0.182308
   },
   {
    "date": "2025-06-20",
@@ -5782,7 +5782,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.1563
+   "max_lev_name": 0.156289
   },
   {
    "date": "2025-06-23",
@@ -5791,7 +5791,7 @@
    "exposure": 2.0,
    "gross": 2.0,
    "n2x": 0,
-   "max_lev_name": 0.154
+   "max_lev_name": 0.153991
   },
   {
    "date": "2025-06-24",
