@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+010120.KS,Electrical Equipment & Parts,False,False,-0.027870163321495056,53
+247540.KQ,Electrical Equipment & Parts,False,False,-0.02493181824684143,14
+FTNT,Software - Infrastructure,False,False,-0.021912114694714546,10
+AFRM,Credit Services,False,False,-0.021837662905454636,36
+SMCI,Computer Hardware,True,True,-0.021447831764817238,16
+WISE.L,Information Technology Services,False,False,-0.02143317088484764,63
+DASH,Internet Retail,False,False,-0.01928439363837242,64
+DDOG,Software - Application,False,False,-0.01674863137304783,55
+SOFI,Credit Services,False,False,-0.014677251689136028,43
+NTRA,Diagnostics & Research,False,False,-0.014482948929071426,7
+TSLA,Auto Manufacturers,False,False,-0.014375489205121994,57
+TEAM,Software - Application,False,False,-0.01321637723594904,37
+DXCM,Medical Devices,False,False,-0.012789444997906685,12
+BKNG,Travel Services,False,False,-0.01270679198205471,53
+LYV,Entertainment,False,False,-0.011884856969118118,63
+IOT,Software - Infrastructure,False,False,-0.010973752476274967,62
+IBKR,Capital Markets,False,False,-0.010805254802107811,58
+003670.KS,Electrical Equipment & Parts,False,False,-0.009466134011745453,15
+ON,Semiconductors,True,True,-0.009393825195729733,61
+NVDA,Semiconductors,True,True,-0.009228215552866459,19
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008652953431010246,15
+MELI,Internet Retail,False,False,-0.008610880933701992,20
+323410.KS,Banks - Regional,False,False,-0.006677574478089809,7
+ARGX.BR,Biotechnology,False,False,-0.00557045778259635,64
+NET,Software - Infrastructure,False,False,-0.005509102717041969,22
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005509077571332455,26
+URI,Rental & Leasing Services,False,False,-0.005485317204147577,63
+RBA.TO,Specialty Business Services,False,False,-0.005451985169202089,33
+TOST,Software - Infrastructure,False,False,-0.005424188449978828,21
+PANW,Software - Infrastructure,False,False,-0.0038478593342006207,64
+ANET,Computer Hardware,True,False,-0.0027330387383699417,57
+FCNCA,Banks - Regional,False,False,0.0005202293395996094,39
+NU,Banks - Regional,False,False,0.0014936216175556183,63
+ZS,Software - Infrastructure,False,False,0.0026991558261215687,23
+CRWD,Software - Infrastructure,False,False,0.010088547132909298,64
+PDD,Internet Retail,False,False,0.01072843186557293,36

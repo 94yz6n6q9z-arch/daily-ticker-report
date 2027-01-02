@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+010120.KS,Electrical Equipment & Parts,False,False,-0.030645737424492836,53
+WISE.L,Information Technology Services,False,False,-0.024647312238812447,62
+SMCI,Computer Hardware,True,True,-0.024577459320425987,16
+FTNT,Software - Infrastructure,False,False,-0.024068742990493774,10
+DDOG,Software - Application,False,False,-0.01991937682032585,55
+SOFI,Credit Services,False,False,-0.017308847978711128,43
+TEAM,Software - Application,False,False,-0.015541667118668556,36
+IOT,Software - Infrastructure,False,False,-0.015388630330562592,62
+DXCM,Medical Devices,False,False,-0.014705603010952473,12
+OKTA,Software - Infrastructure,False,False,-0.014517512172460556,16
+BKNG,Travel Services,False,False,-0.014383269473910332,53
+LYV,Entertainment,False,False,-0.013252509757876396,63
+IBKR,Capital Markets,False,False,-0.012350046075880527,58
+ON,Semiconductors,True,True,-0.010793459601700306,61
+NVDA,Semiconductors,True,True,-0.010529378429055214,18
+MELI,Internet Retail,False,False,-0.01032535545527935,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009760393761098385,15
+323410.KS,Banks - Regional,False,False,-0.007501463405787945,7
+URI,Rental & Leasing Services,False,False,-0.006779172457754612,63
+NET,Software - Infrastructure,False,False,-0.006770001724362373,22
+ARGX.BR,Biotechnology,False,False,-0.006643842440098524,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006583720445632935,26
+ANET,Computer Hardware,True,False,-0.006452836096286774,56
+TOST,Software - Infrastructure,False,False,-0.006192320957779884,21
+PANW,Software - Infrastructure,False,False,-0.005741015076637268,63
+NOW,Software - Application,False,False,-0.0015551988035440445,63
+NU,Banks - Regional,False,False,0.0007948874845169485,62
+ZS,Software - Infrastructure,False,False,0.0032418027985841036,22
+FCNCA,Banks - Regional,False,False,0.004896860104054213,38
+CRWD,Software - Infrastructure,False,False,0.009946240112185478,63
+PDD,Internet Retail,False,False,0.011096582747995853,35

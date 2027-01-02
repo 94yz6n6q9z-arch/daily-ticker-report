@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.022235272452235222,35
+AFRM,Credit Services,False,False,-0.01978527195751667,15
+GRAB,Software - Application,False,False,-0.01680971123278141,35
+NET,Software - Infrastructure,False,False,-0.014430060982704163,19
+CRWD,Software - Infrastructure,False,False,-0.01332372147589922,35
+TEAM,Software - Application,False,False,-0.012881800532341003,19
+SOFI,Credit Services,False,False,-0.012799456715583801,15
+MELI,Internet Retail,False,False,-0.011450578458607197,8
+RKLB,Aerospace & Defense,False,False,-0.010946002788841724,10
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01058199629187584,35
+8306.T,Banks - Diversified,False,False,-0.010384705848991871,33
+YMM,Software - Application,False,False,-0.010371578857302666,35
+CCL,Travel Services,False,False,-0.010077773593366146,17
+ZS,Software - Infrastructure,False,False,-0.008957022801041603,35
+003230.KS,Packaged Foods,False,False,-0.008746462874114513,34
+INSM,Biotechnology,False,False,-0.007994774729013443,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007402551360428333,7
+RCL,Travel Services,False,False,-0.0069030458107590675,19
+WISE.L,Information Technology Services,False,False,-0.006765971425920725,35
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.006756510119885206,14
+AXON,Aerospace & Defense,False,False,-0.00617614109069109,12
+STT,Asset Management,False,False,-0.005977940745651722,16
+6857.T,Semiconductor Equipment & Materials,True,True,-0.005240390542894602,4
+NTRA,Diagnostics & Research,False,False,-0.005083354189991951,17
+3690.HK,Internet Retail,False,False,-0.005077689420431852,17
+TOST,Software - Infrastructure,False,False,-0.004988138563930988,14
+RBA.TO,Specialty Business Services,False,False,-0.004343788139522076,35
+NTRS,Asset Management,False,False,-0.004308884032070637,20
+ANET,Computer Hardware,True,False,-0.00400562584400177,8
+DDOG,Software - Application,False,False,-0.0034100147895514965,6
+ARGX.BR,Biotechnology,False,False,-0.003362074727192521,31
+KKR,Asset Management,False,False,-0.0019641974940896034,6
+NOW,Software - Application,False,False,-0.0019342402229085565,8
+267260.KS,Electrical Equipment & Parts,False,False,-0.0017919205129146576,11
+FIX,Engineering & Construction,False,False,0.00031783877057023346,2
+H,Lodging,False,False,0.000577140657696873,3
+012450.KS,Aerospace & Defense,False,False,0.005023022182285786,34
