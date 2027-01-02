@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.02539966069161892,16
+FTNT,Software - Infrastructure,False,False,-0.025315746665000916,10
+AFRM,Credit Services,False,False,-0.023878788575530052,36
+1211.HK,Auto Manufacturers,False,False,-0.022364381700754166,16
+DASH,Internet Retail,False,False,-0.021518446505069733,64
+DDOG,Software - Application,False,False,-0.018768515437841415,55
+SOFI,Credit Services,False,False,-0.015990227460861206,43
+NTRA,Diagnostics & Research,False,False,-0.015801239758729935,7
+DXCM,Medical Devices,False,False,-0.015577251091599464,12
+TSLA,Auto Manufacturers,False,False,-0.014935214072465897,57
+LYV,Entertainment,False,False,-0.014728829264640808,63
+TEAM,Software - Application,False,False,-0.014608788304030895,37
+BKNG,Travel Services,False,False,-0.014588278718292713,53
+ENTG,Semiconductor Equipment & Materials,True,True,-0.014209629967808723,15
+IBKR,Capital Markets,False,False,-0.011880028992891312,58
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010336721315979958,15
+MELI,Internet Retail,False,False,-0.009330570697784424,20
+9992.HK,Leisure,False,False,-0.009065388701856136,33
+ON,Semiconductors,True,True,-0.007385861128568649,15
+IOT,Software - Infrastructure,False,False,-0.006925545632839203,62
+TOST,Software - Infrastructure,False,False,-0.0062356144189834595,21
+RBA.TO,Specialty Business Services,False,False,-0.005951534956693649,33
+URI,Rental & Leasing Services,False,False,-0.0052616894245147705,63
+ARGX.BR,Biotechnology,False,False,-0.004836029838770628,64
+PANW,Software - Infrastructure,False,False,-0.002409234642982483,64
+NVDA,Semiconductors,True,True,-0.0014704589266330004,2
+ANET,Computer Hardware,True,False,-0.001230608206242323,57
+NU,Banks - Regional,False,False,-0.0002711974084377289,63
+FCNCA,Banks - Regional,False,False,4.201056435704231e-05,39
+ZS,Software - Infrastructure,False,False,0.0030260253697633743,23
+PDD,Internet Retail,False,False,0.011941629461944103,36
+CRWD,Software - Infrastructure,False,False,0.013682438991963863,64

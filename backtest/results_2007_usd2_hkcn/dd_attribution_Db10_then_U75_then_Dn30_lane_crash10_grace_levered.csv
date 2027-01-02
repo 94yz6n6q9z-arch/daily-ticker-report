@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.025460906326770782,15
+AFRM,Credit Services,False,False,-0.022811565548181534,37
+FTNT,Software - Infrastructure,False,False,-0.02014172449707985,9
+DASH,Internet Retail,False,False,-0.01891324669122696,64
+DDOG,Software - Application,False,False,-0.016990743577480316,54
+ABNB,Travel Services,False,False,-0.01657995767891407,57
+1211.HK,Auto Manufacturers,False,False,-0.016029097139835358,15
+LYV,Entertainment,False,False,-0.013436454348266125,62
+TEAM,Software - Application,False,False,-0.012786599807441235,38
+ENTG,Semiconductor Equipment & Materials,True,True,-0.012654487043619156,14
+TSLA,Auto Manufacturers,False,False,-0.012126568704843521,57
+DXCM,Medical Devices,False,False,-0.011988066136837006,11
+SOFI,Credit Services,False,False,-0.011516124941408634,42
+BKNG,Travel Services,False,False,-0.010846666991710663,53
+MELI,Internet Retail,False,False,-0.010807679034769535,20
+NTRA,Diagnostics & Research,False,False,-0.010704312473535538,7
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009491095319390297,14
+TOST,Software - Infrastructure,False,False,-0.009081829339265823,21
+9992.HK,Leisure,False,False,-0.008724181912839413,34
+WDAY,Software - Application,False,False,-0.007664521224796772,62
+IBKR,Capital Markets,False,False,-0.007532209157943726,58
+URI,Rental & Leasing Services,False,False,-0.007055347785353661,62
+ON,Semiconductors,True,True,-0.006496941205114126,14
+FIX,Engineering & Construction,False,False,-0.006310159806162119,61
+IOT,Software - Infrastructure,False,False,-0.005663493648171425,61
+ARGX.BR,Biotechnology,False,False,-0.005058508366346359,64
+RBA.TO,Specialty Business Services,False,False,-0.004634750075638294,34
+FCNCA,Banks - Regional,False,False,-0.001509849913418293,40
+PANW,Software - Infrastructure,False,False,-0.0008146828040480614,64
+NVDA,Semiconductors,True,True,3.228127025067806e-05,2
+NU,Banks - Regional,False,False,0.0011348705738782883,63
+ANET,Computer Hardware,True,False,0.001523430459201336,58
+ZS,Software - Infrastructure,False,False,0.0017645126208662987,24
+NET,Software - Infrastructure,False,False,0.0026667050551623106,22
+PDD,Internet Retail,False,False,0.006319565232843161,37
+CRWD,Software - Infrastructure,False,False,0.011194170452654362,64

@@ -1,0 +1,39 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.03480198606848717,28
+1093.HK,Drug Manufacturers - General,False,False,-0.02686229720711708,45
+2331.HK,Leisure,False,False,-0.025664376094937325,27
+BKNG,Travel Services,False,False,-0.023963820189237595,18
+V,Credit Services,False,False,-0.020398912951350212,20
+ICE,Financial Data & Stock Exchanges,False,False,-0.016157297417521477,44
+TER,Semiconductor Equipment & Materials,True,True,-0.014506147243082523,13
+MCHP,Semiconductors,True,True,-0.012201676145195961,18
+ISRG,Medical Instruments & Supplies,False,False,-0.011469592340290546,50
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.010205306112766266,20
+AMZN,Internet Retail,False,False,-0.009922284632921219,22
+2313.HK,Textile Manufacturing,False,False,-0.009828046895563602,13
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009708809666335583,10
+MU,Semiconductors,True,True,-0.009674860164523125,7
+CTSH,Information Technology Services,False,False,-0.009376988746225834,50
+CMG,Restaurants,False,False,-0.00907446164637804,50
+MRVL,Semiconductors,True,True,-0.009071243926882744,9
+INTC,Semiconductors,True,True,-0.0088654775172472,12
+AMD,Semiconductors,True,True,-0.008310486562550068,10
+STMPA.PA,Semiconductors,True,True,-0.008081968873739243,10
+2328.HK,Insurance - Property & Casualty,False,False,-0.008027240633964539,23
+NTAP,Software - Infrastructure,True,True,-0.006882753223180771,7
+ADI,Semiconductors,True,True,-0.0068617407232522964,7
+MELI,Internet Retail,False,False,-0.006846615578979254,50
+ON,Semiconductors,True,True,-0.006610712967813015,10
+AAPL,Consumer Electronics,False,False,-0.005822762846946716,50
+005930.KS,Consumer Electronics,True,True,-0.004914246499538422,9
+CRM,Software - Application,False,False,-0.004342779517173767,50
+TXN,Semiconductors,True,True,-0.00400087796151638,10
+0966.HK,Insurance - Life,False,False,-0.003908098675310612,8
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0035098332446068525,6
+0066.HK,Railroads,False,False,-0.002214069478213787,17
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0009711463935673237,8
+ENTG,Semiconductor Equipment & Materials,True,True,-0.00014318525791168213,10
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-1.1253985576331615e-05,4
+NFLX,Entertainment,False,False,0.0024933763779699802,50
+ILMN,Diagnostics & Research,False,False,0.0042272694408893585,50
+3998.HK,Apparel Manufacturing,False,False,0.015162618830800056,47
