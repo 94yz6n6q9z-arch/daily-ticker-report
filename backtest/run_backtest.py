@@ -1391,6 +1391,16 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     _stale_m = _cyc_mat("cyc_stale")
     print(f"[lane] gate open-days removed by the stale-statements guard: {int((cyc_upcycle_by_proven['raw15'] & _stale_m).sum()):,} of {int(cyc_upcycle_by_proven['raw15'].sum()):,}")
     cyc_upcycle_by_proven["raw15"] = cyc_upcycle_by_proven["raw15"] & ~_stale_m
+    if os.environ.get("GC_GATE_REF_ONLY", "") == "1" and "ref_universe" in panel.columns:
+        # international test (Raul, 2 Jan 2027: a bar, not a bigger quota): the up-cycle gate lets in today's cyclical names only, so a
+        # name from another market reaches the book through the list — by clearing the bar — and not through the gate
+        _refn = panel.groupby("ticker")["ref_universe"].max()
+        _ref_t = np.array([bool(_refn.get(t, 0.0) > 0) for t in tickers])
+        _before = int(cyc_upcycle_by_proven["raw15"].any(axis=0).sum())
+        for _k in list(cyc_upcycle_by_proven):
+            cyc_upcycle_by_proven[_k] = cyc_upcycle_by_proven[_k] & _ref_t[None, :]
+        cyc_upcycle_m = cyc_upcycle_m & _ref_t[None, :]
+        print(f"[lane] --gate-ref-only: the gate opens for {int(cyc_upcycle_by_proven['raw15'].any(axis=0).sum())} of today's cyclical names (it would have opened for {_before} names)")
     ema20_d = pd.DataFrame({t: tech[t]["ema20"].reindex(cal).ffill() if "ema20" in tech[t].columns else pd.Series(np.nan, index=cal) for t in tickers}).astype("float64").values
     # the memory project's tape ingredients (Raul, 1 Jan 2027): distribution days (close <= -1.5% on volume >= 1.3x the 50-day median,
     # counted over 20 sessions), the 90-day high and its age, and whether the market itself is in a drawdown (macro-excused falls)
@@ -3475,6 +3485,7 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them; =canon / =wait2 select exactly that variant")
+    ap.add_argument("--gate-ref-only", action="store_true", help="international runs: the cyclicals lane's up-cycle gate admits today's universe names only")
     ap.add_argument("--lane-extra", default="", help="comma-separated exact variants (=wait2) that the --lane-specs screens also run, unlevered and with the canon leverage")
     ap.add_argument("--lane-specs", default="", help="comma-separated selection specs (from --daily-vectors) that also run under the canon lane and the canon leverage")
     ap.add_argument("--beats", action="store_true", help="write the earnings-beats study (backtest/beats_study.py) for this run's universe")
@@ -3497,6 +3508,8 @@ if __name__ == "__main__":
         os.environ["GC_LANE_SPECS"] = args.lane_specs
     if getattr(args, "lane_extra", ""):
         os.environ["GC_LANE_EXTRA"] = args.lane_extra
+    if getattr(args, "gate_ref_only", False):
+        os.environ["GC_GATE_REF_ONLY"] = "1"
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
     FMP_LIMIT = int(args.fmp_limit)
