@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.025009410455822945,35
+AFRM,Credit Services,False,False,-0.02424517646431923,15
+GRAB,Software - Application,False,False,-0.01850922405719757,35
+NET,Software - Infrastructure,False,False,-0.017774933949112892,19
+PLTR,Software - Infrastructure,False,False,-0.016802353784441948,17
+TEAM,Software - Application,False,False,-0.015791822224855423,19
+CRWD,Software - Infrastructure,False,False,-0.015505138784646988,35
+DASH,Internet Retail,False,False,-0.013638565316796303,35
+MELI,Internet Retail,False,False,-0.013045301660895348,8
+IOT,Software - Infrastructure,False,False,-0.01231636106967926,12
+CCL,Travel Services,False,False,-0.012271806597709656,17
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011827089823782444,35
+YMM,Software - Application,False,False,-0.011156603693962097,35
+8306.T,Banks - Diversified,False,False,-0.010675845667719841,33
+ZS,Software - Infrastructure,False,False,-0.009699898771941662,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009064409881830215,7
+RCL,Travel Services,False,False,-0.00841231644153595,19
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.00829317606985569,14
+AXON,Aerospace & Defense,False,False,-0.008230691775679588,12
+AXP,Credit Services,False,False,-0.00786187220364809,17
+WISE.L,Information Technology Services,False,False,-0.00759721826761961,35
+NTRA,Diagnostics & Research,False,False,-0.00660719396546483,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006377900019288063,4
+PGR,Insurance - Property & Casualty,False,False,-0.005963481031358242,30
+3690.HK,Internet Retail,False,False,-0.0057590557262301445,17
+ANET,Computer Hardware,True,False,-0.005185624118894339,8
+DDOG,Software - Application,False,False,-0.004360363818705082,6
+RBA.TO,Specialty Business Services,False,False,-0.004079048987478018,35
+NOW,Software - Application,False,False,-0.0024958522990345955,8
+FIX,Engineering & Construction,False,False,0.0004001147754024714,2

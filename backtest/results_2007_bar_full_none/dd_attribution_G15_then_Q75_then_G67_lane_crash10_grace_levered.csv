@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.025891602039337158,17
+V,Credit Services,False,False,-0.023429349064826965,19
+REGN,Biotechnology,False,False,-0.022376280277967453,27
+ISRG,Medical Instruments & Supplies,False,False,-0.01845051348209381,49
+ICE,Financial Data & Stock Exchanges,False,False,-0.01698409765958786,44
+AMZN,Internet Retail,False,False,-0.0139008779078722,21
+TER,Semiconductor Equipment & Materials,True,True,-0.013560636900365353,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.012648455798625946,9
+MCHP,Semiconductors,True,True,-0.012447325512766838,17
+TDG,Aerospace & Defense,False,False,-0.01210106536746025,49
+MNST,Beverages - Non-Alcoholic,False,False,-0.012067567557096481,23
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.011592838913202286,19
+AMD,Semiconductors,True,True,-0.010623667389154434,9
+MRVL,Semiconductors,True,True,-0.010471637360751629,9
+STMPA.PA,Semiconductors,True,True,-0.009923292323946953,9
+CTSH,Information Technology Services,False,False,-0.009757752530276775,49
+INTC,Semiconductors,True,True,-0.009461671113967896,11
+ON,Semiconductors,True,True,-0.009422045201063156,9
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.00867566466331482,9
+LRCX,Semiconductor Equipment & Materials,True,True,-0.007792184129357338,8
+RSG,Waste Management,False,False,-0.007099090609699488,49
+CMG,Restaurants,False,False,-0.006397799588739872,49
+AAPL,Consumer Electronics,False,False,-0.005953102372586727,49
+ADI,Semiconductors,True,True,-0.004379745572805405,3
+TXN,Semiconductors,True,True,-0.0037514118012040854,9
+NTAP,Software - Infrastructure,True,True,-0.0035717226564884186,7
+005930.KS,Consumer Electronics,True,True,-0.0034256670624017715,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.001426701550371945,3
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0010596108622848988,5
+CRM,Software - Application,False,False,-0.00020307744853198528,49
+MELI,Internet Retail,False,False,0.0011380582582205534,49
+NFLX,Entertainment,False,False,0.005607128143310547,49
+ILMN,Diagnostics & Research,False,False,0.0058549875393509865,49
