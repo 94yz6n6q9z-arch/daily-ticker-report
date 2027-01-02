@@ -117,7 +117,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-03",
@@ -125,7 +126,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-04",
@@ -133,7 +135,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-05",
@@ -141,7 +144,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-06",
@@ -149,7 +153,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-09",
@@ -157,7 +162,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-10",
@@ -165,7 +171,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-11",
@@ -173,7 +180,8 @@
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-12",
@@ -181,7 +189,8 @@
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-13",
@@ -189,7 +198,8 @@
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-16",
@@ -197,7 +207,8 @@
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-17",
@@ -205,7 +216,8 @@
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-18",
@@ -213,7 +225,8 @@
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-19",
@@ -221,7 +234,8 @@
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-20",
@@ -229,7 +243,8 @@
    "n": 7,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-23",
@@ -237,7 +252,8 @@
    "n": 7,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-24",
@@ -245,7 +261,8 @@
    "n": 7,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-25",
@@ -253,7 +270,8 @@
    "n": 7,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-27",
@@ -261,7 +279,8 @@
    "n": 6,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-11-30",
@@ -269,7 +288,8 @@
    "n": 6,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-01",
@@ -277,7 +297,8 @@
    "n": 6,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-02",
@@ -285,7 +306,8 @@
    "n": 6,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-03",
@@ -293,7 +315,8 @@
    "n": 7,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-04",
@@ -301,7 +324,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-07",
@@ -309,7 +333,8 @@
    "n": 9,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-08",
@@ -317,7 +342,8 @@
    "n": 9,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-09",
@@ -325,7 +351,8 @@
    "n": 9,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-10",
@@ -333,7 +360,8 @@
    "n": 9,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-11",
@@ -341,7 +369,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-14",
@@ -349,7 +378,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-15",
@@ -357,7 +387,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-16",
@@ -365,7 +396,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-17",
@@ -373,7 +405,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-18",
@@ -381,7 +414,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-21",
@@ -389,7 +423,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-22",
@@ -397,7 +432,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-23",
@@ -405,7 +441,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-24",
@@ -413,7 +450,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-28",
@@ -421,7 +459,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-29",
@@ -429,7 +468,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-30",
@@ -437,7 +477,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2026-12-31",
@@ -445,7 +486,8 @@
    "n": 8,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   }
  ],
  "log": [
@@ -626,6 +668,7 @@
  "leverage": {
   "state": "none",
   "two_x": [],
+  "mult": {},
   "v": false,
   "bear_start": null
  }
