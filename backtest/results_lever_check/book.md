@@ -8,11 +8,11 @@ _as of 2025-07-31, replay from 2022-12-30; prices: cache_
 
 NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LONG, as of 2026-12-31). Back to 1×: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).
 
-Leverage: none — the storm strategy is not in a recovery trade. (2x needs one: the whole book inside a storm V-shape trade; names bought inside a bear-recovery window.)
+Leverage: none — the storm strategy is not in a recovery trade. (2x needs one: the whole book inside a storm V-shape trade; names bought inside a bear-recovery window; never more than 25% of the book in one levered name.)
 
 Cyclicals: complex breaker off since 09 Jun 2025 — the cyclical index (59 names) is 1% under its 250-session high (it switches on at 10%, on a day that is not an excused market fall). Up-cycle gate (statements to 31 Jul): open on 19 of 40 lane names: 000660.KS, 2330.TW, ADI, AMD, INTC, KLAC, LRCX, MCHP, MPWR, MRVL, MU, NTAP, NVDA, NVMI.TA….
 
-The rule's book since 30 Dec 2022: **+170.3%** (vs S&P +65.1%); 26 positions at 100% exposure; list locked 2025-07-31 with 35 names.
+The rule's book since 30 Dec 2022: **+120.4%** (vs S&P +65.1%); 26 positions at 100% exposure; list locked 2025-07-31 with 35 names.
 
 **Watch:**
 
@@ -84,7 +84,7 @@ The rule's book since 30 Dec 2022: **+170.3%** (vs S&P +65.1%); 26 positions at 
 | 3690.HK | MEITUAN-W | Consumer Cyclica | 92 | 94 | Exit | locked | -43% |
 | ALNY | Alnylam Pharmaceuticals, I | Healthcare | 92 | 99 | Breakout (10d) | held | +0% |
 | INSM | Insmed Incorporated | Healthcare | 92 | 52 | Confirmed trend (28d) | held | +0% |
-| MDB | MongoDB, Inc. | Technology | 92 | 64 | Exit | locked | -32% |
+| MDB | MongoDB, Inc. | Technology | 92 | 65 | Exit | locked | -32% |
 | NOW | ServiceNow, Inc. | Technology | 91 | 86 | Caution | locked | -19% |
 | VRT | Vertiv Holdings, LLC | Industrials | 91 | 90 | Base | locked | -5% |
 | META | Meta Platforms, Inc. | Communication Se | 91 | 95 | Confirmed trend (27d) | held | +0% |
@@ -108,7 +108,7 @@ The rule's book since 30 Dec 2022: **+170.3%** (vs S&P +65.1%); 26 positions at 
 | GMAB.CO | Genmab A/S | 94 | 54 | Caution — not eligible | -27% |
 | ANET | Arista Networks, Inc. | 93 | 91 | Base — needs a breakout or pullback signal | -5% |
 | 3690.HK | MEITUAN-W | 92 | 94 | Exit — not eligible | -43% |
-| MDB | MongoDB, Inc. | 92 | 64 | Exit — not eligible | -32% |
+| MDB | MongoDB, Inc. | 92 | 65 | Exit — not eligible | -32% |
 | NOW | ServiceNow, Inc. | 91 | 86 | Caution — not eligible | -19% |
 | VRT | Vertiv Holdings, LLC | 91 | 90 | Base — needs a breakout or pullback signal | -5% |
 
@@ -139,36 +139,36 @@ The rule's book since 30 Dec 2022: **+170.3%** (vs S&P +65.1%); 26 positions at 
 
 ## Log (last 60 entries)
 
-- 2025-03-13 **SELL** IHG.L — 5th session in Caution; +0.5% since 2024-11-04
-- 2025-03-14 **SELL** RCL — 5th session in Caution; -13.5% since 2025-02-28
-- 2025-03-17 **BUY** AVGO — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/3 of the book
-- 2025-03-20 **BUY** TAL — 5th session in a buy state (Confirmed trend); 1/4 of the book
 - 2025-03-21 **SELL** NVMI.TA — 5th session in Caution; -22.9% since 2025-02-24
 - 2025-03-25 **BUY** MELI — 5th session in a buy state (Confirmed trend); 1/4 of the book
 - 2025-03-26 **SELL** AVGO — 5th session in Caution; -7.6% since 2025-03-17
 - 2025-03-31 **REBALANCE**  — month-end: 3 names to equal weight
-- 2025-03-31 **LIST**  — 36 names; in: BZ, CRWD, FIX, FUTU, GMAB.CO, HOOD, IOT, LLY, MDB, META, MU, NOW, PDD, PLTR, RBLX, RDDT, RKLB, YMM, ZS; out: ACGL, APO, ASML.AS, AXON, CINF, FTAI, FWONK, GRAB, HEI, LVS, MELI, NOVO-B.CO, RBA.TO, RCL, RIVN
+- 2025-03-31 **LIST**  — 35 names; in: BZ, CRWD, FIX, FUTU, GMAB.CO, HOOD, IOT, LLY, MDB, META, MU, NOW, PDD, PLTR, RBLX, RDDT, RKLB, YMM, ZS; out: ACGL, ANET, APO, ASML.AS, AXON, CINF, FTAI, FWONK, GRAB, HEI, LVS, MELI, NOVO-B.CO, RBA.TO, RCL, RIVN
 - 2025-04-04 **SELL** 3690.HK — 5th session in Caution; -8.0% since 2025-03-11
 - 2025-04-04 **SELL** MELI — 5th session in Caution; -16.0% since 2025-03-25
 - 2025-04-04 **EXPOSURE**  — storm exposure 1 → 0.5
 - 2025-04-11 **SELL** TAL — 5th session in Exit; -31.3% since 2025-03-20
 - 2025-04-15 **BUY** DASH — 5th session in a buy state (Confirmed trend); 1/1 of the book
 - 2025-04-17 **BUY** RBLX — 5th session in a buy state (Confirmed trend); 1/2 of the book
-- 2025-04-23 **EXPOSURE**  — book exposure 0.5 → 2 — the storm strategy is in a V-shape trade (an exogenous fall and its rebound): the whole book runs at 2x until that trade ends
+- 2025-04-23 **EXPOSURE**  — book exposure 0.5 → 2 — the storm strategy is in a V-shape trade (an exogenous fall and its rebound): the whole book runs at 2x until that trade ends (no name above 25% of the book)
 - 2025-04-28 **BUY** PLTR — 5th session in a buy state (Confirmed trend); 1/4 of the book
 - 2025-04-28 **BUY** YMM — 5th session in a buy state (Confirmed trend); 1/4 of the book
 - 2025-04-30 **BUY** ZS — 5th session in a buy state (Confirmed trend); 1/5 of the book
 - 2025-04-30 **REBALANCE**  — month-end: 5 names to equal weight
-- 2025-04-30 **LIST**  — 36 names; in: GRAB, VRT; out: ANET, FSLR
+- 2025-04-30 **LIST**  — 35 names; in: VRT; out: FSLR
+- 2025-04-30 **LEVERAGE**  — multipliers changed with the weights: DASH x1 → x1.2, PLTR x1 → x1.2, RBLX x1 → x1.2, YMM x1 → x1.2
 - 2025-05-05 **BREAKER**  — complex breaker ON — the cyclical index is -22% from its 250-session high: no new cyclical buys, unbranded cyclicals sell on the first close under their 50-day
 - 2025-05-08 **BUY** CRWD — 5th session in a buy state (Confirmed trend); 1/7 of the book
 - 2025-05-08 **BUY** FUTU — 5th session in a buy state (Confirmed trend); 1/7 of the book
+- 2025-05-08 **LEVERAGE**  — multipliers changed with the weights: DASH x1.4 → x1.9, PLTR x1.3 → x1.8, RBLX x1.2 → x1.7, YMM x1.2 → x1.7, ZS x1.2 → x1.7
 - 2025-05-14 **BUY** HOOD — 5th session in a buy state (Confirmed trend); 1/8 of the book
+- 2025-05-14 **LEVERAGE**  — multipliers changed with the weights: FUTU x1.7 → x2, PLTR x1.8 → x2, YMM x1.7 → x1.9, ZS x1.8 → x2
 - 2025-05-22 **BUY** NET — 5th session in a buy state (Breakout); 1/9 of the book
+- 2025-05-22 **LEVERAGE**  — multipliers changed with the weights: RBLX x1.8 → x2
 - 2025-05-27 **BUY** BZ — 5th session in a buy state (Confirmed trend); 1/10 of the book
 - 2025-05-29 **BUY** SNOW — 5th session in a buy state (Confirmed trend); 1/11 of the book
 - 2025-05-30 **REBALANCE**  — month-end: 11 names to equal weight
-- 2025-05-30 **LIST**  — 35 names; in: ANET, INSM, NOVO-B.CO; out: CRWD, NU, PDD, SNOW
+- 2025-05-30 **LIST**  — 35 names; in: ANET, GRAB, INSM, NOVO-B.CO; out: CRWD, NU, PDD, SNOW
 - 2025-06-05 **BUY** ALNY — 5th session in a buy state (Breakout); 1/12 of the book
 - 2025-06-09 **BREAKER**  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2025-06-12 **SKIP** TOST — buy signal (list), not bought — industry cap: 4 Software - Infrastructure names held, cap 4

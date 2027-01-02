@@ -22,15 +22,17 @@ Market-fall days by the PCB's S&P test since 2025: 57, of which excused (no stor
 - 2023-01-31 BUY ON — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book
 - 2023-02-01 BUY MCHP — up-cycle gate open and 5th session in a buy state (Breakout); 1/4 of the book
 - 2023-02-01 BUY STMPA.PA — up-cycle gate open and 5th session in a buy state (Breakout); 1/4 of the book
-- 2023-02-06 LEVERAGE  — bear-recovery window open (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — none held yet
-- 2023-03-20 BUY ASML.AS — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book — runs at 2x: bought inside the bear-recovery window
-- 2023-03-21 BUY 2303.TW — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/5 of the book — runs at 2x: bought inside the bear-recovery window
-- 2023-06-30 BUY ENTG — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book — runs at 2x: bought inside the bear-recovery window
-- 2023-09-29 BUY NVDA — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book — runs at 2x: bought inside the bear-recovery window
+- 2023-02-06 LEVERAGE  — bear-recovery window open (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — none held yet; no levered name above 25% of the book
+- 2023-03-20 BUY ASML.AS — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book
+- 2023-03-21 BUY 2303.TW — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/5 of the book — runs at 1.2x: bought inside the bear-recovery window
+- 2023-03-21 LEVERAGE  — multipliers changed with the weights: ASML.AS x1 → x1.3
+- 2023-05-03 LEVERAGE  — multipliers changed with the weights: 2303.TW x1.3 → x1, ASML.AS x1.3 → x1
+- 2023-06-30 BUY ENTG — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book
+- 2023-09-29 BUY NVDA — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book
 - 2023-10-25 LEVERAGE  — bear-recovery leverage dropped: the NASDAQ-100 closed under its 150-day (14,488) — every position back to 1x; re-arms on a close above a rising 150-day while the storm strategy is at 1x or more
-- 2023-11-01 LEVERAGE  — bear-recovery window re-armed (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — at 2x now: NVDA
-- 2023-11-02 BUY INTC — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book — runs at 2x: bought inside the bear-recovery window
-- 2023-12-12 BUY AMD — up-cycle gate open and 5th session in a buy state (Breakout); 1/3 of the book — runs at 2x: bought inside the bear-recovery window
+- 2023-11-01 LEVERAGE  — bear-recovery window re-armed (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — none held yet; no levered name above 25% of the book
+- 2023-11-02 BUY INTC — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book
+- 2023-12-12 BUY AMD — up-cycle gate open and 5th session in a buy state (Breakout); 1/3 of the book
 - 2023-12-15 LEVERAGE  — bear-recovery window over: the NASDAQ-100 is back at its high from before the bear — every position at 1x
 - 2024-02-20 BUY 000660.KS — up-cycle gate open and 5th session in a buy state (Breakout); 1/4 of the book
 - 2024-02-29 BUY MU — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/5 of the book
@@ -58,7 +60,11 @@ Market-fall days by the PCB's S&P test since 2025: 57, of which excused (no stor
 - 2025-02-25 BREAKER  — complex breaker ON — the cyclical index is -10% from its 250-session high: no new cyclical buys, unbranded cyclicals sell on the first close under their 50-day
 - 2025-02-26 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2025-03-17 BUY AVGO — up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/3 of the book
+- 2025-04-30 LEVERAGE  — multipliers changed with the weights: DASH x1 → x1.2, PLTR x1 → x1.2, RBLX x1 → x1.2, YMM x1 → x1.2
 - 2025-05-05 BREAKER  — complex breaker ON — the cyclical index is -22% from its 250-session high: no new cyclical buys, unbranded cyclicals sell on the first close under their 50-day
+- 2025-05-08 LEVERAGE  — multipliers changed with the weights: DASH x1.4 → x1.9, PLTR x1.3 → x1.8, RBLX x1.2 → x1.7, YMM x1.2 → x1.7, ZS x1.2 → x1.7
+- 2025-05-14 LEVERAGE  — multipliers changed with the weights: FUTU x1.7 → x2, PLTR x1.8 → x2, YMM x1.7 → x1.9, ZS x1.8 → x2
+- 2025-05-22 LEVERAGE  — multipliers changed with the weights: RBLX x1.8 → x2
 - 2025-06-09 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2025-06-13 BUY KLAC — up-cycle gate open and 5th session in a buy state (Breakout); 1/13 of the book
 - 2025-06-16 BUY 000660.KS — up-cycle gate open and 5th session in a buy state (Breakout); 1/13 of the book

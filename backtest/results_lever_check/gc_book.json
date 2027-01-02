@@ -6,7 +6,7 @@
  "as_of": "2025-07-31",
  "lane_on": true,
  "leverage_on": true,
- "value": 2.7034274121228794,
+ "value": 2.204298512385803,
  "positions": {
   "DASH": {
    "entry": "2025-04-15",
@@ -219,7 +219,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-04",
@@ -227,7 +228,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-05",
@@ -235,7 +237,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-06",
@@ -243,7 +246,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-09",
@@ -251,7 +255,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-10",
@@ -259,7 +264,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-11",
@@ -267,7 +273,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-12",
@@ -275,7 +282,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-13",
@@ -283,7 +291,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-17",
@@ -291,7 +300,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-18",
@@ -299,7 +309,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-19",
@@ -307,7 +318,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-20",
@@ -315,7 +327,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-23",
@@ -323,7 +336,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-24",
@@ -331,7 +345,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-25",
@@ -339,7 +354,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-26",
@@ -347,7 +363,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-27",
@@ -355,7 +372,8 @@
    "n": 0,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-30",
@@ -363,7 +381,8 @@
    "n": 1,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-01-31",
@@ -371,7 +390,8 @@
    "n": 2,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-01",
@@ -379,7 +399,8 @@
    "n": 4,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-02",
@@ -387,7 +408,8 @@
    "n": 4,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-03",
@@ -395,7 +417,8 @@
    "n": 4,
    "exposure": 0.0,
    "gross": 0.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-06",
@@ -403,7 +426,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-07",
@@ -411,7 +435,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-08",
@@ -419,7 +444,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-09",
@@ -427,7 +453,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-10",
@@ -435,7 +462,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-13",
@@ -443,7 +471,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-14",
@@ -451,7 +480,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-15",
@@ -459,7 +489,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-16",
@@ -467,7 +498,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-17",
@@ -475,7 +507,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-21",
@@ -483,7 +516,8 @@
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-22",
@@ -491,7 +525,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-23",
@@ -499,7 +534,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-24",
@@ -507,7 +543,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-27",
@@ -515,7 +552,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-02-28",
@@ -523,7 +561,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-01",
@@ -531,7 +570,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-02",
@@ -539,7 +579,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-03",
@@ -547,7 +588,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-06",
@@ -555,7 +597,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-07",
@@ -563,7 +606,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-08",
@@ -571,7 +615,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-09",
@@ -579,7 +624,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-10",
@@ -587,7 +633,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-13",
@@ -595,7 +642,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-14",
@@ -603,7 +651,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-15",
@@ -611,7 +660,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-16",
@@ -619,7 +669,8 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-17",
@@ -627,4767 +678,5363 @@
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-20",
    "value": 0.88417173,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.25,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-03-21",
-   "value": 0.88661502,
+   "value": 0.88845648,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.3974,
-   "n2x": 2
+   "gross": 1.1026,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-03-22",
-   "value": 0.88727811,
+   "value": 0.88614408,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4034,
-   "n2x": 2
+   "gross": 1.0966,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-03-23",
-   "value": 0.90731867,
+   "value": 0.90302878,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.401,
-   "n2x": 2
+   "gross": 1.099,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-03-24",
-   "value": 0.87469052,
+   "value": 0.87524046,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.406,
-   "n2x": 2
+   "gross": 1.094,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-03-27",
-   "value": 0.87068843,
+   "value": 0.87004025,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4104,
-   "n2x": 2
+   "gross": 1.0896,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-03-28",
-   "value": 0.85243701,
+   "value": 0.85794328,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4062,
-   "n2x": 2
+   "gross": 1.0938,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-03-29",
-   "value": 0.88306578,
+   "value": 0.88655091,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.3968,
-   "n2x": 2
+   "gross": 1.1032,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-03-30",
-   "value": 0.9108221,
+   "value": 0.90896261,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.3958,
-   "n2x": 2
+   "gross": 1.1042,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-03-31",
-   "value": 0.92172509,
+   "value": 0.91759836,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4,
-   "n2x": 2
+   "gross": 1.1,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-03",
-   "value": 0.9101214,
+   "value": 0.90769776,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4017,
-   "n2x": 2
+   "gross": 1.0983,
+   "n2x": 2,
+   "max_lev_name": 0.2499
   },
   {
    "date": "2023-04-04",
-   "value": 0.89912284,
+   "value": 0.89661883,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4068,
-   "n2x": 2
+   "gross": 1.0932,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-05",
-   "value": 0.87591273,
+   "value": 0.87616317,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4119,
-   "n2x": 2
+   "gross": 1.0881,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-06",
-   "value": 0.87221714,
+   "value": 0.87256538,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4135,
-   "n2x": 2
+   "gross": 1.0865,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-04-10",
-   "value": 0.87666537,
+   "value": 0.87897279,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4075,
-   "n2x": 2
+   "gross": 1.0925,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-11",
-   "value": 0.87613524,
+   "value": 0.87898856,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4067,
-   "n2x": 2
+   "gross": 1.0933,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-04-12",
-   "value": 0.86780098,
+   "value": 0.87092137,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.41,
-   "n2x": 2
+   "gross": 1.09,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-13",
-   "value": 0.87140151,
+   "value": 0.8759515,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4054,
-   "n2x": 2
+   "gross": 1.0946,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-04-14",
-   "value": 0.8696244,
+   "value": 0.87423376,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4061,
-   "n2x": 2
+   "gross": 1.0939,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-17",
-   "value": 0.86238139,
+   "value": 0.87053875,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.402,
-   "n2x": 2
+   "gross": 1.098,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-18",
-   "value": 0.87002637,
+   "value": 0.87665423,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4019,
-   "n2x": 2
+   "gross": 1.0981,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-04-19",
-   "value": 0.83960791,
+   "value": 0.85305967,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4008,
-   "n2x": 2
+   "gross": 1.0992,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-20",
-   "value": 0.82393859,
+   "value": 0.83715721,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4087,
-   "n2x": 2
+   "gross": 1.0913,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-21",
-   "value": 0.82054999,
+   "value": 0.83388932,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4103,
-   "n2x": 2
+   "gross": 1.0897,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-24",
-   "value": 0.81264351,
+   "value": 0.82877122,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4079,
-   "n2x": 2
+   "gross": 1.0921,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-04-25",
-   "value": 0.78294325,
+   "value": 0.80357349,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4118,
-   "n2x": 2
+   "gross": 1.0882,
+   "n2x": 2,
+   "max_lev_name": 0.2499
   },
   {
    "date": "2023-04-26",
-   "value": 0.78258824,
+   "value": 0.80510804,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4077,
-   "n2x": 2
+   "gross": 1.0923,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-27",
-   "value": 0.76746743,
+   "value": 0.7866577,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4225,
-   "n2x": 2
+   "gross": 1.0775,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-04-28",
-   "value": 0.78203858,
+   "value": 0.79830281,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.4,
-   "n2x": 2
+   "gross": 1.1,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-05-01",
-   "value": 0.80100546,
+   "value": 0.81766416,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.3905,
-   "n2x": 2
+   "gross": 1.1095,
+   "n2x": 2,
+   "max_lev_name": 0.2499
   },
   {
    "date": "2023-05-02",
-   "value": 0.81126075,
+   "value": 0.82649778,
    "n": 5,
    "exposure": 1.0,
-   "gross": 1.3894,
-   "n2x": 2
+   "gross": 1.1106,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-05-03",
-   "value": 0.80944024,
+   "value": 0.82393499,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.486,
-   "n2x": 2
+   "gross": 1.014,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-05-04",
-   "value": 0.80580274,
+   "value": 0.82075087,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.4873,
-   "n2x": 2
+   "gross": 1.0127,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-05-05",
-   "value": 0.81793964,
+   "value": 0.83052318,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.4848,
-   "n2x": 2
+   "gross": 1.0152,
+   "n2x": 2,
+   "max_lev_name": 0.25
   },
   {
    "date": "2023-05-08",
-   "value": 0.82066804,
+   "value": 0.82981918,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.4896,
-   "n2x": 2
+   "gross": 1.0104,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-05-09",
-   "value": 0.80677015,
+   "value": 0.81827805,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.4934,
-   "n2x": 2
+   "gross": 1.0066,
+   "n2x": 2,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2023-05-10",
-   "value": 0.81987003,
+   "value": 0.82840045,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.4912,
-   "n2x": 2
+   "gross": 1.009,
+   "n2x": 1,
+   "max_lev_name": 0.2499
   },
   {
    "date": "2023-05-11",
-   "value": 0.81204656,
+   "value": 0.82364507,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.646,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-12",
-   "value": 0.81341577,
+   "value": 0.82619098,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6426,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-15",
-   "value": 0.80998585,
+   "value": 0.82635507,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.638,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-16",
-   "value": 0.82728027,
+   "value": 0.83635694,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6395,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-17",
-   "value": 0.84510277,
+   "value": 0.8500674,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6343,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-18",
-   "value": 0.88742197,
+   "value": 0.8729124,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6403,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-19",
-   "value": 0.87999032,
+   "value": 0.8653909,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6461,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-22",
-   "value": 0.87115073,
+   "value": 0.86264182,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6413,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-23",
-   "value": 0.85370744,
+   "value": 0.84910426,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6471,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-24",
-   "value": 0.83416142,
+   "value": 0.83439206,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6528,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-25",
-   "value": 0.86766699,
+   "value": 0.85516114,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6519,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-26",
-   "value": 0.92815006,
+   "value": 0.89335315,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.648,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-30",
-   "value": 0.93236816,
+   "value": 0.89057277,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6577,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-05-31",
-   "value": 0.92212562,
+   "value": 0.88500944,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6667,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-01",
-   "value": 0.93146994,
+   "value": 0.89716856,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6541,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-02",
-   "value": 0.93209027,
+   "value": 0.89549121,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6578,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-05",
-   "value": 0.9223037,
+   "value": 0.88867281,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.66,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-06",
-   "value": 0.9225413,
+   "value": 0.89381575,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6507,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-07",
-   "value": 0.93353552,
+   "value": 0.90048261,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6503,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-08",
-   "value": 0.93390413,
+   "value": 0.90198367,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6479,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-09",
-   "value": 0.94334251,
+   "value": 0.90483011,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6528,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-12",
-   "value": 0.95889853,
+   "value": 0.91588991,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6492,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-13",
-   "value": 0.98037276,
+   "value": 0.92898608,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.648,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-14",
-   "value": 0.98525951,
+   "value": 0.93142489,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6487,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-15",
-   "value": 0.98347056,
+   "value": 0.92750928,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6538,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-16",
-   "value": 0.96724704,
+   "value": 0.91835939,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6536,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-20",
-   "value": 0.9516417,
+   "value": 0.90959251,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6533,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-21",
-   "value": 0.93962834,
+   "value": 0.90153992,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6553,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-22",
-   "value": 0.94826788,
+   "value": 0.90723722,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.654,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-23",
-   "value": 0.93279959,
+   "value": 0.89731468,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6558,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-26",
-   "value": 0.93566733,
+   "value": 0.90063482,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6528,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-27",
-   "value": 0.94143846,
+   "value": 0.90914656,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6434,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-28",
-   "value": 0.95339791,
+   "value": 0.91375668,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6478,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-29",
-   "value": 0.95234596,
+   "value": 0.91478759,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6448,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-06-30",
-   "value": 0.95659062,
+   "value": 0.92123715,
    "n": 4,
    "exposure": 1.0,
-   "gross": 1.75,
-   "n2x": 3
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-03",
-   "value": 0.95864115,
+   "value": 0.92496398,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6611,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-05",
-   "value": 0.92342624,
+   "value": 0.90169553,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6663,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-06",
-   "value": 0.89836842,
+   "value": 0.88891119,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6628,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-07",
-   "value": 0.89850531,
+   "value": 0.89009564,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6607,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-10",
-   "value": 0.92071638,
+   "value": 0.90543465,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6569,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-11",
-   "value": 0.91053845,
+   "value": 0.90149831,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.653,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-12",
-   "value": 0.93768743,
+   "value": 0.91815872,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6523,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-13",
-   "value": 0.98549185,
+   "value": 0.94708202,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6513,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-14",
-   "value": 0.97093475,
+   "value": 0.93626763,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6554,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-17",
-   "value": 0.99068946,
+   "value": 0.95331807,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6458,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-18",
-   "value": 0.98526485,
+   "value": 0.95153347,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6434,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-19",
-   "value": 0.95143988,
+   "value": 0.93045798,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6455,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-20",
-   "value": 0.87835524,
+   "value": 0.88726052,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.645,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-21",
-   "value": 0.89333061,
+   "value": 0.89718704,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6437,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-24",
-   "value": 0.88285113,
+   "value": 0.89019295,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6448,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-25",
-   "value": 0.90493096,
+   "value": 0.905128,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6422,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-26",
-   "value": 0.88663885,
+   "value": 0.89470139,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6409,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-27",
-   "value": 0.94096819,
+   "value": 0.92674181,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6434,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-28",
-   "value": 0.96104738,
+   "value": 0.94145256,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6387,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-07-31",
-   "value": 0.97585048,
+   "value": 0.95300826,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6667,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-01",
-   "value": 0.95927357,
+   "value": 0.945415,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6629,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-02",
-   "value": 0.90590961,
+   "value": 0.91245555,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6654,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-03",
-   "value": 0.88939616,
+   "value": 0.90285669,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6646,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-04",
-   "value": 0.88023062,
+   "value": 0.89762966,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.664,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-07",
-   "value": 0.89899723,
+   "value": 0.90908529,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6641,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-08",
-   "value": 0.87448815,
+   "value": 0.89343547,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6655,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-09",
-   "value": 0.85779315,
+   "value": 0.88153141,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6686,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-10",
-   "value": 0.86343041,
+   "value": 0.88242327,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6735,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-11",
-   "value": 0.81565657,
+   "value": 0.85335273,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6733,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-14",
-   "value": 0.83511853,
+   "value": 0.86729241,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6699,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-15",
-   "value": 0.80742145,
+   "value": 0.84850276,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6729,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-16",
-   "value": 0.7955119,
+   "value": 0.83937051,
    "n": 3,
    "exposure": 1.0,
-   "gross": 1.6762,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-17",
-   "value": 0.77848201,
+   "value": 0.82721679,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5065,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-18",
-   "value": 0.78767688,
+   "value": 0.83368896,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5066,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-21",
-   "value": 0.82439685,
+   "value": 0.85833561,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5086,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-22",
-   "value": 0.81527245,
+   "value": 0.85208937,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5085,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-23",
-   "value": 0.83334909,
+   "value": 0.86269202,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5118,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-24",
-   "value": 0.78706288,
+   "value": 0.83211429,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5098,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-25",
-   "value": 0.80814509,
+   "value": 0.84860897,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5067,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-28",
-   "value": 0.81957409,
+   "value": 0.85757941,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.505,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-29",
-   "value": 0.86425178,
+   "value": 0.88997695,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5027,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-30",
-   "value": 0.87144279,
+   "value": 0.8964906,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5001,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-08-31",
-   "value": 0.87570295,
+   "value": 0.89779776,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-01",
-   "value": 0.89043271,
+   "value": 0.9074913,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-05",
-   "value": 0.88962645,
+   "value": 0.90666959,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-06",
-   "value": 0.89123891,
+   "value": 0.90831294,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-07",
-   "value": 0.88246003,
+   "value": 0.89936588,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-08",
-   "value": 0.87717473,
+   "value": 0.89397932,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-11",
-   "value": 0.87654767,
+   "value": 0.89334025,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-12",
-   "value": 0.86705213,
+   "value": 0.8836628,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-13",
-   "value": 0.86741046,
+   "value": 0.88402799,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-14",
-   "value": 0.86418555,
+   "value": 0.8807413,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-15",
-   "value": 0.83399681,
+   "value": 0.84997422,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-18",
-   "value": 0.84743392,
+   "value": 0.86366875,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-19",
-   "value": 0.84420901,
+   "value": 0.86038206,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-20",
-   "value": 0.83166769,
+   "value": 0.84760048,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-21",
-   "value": 0.8145578,
+   "value": 0.8301628,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-22",
-   "value": 0.84035704,
+   "value": 0.85645629,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-25",
-   "value": 0.8461798,
+   "value": 0.8623906,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-26",
-   "value": 0.80757052,
+   "value": 0.82304166,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-27",
-   "value": 0.82459087,
+   "value": 0.84038808,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-28",
-   "value": 0.84250702,
+   "value": 0.85864746,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-09-29",
-   "value": 0.83265309,
+   "value": 0.84860475,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-02",
-   "value": 0.85909327,
+   "value": 0.86303673,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5061,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-03",
-   "value": 0.81812379,
+   "value": 0.83421842,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5088,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-04",
-   "value": 0.82917886,
+   "value": 0.84037964,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5112,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-05",
-   "value": 0.83343539,
+   "value": 0.83838265,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5199,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-06",
-   "value": 0.86678868,
+   "value": 0.86145777,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5182,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-09",
-   "value": 0.85718969,
+   "value": 0.8566878,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5155,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-10",
-   "value": 0.87835402,
+   "value": 0.87271876,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5119,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-11",
-   "value": 0.90650756,
+   "value": 0.89085922,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5125,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-12",
-   "value": 0.89955883,
+   "value": 0.88267458,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5188,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-13",
-   "value": 0.8518641,
+   "value": 0.85035053,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5215,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-16",
-   "value": 0.87591588,
+   "value": 0.86817524,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5179,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-17",
-   "value": 0.83346036,
+   "value": 0.84713508,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5059,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-18",
-   "value": 0.79059361,
+   "value": 0.82055694,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5016,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-19",
-   "value": 0.77746082,
+   "value": 0.80785304,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5083,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-20",
-   "value": 0.75447877,
+   "value": 0.79093713,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5104,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-23",
-   "value": 0.77871802,
+   "value": 0.80085785,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.5234,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-24",
-   "value": 0.79833792,
+   "value": 0.81432468,
    "n": 2,
    "exposure": 1.0,
-   "gross": 1.523,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-25",
-   "value": 0.74471765,
+   "value": 0.77800777,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-26",
-   "value": 0.71881782,
+   "value": 0.75095017,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-27",
-   "value": 0.72191942,
+   "value": 0.75419042,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-30",
-   "value": 0.73370182,
+   "value": 0.76649951,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-10-31",
-   "value": 0.72691047,
+   "value": 0.75940458,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-01",
-   "value": 0.75445035,
+   "value": 0.78817553,
    "n": 1,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 1
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-02",
-   "value": 0.79655331,
+   "value": 0.81016805,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-03",
-   "value": 0.83329509,
+   "value": 0.82885294,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-06",
-   "value": 0.84585263,
+   "value": 0.83509824,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-07",
-   "value": 0.86760794,
+   "value": 0.84583759,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-08",
-   "value": 0.86063347,
+   "value": 0.84243786,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-09",
-   "value": 0.86514349,
+   "value": 0.84464519,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-10",
-   "value": 0.91496943,
+   "value": 0.86896789,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-13",
-   "value": 0.90625541,
+   "value": 0.86482993,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-14",
-   "value": 0.95313195,
+   "value": 0.88719682,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-15",
-   "value": 0.96556286,
+   "value": 0.89298231,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-16",
-   "value": 1.04136072,
+   "value": 0.92803241,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-17",
-   "value": 1.04868669,
+   "value": 0.93129676,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-20",
-   "value": 1.0945622,
+   "value": 0.95166687,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-21",
-   "value": 1.05732505,
+   "value": 0.93547895,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-22",
-   "value": 1.03220974,
+   "value": 0.92436844,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-24",
-   "value": 1.01964495,
+   "value": 0.91874241,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-27",
-   "value": 1.03214748,
+   "value": 0.92437506,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-28",
-   "value": 1.02700458,
+   "value": 0.92207211,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-29",
-   "value": 1.0506711,
+   "value": 0.93269632,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-11-30",
-   "value": 1.01610279,
+   "value": 0.91735292,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-01",
-   "value": 0.99417183,
+   "value": 0.90745312,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-04",
-   "value": 0.93595162,
+   "value": 0.8808822,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-05",
-   "value": 0.94866796,
+   "value": 0.88686627,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-06",
-   "value": 0.91209401,
+   "value": 0.86977062,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-07",
-   "value": 0.9535161,
+   "value": 0.88952062,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-08",
-   "value": 0.98475025,
+   "value": 0.90408955,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-11",
-   "value": 1.00709947,
+   "value": 0.91434885,
    "n": 2,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 2
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-12",
-   "value": 1.0180515,
+   "value": 0.91932054,
    "n": 3,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 3
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-13",
-   "value": 1.03518372,
+   "value": 0.92705591,
    "n": 3,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 3
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-14",
-   "value": 1.04738373,
+   "value": 0.93251875,
    "n": 3,
    "exposure": 1.0,
-   "gross": 2.0,
-   "n2x": 3
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-15",
-   "value": 1.07612747,
+   "value": 0.94531448,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-18",
-   "value": 1.08066903,
+   "value": 0.94930397,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-19",
-   "value": 1.08787087,
+   "value": 0.95563037,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-20",
-   "value": 1.05788525,
+   "value": 0.92928976,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-21",
-   "value": 1.08596303,
+   "value": 0.95395444,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-22",
-   "value": 1.09115056,
+   "value": 0.95851137,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-26",
-   "value": 1.12361982,
+   "value": 0.9870337,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-27",
-   "value": 1.13341492,
+   "value": 0.99563813,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-28",
-   "value": 1.13813432,
+   "value": 0.99978384,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2023-12-29",
-   "value": 1.13362179,
+   "value": 0.99581984,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-02",
-   "value": 1.08223142,
+   "value": 0.95067644,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-03",
-   "value": 1.06366427,
+   "value": 0.93436629,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-04",
-   "value": 1.06735283,
+   "value": 0.93760647,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-05",
-   "value": 1.08247705,
+   "value": 0.95089221,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-08",
-   "value": 1.13777169,
+   "value": 0.99946529,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-09",
-   "value": 1.14942724,
+   "value": 1.009704,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-10",
-   "value": 1.15245287,
+   "value": 1.01236184,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-11",
-   "value": 1.15599992,
+   "value": 1.01547771,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-12",
-   "value": 1.1474923,
+   "value": 1.00800427,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-16",
-   "value": 1.1910217,
+   "value": 1.04624228,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-17",
-   "value": 1.18465713,
+   "value": 1.04065138,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-18",
-   "value": 1.20422165,
+   "value": 1.05783765,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-19",
-   "value": 1.26264879,
+   "value": 1.10916245,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-22",
-   "value": 1.24891016,
+   "value": 1.09709387,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-23",
-   "value": 1.25623473,
+   "value": 1.10352808,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-24",
-   "value": 1.29440139,
+   "value": 1.13705523,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-25",
-   "value": 1.3050357,
+   "value": 1.14639685,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-26",
-   "value": 1.24830165,
+   "value": 1.09655933,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-29",
-   "value": 1.26215933,
+   "value": 1.10873249,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-30",
-   "value": 1.2428078,
+   "value": 1.09173331,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-01-31",
-   "value": 1.22329375,
+   "value": 1.07459137,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-01",
-   "value": 1.24266945,
+   "value": 1.09161178,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-02",
-   "value": 1.27369883,
+   "value": 1.11886926,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-05",
-   "value": 1.28798948,
+   "value": 1.13142275,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-06",
-   "value": 1.26610055,
+   "value": 1.11219462,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-07",
-   "value": 1.28635412,
+   "value": 1.12998619,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-08",
-   "value": 1.27679436,
+   "value": 1.1215885,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-09",
-   "value": 1.30861036,
+   "value": 1.14953698,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-12",
-   "value": 1.31482134,
+   "value": 1.15499296,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-13",
-   "value": 1.30486741,
+   "value": 1.14624902,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-14",
-   "value": 1.3437996,
+   "value": 1.18044865,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-15",
-   "value": 1.32952182,
+   "value": 1.16790647,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-16",
-   "value": 1.31707012,
+   "value": 1.15696838,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-20",
-   "value": 1.2858179,
+   "value": 1.12951515,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-21",
-   "value": 1.26465784,
+   "value": 1.11092729,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-22",
-   "value": 1.36433228,
+   "value": 1.1984854,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-23",
-   "value": 1.36658029,
+   "value": 1.20046014,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-26",
-   "value": 1.36787671,
+   "value": 1.20159897,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-27",
-   "value": 1.35052118,
+   "value": 1.18635316,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-28",
-   "value": 1.35207357,
+   "value": 1.18771685,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-02-29",
-   "value": 1.39401866,
+   "value": 1.22456313,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-01",
-   "value": 1.48443838,
+   "value": 1.30399152,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-04",
-   "value": 1.51289979,
+   "value": 1.32899318,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-05",
-   "value": 1.50786011,
+   "value": 1.32456613,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-06",
-   "value": 1.53027714,
+   "value": 1.34425816,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-07",
-   "value": 1.55772373,
+   "value": 1.36836838,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-08",
-   "value": 1.53903986,
+   "value": 1.35195569,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-11",
-   "value": 1.49926285,
+   "value": 1.31701394,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-12",
-   "value": 1.5338236,
+   "value": 1.34737352,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-13",
-   "value": 1.50695535,
+   "value": 1.32377134,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-14",
-   "value": 1.47063521,
+   "value": 1.29186625,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-15",
-   "value": 1.48108941,
+   "value": 1.30104965,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-18",
-   "value": 1.48811715,
+   "value": 1.3072231,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-19",
-   "value": 1.47615726,
+   "value": 1.29671704,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-20",
-   "value": 1.48099675,
+   "value": 1.30096825,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-21",
-   "value": 1.55113657,
+   "value": 1.36258194,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-22",
-   "value": 1.56228674,
+   "value": 1.37237671,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-25",
-   "value": 1.58449554,
+   "value": 1.39188583,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-26",
-   "value": 1.59215637,
+   "value": 1.39861541,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-27",
-   "value": 1.59766184,
+   "value": 1.40345165,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-03-28",
-   "value": 1.58989489,
+   "value": 1.39662883,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-01",
-   "value": 1.62546787,
+   "value": 1.4278776,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-02",
-   "value": 1.61036483,
+   "value": 1.41461047,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-03",
-   "value": 1.61483908,
+   "value": 1.41854084,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-04",
-   "value": 1.58900506,
+   "value": 1.39584717,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-05",
-   "value": 1.59114043,
+   "value": 1.39772297,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-08",
-   "value": 1.58596864,
+   "value": 1.39317986,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-09",
-   "value": 1.5767746,
+   "value": 1.38510344,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-10",
-   "value": 1.56835697,
+   "value": 1.37770905,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-11",
-   "value": 1.60707107,
+   "value": 1.4117171,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-12",
-   "value": 1.56424342,
+   "value": 1.37409554,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-15",
-   "value": 1.547692,
+   "value": 1.35955609,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-16",
-   "value": 1.5382819,
+   "value": 1.35128987,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-17",
-   "value": 1.5017033,
+   "value": 1.31915773,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-18",
-   "value": 1.49905577,
+   "value": 1.31683204,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-19",
-   "value": 1.4330894,
+   "value": 1.25888447,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-22",
-   "value": 1.44900415,
+   "value": 1.27286464,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-23",
-   "value": 1.4715998,
+   "value": 1.29271358,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-24",
-   "value": 1.48517707,
+   "value": 1.30464041,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-25",
-   "value": 1.4791013,
+   "value": 1.29930321,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-26",
-   "value": 1.51033276,
+   "value": 1.3267382,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-29",
-   "value": 1.50953836,
+   "value": 1.32604037,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-04-30",
-   "value": 1.50134732,
+   "value": 1.31884503,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-01",
-   "value": 1.48111422,
+   "value": 1.30107144,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-02",
-   "value": 1.49648306,
+   "value": 1.31457206,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-03",
-   "value": 1.52180118,
+   "value": 1.33681253,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-06",
-   "value": 1.55872387,
+   "value": 1.36924694,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-07",
-   "value": 1.56784686,
+   "value": 1.37726095,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-08",
-   "value": 1.5753196,
+   "value": 1.38382531,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-09",
-   "value": 1.55865312,
+   "value": 1.36918479,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-10",
-   "value": 1.58326201,
+   "value": 1.39080225,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-13",
-   "value": 1.58840525,
+   "value": 1.39532028,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-14",
-   "value": 1.61255823,
+   "value": 1.41653725,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-15",
-   "value": 1.64549578,
+   "value": 1.44547094,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-16",
-   "value": 1.64706192,
+   "value": 1.4468467,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-17",
-   "value": 1.62265708,
+   "value": 1.42540849,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-20",
-   "value": 1.65064363,
+   "value": 1.44999302,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-21",
-   "value": 1.64361556,
+   "value": 1.44381928,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-22",
-   "value": 1.65235147,
+   "value": 1.45149326,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-23",
-   "value": 1.66900727,
+   "value": 1.4661244,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-24",
-   "value": 1.68515702,
+   "value": 1.480311,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-28",
-   "value": 1.72747881,
+   "value": 1.51748819,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-29",
-   "value": 1.7070728,
+   "value": 1.49956271,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-30",
-   "value": 1.6695612,
+   "value": 1.46661099,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-05-31",
-   "value": 1.65894037,
+   "value": 1.45728122,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-03",
-   "value": 1.67833842,
+   "value": 1.47432126,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-04",
-   "value": 1.67696115,
+   "value": 1.47311141,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-05",
-   "value": 1.7439157,
+   "value": 1.53192703,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-06",
-   "value": 1.7274319,
+   "value": 1.51744699,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-07",
-   "value": 1.74032103,
+   "value": 1.52876933,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-10",
-   "value": 1.76389285,
+   "value": 1.54947578,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-11",
-   "value": 1.78053102,
+   "value": 1.56409143,
    "n": 9,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-12",
-   "value": 1.82176435,
+   "value": 1.60031248,
    "n": 9,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-13",
-   "value": 1.87474389,
+   "value": 1.64685187,
    "n": 9,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-14",
-   "value": 1.87791561,
+   "value": 1.64963805,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-17",
-   "value": 1.90942982,
+   "value": 1.67732142,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-18",
-   "value": 1.95388512,
+   "value": 1.71637277,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-20",
-   "value": 1.91037171,
+   "value": 1.67814882,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-21",
-   "value": 1.87777817,
+   "value": 1.64951731,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-24",
-   "value": 1.83457258,
+   "value": 1.61156375,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-25",
-   "value": 1.86382075,
+   "value": 1.63725654,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-26",
-   "value": 1.87625069,
+   "value": 1.64817551,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-27",
-   "value": 1.86417348,
+   "value": 1.63756639,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-06-28",
-   "value": 1.86806161,
+   "value": 1.64098189,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-01",
-   "value": 1.87351393,
+   "value": 1.64577143,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-02",
-   "value": 1.87964577,
+   "value": 1.65115789,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-03",
-   "value": 1.90933551,
+   "value": 1.67723857,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-05",
-   "value": 1.90730398,
+   "value": 1.67545399,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-08",
-   "value": 1.92652842,
+   "value": 1.69234153,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-09",
-   "value": 1.94506596,
+   "value": 1.70862566,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-10",
-   "value": 1.98005051,
+   "value": 1.73935753,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-11",
-   "value": 1.92270481,
+   "value": 1.68898271,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-12",
-   "value": 1.92120528,
+   "value": 1.68766547,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-15",
-   "value": 1.9298548,
+   "value": 1.69526356,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-16",
-   "value": 1.93139715,
+   "value": 1.69661843,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-17",
-   "value": 1.81386417,
+   "value": 1.59337263,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-18",
-   "value": 1.80239158,
+   "value": 1.58329464,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-19",
-   "value": 1.76397939,
+   "value": 1.5495518,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-22",
-   "value": 1.81207633,
+   "value": 1.59180212,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-23",
-   "value": 1.80522238,
+   "value": 1.58578134,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-24",
-   "value": 1.74334708,
+   "value": 1.53142754,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-25",
-   "value": 1.67332895,
+   "value": 1.46992073,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-26",
-   "value": 1.69077369,
+   "value": 1.48524492,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-29",
-   "value": 1.68688609,
+   "value": 1.48182989,
    "n": 10,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-30",
-   "value": 1.62080246,
+   "value": 1.42377931,
    "n": 9,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-07-31",
-   "value": 1.72892133,
+   "value": 1.51875537,
    "n": 9,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-01",
-   "value": 1.64122263,
+   "value": 1.44171723,
    "n": 9,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-02",
-   "value": 1.55769809,
+   "value": 1.36834585,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-05",
-   "value": 1.49165357,
+   "value": 1.31032963,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-06",
-   "value": 1.52172234,
+   "value": 1.33674328,
    "n": 8,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-07",
-   "value": 1.49726648,
+   "value": 1.31526025,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-08",
-   "value": 1.54286656,
+   "value": 1.35531722,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-09",
-   "value": 1.55813797,
+   "value": 1.36873226,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-12",
-   "value": 1.57232509,
+   "value": 1.38119481,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-13",
-   "value": 1.62546208,
+   "value": 1.42787252,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-14",
-   "value": 1.63016067,
+   "value": 1.43199995,
    "n": 6,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-15",
-   "value": 1.69469883,
+   "value": 1.48869291,
    "n": 7,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-16",
-   "value": 1.7082192,
+   "value": 1.50056976,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-19",
-   "value": 1.72325488,
+   "value": 1.51377772,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-20",
-   "value": 1.71573324,
+   "value": 1.5071704,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-21",
-   "value": 1.72247136,
+   "value": 1.51308945,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-22",
-   "value": 1.69175586,
+   "value": 1.48610769,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-23",
-   "value": 1.71816203,
+   "value": 1.50930395,
    "n": 5,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-26",
-   "value": 1.67827535,
+   "value": 1.47426586,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-27",
-   "value": 1.67841033,
+   "value": 1.47438443,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-28",
-   "value": 1.67290497,
+   "value": 1.4695483,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-29",
-   "value": 1.57695357,
+   "value": 1.38526065,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-08-30",
-   "value": 1.60294739,
+   "value": 1.40809469,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-03",
-   "value": 1.59139455,
+   "value": 1.3979462,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-04",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-05",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-06",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-09",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-10",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-11",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-12",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-13",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-16",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 0,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-17",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-18",
-   "value": 1.53940715,
+   "value": 1.35227834,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-19",
-   "value": 1.60165374,
+   "value": 1.4069583,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-20",
-   "value": 1.62679169,
+   "value": 1.4290405,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-23",
-   "value": 1.58968324,
+   "value": 1.39644291,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-24",
-   "value": 1.67347678,
+   "value": 1.4700506,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-25",
-   "value": 1.69143254,
+   "value": 1.48582367,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-26",
-   "value": 1.82191098,
+   "value": 1.60044128,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-27",
-   "value": 1.97034536,
+   "value": 1.73083213,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-09-30",
-   "value": 2.05892704,
+   "value": 1.8086459,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-01",
-   "value": 2.05892704,
+   "value": 1.8086459,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-02",
-   "value": 2.36058375,
+   "value": 2.07363352,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-03",
-   "value": 2.45395373,
+   "value": 2.15565354,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-04",
-   "value": 2.55450591,
+   "value": 2.2439827,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-07",
-   "value": 2.55211185,
+   "value": 2.24187965,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-08",
-   "value": 2.15708515,
+   "value": 1.89487201,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-09",
-   "value": 2.20736124,
+   "value": 1.93903659,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-10",
-   "value": 2.31868698,
+   "value": 2.03682968,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-11",
-   "value": 2.31868698,
+   "value": 2.03682968,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-14",
-   "value": 2.19778498,
+   "value": 1.93062441,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-15",
-   "value": 2.04456246,
+   "value": 1.79602747,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-16",
-   "value": 2.07329161,
+   "value": 1.82126433,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-17",
-   "value": 2.03738009,
+   "value": 1.78971818,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-18",
-   "value": 2.21933174,
+   "value": 1.94955197,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-21",
-   "value": 2.16905565,
+   "value": 1.90538739,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-22",
-   "value": 2.21214955,
+   "value": 1.94324284,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-23",
-   "value": 2.33305155,
+   "value": 2.04944811,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-24",
-   "value": 2.23848463,
+   "value": 1.96637665,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-25",
-   "value": 2.21334649,
+   "value": 1.94429428,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-28",
-   "value": 2.21693768,
+   "value": 1.94744893,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-29",
-   "value": 2.26601683,
+   "value": 1.99056206,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-30",
-   "value": 2.21095243,
+   "value": 1.94219123,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-10-31",
-   "value": 2.18461735,
+   "value": 1.91905742,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-01",
-   "value": 2.245667,
+   "value": 1.97268594,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-04",
-   "value": 2.24686394,
+   "value": 1.97373738,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-05",
-   "value": 2.29398002,
+   "value": 2.01512608,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-06",
-   "value": 2.32643957,
+   "value": 2.04363988,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-07",
-   "value": 2.3906785,
+   "value": 2.10006999,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-08",
-   "value": 2.37534158,
+   "value": 2.08659741,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-11",
-   "value": 2.35361155,
+   "value": 2.06750886,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-12",
-   "value": 2.29117573,
+   "value": 2.01266267,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-13",
-   "value": 2.30078151,
+   "value": 2.02110079,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-14",
-   "value": 2.27169576,
+   "value": 1.99555067,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-15",
-   "value": 2.27455184,
+   "value": 1.99805957,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-18",
-   "value": 2.27281667,
+   "value": 1.99653532,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-19",
-   "value": 2.28593162,
+   "value": 2.00805603,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-20",
-   "value": 2.30832669,
+   "value": 2.02772878,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-21",
-   "value": 2.31219671,
+   "value": 2.03112836,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-22",
-   "value": 2.28212636,
+   "value": 2.00471333,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-25",
-   "value": 2.26883615,
+   "value": 1.99303867,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-26",
-   "value": 2.29161725,
+   "value": 2.01305052,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-27",
-   "value": 2.35674323,
+   "value": 2.07025985,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-11-29",
-   "value": 2.30893733,
+   "value": 2.02826519,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-02",
-   "value": 2.30663789,
+   "value": 2.02624527,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-03",
-   "value": 2.31118824,
+   "value": 2.03024248,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-04",
-   "value": 2.31149114,
+   "value": 2.03050857,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-05",
-   "value": 2.28869086,
+   "value": 2.01047986,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-06",
-   "value": 2.30646644,
+   "value": 2.02609466,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-09",
-   "value": 2.34124745,
+   "value": 2.05664773,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-10",
-   "value": 2.32520392,
+   "value": 2.04255443,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-11",
-   "value": 2.31120428,
+   "value": 2.03025657,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-12",
-   "value": 2.33198162,
+   "value": 2.04850824,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-13",
-   "value": 2.28439215,
+   "value": 2.0067037,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-16",
-   "value": 2.26645401,
+   "value": 1.9909461,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-17",
-   "value": 2.25654786,
+   "value": 1.98224413,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-18",
-   "value": 2.2795354,
+   "value": 2.00243733,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-19",
-   "value": 2.24646164,
+   "value": 1.97338399,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-20",
-   "value": 2.25819702,
+   "value": 1.98369282,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-23",
-   "value": 2.23601789,
+   "value": 1.96420977,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-24",
-   "value": 2.24070199,
+   "value": 1.96832447,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-26",
-   "value": 2.24070199,
+   "value": 1.96832447,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-27",
-   "value": 2.23197913,
+   "value": 1.96066195,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-30",
-   "value": 2.21827009,
+   "value": 1.94861937,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2024-12-31",
-   "value": 2.21621707,
+   "value": 1.94681592,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-02",
-   "value": 2.21087167,
+   "value": 1.94212029,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-03",
-   "value": 2.21180064,
+   "value": 1.94293634,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-06",
-   "value": 2.18643942,
+   "value": 1.92065801,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-07",
-   "value": 2.1734653,
+   "value": 1.909261,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-08",
-   "value": 2.15470248,
+   "value": 1.89277898,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-09",
-   "value": 2.15470248,
+   "value": 1.89277898,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-10",
-   "value": 2.20867981,
+   "value": 1.94019488,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-13",
-   "value": 2.20867981,
+   "value": 1.94019488,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-14",
-   "value": 2.21859447,
+   "value": 1.94890432,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-15",
-   "value": 2.2119847,
+   "value": 1.94309803,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-16",
-   "value": 2.25384522,
+   "value": 1.97987002,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-17",
-   "value": 2.28358792,
+   "value": 2.00599723,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-21",
-   "value": 2.28909597,
+   "value": 2.01083573,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-22",
-   "value": 2.33095624,
+   "value": 2.04760751,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-23",
-   "value": 2.34087039,
+   "value": 2.0563165,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-24",
-   "value": 2.30672135,
+   "value": 2.02631858,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-27",
-   "value": 2.29790866,
+   "value": 2.01857716,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-28",
-   "value": 2.3320577,
+   "value": 2.04857507,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-29",
-   "value": 2.35298796,
+   "value": 2.06696107,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-30",
-   "value": 2.37722285,
+   "value": 2.08824999,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-01-31",
-   "value": 2.38383237,
+   "value": 2.09405606,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-03",
-   "value": 2.35739405,
+   "value": 2.07083156,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-04",
-   "value": 2.34087039,
+   "value": 2.0563165,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-05",
-   "value": 2.3375655,
+   "value": 2.05341335,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-06",
-   "value": 2.3816292,
+   "value": 2.09212071,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-07",
-   "value": 2.3970514,
+   "value": 2.1056682,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-10",
-   "value": 2.39484797,
+   "value": 2.10373262,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-11",
-   "value": 2.34968333,
+   "value": 2.06405815,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-12",
-   "value": 2.37612114,
+   "value": 2.0872822,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-13",
-   "value": 2.34087039,
+   "value": 2.0563165,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-14",
-   "value": 2.31663575,
+   "value": 2.0350278,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-18",
-   "value": 2.24503253,
+   "value": 1.9721286,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-19",
-   "value": 2.22520399,
+   "value": 1.95471039,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-20",
-   "value": 2.18554689,
+   "value": 1.91987397,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-21",
-   "value": 2.18114029,
+   "value": 1.91600303,
    "n": 1,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-24",
-   "value": 2.13619586,
+   "value": 1.876522,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-25",
-   "value": 2.07888873,
+   "value": 1.82618107,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-26",
-   "value": 2.1061852,
+   "value": 1.85015941,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-27",
-   "value": 2.09113117,
+   "value": 1.83693533,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-02-28",
-   "value": 2.09333422,
+   "value": 1.83887058,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-03",
-   "value": 2.05926647,
+   "value": 1.80894407,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-04",
-   "value": 1.94799047,
+   "value": 1.71119467,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-05",
-   "value": 1.9714467,
+   "value": 1.73179959,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-06",
-   "value": 1.89385593,
+   "value": 1.66364067,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-07",
-   "value": 1.87783257,
+   "value": 1.6495651,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-10",
-   "value": 1.86018606,
+   "value": 1.63406368,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-11",
-   "value": 1.81713413,
+   "value": 1.5962451,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-12",
-   "value": 1.81063311,
+   "value": 1.59053434,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-13",
-   "value": 1.81524055,
+   "value": 1.5945817,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-14",
-   "value": 1.8582265,
+   "value": 1.63234232,
    "n": 2,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-17",
-   "value": 1.80279738,
+   "value": 1.58365111,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-18",
-   "value": 1.75922488,
+   "value": 1.54537524,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-19",
-   "value": 1.77989724,
+   "value": 1.56353469,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-20",
-   "value": 1.73793259,
+   "value": 1.52667122,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-21",
-   "value": 1.71373294,
+   "value": 1.50541326,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-24",
-   "value": 1.70384038,
+   "value": 1.49672323,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-25",
-   "value": 1.66685428,
+   "value": 1.46423312,
    "n": 4,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-26",
-   "value": 1.64148458,
+   "value": 1.44194734,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-27",
-   "value": 1.66182888,
+   "value": 1.45981861,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-28",
-   "value": 1.6303544,
+   "value": 1.43217013,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-03-31",
-   "value": 1.58448692,
+   "value": 1.39187826,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-01",
-   "value": 1.58109508,
+   "value": 1.38889873,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-02",
-   "value": 1.60669879,
+   "value": 1.41139008,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-03",
-   "value": 1.6021602,
+   "value": 1.40740319,
    "n": 3,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-04",
-   "value": 1.52475584,
+   "value": 1.33940803,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-07",
-   "value": 1.44156476,
+   "value": 1.26632957,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-08",
-   "value": 1.36513811,
+   "value": 1.19919327,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-09",
-   "value": 1.35606513,
+   "value": 1.1912232,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-10",
-   "value": 1.37784646,
+   "value": 1.2103568,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-11",
-   "value": 1.35294569,
+   "value": 1.18848295,
    "n": 0,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-14",
-   "value": 1.35294569,
+   "value": 1.18848295,
    "n": 0,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-15",
-   "value": 1.35294569,
+   "value": 1.18848295,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-16",
-   "value": 1.3448973,
+   "value": 1.18141292,
    "n": 1,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-17",
-   "value": 1.35183211,
+   "value": 1.18750473,
    "n": 2,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-21",
-   "value": 1.33539865,
+   "value": 1.17306891,
    "n": 2,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-22",
-   "value": 1.35727818,
+   "value": 1.19228879,
    "n": 2,
    "exposure": 0.5,
    "gross": 0.5,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-23",
-   "value": 1.37328839,
+   "value": 1.20635281,
    "n": 2,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-24",
-   "value": 1.46686605,
+   "value": 1.24745404,
    "n": 2,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-25",
-   "value": 1.49146316,
+   "value": 1.25791299,
    "n": 2,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.0,
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-04-28",
-   "value": 1.48889768,
+   "value": 1.25683112,
    "n": 4,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.0088,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-04-29",
-   "value": 1.51259227,
+   "value": 1.26702971,
    "n": 4,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.0078,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-04-30",
-   "value": 1.53481892,
+   "value": 1.2763939,
    "n": 5,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.25,
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-01",
-   "value": 1.55131147,
+   "value": 1.28496616,
    "n": 5,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.25,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-02",
-   "value": 1.70736299,
+   "value": 1.36571908,
    "n": 5,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.25,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-05",
-   "value": 1.69032939,
+   "value": 1.35780351,
    "n": 5,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.25,
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-06",
-   "value": 1.5627337,
+   "value": 1.29402223,
    "n": 5,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.25,
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-07",
-   "value": 1.50225999,
+   "value": 1.26330397,
    "n": 5,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.25,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-08",
-   "value": 1.56348185,
+   "value": 1.29782345,
    "n": 7,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.75,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-09",
-   "value": 1.53878959,
+   "value": 1.27972942,
    "n": 7,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.75,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-12",
-   "value": 1.68688695,
+   "value": 1.38786353,
    "n": 7,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.75,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-13",
-   "value": 1.7913956,
+   "value": 1.46430462,
    "n": 7,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.75,
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-14",
-   "value": 1.80896348,
+   "value": 1.47591397,
    "n": 8,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.968,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-15",
-   "value": 1.76957266,
+   "value": 1.44356913,
    "n": 8,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.9628,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-16",
-   "value": 1.81569103,
+   "value": 1.48091622,
    "n": 8,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.9666,
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-19",
-   "value": 1.83380763,
+   "value": 1.49564583,
    "n": 8,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.9598,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-20",
-   "value": 1.83894746,
+   "value": 1.49946788,
    "n": 8,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.9573,
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-21",
-   "value": 1.78568481,
+   "value": 1.45667197,
    "n": 8,
    "exposure": 2.0,
-   "gross": 2.0,
-   "n2x": 0
+   "gross": 1.9551,
+   "n2x": 0,
+   "max_lev_name": 0.2501
   },
   {
    "date": "2025-05-22",
-   "value": 1.79162889,
+   "value": 1.4608437,
    "n": 9,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.2499
   },
   {
    "date": "2025-05-23",
-   "value": 1.81061701,
+   "value": 1.47632608,
    "n": 9,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.25
   },
   {
    "date": "2025-05-27",
-   "value": 1.87589111,
+   "value": 1.52954874,
    "n": 10,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.2295
   },
   {
    "date": "2025-05-28",
-   "value": 1.87149376,
+   "value": 1.52596326,
    "n": 10,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.2276
   },
   {
    "date": "2025-05-29",
-   "value": 1.85773646,
+   "value": 1.51474595,
    "n": 11,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.2081
   },
   {
    "date": "2025-05-30",
-   "value": 1.91729061,
+   "value": 1.56330472,
    "n": 11,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1818
   },
   {
    "date": "2025-06-02",
-   "value": 2.01537988,
+   "value": 1.64328395,
    "n": 11,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1885
   },
   {
    "date": "2025-06-03",
-   "value": 2.05967035,
+   "value": 1.67939715,
    "n": 11,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1901
   },
   {
    "date": "2025-06-04",
-   "value": 2.09511262,
+   "value": 1.70829578,
    "n": 11,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1913
   },
   {
    "date": "2025-06-05",
-   "value": 2.085101,
+   "value": 1.70013259,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1751
   },
   {
    "date": "2025-06-06",
-   "value": 2.1215407,
+   "value": 1.72984449,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1793
   },
   {
    "date": "2025-06-09",
-   "value": 2.13477099,
+   "value": 1.74063209,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1752
   },
   {
    "date": "2025-06-10",
-   "value": 2.11218534,
+   "value": 1.72221639,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.174
   },
   {
    "date": "2025-06-11",
-   "value": 2.17566686,
+   "value": 1.77397743,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.177
   },
   {
    "date": "2025-06-12",
-   "value": 2.16078023,
+   "value": 1.7618393,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1757
   },
   {
    "date": "2025-06-13",
-   "value": 2.13791279,
+   "value": 1.74319383,
    "n": 13,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1627
   },
   {
    "date": "2025-06-16",
-   "value": 2.26570417,
+   "value": 1.84739132,
    "n": 13,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1708
   },
   {
    "date": "2025-06-17",
-   "value": 2.24954265,
+   "value": 1.83421367,
    "n": 13,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1689
   },
   {
    "date": "2025-06-18",
-   "value": 2.26682844,
+   "value": 1.84830802,
    "n": 12,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1823
   },
   {
    "date": "2025-06-20",
-   "value": 2.22157979,
+   "value": 1.81141354,
    "n": 14,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.1563
   },
   {
    "date": "2025-06-23",
-   "value": 2.29974281,
+   "value": 1.87514546,
    "n": 14,
    "exposure": 2.0,
    "gross": 2.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.154
   },
   {
    "date": "2025-06-24",
-   "value": 2.43346644,
+   "value": 1.98417994,
    "n": 14,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-06-25",
-   "value": 2.44261512,
+   "value": 1.99163952,
    "n": 14,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-06-26",
-   "value": 2.48954997,
+   "value": 2.02990887,
    "n": 15,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-06-27",
-   "value": 2.47067686,
+   "value": 2.01452027,
    "n": 16,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-06-30",
-   "value": 2.51874841,
+   "value": 2.05371646,
    "n": 17,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-01",
-   "value": 2.45153072,
+   "value": 1.99890905,
    "n": 17,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-02",
-   "value": 2.48155072,
+   "value": 2.02338651,
    "n": 17,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-03",
-   "value": 2.50125027,
+   "value": 2.03944897,
    "n": 17,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-07",
-   "value": 2.52088727,
+   "value": 2.05546043,
    "n": 18,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-08",
-   "value": 2.5169425,
+   "value": 2.05224397,
    "n": 18,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-09",
-   "value": 2.5531932,
+   "value": 2.08180177,
    "n": 19,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-10",
-   "value": 2.53008688,
+   "value": 2.06296153,
    "n": 19,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-11",
-   "value": 2.52510233,
+   "value": 2.05889727,
    "n": 21,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-14",
-   "value": 2.5632807,
+   "value": 2.09002683,
    "n": 21,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-15",
-   "value": 2.56731691,
+   "value": 2.09331785,
    "n": 22,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-16",
-   "value": 2.59717152,
+   "value": 2.11766045,
    "n": 21,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-17",
-   "value": 2.62228258,
+   "value": 2.1381353,
    "n": 23,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-18",
-   "value": 2.64748722,
+   "value": 2.15868645,
    "n": 23,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-21",
-   "value": 2.62112246,
+   "value": 2.13718937,
    "n": 23,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-22",
-   "value": 2.5909249,
+   "value": 2.11256713,
    "n": 23,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-23",
-   "value": 2.61406289,
+   "value": 2.1314332,
    "n": 24,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-24",
-   "value": 2.6192128,
+   "value": 2.13563229,
    "n": 25,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-25",
-   "value": 2.65111383,
+   "value": 2.16164349,
    "n": 27,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-28",
-   "value": 2.65374998,
+   "value": 2.16379293,
    "n": 27,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-29",
-   "value": 2.64337383,
+   "value": 2.15533251,
    "n": 27,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-30",
-   "value": 2.66330364,
+   "value": 2.17158272,
    "n": 26,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   },
   {
    "date": "2025-07-31",
-   "value": 2.70342741,
+   "value": 2.20429851,
    "n": 26,
    "exposure": 1.0,
    "gross": 1.0,
-   "n2x": 0
+   "n2x": 0,
+   "max_lev_name": 0.0
   }
  ],
  "log": [
@@ -5467,7 +6114,7 @@
    "date": "2023-02-06",
    "action": "LEVERAGE",
    "ticker": "",
-   "detail": "bear-recovery window open (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — none held yet"
+   "detail": "bear-recovery window open (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — none held yet; no levered name above 25% of the book"
   },
   {
    "date": "2023-02-08",
@@ -5491,13 +6138,19 @@
    "date": "2023-03-20",
    "action": "BUY",
    "ticker": "ASML.AS",
-   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book — runs at 2x: bought inside the bear-recovery window"
+   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book"
   },
   {
    "date": "2023-03-21",
    "action": "BUY",
    "ticker": "2303.TW",
-   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/5 of the book — runs at 2x: bought inside the bear-recovery window"
+   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/5 of the book — runs at 1.2x: bought inside the bear-recovery window"
+  },
+  {
+   "date": "2023-03-21",
+   "action": "LEVERAGE",
+   "ticker": "",
+   "detail": "multipliers changed with the weights: ASML.AS x1 → x1.3"
   },
   {
    "date": "2023-03-31",
@@ -5518,6 +6171,12 @@
    "detail": "5th session in Caution; -13.0% since 2023-02-01"
   },
   {
+   "date": "2023-05-03",
+   "action": "LEVERAGE",
+   "ticker": "",
+   "detail": "multipliers changed with the weights: 2303.TW x1.3 → x1, ASML.AS x1.3 → x1"
+  },
+  {
    "date": "2023-05-11",
    "action": "SELL",
    "ticker": "MCHP",
@@ -5533,7 +6192,7 @@
    "date": "2023-06-30",
    "action": "BUY",
    "ticker": "ENTG",
-   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book — runs at 2x: bought inside the bear-recovery window"
+   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/4 of the book"
   },
   {
    "date": "2023-06-30",
@@ -5575,7 +6234,7 @@
    "date": "2023-09-29",
    "action": "BUY",
    "ticker": "NVDA",
-   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book — runs at 2x: bought inside the bear-recovery window"
+   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book"
   },
   {
    "date": "2023-09-29",
@@ -5605,13 +6264,13 @@
    "date": "2023-11-01",
    "action": "LEVERAGE",
    "ticker": "",
-   "detail": "bear-recovery window re-armed (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — at 2x now: NVDA"
+   "detail": "bear-recovery window re-armed (since 2023-02-06): names bought from that day on run at 2x until the NASDAQ-100 regains 16,573 (its high before the bear) or closes under its 150-day — none held yet; no levered name above 25% of the book"
   },
   {
    "date": "2023-11-02",
    "action": "BUY",
    "ticker": "INTC",
-   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book — runs at 2x: bought inside the bear-recovery window"
+   "detail": "up-cycle gate open and 5th session in a buy state (Confirmed trend); 1/2 of the book"
   },
   {
    "date": "2023-11-30",
@@ -5623,7 +6282,7 @@
    "date": "2023-12-12",
    "action": "BUY",
    "ticker": "AMD",
-   "detail": "up-cycle gate open and 5th session in a buy state (Breakout); 1/3 of the book — runs at 2x: bought inside the bear-recovery window"
+   "detail": "up-cycle gate open and 5th session in a buy state (Breakout); 1/3 of the book"
   },
   {
    "date": "2023-12-15",
@@ -6085,7 +6744,7 @@
    "date": "2025-03-31",
    "action": "LIST",
    "ticker": "",
-   "detail": "36 names; in: BZ, CRWD, FIX, FUTU, GMAB.CO, HOOD, IOT, LLY, MDB, META, MU, NOW, PDD, PLTR, RBLX, RDDT, RKLB, YMM, ZS; out: ACGL, APO, ASML.AS, AXON, CINF, FTAI, FWONK, GRAB, HEI, LVS, MELI, NOVO-B.CO, RBA.TO, RCL, RIVN"
+   "detail": "35 names; in: BZ, CRWD, FIX, FUTU, GMAB.CO, HOOD, IOT, LLY, MDB, META, MU, NOW, PDD, PLTR, RBLX, RDDT, RKLB, YMM, ZS; out: ACGL, ANET, APO, ASML.AS, AXON, CINF, FTAI, FWONK, GRAB, HEI, LVS, MELI, NOVO-B.CO, RBA.TO, RCL, RIVN"
   },
   {
    "date": "2025-04-04",
@@ -6127,7 +6786,7 @@
    "date": "2025-04-23",
    "action": "EXPOSURE",
    "ticker": "",
-   "detail": "book exposure 0.5 → 2 — the storm strategy is in a V-shape trade (an exogenous fall and its rebound): the whole book runs at 2x until that trade ends"
+   "detail": "book exposure 0.5 → 2 — the storm strategy is in a V-shape trade (an exogenous fall and its rebound): the whole book runs at 2x until that trade ends (no name above 25% of the book)"
   },
   {
    "date": "2025-04-28",
@@ -6157,7 +6816,13 @@
    "date": "2025-04-30",
    "action": "LIST",
    "ticker": "",
-   "detail": "36 names; in: GRAB, VRT; out: ANET, FSLR"
+   "detail": "35 names; in: VRT; out: FSLR"
+  },
+  {
+   "date": "2025-04-30",
+   "action": "LEVERAGE",
+   "ticker": "",
+   "detail": "multipliers changed with the weights: DASH x1 → x1.2, PLTR x1 → x1.2, RBLX x1 → x1.2, YMM x1 → x1.2"
   },
   {
    "date": "2025-05-05",
@@ -6178,16 +6843,34 @@
    "detail": "5th session in a buy state (Confirmed trend); 1/7 of the book"
   },
   {
+   "date": "2025-05-08",
+   "action": "LEVERAGE",
+   "ticker": "",
+   "detail": "multipliers changed with the weights: DASH x1.4 → x1.9, PLTR x1.3 → x1.8, RBLX x1.2 → x1.7, YMM x1.2 → x1.7, ZS x1.2 → x1.7"
+  },
+  {
    "date": "2025-05-14",
    "action": "BUY",
    "ticker": "HOOD",
    "detail": "5th session in a buy state (Confirmed trend); 1/8 of the book"
   },
   {
+   "date": "2025-05-14",
+   "action": "LEVERAGE",
+   "ticker": "",
+   "detail": "multipliers changed with the weights: FUTU x1.7 → x2, PLTR x1.8 → x2, YMM x1.7 → x1.9, ZS x1.8 → x2"
+  },
+  {
    "date": "2025-05-22",
    "action": "BUY",
    "ticker": "NET",
    "detail": "5th session in a buy state (Breakout); 1/9 of the book"
+  },
+  {
+   "date": "2025-05-22",
+   "action": "LEVERAGE",
+   "ticker": "",
+   "detail": "multipliers changed with the weights: RBLX x1.8 → x2"
   },
   {
    "date": "2025-05-27",
@@ -6211,7 +6894,7 @@
    "date": "2025-05-30",
    "action": "LIST",
    "ticker": "",
-   "detail": "35 names; in: ANET, INSM, NOVO-B.CO; out: CRWD, NU, PDD, SNOW"
+   "detail": "35 names; in: ANET, GRAB, INSM, NOVO-B.CO; out: CRWD, NU, PDD, SNOW"
   },
   {
    "date": "2025-06-05",
@@ -6489,6 +7172,7 @@
  "leverage": {
   "state": "none",
   "two_x": [],
+  "mult": {},
   "v": false,
   "bear_start": null
  }
