@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.017209570854902267,32
+3690.HK,Internet Retail,False,False,-0.015835411846637726,17
+NET,Software - Infrastructure,False,False,-0.015776701271533966,20
+CRWD,Software - Infrastructure,False,False,-0.014611175283789635,35
+SOFI,Credit Services,False,False,-0.013828709721565247,16
+RMS.PA,Luxury Goods,False,False,-0.013453175313770771,35
+8306.T,Banks - Diversified,False,False,-0.013099849224090576,33
+TEAM,Software - Application,False,False,-0.012779904529452324,20
+YMM,Software - Application,False,False,-0.012720040045678616,35
+CCL,Travel Services,False,False,-0.011623425409197807,18
+RKLB,Aerospace & Defense,False,False,-0.011392983607947826,11
+AXON,Aerospace & Defense,False,False,-0.010589232668280602,13
+MELI,Internet Retail,False,False,-0.009708156809210777,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009409132413566113,8
+D05.SI,Banks - Regional,False,False,-0.008736547082662582,34
+ZS,Software - Infrastructure,False,False,-0.008273109793663025,35
+WISE.L,Information Technology Services,False,False,-0.007983775809407234,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.00761109683662653,7
+8136.T,Specialty Retail,False,False,-0.007377338595688343,33
+TOST,Software - Infrastructure,False,False,-0.007220461964607239,15
+STT,Asset Management,False,False,-0.006813268642872572,16
+NTRA,Diagnostics & Research,False,False,-0.006216948386281729,18
+RCL,Travel Services,False,False,-0.005851896479725838,20
+BCP.LS,Banks - Regional,False,False,-0.005302716046571732,35
+RBA.TO,Specialty Business Services,False,False,-0.0046670930460095406,35
+ARGX.BR,Biotechnology,False,False,-0.0044950381852686405,32
+NTRS,Asset Management,False,False,-0.004474659450352192,21
+ANET,Computer Hardware,True,False,-0.0044199503026902676,9
+DDOG,Software - Application,False,False,-0.00440974161028862,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0037923436611890793,4
+LUMI.TA,Banks - Regional,False,False,-0.0022768096532672644,28
+FIX,Engineering & Construction,False,False,-0.0007213405333459377,3
+H,Lodging,False,False,-0.000586771871894598,4
