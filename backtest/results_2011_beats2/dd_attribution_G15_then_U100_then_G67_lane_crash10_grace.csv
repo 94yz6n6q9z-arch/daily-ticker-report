@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.019031863659620285,40
+AFRM,Credit Services,False,False,-0.01798328012228012,21
+GRAB,Software - Application,False,False,-0.017962105572223663,39
+3690.HK,Internet Retail,False,False,-0.016467560082674026,17
+NET,Software - Infrastructure,False,False,-0.013932489790022373,25
+8306.T,Banks - Diversified,False,False,-0.013278778642416,37
+TEAM,Software - Application,False,False,-0.012322306632995605,25
+CCL,Travel Services,False,False,-0.011784335598349571,23
+YMM,Software - Application,False,False,-0.01121449377387762,40
+CRWD,Software - Infrastructure,False,False,-0.010994949378073215,40
+SOFI,Credit Services,False,False,-0.010570636950433254,21
+MELI,Internet Retail,False,False,-0.01044442318379879,8
+RKLB,Aerospace & Defense,False,False,-0.01012145634740591,16
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009858360514044762,40
+AXON,Aerospace & Defense,False,False,-0.009651267901062965,18
+INSM,Biotechnology,False,False,-0.009447121061384678,36
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008581728674471378,18
+WISE.L,Information Technology Services,False,False,-0.007931655272841454,40
+ANET,Computer Hardware,True,False,-0.007659542374312878,14
+TOST,Software - Infrastructure,False,False,-0.007481161970645189,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007317470386624336,7
+ZS,Software - Infrastructure,False,False,-0.006879937369376421,40
+DDOG,Software - Application,False,False,-0.006865364965051413,12
+PGR,Insurance - Property & Casualty,False,False,-0.0068238405510783195,29
+STT,Asset Management,False,False,-0.006682883016765118,16
+FIX,Engineering & Construction,False,False,-0.006036273669451475,8
+NTRA,Diagnostics & Research,False,False,-0.005704990588128567,23
+ARGX.BR,Biotechnology,False,False,-0.005422396585345268,37
+RCL,Travel Services,False,False,-0.005356595851480961,25
+NTRS,Asset Management,False,False,-0.005203189793974161,26
+H,Lodging,False,False,-0.005114046391099691,9
+CCEP,Beverages - Non-Alcoholic,False,False,-0.0037060820031911135,4
+PWR,Engineering & Construction,False,False,-0.00338546559214592,8
+RBA.TO,Specialty Business Services,False,False,-0.0032692505046725273,40
+KKR,Asset Management,False,False,-0.003161159111186862,12
+NOW,Software - Application,False,False,-0.002552735386416316,14
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0005210381932556629,2
