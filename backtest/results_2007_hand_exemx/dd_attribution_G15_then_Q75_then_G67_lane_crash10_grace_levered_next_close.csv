@@ -1,0 +1,64 @@
+ticker,industry,complex,cyclical,contribution,days_held
+1093.HK,Drug Manufacturers - General,False,False,-0.013734975829720497,28
+CSL.AX,Biotechnology,False,False,-0.010949364863336086,27
+8001.T,Conglomerates,False,False,-0.009764870628714561,35
+MRO.L,Specialty Industrial Machinery,False,False,-0.009687162935733795,38
+REA.AX,Internet Content & Information,False,False,-0.009418315254151821,31
+REGN,Biotechnology,False,False,-0.009324743412435055,19
+HDFCBANK.NS,Banks - Regional,False,False,-0.007940261624753475,38
+STMPA.PA,Semiconductors,True,True,-0.007826361805200577,16
+INF.L,Publishing,False,False,-0.007738898508250713,38
+ISRG,Medical Instruments & Supplies,False,False,-0.007509707007557154,39
+2328.HK,Insurance - Property & Casualty,False,False,-0.007407969795167446,31
+2331.HK,Leisure,False,False,-0.007208503782749176,29
+ITRK.L,Specialty Business Services,False,False,-0.007147680968046188,24
+6988.T,Specialty Chemicals,False,False,-0.007117822766304016,26
+SPX.L,Specialty Industrial Machinery,False,False,-0.006932573392987251,38
+INFY.NS,Information Technology Services,False,False,-0.006882718298584223,38
+AMZN,Internet Retail,False,False,-0.006572701968252659,28
+2313.HK,Textile Manufacturing,False,False,-0.006355541758239269,21
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.006312223616987467,18
+MU,Semiconductors,True,True,-0.006296862848103046,7
+SOON.SW,Medical Devices,False,False,-0.006225147284567356,24
+BNZL.L,Specialty Business Services,False,False,-0.006135685369372368,29
+CSU.TO,Software - Application,False,False,-0.005792710930109024,38
+HARL.TA,Insurance - Diversified,False,False,-0.005736795254051685,23
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.005449401214718819,21
+AMD,Semiconductors,True,True,-0.005439035594463348,13
+ADM.L,Insurance - Property & Casualty,False,False,-0.005236878525465727,31
+SIKA.SW,Specialty Chemicals,False,False,-0.005205273628234863,37
+H78.SI,Real Estate - Development,False,False,-0.005136996507644653,31
+MRVL,Semiconductors,True,True,-0.005136008840054274,11
+SPSN.SW,Real Estate - Diversified,False,False,-0.0048471735790371895,20
+RR.L,Aerospace & Defense,False,False,-0.004683237988501787,33
+NTAP,Software - Infrastructure,True,True,-0.004459958989173174,7
+0966.HK,Insurance - Life,False,False,-0.0044518522918224335,16
+SWKS,Semiconductors,True,True,-0.0039383647963404655,5
+ON,Semiconductors,True,True,-0.0039039431139826775,12
+LOTB.BR,Packaged Foods,False,False,-0.003755966667085886,20
+CTSH,Information Technology Services,False,False,-0.0035646429751068354,6
+S63.SI,Aerospace & Defense,False,False,-0.003267101012170315,38
+0066.HK,Railroads,False,False,-0.0031842428725212812,21
+TER,Semiconductor Equipment & Materials,True,True,-0.0031523178331553936,12
+8035.T,Semiconductor Equipment & Materials,True,True,-0.002975138369947672,14
+ADI,Semiconductors,True,True,-0.0029716449789702892,4
+MELI,Internet Retail,False,False,-0.002540321322157979,34
+0763.HK,Communication Equipment,False,False,-0.002526224823668599,6
+005930.KS,Consumer Electronics,True,True,-0.002373003400862217,17
+TXN,Semiconductors,True,True,-0.00225751381367445,12
+ICE,Financial Data & Stock Exchanges,False,False,-0.0022541778162121773,25
+HEIA.AS,Beverages - Brewers,False,False,-0.0019250913755968213,12
+DIE.BR,Auto & Truck Dealerships,False,False,-0.001793228555470705,21
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.001682491973042488,7
+INTC,Semiconductors,True,True,-0.0016097533516585827,18
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0012855688109993935,8
+MCHP,Semiconductors,True,True,-0.0012465773615986109,18
+0175.HK,Auto Manufacturers,False,False,-0.001054105581715703,3
+8697.T,Financial Data & Stock Exchanges,False,False,-0.0010540212970227003,12
+HEIO.AS,Beverages - Brewers,False,False,-0.0007274703239090741,12
+TATACONSUM.NS,Packaged Foods,False,False,-9.60191828198731e-05,38
+3998.HK,Apparel Manufacturing,False,False,5.991012949380092e-05,38
+AAPL,Consumer Electronics,False,False,0.0005440594395622611,39
+CRM,Software - Application,False,False,0.0008856316562741995,39
+ILMN,Diagnostics & Research,False,False,0.0009712075116112828,39
+ENTG,Semiconductor Equipment & Materials,True,True,0.0017531579360365868,12

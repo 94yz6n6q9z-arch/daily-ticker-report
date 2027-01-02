@@ -1,0 +1,39 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AMZN,Internet Retail,False,False,-0.0428597554564476,70
+2313.HK,Textile Manufacturing,False,False,-0.02850235439836979,51
+AAPL,Consumer Electronics,False,False,-0.025330234318971634,164
+BKNG,Travel Services,False,False,-0.024238133803009987,140
+MELI,Internet Retail,False,False,-0.021797414869070053,90
+MTZ,Engineering & Construction,False,False,-0.016500288620591164,134
+MU,Semiconductors,True,True,-0.014297492802143097,58
+NFLX,Entertainment,False,False,-0.013945579528808594,128
+2319.HK,Packaged Foods,False,False,-0.012562748044729233,14
+CRM,Software - Application,False,False,-0.011296907439827919,81
+TCL.AX,Infrastructure Operations,False,False,-0.009951677173376083,89
+FSLR,Solar,False,False,-0.009767524898052216,44
+ENTG,Semiconductor Equipment & Materials,True,True,-0.009510100819170475,58
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009503772482275963,14
+ILMN,Diagnostics & Research,False,False,-0.009440908208489418,114
+8750.T,Insurance - Life,False,False,-0.009294576942920685,20
+LRCX,Semiconductor Equipment & Materials,True,True,-0.007705857045948505,19
+NTAP,Software - Infrastructure,True,True,-0.007440310902893543,15
+ADM.L,Insurance - Property & Casualty,False,False,-0.00697243120521307,81
+ON,Semiconductors,True,True,-0.00661723455414176,18
+TER,Semiconductor Equipment & Materials,True,True,-0.005881878547370434,17
+SMCI,Computer Hardware,True,True,-0.005717750638723373,61
+QCOM,Semiconductors,True,True,-0.005282553844153881,52
+MCHP,Semiconductors,True,True,-0.003996863961219788,72
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0037843685131520033,19
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.0033845636062324047,18
+AMAT,Semiconductor Equipment & Materials,True,True,-0.003381414571776986,18
+INTC,Semiconductors,True,True,-0.0026605743914842606,4
+000660.KS,Semiconductors,True,True,-0.0015679445350542665,20
+CTSH,Information Technology Services,False,False,-0.0013510409044101834,80
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0011529180919751525,70
+6861.T,Scientific & Technical Instruments,False,False,-0.0008559173438698053,26
+REA.AX,Internet Content & Information,False,False,-0.00048694154247641563,63
+WBC.AX,Banks - Diversified,False,False,0.0022229677997529507,76
+SPSN.SW,Real Estate - Diversified,False,False,0.0032941820099949837,128
+REGN,Biotechnology,False,False,0.006706543266773224,121
+CSU.TO,Software - Application,False,False,0.016648126766085625,153
+ISRG,Medical Instruments & Supplies,False,False,0.03620614856481552,139
