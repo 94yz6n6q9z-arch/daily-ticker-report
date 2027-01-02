@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+ADYEN.AS,Software - Infrastructure,False,False,-0.04957994073629379,15
+SMCI,Computer Hardware,True,True,-0.02713899314403534,15
+WISE.L,Information Technology Services,False,False,-0.021777993068099022,62
+DDOG,Software - Application,False,False,-0.01907844841480255,54
+MDB,Software - Infrastructure,False,False,-0.018630539998412132,42
+FTNT,Software - Infrastructure,False,False,-0.01813225820660591,9
+OKTA,Software - Infrastructure,False,False,-0.017803089693188667,17
+TEAM,Software - Application,False,False,-0.016123170033097267,37
+LYV,Entertainment,False,False,-0.014819812029600143,62
+SOFI,Credit Services,False,False,-0.01452267449349165,42
+IFX.DE,Semiconductors,True,True,-0.013453210704028606,9
+BKNG,Travel Services,False,False,-0.013286727480590343,53
+MELI,Internet Retail,False,False,-0.013218222185969353,20
+DPLM.L,Industrial Distribution,False,False,-0.011027835309505463,43
+IBKR,Capital Markets,False,False,-0.010858718305826187,58
+IOT,Software - Infrastructure,False,False,-0.010649943724274635,61
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009291252121329308,14
+BPE.MI,Banks - Regional,False,False,-0.00818677432835102,62
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.007172769401222467,37
+ARGX.BR,Biotechnology,False,False,-0.006686780601739883,63
+TOST,Software - Infrastructure,False,False,-0.005549903493374586,35
+ON,Semiconductors,True,True,-0.004645241890102625,37
+III.L,Asset Management,False,False,-0.0038114702329039574,23
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0036268820986151695,25
+INDU-A.ST,Asset Management,False,False,-0.0035139319952577353,6
+INDU-C.ST,Asset Management,False,False,-0.0034263236448168755,6
+NOW,Software - Application,False,False,-0.003189386799931526,63
+ANET,Computer Hardware,True,False,-0.0019269450567662716,57
+NVDA,Semiconductors,True,True,4.17961273342371e-05,2
+FCNCA,Banks - Regional,False,False,0.0014774487353861332,39
+NU,Banks - Regional,False,False,0.003144515212625265,62
+ZS,Software - Infrastructure,False,False,0.0031626373529434204,23
+PDD,Internet Retail,False,False,0.007837338373064995,36
+CRWD,Software - Infrastructure,False,False,0.0121031878516078,63

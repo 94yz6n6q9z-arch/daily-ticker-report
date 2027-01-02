@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.022381508722901344,35
+ADYEN.AS,Software - Infrastructure,False,False,-0.019174719229340553,35
+GRAB,Software - Application,False,False,-0.017967989668250084,35
+NET,Software - Infrastructure,False,False,-0.01742030680179596,20
+CRWD,Software - Infrastructure,False,False,-0.014801589772105217,35
+3690.HK,Internet Retail,False,False,-0.014700185507535934,17
+TEAM,Software - Application,False,False,-0.014446547254920006,20
+IOT,Software - Infrastructure,False,False,-0.01408131793141365,13
+RMS.PA,Luxury Goods,False,False,-0.013017334043979645,35
+CCL,Travel Services,False,False,-0.012966156005859375,18
+RKLB,Aerospace & Defense,False,False,-0.012306571006774902,11
+DASH,Internet Retail,False,False,-0.011752724647521973,35
+AXON,Aerospace & Defense,False,False,-0.01152537576854229,13
+YMM,Software - Application,False,False,-0.011372889392077923,35
+8306.T,Banks - Diversified,False,False,-0.011354014277458191,33
+III.L,Asset Management,False,False,-0.009651446714997292,35
+MELI,Internet Retail,False,False,-0.009173252619802952,8
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008267531171441078,7
+RBLX,Electronic Gaming & Multimedia,False,False,-0.008156738243997097,8
+WISE.L,Information Technology Services,False,False,-0.0076837725937366486,35
+ZS,Software - Infrastructure,False,False,-0.007569385692477226,35
+NTRA,Diagnostics & Research,False,False,-0.006897184066474438,18
+RCL,Travel Services,False,False,-0.006759348325431347,20
+NTRS,Asset Management,False,False,-0.005158255808055401,21
+ANET,Computer Hardware,True,False,-0.0048584104515612125,9
+DDOG,Software - Application,False,False,-0.004812552593648434,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004077682737261057,4
+BCP.LS,Banks - Regional,False,False,-0.004034543409943581,35
+RBA.TO,Specialty Business Services,False,False,-0.0038689160719513893,35
+FIX,Engineering & Construction,False,False,-0.0008203378529287875,3
+KOG.OL,Aerospace & Defense,False,False,0.0027798134833574295,1

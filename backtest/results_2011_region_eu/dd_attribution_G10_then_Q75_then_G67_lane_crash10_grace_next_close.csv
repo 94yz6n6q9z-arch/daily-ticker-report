@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02178226225078106,35
+ADYEN.AS,Software - Infrastructure,False,False,-0.018813161179423332,35
+GRAB,Software - Application,False,False,-0.017670568078756332,35
+NET,Software - Infrastructure,False,False,-0.016739297658205032,20
+SOFI,Credit Services,False,False,-0.014815742149949074,16
+3690.HK,Internet Retail,False,False,-0.014700185507535934,17
+CRWD,Software - Infrastructure,False,False,-0.014224415645003319,35
+TEAM,Software - Application,False,False,-0.013818389736115932,20
+IOT,Software - Infrastructure,False,False,-0.013527946546673775,13
+RMS.PA,Luxury Goods,False,False,-0.012815120629966259,35
+CCL,Travel Services,False,False,-0.012399246916174889,18
+RKLB,Aerospace & Defense,False,False,-0.011843908578157425,11
+DASH,Internet Retail,False,False,-0.011492462828755379,35
+8306.T,Banks - Diversified,False,False,-0.011362088844180107,33
+YMM,Software - Application,False,False,-0.01135384850203991,35
+AXON,Aerospace & Defense,False,False,-0.011049681343138218,13
+III.L,Asset Management,False,False,-0.009497370570898056,35
+MELI,Internet Retail,False,False,-0.009173252619802952,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.008156738243997097,8
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007946199737489223,7
+ZS,Software - Infrastructure,False,False,-0.0074798353016376495,35
+WISE.L,Information Technology Services,False,False,-0.007388526573777199,35
+NTRA,Diagnostics & Research,False,False,-0.006577023304998875,18
+RCL,Travel Services,False,False,-0.006338448263704777,20
+NTRS,Asset Management,False,False,-0.004890569485723972,21
+ANET,Computer Hardware,True,False,-0.004670778289437294,9
+DDOG,Software - Application,False,False,-0.004633243195712566,7
+BCP.LS,Banks - Regional,False,False,-0.00404718890786171,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003919259645044804,4
+RBA.TO,Specialty Business Services,False,False,-0.0038922743406146765,35
+FIX,Engineering & Construction,False,False,-0.0007887324900366366,3
+KOG.OL,Aerospace & Defense,False,False,0.002677003387361765,1
