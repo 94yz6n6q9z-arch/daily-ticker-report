@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.022737719118595123,40
+3690.HK,Internet Retail,False,False,-0.021192774176597595,17
+AFRM,Credit Services,False,False,-0.02095724269747734,21
+8306.T,Banks - Diversified,False,False,-0.01677127555012703,37
+NET,Software - Infrastructure,False,False,-0.016296803951263428,25
+YMM,Software - Application,False,False,-0.015089862048625946,40
+TEAM,Software - Application,False,False,-0.014109625481069088,25
+CCL,Travel Services,False,False,-0.013542424887418747,23
+CRWD,Software - Infrastructure,False,False,-0.01325064618140459,40
+MELI,Internet Retail,False,False,-0.012766340747475624,8
+SOFI,Credit Services,False,False,-0.012174789793789387,21
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01203831285238266,8
+RKLB,Aerospace & Defense,False,False,-0.012000219896435738,16
+AXON,Aerospace & Defense,False,False,-0.011294608935713768,18
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.00993434526026249,18
+WISE.L,Information Technology Services,False,False,-0.009626859799027443,40
+PGR,Insurance - Property & Casualty,False,False,-0.009236318059265614,29
+ANET,Computer Hardware,True,False,-0.008992647752165794,14
+TOST,Software - Infrastructure,False,False,-0.008630719967186451,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008554899133741856,7
+ZS,Software - Infrastructure,False,False,-0.00835210271179676,40
+DDOG,Software - Application,False,False,-0.008108988404273987,12
+STT,Asset Management,False,False,-0.007693766616284847,16
+FIX,Engineering & Construction,False,False,-0.006963498890399933,8
+ARGX.BR,Biotechnology,False,False,-0.006559380795806646,37
+NTRA,Diagnostics & Research,False,False,-0.006536662112921476,23
+RCL,Travel Services,False,False,-0.005947333760559559,25
+H,Lodging,False,False,-0.005932384170591831,9
+NTRS,Asset Management,False,False,-0.005924484692513943,26
+RBA.TO,Specialty Business Services,False,False,-0.00422575743868947,40
+PWR,Engineering & Construction,False,False,-0.00392270740121603,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0005974716041237116,2
