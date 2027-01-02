@@ -2772,6 +2772,10 @@ def run(args) -> None:
         try:
             import beats_study
             beats_study.run_study(quarters, panel, closes_ff, spx, RESULTS)
+            # second look (Raul, 1 Jan 2027, 21:43 MTY): the jump on the day against the drift afterwards, by region, by run of beats,
+            # and by what the analysts did in the ten days after (where the rating history is loaded, i.e. without --no-revisions)
+            import beats_reaction
+            beats_reaction.run_study(quarters, panel, closes_ff, spx, RESULTS, rev_raw or None, sym_of if rev_raw else None)
         except Exception as _e:                                    # the study must never stop the backtest
             import traceback
             print(f"[beats] study failed: {_e}")
