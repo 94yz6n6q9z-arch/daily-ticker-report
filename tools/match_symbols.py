@@ -54,6 +54,9 @@ SISTERS = {"AE": ["AE", "AD", "DU"], "AD": ["AD", "AE"], "DU": ["DU", "AE"], "NS
            "SS": ["SS", "SZ"], "SZ": ["SZ", "SS"], "SR": ["SR", "SAU"], "CA": ["CA"], "SA": ["SA"], "MX": ["MX"]}
 
 
+# columns that come from the vendor's company profile: used for the match, never written to the (public) repository
+PUBLIC_DROP = ["fmp_name", "fmp_isin", "fmp_last_px", "yahoo_last"]
+
 def tokens(x: Any) -> List[str]:
     x = unicodedata.normalize("NFKD", str(x or "")).encode("ascii", "ignore").decode().upper()
     x = re.sub(r"[^A-Z0-9 ]+", " ", x)
@@ -367,7 +370,7 @@ def main() -> None:
         res.append(rec)
         if (n + 1) % 100 == 0:
             print(f"[match] {n + 1}/{len(rows_in)} | FMP calls {fmp.calls if fmp else 0} | Yahoo searches ok {yh.ok if yh else 0}, failed {yh.fail if yh else 0} | {time.time() - t0:.0f}s")
-            pd.DataFrame(res).to_csv(out / "symbol_map.csv", index=False)
+            pd.DataFrame(res).drop(columns=PUBLIC_DROP, errors="ignore").to_csv(out / "symbol_map.csv", index=False)
     df = pd.DataFrame(res)
     # names without Yahoo prices whose identity FMP confirmed by ISIN: FMP's symbols follow Yahoo's style, so the matched FMP symbol
     # (or Yahoo's own ISIN hit) is the candidate Yahoo ticker. Download it from Yahoo and hold its close against FMP's.
@@ -405,7 +408,7 @@ def main() -> None:
                 df.at[i_, "yahoo_candidate_ok"] = bool(ratio_ is not None and (abs(ratio_ - 1.0) <= 0.03 or abs(ratio_ - 100.0) <= 3.0 or abs(ratio_ - 0.01) <= 0.0003))
                 if df.at[i_, "yahoo_candidate_ok"] or ratio_ is None:
                     break
-    df.to_csv(out / "symbol_map.csv", index=False)
+    df.drop(columns=PUBLIC_DROP, errors="ignore").to_csv(out / "symbol_map.csv", index=False)
 
     # ── the report
     md = ["# Symbol match — the universe against Yahoo and FMP\n",

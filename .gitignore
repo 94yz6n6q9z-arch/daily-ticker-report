@@ -1,3 +1,9 @@
 backtest/cache/
 __pycache__/
 *.pyc
+
+# Vendor data is never stored in this repository (it is public): the lane's statements and the consensus snapshots are
+# fetched at run time and kept in the workflow's private cache (2 Jan 2027)
+data/cyclical_quarters.json
+data/estimates/*.json.gz
+docs/revisions_latest.json

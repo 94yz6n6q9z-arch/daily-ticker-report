@@ -95,24 +95,12 @@ jobs:
           fi
           python gc_engine.py --mode data $FORCE_FLAG $LIMIT_FLAG
 
-      - name: Record the point-in-time consensus snapshot (estimates_snapshot.py)
-        continue-on-error: true
-        env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: |
-          cd ${{ github.workspace }}
-          LIMIT_FLAG=""
-          if [ "${{ inputs.limit }}" != "0" ] && [ -n "${{ inputs.limit }}" ]; then LIMIT_FLAG="--limit ${{ inputs.limit }}"; fi
-          python estimates_snapshot.py --record $LIMIT_FLAG
-          python estimates_snapshot.py --summarize
-
-      - name: Statements for the cyclicals lane (cyclical_feed.py -> data/cyclical_quarters.json)
-        continue-on-error: true
-        env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: |
-          cd ${{ github.workspace }}
-          python cyclical_feed.py
+      # 2 Jan 2027: this repository is public, so vendor data is not committed to it any more.
+      #  - the consensus recorder (estimates_snapshot.py) needs a private store before it runs again: it builds a history
+      #    by design, and that history must not sit in a public repository. Until a private repository is connected the
+      #    step is skipped.
+      #  - the cyclicals lane's statements (cyclical_feed.py) are fetched by the email run itself (daily.yml) and kept in
+      #    the workflow's private cache.
 
       - name: Commit and push changes (if any)
         run: |
@@ -123,8 +111,6 @@ jobs:
                   config/msci_em_classification.csv \
                   docs/msci_world_classification_meta.json \
                   docs/msci_em_classification_meta.json
-          git add data/estimates docs/revisions_latest.json 2>/dev/null || true
-          git add data/cyclical_quarters.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "GC data + MSCI refresh $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push

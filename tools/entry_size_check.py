@@ -77,7 +77,7 @@ def main() -> None:
         recs.append({"ticker": r.ticker, "entry": r.entry.date(), "exit": (r.exit.date() if pd.notna(r.exit) else ""), "ret": r.ret, "cyclical": getattr(r, "cyclical", False),
                      "mcap_at_entry_bn": cap / 1e9 if np.isfinite(cap) else np.nan, "in_todays_dollars_bn": cap * scale / 1e9 if np.isfinite(cap) else np.nan})
     df = pd.DataFrame(recs)
-    df.to_csv(out / "entry_size.csv", index=False)
+    # the per-trade market values stay out of the repository (vendor data, public repo): only the tables below are written
     df["log"] = np.log1p(df["ret"].clip(lower=-0.99))
     tot = float(df["log"].sum())
     known = df[df["in_todays_dollars_bn"].notna()]

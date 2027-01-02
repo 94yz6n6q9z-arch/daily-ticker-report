@@ -53,7 +53,7 @@ def _fmp(path: str, params: Dict[str, Any], key: str, min_gap: float = 0.5) -> A
                 last = "http 429"; time.sleep(15 * (attempt + 1)); continue
             return {"_error": f"http {e.code}"}
         except Exception as ex:  # noqa: BLE001
-            last = repr(ex)[:120]; time.sleep(2)
+            last = repr(ex)[:120].replace(key, "***") if key else repr(ex)[:120]; time.sleep(2)
     return {"_error": last}
 
 

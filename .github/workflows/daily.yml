@@ -240,6 +240,33 @@ jobs:
           NDXSW_TOKEN: ${{ secrets.NDXSW_TOKEN }}
         run: python tools/fetch_storm_position.py --max-minutes 30
 
+      # The cyclicals lane's statements (FMP quarterly income statements for ~40 names). Fetched for this run and kept in the
+      # workflow's private cache as the last good copy — never committed: this repository is public (2 Jan 2027).
+      - name: Restore the lane's last statements file (workflow cache)
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cyclical_quarters.json
+          key: lane-feed-${{ github.run_id }}
+          restore-keys: |
+            lane-feed-
+
+      - name: Statements for the cyclicals lane (cyclical_feed.py; not stored in the repository)
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        continue-on-error: true
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python cyclical_feed.py
+
+      - name: Keep the lane's statements file (workflow cache)
+        if: ${{ steps.gate.outputs.run == 'true' && hashFiles('data/cyclical_quarters.json') != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/cyclical_quarters.json
+          key: lane-feed-${{ github.run_id }}
+
       - name: Run scan (capture log)
         if: ${{ steps.gate.outputs.run == 'true' }}
         id: scan1

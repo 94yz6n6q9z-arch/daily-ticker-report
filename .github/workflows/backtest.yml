@@ -145,6 +145,11 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "${{ inputs.results_dir }}"
+          # the live-book tools read the cyclicals lane's statements; they are not in the repository (vendor data, public repo),
+          # so they are fetched for this run
+          case "${{ inputs.extra_args }}" in
+            *book_dry_run*) if [ ! -f data/cyclical_quarters.json ]; then python cyclical_feed.py > "${{ inputs.results_dir }}/feed.log" 2>&1 || true; fi ;;
+          esac
           python ${{ inputs.extra_args }} 2>&1 | tee "${{ inputs.results_dir }}/tool.log"
 
       - name: Compare two groups of names (mode = compare; groups in analyze_args as "label:T1,T2;label2:T3")
