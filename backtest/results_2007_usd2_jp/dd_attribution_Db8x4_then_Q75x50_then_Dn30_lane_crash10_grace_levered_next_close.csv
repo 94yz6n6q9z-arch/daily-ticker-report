@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+WISE.L,Information Technology Services,False,False,-0.024658337235450745,62
+SMCI,Computer Hardware,True,True,-0.023548264056444168,16
+FTNT,Software - Infrastructure,False,False,-0.02282382734119892,10
+DDOG,Software - Application,False,False,-0.018765192478895187,55
+SOFI,Credit Services,False,False,-0.016700029373168945,43
+TEAM,Software - Application,False,False,-0.015340736135840416,36
+IOT,Software - Infrastructure,False,False,-0.015108635649085045,62
+BKNG,Travel Services,False,False,-0.014717300422489643,53
+DXCM,Medical Devices,False,False,-0.014079980552196503,12
+OKTA,Software - Infrastructure,False,False,-0.014057520776987076,16
+LYV,Entertainment,False,False,-0.01271110214293003,63
+IBKR,Capital Markets,False,False,-0.012270325794816017,58
+WDAY,Software - Application,False,False,-0.011331265792250633,63
+FIX,Engineering & Construction,False,False,-0.01075731310993433,62
+MELI,Internet Retail,False,False,-0.00996890477836132,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.009348450228571892,15
+URI,Rental & Leasing Services,False,False,-0.007286708801984787,63
+ANET,Computer Hardware,True,False,-0.0071448152884840965,56
+NET,Software - Infrastructure,False,False,-0.006867667660117149,22
+ARGX.BR,Biotechnology,False,False,-0.006846901495009661,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006485501304268837,26
+TOST,Software - Infrastructure,False,False,-0.006088459864258766,21
+PANW,Software - Infrastructure,False,False,-0.005562116391956806,63
+ON,Semiconductors,True,True,-0.004861463326960802,39
+NVDA,Semiconductors,True,True,-0.003928789868950844,15
+NOW,Software - Application,False,False,-0.0013945763930678368,63
+NU,Banks - Regional,False,False,0.0008927109302021563,62
+ZS,Software - Infrastructure,False,False,0.003143106121569872,22
+FCNCA,Banks - Regional,False,False,0.00547450827434659,38
+CRWD,Software - Infrastructure,False,False,0.00929169449955225,63
+PDD,Internet Retail,False,False,0.011068201623857021,35

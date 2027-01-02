@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.025513429194688797,16
+3690.HK,Internet Retail,False,False,-0.020564593374729156,17
+NET,Software - Infrastructure,False,False,-0.018350381404161453,20
+CRWD,Software - Infrastructure,False,False,-0.017137747257947922,35
+YMM,Software - Application,False,False,-0.016659799963235855,35
+8306.T,Banks - Diversified,False,False,-0.01624099165201187,33
+SOFI,Credit Services,False,False,-0.01611299067735672,16
+TEAM,Software - Application,False,False,-0.014670489355921745,20
+CCL,Travel Services,False,False,-0.013391563668847084,18
+RKLB,Aerospace & Defense,False,False,-0.013275223784148693,11
+MELI,Internet Retail,False,False,-0.012607498094439507,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012559594586491585,35
+AXON,Aerospace & Defense,False,False,-0.012099022045731544,13
+ZS,Software - Infrastructure,False,False,-0.010080327279865742,35
+8136.T,Specialty Retail,False,False,-0.009522683918476105,33
+WISE.L,Information Technology Services,False,False,-0.009326734580099583,35
+PGR,Insurance - Property & Casualty,False,False,-0.00912343431264162,29
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008819373324513435,7
+TOST,Software - Infrastructure,False,False,-0.008427318185567856,15
+STT,Asset Management,False,False,-0.007972953841090202,16
+NTRA,Diagnostics & Research,False,False,-0.007045335602015257,18
+RCL,Travel Services,False,False,-0.0062650348991155624,20
+RBA.TO,Specialty Business Services,False,False,-0.005940745584666729,35
+ARGX.BR,Biotechnology,False,False,-0.005539759062230587,8
+ANET,Computer Hardware,True,False,-0.005182914435863495,9
+NTRS,Asset Management,False,False,-0.005151386372745037,21
+DDOG,Software - Application,False,False,-0.005138779524713755,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004267532378435135,4
+FIX,Engineering & Construction,False,False,-0.0008140770369209349,3
+H,Lodging,False,False,-0.0007255310192704201,4
+PWR,Engineering & Construction,False,False,-0.0005315875168889761,3
