@@ -1,0 +1,7 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MNST,Beverages - Non-Alcoholic,False,False,-0.11679857969284058,3
+ICE,Financial Data & Stock Exchanges,False,False,-0.09112970530986786,5
+AMZN,Internet Retail,False,False,-0.06726096570491791,2
+BKNG,Travel Services,False,False,-0.04098222777247429,19
+CMG,Restaurants,False,False,-0.02382045052945614,21
+TDG,Aerospace & Defense,False,False,-0.005158016458153725,1
