@@ -1,0 +1,24 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTNT,Software - Infrastructure,False,False,-0.025575213134288788,17
+ADSK,Software - Application,False,False,-0.022221889346837997,17
+SHOP.TO,Software - Application,False,False,-0.01897752471268177,17
+CRM,Software - Application,False,False,-0.01889902353286743,17
+GOOGL,Internet Content & Information,False,False,-0.017740420997142792,17
+META,Internet Content & Information,False,False,-0.015315433964133263,14
+AXON,Aerospace & Defense,False,False,-0.014926126226782799,4
+IBKR,Capital Markets,False,False,-0.014771063812077045,16
+OKTA,Software - Infrastructure,False,False,-0.014662975445389748,16
+EVO.ST,Gambling,False,False,-0.013179436326026917,17
+TEAM,Software - Application,False,False,-0.011949582025408745,17
+PANW,Software - Infrastructure,False,False,-0.011731533333659172,9
+NVDA,Semiconductors,True,True,-0.010978681966662407,14
+SE,Internet Retail,False,False,-0.009793230332434177,17
+AMD,Semiconductors,True,True,-0.008415612392127514,5
+WAB,Railroads,False,False,-0.007936956360936165,8
+URI,Rental & Leasing Services,False,False,-0.005422254092991352,9
+AMAT,Semiconductor Equipment & Materials,True,True,-0.00460148835554719,5
+INTC,Semiconductors,True,True,-0.004345223307609558,5
+QCOM,Semiconductors,True,True,-0.003989284858107567,5
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0037022868636995554,4
+MONC.MI,Apparel Manufacturing,False,False,-0.0022162231616675854,7
+8035.T,Semiconductor Equipment & Materials,True,True,-0.000301260850392282,4
