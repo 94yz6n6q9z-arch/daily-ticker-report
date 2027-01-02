@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.0198570117354393,31
+NET,Software - Infrastructure,False,False,-0.01819976046681404,19
+SOFI,Credit Services,False,False,-0.01587543822824955,15
+TEAM,Software - Application,False,False,-0.01582127809524536,19
+CRWD,Software - Infrastructure,False,False,-0.015820924192667007,35
+RKLB,Aerospace & Defense,False,False,-0.01477859541773796,10
+CCL,Travel Services,False,False,-0.012520022690296173,17
+RMS.PA,Luxury Goods,False,False,-0.012142831459641457,35
+MELI,Internet Retail,False,False,-0.011302819475531578,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011049492284655571,9
+YMM,Software - Application,False,False,-0.010390767827630043,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009464866481721401,7
+8306.T,Banks - Diversified,False,False,-0.009393896907567978,33
+AXON,Aerospace & Defense,False,False,-0.008860494941473007,12
+WISE.L,Information Technology Services,False,False,-0.007590860594063997,35
+STT,Asset Management,False,False,-0.007166260853409767,16
+NTRA,Diagnostics & Research,False,False,-0.006978908553719521,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006896649487316608,4
+TOST,Software - Infrastructure,False,False,-0.0064240870997309685,14
+D05.SI,Banks - Regional,False,False,-0.005845732055604458,34
+ANET,Computer Hardware,True,False,-0.005648924969136715,8
+3690.HK,Internet Retail,False,False,-0.0054928758181631565,17
+NTRS,Asset Management,False,False,-0.005101173184812069,20
+DDOG,Software - Application,False,False,-0.0047708554193377495,6
+BCP.LS,Banks - Regional,False,False,-0.0039356122724711895,35
+RBA.TO,Specialty Business Services,False,False,-0.0037358561530709267,35
+9926.HK,Biotechnology,False,False,-0.0026303650811314583,26
+8136.T,Specialty Retail,False,False,-0.00229378929361701,33
+FIX,Engineering & Construction,False,False,0.00043487834045663476,2
+INDHOTEL.NS,Lodging,False,False,0.0005873169284313917,1
+H,Lodging,False,False,0.0007814299897290766,3
+1209.HK,Real Estate Services,False,False,0.0007959040813148022,25

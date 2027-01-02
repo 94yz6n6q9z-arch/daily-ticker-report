@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.01902800425887108,32
+NET,Software - Infrastructure,False,False,-0.017675034701824188,20
+3690.HK,Internet Retail,False,False,-0.01597292721271515,17
+SOFI,Credit Services,False,False,-0.015504701063036919,16
+CRWD,Software - Infrastructure,False,False,-0.015398056246340275,35
+TEAM,Software - Application,False,False,-0.014177530072629452,20
+RMS.PA,Luxury Goods,False,False,-0.01397331990301609,35
+RKLB,Aerospace & Defense,False,False,-0.013183005154132843,11
+CCL,Travel Services,False,False,-0.01293991133570671,18
+8306.T,Banks - Diversified,False,False,-0.012699228711426258,33
+YMM,Software - Application,False,False,-0.01265021227300167,35
+AXON,Aerospace & Defense,False,False,-0.012024294584989548,13
+MELI,Internet Retail,False,False,-0.009933584369719028,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009328481741249561,8
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008660061284899712,7
+D05.SI,Banks - Regional,False,False,-0.008546223863959312,34
+WISE.L,Information Technology Services,False,False,-0.008219344541430473,35
+TOST,Software - Infrastructure,False,False,-0.008054378442466259,15
+STT,Asset Management,False,False,-0.007499459199607372,16
+NTRA,Diagnostics & Research,False,False,-0.007153457961976528,18
+8136.T,Specialty Retail,False,False,-0.006586756091564894,33
+9926.HK,Biotechnology,False,False,-0.006407391279935837,25
+ANET,Computer Hardware,True,False,-0.005131013225764036,9
+DDOG,Software - Application,False,False,-0.0051262760534882545,7
+NTRS,Asset Management,False,False,-0.004912231117486954,21
+BCP.LS,Banks - Regional,False,False,-0.004687342792749405,35
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0044566309079527855,4
+RBA.TO,Specialty Business Services,False,False,-0.0043067666701972485,35
+1209.HK,Real Estate Services,False,False,-0.0022976049222052097,24
+FIX,Engineering & Construction,False,False,-0.0008554488304071128,3
+H,Lodging,False,False,-0.0007160748355090618,4
+INDHOTEL.NS,Lodging,False,False,0.001731300726532936,2

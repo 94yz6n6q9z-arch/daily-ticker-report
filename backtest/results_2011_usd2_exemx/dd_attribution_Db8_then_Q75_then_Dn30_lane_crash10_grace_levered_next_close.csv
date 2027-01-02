@@ -1,0 +1,29 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.03408953174948692,63
+DXCM,Medical Devices,False,False,-0.025184644386172295,70
+WDAY,Software - Application,False,False,-0.024045193567872047,12
+CNC,Healthcare Plans,False,False,-0.021502593532204628,68
+XYZ,Software - Infrastructure,False,False,-0.020258527249097824,52
+FTNT,Software - Infrastructure,False,False,-0.01741861365735531,52
+P,Computer Hardware,True,False,-0.01702776923775673,30
+WTC.AX,Software - Application,False,False,-0.016467386856675148,32
+TEAM,Software - Application,False,False,-0.014930082485079765,44
+VEEV,Health Information Services,False,False,-0.013865959830582142,32
+CRM,Software - Application,False,False,-0.011384950950741768,46
+VRTX,Biotechnology,False,False,-0.010927464812994003,49
+KKR,Asset Management,False,False,-0.01071858685463667,30
+PANW,Software - Infrastructure,False,False,-0.009955118410289288,28
+AMD,Semiconductors,True,True,-0.00916212983429432,20
+ADBE,Software - Application,False,False,-0.0073395175859332085,36
+BAJFINANCE.NS,Credit Services,False,False,-0.006298755761235952,11
+2313.HK,Textile Manufacturing,False,False,-0.005703104194253683,20
+PGHN.SW,Asset Management,False,False,-0.005240191239863634,24
+NOW,Software - Application,False,False,-0.004254566039890051,34
+GOOGL,Internet Content & Information,False,False,-0.002356828423216939,24
+NAUKRI.NS,Internet Content & Information,False,False,-0.0015618797624483705,3
+NVDA,Semiconductors,True,True,-0.0014551784843206406,18
+ANET,Computer Hardware,True,False,-0.0013210485922172666,14
+ALL.AX,Gambling,False,False,-0.0006772910128347576,3
+NFLX,Entertainment,False,False,-0.0002926174784079194,5
+MPWR,Semiconductors,True,True,0.00039441880653612316,1
+MDB,Software - Infrastructure,False,False,0.008709980174899101,40

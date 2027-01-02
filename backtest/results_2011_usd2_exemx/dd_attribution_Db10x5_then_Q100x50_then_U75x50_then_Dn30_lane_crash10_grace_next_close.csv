@@ -1,0 +1,28 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.027932900935411453,63
+WDAY,Software - Application,False,False,-0.024192161858081818,34
+DXCM,Medical Devices,False,False,-0.020057855173945427,70
+TSLA,Auto Manufacturers,False,False,-0.01719820126891136,8
+VEEV,Health Information Services,False,False,-0.016566898673772812,70
+CNC,Healthcare Plans,False,False,-0.016133800148963928,68
+ULTA,Specialty Retail,False,False,-0.015405498445034027,64
+P,Computer Hardware,True,False,-0.014929641038179398,30
+CVNA,Auto & Truck Dealerships,False,False,-0.01479394268244505,24
+FTNT,Software - Infrastructure,False,False,-0.013282375410199165,52
+TEAM,Software - Application,False,False,-0.012623253278434277,44
+CRM,Software - Application,False,False,-0.009492088109254837,46
+KKR,Asset Management,False,False,-0.009071853011846542,30
+AMZN,Internet Retail,False,False,-0.00894137378782034,35
+VRTX,Biotechnology,False,False,-0.00882941484451294,49
+PANW,Software - Infrastructure,False,False,-0.008797063492238522,28
+AMD,Semiconductors,True,True,-0.00776122510433197,20
+PYPL,Credit Services,False,False,-0.006512128747999668,21
+ADBE,Software - Application,False,False,-0.00588933564722538,36
+DELL,Computer Hardware,True,False,-0.005281317979097366,69
+GOOGL,Internet Content & Information,False,False,-0.0020080110989511013,24
+ANET,Computer Hardware,True,False,-0.001240535988472402,14
+NVDA,Semiconductors,True,True,-0.0011025839485228062,18
+NFLX,Entertainment,False,False,-0.0002641242172103375,5
+MPWR,Semiconductors,True,True,0.0003770964976865798,1
+MDB,Software - Infrastructure,False,False,0.0015716813504695892,40
+TWLO,Software - Infrastructure,False,False,0.006766325328499079,70
