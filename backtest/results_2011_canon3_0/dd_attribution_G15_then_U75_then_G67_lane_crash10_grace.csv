@@ -1,0 +1,25 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.040494389832019806,17
+YMM,Software - Application,False,False,-0.031818218529224396,41
+MELI,Internet Retail,False,False,-0.024187209084630013,8
+NET,Software - Infrastructure,False,False,-0.022241909056901932,25
+CRWD,Software - Infrastructure,False,False,-0.02051551267504692,41
+RBLX,Electronic Gaming & Multimedia,False,False,-0.02004549838602543,41
+TEAM,Software - Application,False,False,-0.018931742757558823,25
+CCL,Travel Services,False,False,-0.01868063397705555,23
+SOFI,Credit Services,False,False,-0.01736874133348465,21
+RKLB,Aerospace & Defense,False,False,-0.016511015594005585,16
+ZS,Software - Infrastructure,False,False,-0.016250232234597206,41
+AXON,Aerospace & Defense,False,False,-0.014676729217171669,18
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.014086193405091763,18
+TOST,Software - Infrastructure,False,False,-0.011864757165312767,20
+ANET,Computer Hardware,True,False,-0.011849114671349525,14
+STT,Asset Management,False,False,-0.010934064164757729,16
+DDOG,Software - Application,False,False,-0.010737244039773941,12
+FIX,Engineering & Construction,False,False,-0.00883911456912756,8
+NTRA,Diagnostics & Research,False,False,-0.008699113503098488,23
+NTRS,Asset Management,False,False,-0.00835453812032938,26
+H,Lodging,False,False,-0.00766063341870904,9
+RCL,Travel Services,False,False,-0.007293197326362133,25
+PWR,Engineering & Construction,False,False,-0.004982087295502424,8
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0007555776974186301,2
