@@ -102,8 +102,9 @@ def fmp_candidates(ticker: str) -> List[str]:
 class Yahoo:
     """Yahoo's public symbol search, used with an ISIN. Best effort: a refusal is recorded, never fatal."""
 
-    def __init__(self, gap: float = 0.35):
+    def __init__(self, gap: float = 0.35, budget_s: float = 1500.0):
         self.gap, self._last, self.ok, self.fail, self.blocked = gap, 0.0, 0, 0, False
+        self.streak, self.spent, self.budget_s = 0, 0.0, budget_s        # consecutive refusals; seconds spent; the most this run may spend on Yahoo
         try:
             import requests  # noqa: PLC0415
             self.s = requests.Session()
@@ -113,31 +114,36 @@ class Yahoo:
             self.s = None
 
     def search(self, q: str) -> Optional[List[Dict[str, Any]]]:
+        """One try and one quick retry. Eight refusals in a row, or the time budget spent, switch the search off for the run:
+        a refused search must never stall the match (the first run waited minutes per name on Yahoo's 429s)."""
         if self.s is None or self.blocked:
             return None
-        for attempt in range(3):
+        t_in = time.time()
+        code = None
+        for attempt in range(2):
             wait = self.gap - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
             self._last = time.time()
             try:
                 r = self.s.get("https://query2.finance.yahoo.com/v1/finance/search",
-                               params={"q": q, "quotesCount": 10, "newsCount": 0, "enableFuzzyQuery": "false"}, timeout=15)
-                if r.status_code == 200:
+                               params={"q": q, "quotesCount": 10, "newsCount": 0, "enableFuzzyQuery": "false"}, timeout=10)
+                code = r.status_code
+                if code == 200:
                     self.ok += 1
+                    self.streak = 0
+                    self.spent += time.time() - t_in
                     return [x for x in (r.json().get("quotes") or []) if isinstance(x, dict)]
-                if r.status_code in (429, 999):
-                    time.sleep(20 * (attempt + 1))
-                    continue
-                if r.status_code in (401, 403):
-                    time.sleep(5)
-                    continue
+                time.sleep(2.0 if code in (429, 999) else 1.0)
             except Exception:  # noqa: BLE001
-                time.sleep(3)
+                time.sleep(1.0)
         self.fail += 1
-        if self.fail >= 25 and self.ok == 0:
+        self.streak += 1
+        self.spent += time.time() - t_in
+        if self.streak >= 8 or self.spent > self.budget_s:
             self.blocked = True
-            print("[yahoo] search refused 25 times with no success — Yahoo ISIN search switched off for this run")
+            print(f"[yahoo] ISIN search switched off for this run after {self.ok} answers and {self.fail} refusals "
+                  f"(last status {code}; {self.spent:.0f}s spent)")
         return None
 
 
@@ -294,6 +300,17 @@ def main() -> None:
                         if d_ in c.index and c.loc[d_] > 0 and px > 0:
                             ratio = float(px / c.loc[d_])
                             break
+                f_px, f_dt = None, ""
+                if c is None:
+                    # no Yahoo prices for the universe ticker: keep FMP's own last close, to test a replacement Yahoo symbol against later
+                    hp = fmp.get("/historical-price-eod/light", {"symbol": sym, "from": str((cache_last - pd.Timedelta(days=12)).date()), "to": str(cache_last.date())})
+                    hp_rows = sorted([x for x in hp if isinstance(x, dict)] if isinstance(hp, list) else [], key=lambda z: str(z.get("date")), reverse=True)
+                    if hp_rows:
+                        try:
+                            f_px = float(hp_rows[0].get("price") if hp_rows[0].get("price") is not None else hp_rows[0].get("close"))
+                            f_dt = str(hp_rows[0].get("date"))[:10]
+                        except Exception:  # noqa: BLE001
+                            pass
                 price_ok = ratio is not None and abs(ratio - 1.0) <= 0.03
                 unit = ratio is not None and (abs(ratio - 100.0) <= 3.0 or abs(ratio - 0.01) <= 0.0003)
                 if p_isin and p_isin == isin.upper():
@@ -310,7 +327,7 @@ def main() -> None:
                     status, rank = "CONFLICT: another company under this symbol", 9
                 cand = {"fmp_symbol": sym, "fmp_how": how, "fmp_name": p_name[:60], "fmp_isin": p_isin, "fmp_name_score": round(ns, 2),
                         "fmp_price_ratio": round(ratio, 4) if ratio is not None else None, "fmp_status": status, "_rank": rank,
-                        "fmp_profile_currency": str(prof.get("currency") or "")}
+                        "fmp_profile_currency": str(prof.get("currency") or ""), "fmp_last_px": f_px, "fmp_last_date": f_dt}
                 if best is None or rank < best["_rank"]:
                     best = cand
                 if how in ("rule",) and rank == 9:
@@ -336,6 +353,40 @@ def main() -> None:
             print(f"[match] {n + 1}/{len(rows_in)} | FMP calls {fmp.calls if fmp else 0} | Yahoo searches ok {yh.ok if yh else 0}, failed {yh.fail if yh else 0} | {time.time() - t0:.0f}s")
             pd.DataFrame(res).to_csv(out / "symbol_map.csv", index=False)
     df = pd.DataFrame(res)
+    # names without Yahoo prices whose identity FMP confirmed by ISIN: FMP's symbols follow Yahoo's style, so the matched FMP symbol
+    # (or Yahoo's own ISIN hit) is the candidate Yahoo ticker. Download it from Yahoo and hold its close against FMP's.
+    df["yahoo_candidate"], df["yahoo_candidate_ratio"], df["yahoo_candidate_ok"] = "", None, False
+    if fmp is not None and len(df):
+        need = df[(~df["yahoo_has_prices"]) & ((df["yahoo_suggested"].astype(str) != "") | df["fmp_status"].astype(str).str.startswith("verified"))]
+        try:
+            import yfinance as yf  # noqa: PLC0415
+        except Exception:  # noqa: BLE001
+            yf = None
+        for i_, r_ in need.iterrows():
+            cands_y = [x for x in [str(r_["yahoo_suggested"] or ""), str(r_["fmp_symbol"] or "")] if x]
+            for cy in dict.fromkeys(cands_y):
+                if yf is None:
+                    break
+                try:
+                    h = yf.download(cy, period="1mo", interval="1d", auto_adjust=False, progress=False, threads=False)
+                    if h is None or h.empty:
+                        continue
+                    cl = h["Close"]
+                    cl = cl.iloc[:, 0] if hasattr(cl, "columns") else cl
+                    cl = cl.dropna()
+                    cl.index = pd.to_datetime(cl.index).tz_localize(None) if getattr(cl.index, "tz", None) is not None else pd.to_datetime(cl.index)
+                except Exception:  # noqa: BLE001
+                    continue
+                if not len(cl):
+                    continue
+                ratio_ = None
+                if r_.get("fmp_last_px") and r_.get("fmp_last_date") and pd.Timestamp(r_["fmp_last_date"]) in cl.index:
+                    ratio_ = float(r_["fmp_last_px"]) / float(cl.loc[pd.Timestamp(r_["fmp_last_date"])])
+                df.at[i_, "yahoo_candidate"] = cy
+                df.at[i_, "yahoo_candidate_ratio"] = round(ratio_, 4) if ratio_ is not None else None
+                df.at[i_, "yahoo_candidate_ok"] = bool(ratio_ is not None and (abs(ratio_ - 1.0) <= 0.03 or abs(ratio_ - 100.0) <= 3.0 or abs(ratio_ - 0.01) <= 0.0003))
+                if df.at[i_, "yahoo_candidate_ok"] or ratio_ is None:
+                    break
     df.to_csv(out / "symbol_map.csv", index=False)
 
     # ── the report
@@ -349,9 +400,10 @@ def main() -> None:
     bad_y = df[~df["yahoo_has_prices"]]
     if len(bad_y):
         md.append("\n**Names without Yahoo prices** (the rule's ticker is wrong, dead or renamed):\n")
-        md.append("| Universe ticker | Company | ISIN | Exchange | Raw ticker | Yahoo's symbol for this ISIN | All ISIN hits |\n|---|---|---|---|---|---|---|")
+        md.append("| Universe ticker | Company | ISIN | Exchange | Raw ticker | Yahoo's own ISIN hit | FMP symbol (by ISIN) | Replacement tested on Yahoo | Its close vs FMP's |\n|---|---|---|---|---|---|---|---|---|")
         for r in bad_y.itertuples():
-            md.append(f"| {r.Ticker} | {r.Company} | {r.ISIN} | {r.Exchange} | {r.RawTicker} | {r.yahoo_suggested or '–'} | {r.yahoo_search or '–'} |")
+            md.append(f"| {r.Ticker} | {r.Company} | {r.ISIN} | {r.Exchange} | {r.RawTicker} | {r.yahoo_suggested or '–'} | {r.fmp_symbol or '–'} ({r.fmp_status}) | "
+                      f"{(r.yahoo_candidate + (' — CONFIRMED' if r.yahoo_candidate_ok else ' — not confirmed')) if r.yahoo_candidate else '–'} | {r.yahoo_candidate_ratio if r.yahoo_candidate_ratio is not None else '–'} |")
     rev_y = df[df["yahoo_status"].astype(str).str.startswith("REVIEW")]
     if len(rev_y):
         md.append("\n**Names with prices that Yahoo files under another symbol for the same ISIN** (possible wrong line or wrong company):\n")

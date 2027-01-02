@@ -696,6 +696,14 @@ BEAR_FRESH = {"storm + 2x fresh confirmations in bear recoveries": "storm window
               "storm 2x V windows + 2x fresh confirmations in bear recoveries until below 50-day": "until below 50-day",
               "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break": "until peak or 150-day break",
               "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed": "until peak or 150-day break, re-armed"}
+# Sanity check, 1 Jan 2027: after a bear the book re-enters with a handful of names (June 2009: three), and 2x on a three-name book is
+# the rule's weakest point (-35% in the narrow universe; -41% with every trade one close later). The same leverage with a limit on
+# what one name may carry: a levered position's exposure (weight x multiplier) is capped at a share of the book — a name already
+# above that share at 1x simply gets no leverage.
+_CANON_LEVER_BASE = "storm 2x V windows + 2x fresh confirmations in bear recoveries until peak or 150-day break, re-armed"
+NAME_CAP_LEVERS = {f"{_CANON_LEVER_BASE}; no levered name above {int(c * 100)}% of the book": c for c in (0.10, 0.15, 0.20, 0.25)}
+for _k in NAME_CAP_LEVERS:
+    BEAR_FRESH[_k] = "until peak or 150-day break, re-armed"
 
 
 def vshape_stock_signals(closes: pd.DataFrame, ndx: pd.Series, lev: pd.Series, hy: pd.Series, depth: float = 0.18, min_fall: float = 0.25,
@@ -1515,7 +1523,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
         R = rets.values
 
         R_next = np.vstack([R[1:], np.zeros((1, R.shape[1]), dtype=R.dtype)])      # the next session's returns (execution-delay check)
-        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None, cyc_rule=None, delay=0):
+        def simulate(ent, ex, expo_prev, rebal, lever=None, vmult=None, v_by_day=None, fresh2x=None, sticky=None, core=None, cap=None, cyc_rule=None, delay=0, name_cap=None, diag=None):
             """cap = (group codes per ticker, max positions per group): a new entry is refused while its group is full.
             cyc_rule = {"stop_k": 1.8, "stop_pct": 0.12}: for cyclical names, once the close is stop_k x its 150-day average the
             position is handed to a trailing stop stop_pct below its highest close since then (the parabolic circuit breaker)."""
@@ -1580,6 +1588,13 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                     scale = np.where(vm[pos] > 0, vm[pos], expo_prev[i])        # V positions: own multiplier, no storm scaling
                     if bstart is not None and bstart[i] >= 0:                    # bear recovery: positions confirmed inside the window run at 2x
                         scale = np.where((vm[pos] <= 0) & (entry_day[pos] >= bstart[i]), min(2.0 * expo_prev[i], gv.CAP), scale)
+                    if name_cap is not None:
+                        # no levered name above name_cap of the book: the multiplier of a levered position is cut until weight x multiplier fits
+                        e0 = min(float(expo_prev[i]), 1.0)
+                        scale = np.where(scale > e0, np.minimum(scale, np.maximum(e0, name_cap / wts[pos])), scale)
+                    if diag is not None:
+                        ex_i = wts[pos] * scale
+                        diag["gross"][i] = float(ex_i.sum()); diag["max_name"][i] = float(ex_i.max()); diag["n"][i] = int(pos.sum())
                     port[i] = float((wts[pos] * r_day * scale).sum())
                     npos[i] = pos.sum()
                     if attrib is not None:
@@ -1913,6 +1928,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                                                                          "storm, 2x in bear recoveries until peak or 150-day break, re-armed") + tuple(BEAR_FRESH)]
                 # the leverage rules on top of the lane (Raul, 1 Jan 2027 15:05 MTY)
                 configs += [(x, "monthly EW", b) for x in LEVERED_LANES for b in LANE_LEVERS]
+                configs += [(CANON_LANE, "monthly EW", b) for b in NAME_CAP_LEVERS]
             for exit_name, rebal, brk in configs:
                 ent_use, cap_use, cyc_use = ent, None, None
                 if exit_name in CYC_VARIANTS:
@@ -2003,7 +2019,10 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 else:
                     ex = ex_base
                 if cyc_use is not None and cyc_use.get("attrib") and brk != "storm":
-                    cyc_use["attrib"] = f'{cyc_use["attrib"]} {"levered" if brk == CANON_LEVER else "V2x"}'   # own attribution file per breaker
+                    if brk in NAME_CAP_LEVERS:
+                        cyc_use["attrib"] = None                                                              # no attribution file for the cap variants
+                    else:
+                        cyc_use["attrib"] = f'{cyc_use["attrib"]} {"levered" if brk == CANON_LEVER else "V2x"}'   # own attribution file per breaker
                 lever = lever_by.get(brk)
                 vmult = V_VARIANTS.get(brk)
                 fresh2x = BEAR_FRESH.get(brk)                       # None, or which bear-window end the fresh-confirmation 2x uses
@@ -2023,7 +2042,17 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 else:
                     expo_prev = expo_prev_by[brk]
                 vset = v_by_day_sets["bear" if "bear recoveries" in brk else ("index" if brk.endswith("index exit") else "stock")]
-                r, tr, npos = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use)
+                ncap = NAME_CAP_LEVERS.get(brk)
+                dg = ({"gross": np.zeros(n_d), "max_name": np.zeros(n_d), "n": np.zeros(n_d, dtype=int)}
+                      if (exit_name == CANON_LANE and cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and (brk == CANON_LEVER or brk in NAME_CAP_LEVERS)) else None)
+                r, tr, npos = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, name_cap=ncap, diag=dg)
+                if dg is not None:
+                    try:
+                        _lv = pd.DataFrame({"positions": dg["n"], "gross": dg["gross"], "largest_name": dg["max_name"], "return": r.reindex(cal).values}, index=cal).iloc[start_i:]
+                        _lv = _lv[_lv["gross"] > 1.0 + 1e-9]
+                        _lv.to_csv(RESULTS / f"leverage_book_{'canon' if brk == CANON_LEVER else 'cap' + str(int(ncap * 100))}.csv")
+                    except Exception as _e:
+                        print(f"[lever] book diagnostics not written: {_e}")
                 key = (spec, cadence, exit_name, rebal, brk)
                 st = _dstats(r)
                 st.update({"Trades": len(tr), "Win rate": (tr["ret"] > 0).mean() if len(tr) else np.nan, "Avg trade": tr["ret"].mean() if len(tr) else np.nan,
@@ -2036,9 +2065,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 curves[key] = r
                 trade_logs[key] = tr
                 if (cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and exit_name in DELAY_CHECK
-                        and (brk == "storm" or (brk == CANON_LEVER and exit_name == CANON_LANE))):
+                        and (brk == "storm" or ((brk == CANON_LEVER or brk in NAME_CAP_LEVERS) and exit_name == CANON_LANE))):
                     # sanity check: the same rule with every trade one close later than decided
-                    r_d, tr_d, npos_d = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, delay=1)
+                    r_d, tr_d, npos_d = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, delay=1, name_cap=ncap)
                     st_d = _dstats(r_d)
                     st_d.update({"Trades": len(tr_d), "Win rate": (tr_d["ret"] > 0).mean() if len(tr_d) else np.nan, "Avg trade": tr_d["ret"].mean() if len(tr_d) else np.nan,
                                  "Median trade": tr_d["ret"].median() if len(tr_d) else np.nan, "P(trade +50%)": (tr_d["ret"] >= 0.5).mean() if len(tr_d) else np.nan,
