@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.02910773456096649,15
+WISE.L,Information Technology Services,False,False,-0.023277627304196358,62
+FTNT,Software - Infrastructure,False,False,-0.021906539797782898,9
+DDOG,Software - Application,False,False,-0.02057689055800438,54
+OKTA,Software - Infrastructure,False,False,-0.01604830101132393,17
+TEAM,Software - Application,False,False,-0.01469490397721529,37
+SOFI,Credit Services,False,False,-0.01439262367784977,42
+LYV,Entertainment,False,False,-0.014373717829585075,62
+DXCM,Medical Devices,False,False,-0.013447337783873081,11
+MELI,Internet Retail,False,False,-0.012845978140830994,20
+BKNG,Travel Services,False,False,-0.012282172217965126,53
+IOT,Software - Infrastructure,False,False,-0.011293893679976463,61
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.010650796815752983,14
+TOST,Software - Infrastructure,False,False,-0.010006163269281387,21
+URI,Rental & Leasing Services,False,False,-0.008882558904588223,62
+IBKR,Capital Markets,False,False,-0.008723709732294083,58
+FIX,Engineering & Construction,False,False,-0.008452401496469975,61
+ARGX.BR,Biotechnology,False,False,-0.006523276213556528,63
+ON,Semiconductors,True,True,-0.006346448324620724,38
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005210157483816147,25
+RBA.TO,Specialty Business Services,False,False,-0.0049849702045321465,33
+NVDA,Semiconductors,True,True,-0.00490219471976161,15
+NOW,Software - Application,False,False,-0.003299757605418563,63
+PANW,Software - Infrastructure,False,False,-0.0032517393119633198,63
+ANET,Computer Hardware,True,False,-0.001589498482644558,57
+NU,Banks - Regional,False,False,1.5639780031051487e-05,62
+NET,Software - Infrastructure,False,False,0.0012328012380748987,22
+FCNCA,Banks - Regional,False,False,0.0018266160041093826,39
+ZS,Software - Infrastructure,False,False,0.002433530753478408,23
+PDD,Internet Retail,False,False,0.006137283053249121,36
+CRWD,Software - Infrastructure,False,False,0.010338125750422478,63

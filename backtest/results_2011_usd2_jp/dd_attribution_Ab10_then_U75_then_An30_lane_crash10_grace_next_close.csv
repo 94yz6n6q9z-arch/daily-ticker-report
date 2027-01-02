@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.02412380650639534,16
+3690.HK,Internet Retail,False,False,-0.021034056320786476,17
+NET,Software - Infrastructure,False,False,-0.017407193779945374,20
+8306.T,Banks - Diversified,False,False,-0.01725851371884346,33
+YMM,Software - Application,False,False,-0.01650560460984707,35
+CRWD,Software - Infrastructure,False,False,-0.015952588990330696,35
+SOFI,Credit Services,False,False,-0.015265397727489471,16
+TEAM,Software - Application,False,False,-0.013874275609850883,20
+MELI,Internet Retail,False,False,-0.013133212924003601,8
+CCL,Travel Services,False,False,-0.012768062762916088,18
+RKLB,Aerospace & Defense,False,False,-0.012498166412115097,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01198483444750309,35
+AXON,Aerospace & Defense,False,False,-0.011660347692668438,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.010323800146579742,15
+8136.T,Specialty Retail,False,False,-0.009936671704053879,33
+ZS,Software - Infrastructure,False,False,-0.009714554995298386,35
+PGR,Insurance - Property & Casualty,False,False,-0.008880565874278545,29
+WISE.L,Information Technology Services,False,False,-0.008744764141738415,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008298113942146301,7
+TOST,Software - Infrastructure,False,False,-0.007951924577355385,15
+STT,Asset Management,False,False,-0.007643355056643486,16
+NTRA,Diagnostics & Research,False,False,-0.006467894650995731,18
+RCL,Travel Services,False,False,-0.0058270706795156,20
+RBA.TO,Specialty Business Services,False,False,-0.005808340385556221,35
+NTRS,Asset Management,False,False,-0.0048997350968420506,21
+ANET,Computer Hardware,True,False,-0.004871818237006664,9
+DDOG,Software - Application,False,False,-0.004793496802449226,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004112916998565197,4
+FIX,Engineering & Construction,False,False,-0.0007827839581295848,3
+H,Lodging,False,False,-0.0006435841787606478,4
+7550.T,Restaurants,False,False,0.0005299258045852184,6
