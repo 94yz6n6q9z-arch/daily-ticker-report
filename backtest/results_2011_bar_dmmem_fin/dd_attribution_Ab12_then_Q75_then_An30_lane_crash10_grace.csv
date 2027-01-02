@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.03527466207742691,85
+PLTR,Software - Infrastructure,False,False,-0.03184707090258598,18
+BE,Electrical Equipment & Parts,False,False,-0.02889068052172661,18
+VRT,Electrical Equipment & Parts,False,False,-0.023976873606443405,28
+SNOW,Software - Application,False,False,-0.019967883825302124,76
+APH,Electronic Components,True,False,-0.017676644027233124,77
+WDC,Computer Hardware,True,True,-0.01602056249976158,11
+ENTG,Semiconductor Equipment & Materials,True,True,-0.015906859189271927,15
+MRVL,Semiconductors,True,True,-0.014119159430265427,7
+8035.T,Semiconductor Equipment & Materials,True,True,-0.013586059212684631,23
+CLS.TO,Electronic Components,True,False,-0.011905432678759098,18
+AFRM,Credit Services,False,False,-0.01180186215788126,61
+8306.T,Banks - Diversified,False,False,-0.011601646430790424,101
+ON,Semiconductors,True,True,-0.010699840262532234,9
+005930.KS,Consumer Electronics,True,True,-0.010676966980099678,9
+LITE,Communication Equipment,False,False,-0.010297759436070919,20
+TER,Semiconductor Equipment & Materials,True,True,-0.010127496905624866,13
+TEAM,Software - Application,False,False,-0.0096184853464365,63
+SNDK,Computer Hardware,True,True,-0.00803779810667038,9
+CRDO,Semiconductors,True,True,-0.007586368825286627,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.006963972933590412,9
+IHG.L,Lodging,False,False,-0.0068586766719818115,66
+ADI,Semiconductors,True,True,-0.005956593900918961,9
+FIX,Engineering & Construction,False,False,-0.0054665543138980865,34
+AMAT,Semiconductor Equipment & Materials,True,True,-0.004760094918310642,20
+IOT,Software - Infrastructure,False,False,-0.004238910041749477,38
+MU,Semiconductors,True,True,-0.0031618608627468348,8
+000660.KS,Semiconductors,True,True,-0.00213524978607893,8
+ARGX.BR,Biotechnology,False,False,-0.0011583114974200726,78
+ANET,Computer Hardware,True,False,0.007471311837434769,108
+LLY,Drug Manufacturers - General,False,False,0.009089352563023567,101
+CRWD,Software - Infrastructure,False,False,0.0254499614238739,87
+NTAP,Software - Infrastructure,True,True,0.027240779250860214,93

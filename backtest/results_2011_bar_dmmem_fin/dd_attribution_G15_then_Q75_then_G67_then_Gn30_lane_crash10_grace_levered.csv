@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.03889497369527817,85
+PLTR,Software - Infrastructure,False,False,-0.035751838237047195,18
+BE,Electrical Equipment & Parts,False,False,-0.02911117672920227,18
+VRT,Electrical Equipment & Parts,False,False,-0.02575194463133812,28
+SNOW,Software - Application,False,False,-0.022561784833669662,76
+APH,Electronic Components,True,False,-0.019692115485668182,77
+WDC,Computer Hardware,True,True,-0.01607424020767212,11
+MRVL,Semiconductors,True,True,-0.015170622617006302,7
+8306.T,Banks - Diversified,False,False,-0.014663197100162506,101
+8035.T,Semiconductor Equipment & Materials,True,True,-0.01319890096783638,23
+TEAM,Software - Application,False,False,-0.011550241149961948,63
+CLS.TO,Electronic Components,True,False,-0.011458190158009529,18
+AFRM,Credit Services,False,False,-0.011329246684908867,61
+LITE,Communication Equipment,False,False,-0.010810947977006435,20
+ON,Semiconductors,True,True,-0.010765389539301395,9
+005930.KS,Consumer Electronics,True,True,-0.01069401390850544,9
+TER,Semiconductor Equipment & Materials,True,True,-0.010440973564982414,13
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.01029892172664404,25
+ENTG,Semiconductor Equipment & Materials,True,True,-0.008612879551947117,6
+SNDK,Computer Hardware,True,True,-0.008021008223295212,9
+CRDO,Semiconductors,True,True,-0.007406855933368206,13
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0069809542037546635,9
+IHG.L,Lodging,False,False,-0.006721421144902706,66
+ADI,Semiconductors,True,True,-0.005985047668218613,9
+FIX,Engineering & Construction,False,False,-0.0056923083029687405,34
+IOT,Software - Infrastructure,False,False,-0.005333990789949894,38
+AMAT,Semiconductor Equipment & Materials,True,True,-0.004224203061312437,20
+MU,Semiconductors,True,True,-0.0031649265438318253,8
+000660.KS,Semiconductors,True,True,-0.002150183543562889,8
+ARGX.BR,Biotechnology,False,False,-0.0010889312252402306,78
+ANET,Computer Hardware,True,False,0.007422121241688728,108
+LLY,Drug Manufacturers - General,False,False,0.009753933176398277,101
+NTAP,Software - Infrastructure,True,True,0.02930048108100891,93

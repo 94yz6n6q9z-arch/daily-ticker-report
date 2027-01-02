@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02440621331334114,35
+AFRM,Credit Services,False,False,-0.02299472689628601,16
+GRAB,Software - Application,False,False,-0.02060021460056305,35
+PLTR,Software - Infrastructure,False,False,-0.017852745950222015,18
+3690.HK,Internet Retail,False,False,-0.017257515341043472,17
+NET,Software - Infrastructure,False,False,-0.016315095126628876,20
+CRWD,Software - Infrastructure,False,False,-0.014929929748177528,35
+8306.T,Banks - Diversified,False,False,-0.014544060453772545,33
+YMM,Software - Application,False,False,-0.014095708727836609,35
+IOT,Software - Infrastructure,False,False,-0.01347222737967968,13
+TEAM,Software - Application,False,False,-0.013069058768451214,20
+DASH,Internet Retail,False,False,-0.012787340208888054,35
+CCL,Travel Services,False,False,-0.01220246497541666,18
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011545166373252869,35
+MELI,Internet Retail,False,False,-0.01091169472783804,8
+AXON,Aerospace & Defense,False,False,-0.010846538469195366,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009996430948376656,15
+ZS,Software - Infrastructure,False,False,-0.008944401517510414,35
+WISE.L,Information Technology Services,False,False,-0.008538762107491493,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008081935346126556,7
+AXP,Credit Services,False,False,-0.007988015189766884,18
+PGR,Insurance - Property & Casualty,False,False,-0.007503378205001354,29
+NTRA,Diagnostics & Research,False,False,-0.006540793459862471,18
+RCL,Travel Services,False,False,-0.005823491141200066,20
+RBA.TO,Specialty Business Services,False,False,-0.005090048536658287,35
+ARGX.BR,Biotechnology,False,False,-0.0046500940807163715,32
+DDOG,Software - Application,False,False,-0.0046430896036326885,7
+ANET,Computer Hardware,True,False,-0.0046354541555047035,9
+NOW,Software - Application,False,False,-0.002075640484690666,9
+FIX,Engineering & Construction,False,False,-0.0007779482984915376,3
