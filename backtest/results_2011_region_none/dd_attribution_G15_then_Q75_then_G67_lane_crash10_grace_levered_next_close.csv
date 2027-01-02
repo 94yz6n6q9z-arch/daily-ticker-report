@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024199852719902992,35
+AFRM,Credit Services,False,False,-0.022585317492485046,16
+GRAB,Software - Application,False,False,-0.020920798182487488,35
+3690.HK,Internet Retail,False,False,-0.017527330666780472,17
+NET,Software - Infrastructure,False,False,-0.016230624169111252,20
+CRWD,Software - Infrastructure,False,False,-0.015153275802731514,35
+8306.T,Banks - Diversified,False,False,-0.014843679033219814,33
+YMM,Software - Application,False,False,-0.01425316371023655,35
+TEAM,Software - Application,False,False,-0.013151309452950954,20
+IOT,Software - Infrastructure,False,False,-0.013086626306176186,13
+DASH,Internet Retail,False,False,-0.012859581969678402,35
+CCL,Travel Services,False,False,-0.012014314532279968,18
+RKLB,Aerospace & Defense,False,False,-0.011637695133686066,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011581066064536572,35
+MELI,Internet Retail,False,False,-0.010911737568676472,8
+AXON,Aerospace & Defense,False,False,-0.010762159712612629,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009692054241895676,15
+ZS,Software - Infrastructure,False,False,-0.00905553624033928,35
+WISE.L,Information Technology Services,False,False,-0.008505058474838734,35
+AXP,Credit Services,False,False,-0.007901226170361042,18
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.0076631344854831696,7
+PGR,Insurance - Property & Casualty,False,False,-0.007572947070002556,29
+NTRA,Diagnostics & Research,False,False,-0.006275560706853867,18
+RCL,Travel Services,False,False,-0.005874051712453365,20
+RBA.TO,Specialty Business Services,False,False,-0.00521553261205554,35
+ARGX.BR,Biotechnology,False,False,-0.0048513393849134445,32
+NTRS,Asset Management,False,False,-0.004664379172027111,21
+ANET,Computer Hardware,True,False,-0.004540360067039728,9
+DDOG,Software - Application,False,False,-0.004525310359895229,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0036458505783230066,4
+NOW,Software - Application,False,False,-0.0020398981869220734,9
+FIX,Engineering & Construction,False,False,-0.0007612463086843491,3
