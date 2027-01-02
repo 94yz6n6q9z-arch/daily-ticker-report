@@ -1,0 +1,39 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.020742613822221756,35
+AFRM,Credit Services,False,False,-0.01864003762602806,16
+GRAB,Software - Application,False,False,-0.01841578260064125,35
+3690.HK,Internet Retail,False,False,-0.01566702127456665,17
+8306.T,Banks - Diversified,False,False,-0.01351746916770935,33
+NET,Software - Infrastructure,False,False,-0.013457566499710083,20
+CRWD,Software - Infrastructure,False,False,-0.01273167971521616,35
+YMM,Software - Application,False,False,-0.012493209913372993,35
+SOFI,Credit Services,False,False,-0.01181032508611679,16
+TEAM,Software - Application,False,False,-0.010931046679615974,20
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01014037150889635,35
+CCL,Travel Services,False,False,-0.009993407875299454,18
+MELI,Internet Retail,False,False,-0.00982855074107647,8
+RKLB,Aerospace & Defense,False,False,-0.009468075819313526,11
+003230.KS,Packaged Foods,False,False,-0.009458659216761589,34
+INSM,Biotechnology,False,False,-0.00901421345770359,35
+AXON,Aerospace & Defense,False,False,-0.008880868554115295,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008070116862654686,15
+ZS,Software - Infrastructure,False,False,-0.007921557873487473,35
+WISE.L,Information Technology Services,False,False,-0.007396826986223459,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.006440646946430206,7
+TOST,Software - Infrastructure,False,False,-0.006141724530607462,15
+STT,Asset Management,False,False,-0.005977523513138294,16
+NTRA,Diagnostics & Research,False,False,-0.0050235530361533165,18
+RBA.TO,Specialty Business Services,False,False,-0.004877299070358276,35
+RCL,Travel Services,False,False,-0.004744982812553644,20
+ARGX.BR,Biotechnology,False,False,-0.00392732722684741,32
+NTRS,Asset Management,False,False,-0.003882597666233778,21
+ANET,Computer Hardware,True,False,-0.0036703660152852535,9
+DDOG,Software - Application,False,False,-0.003654013853520155,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003183456137776375,4
+267260.KS,Electrical Equipment & Parts,False,False,-0.001971487421542406,12
+NOW,Software - Application,False,False,-0.0016352044185623527,9
+KKR,Asset Management,False,False,-0.0014062945265322924,7
+207940.KS,Biotechnology,False,False,-0.0011083045974373817,28
+FIX,Engineering & Construction,False,False,-0.0006032062228769064,3
+H,Lodging,False,False,-0.0004980176454409957,4
+012450.KS,Aerospace & Defense,False,False,0.0017550732009112835,34

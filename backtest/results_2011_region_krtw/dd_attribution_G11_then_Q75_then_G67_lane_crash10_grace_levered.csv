@@ -1,0 +1,28 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.03414367884397507,15
+010120.KS,Electrical Equipment & Parts,False,False,-0.0275898277759552,52
+WISE.L,Information Technology Services,False,False,-0.02647853083908558,62
+FTNT,Software - Infrastructure,False,False,-0.025899754837155342,9
+DDOG,Software - Application,False,False,-0.024278361350297928,54
+OKTA,Software - Infrastructure,False,False,-0.018212290480732918,17
+SOFI,Credit Services,False,False,-0.017341535538434982,42
+TEAM,Software - Application,False,False,-0.016328396275639534,37
+LYV,Entertainment,False,False,-0.016227053478360176,62
+MELI,Internet Retail,False,False,-0.01469486765563488,20
+ON,Semiconductors,True,True,-0.013334349729120731,60
+IOT,Software - Infrastructure,False,False,-0.012568309903144836,61
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.012341782450675964,14
+TOST,Software - Infrastructure,False,False,-0.011111299507319927,21
+IBKR,Capital Markets,False,False,-0.009782595559954643,58
+323410.KS,Banks - Regional,False,False,-0.009752482175827026,7
+NVDA,Semiconductors,True,True,-0.007653481792658567,19
+ARGX.BR,Biotechnology,False,False,-0.006732997950166464,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0060449931770563126,25
+PANW,Software - Infrastructure,False,False,-0.003691516350954771,63
+NOW,Software - Application,False,False,-0.0036642763298004866,63
+ANET,Computer Hardware,True,False,-0.0012082615867257118,57
+NU,Banks - Regional,False,False,-0.000597821141127497,62
+FCNCA,Banks - Regional,False,False,0.0012400168925523758,39
+ZS,Software - Infrastructure,False,False,0.0028594941832125187,23
+PDD,Internet Retail,False,False,0.006544784642755985,36
+CRWD,Software - Infrastructure,False,False,0.012144452892243862,63

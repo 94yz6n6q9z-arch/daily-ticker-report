@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024242104962468147,35
+GRAB,Software - Application,False,False,-0.01831205189228058,35
+NET,Software - Infrastructure,False,False,-0.016127698123455048,19
+CRWD,Software - Infrastructure,False,False,-0.014912091195583344,35
+TEAM,Software - Application,False,False,-0.014264604076743126,19
+SOFI,Credit Services,False,False,-0.014195681549608707,15
+RKLB,Aerospace & Defense,False,False,-0.0123802050948143,10
+MELI,Internet Retail,False,False,-0.012282293289899826,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011704815551638603,35
+YMM,Software - Application,False,False,-0.011526674032211304,35
+CCL,Travel Services,False,False,-0.011184988543391228,17
+8306.T,Banks - Diversified,False,False,-0.011153990402817726,33
+ZS,Software - Infrastructure,False,False,-0.00981455110013485,35
+INSM,Biotechnology,False,False,-0.00867461133748293,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008174041286110878,7
+RCL,Travel Services,False,False,-0.0076999664306640625,19
+WISE.L,Information Technology Services,False,False,-0.007472355384379625,35
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007431359495967627,14
+AXON,Aerospace & Defense,False,False,-0.0071565136313438416,12
+STT,Asset Management,False,False,-0.006538762245327234,16
+NTRA,Diagnostics & Research,False,False,-0.005844675935804844,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.005788061767816544,4
+TOST,Software - Infrastructure,False,False,-0.005559865850955248,14
+3690.HK,Internet Retail,False,False,-0.005442942958325148,17
+NTRS,Asset Management,False,False,-0.004668766632676125,20
+ANET,Computer Hardware,True,False,-0.004589628893882036,8
+RBA.TO,Specialty Business Services,False,False,-0.0045241704210639,35
+DDOG,Software - Application,False,False,-0.0039208559319376945,6
+ARGX.BR,Biotechnology,False,False,-0.0037245703861117363,31
+267260.KS,Electrical Equipment & Parts,False,False,-0.002136641414836049,11
+FIX,Engineering & Construction,False,False,0.0003664479881990701,2
+H,Lodging,False,False,0.0006671855808235705,3
+012450.KS,Aerospace & Defense,False,False,0.0060030389577150345,34
