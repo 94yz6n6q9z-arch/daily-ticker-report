@@ -2117,7 +2117,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 # cyclicals lane (Raul, 1 Jan 2027): cyclical names excluded / let in by the turn gate (added to the list, or instead of it) /
                 # taken out by the fundamental peak signature and by the parabolic stop
                 _cf = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
-                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS if not _cf or any(f_ in x for f_ in _cf)]
+                configs += [(x, "monthly EW", "storm") for x in CYC_VARIANTS if not _cf or any((x == CANON_LANE) if f_ == "=canon" else (f_ in x) for f_ in _cf)]
             if cadence == "daily, 5-day confirmation" and spec in HEADLINE_SPECS:
                 configs += [("Caution/Exit", "monthly EW", b) for b in ("storm + NDX ladder -10/-15", "storm + NDX ladder -12/-20", "NDX ladder -10/-15 alone",
                                                                          "storm + book ladder -15/-20", "storm, V-shape 2x all",
@@ -2132,7 +2132,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 configs += [(x, "monthly EW", b) for x in LEVERED_LANES for b in LANE_LEVERS]
                 configs += [(CANON_LANE, "monthly EW", b) for b in NAME_CAP_LEVERS]
                 _cf2 = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
-                configs += [(x, "monthly EW", CANON_LEVER) for x in CRASH_CANDIDATES if not _cf2 or any(f_ in x for f_ in _cf2)]
+                configs += [(x, "monthly EW", CANON_LEVER) for x in CRASH_CANDIDATES if not _cf2 or any((x == CANON_LANE) if f_ == "=canon" else (f_ in x) for f_ in _cf2)]
             if cadence == "daily, 5-day confirmation" and spec not in HEADLINE_SPECS and spec in [x_ for x_ in os.environ.get("GC_LANE_SPECS", "").split(",") if x_]:
                 # a selection variant under the rule as live: the canon lane, unlevered and with the canon leverage
                 configs += [(CANON_LANE, "monthly EW", "storm")] + ([(CANON_LANE, "monthly EW", CANON_LEVER)] if v_trades else [])
@@ -2498,6 +2498,23 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     return md
 
 
+INTL_REGION_CODES = {"eu": "Europe", "caau": "Canada and Australia", "jp": "Japan", "krtw": "Korea and Taiwan", "hkcn": "Hong Kong and China",
+                     "in": "India", "ilsg": "Israel and Singapore", "emx": "other emerging markets"}
+_INTL_SUFFIX = {"T": "jp", "KS": "krtw", "KQ": "krtw", "TW": "krtw", "TWO": "krtw", "HK": "hkcn", "SS": "hkcn", "SZ": "hkcn", "NS": "in", "BO": "in",
+                "L": "eu", "PA": "eu", "DE": "eu", "F": "eu", "AS": "eu", "MI": "eu", "MC": "eu", "SW": "eu", "ST": "eu", "CO": "eu", "HE": "eu", "OL": "eu",
+                "BR": "eu", "LS": "eu", "VI": "eu", "IR": "eu", "TO": "caau", "V": "caau", "NE": "caau", "AX": "caau", "NZ": "caau", "TA": "ilsg", "SI": "ilsg"}
+
+
+def intl_region_code(ticker: str) -> str:
+    """Region of a listing by its Yahoo suffix: 'us' for a US listing (no suffix, or a one-letter share class)."""
+    if "." not in ticker:
+        return "us"
+    suf = ticker.rsplit(".", 1)[1].upper()
+    if len(suf) == 1 and suf in ("A", "B", "C"):
+        return "us"
+    return _INTL_SUFFIX.get(suf, "emx")
+
+
 def run(args) -> None:
     t_all = time.time()
     uni = build_universe(limit=args.limit, us_only=args.us_only)
@@ -2507,6 +2524,21 @@ def run(args) -> None:
         from universe import ADR_MAP as _AM
         keep_ = uni["is_us"] | uni["Ticker"].isin(list(_AM)) | (uni["SourceFund"].astype(str) == "IWDA")
         print(f"[universe] --intl-set dm: {int((~keep_).sum())} emerging-market home listings left out, {int(keep_.sum())} names kept")
+        uni = uni[keep_].reset_index(drop=True)
+    _iset = str(getattr(args, "intl_set", "all"))
+    if _iset.startswith("add:") and "is_us" in uni.columns:
+        # country by country (Raul, 1 Jan 2027 21:43 MTY: "is it only for developed countries … let's check these"): today's
+        # universe (US listings + the foreign names traded through a mapped listing) plus the home listings of the named regions
+        from universe import ADR_MAP as _AM
+        _want = {c_ for c_ in _iset[4:].split("+") if c_ and c_ != "none"}
+        _bad = _want - set(INTL_REGION_CODES)
+        if _bad:
+            raise SystemExit(f"--intl-set: unknown region code(s) {sorted(_bad)}; known: {sorted(INTL_REGION_CODES)}")
+        _code = uni["Ticker"].map(intl_region_code)
+        _today = uni["is_us"] | uni["Ticker"].isin(list(_AM))
+        keep_ = _today | _code.isin(list(_want))
+        print(f"[universe] --intl-set {_iset}: today's universe {int(_today.sum())} names + {int((keep_ & ~_today).sum())} home listings "
+              f"({', '.join(f'{INTL_REGION_CODES[c_]} {int(((_code == c_) & ~_today).sum())}' for c_ in sorted(_want)) or 'none'}); {int((~keep_).sum())} left out")
         uni = uni[keep_].reset_index(drop=True)
     tickers = uni["Ticker"].tolist()
     download_prices(tickers + list(BENCH), skip_download=args.skip_download)
@@ -3324,8 +3356,9 @@ if __name__ == "__main__":
     ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,
                     help="convert every non-USD listing (ADR-mapped names included) to USD with Yahoo FX; --no-usd keeps local currencies (the pre-2027 convention)")
     ap.add_argument("--no-revisions", action="store_true", help="skip the FMP grades / price-target download")
-    ap.add_argument("--intl-set", choices=["all", "dm"], default="all",
-                    help="with --fmp-scope all: all = every index name with a verified FMP symbol; dm = the canon names plus MSCI World home listings only")
+    ap.add_argument("--intl-set", default="all",
+                    help="with --fmp-scope all: all = every index name with a verified FMP symbol; dm = the canon names plus MSCI World home listings only; "
+                         "add:<code>+<code> = today's universe plus the home listings of those regions (eu, caau, jp, krtw, hkcn, in, ilsg, emx; add:none = today's universe only)")
     ap.add_argument("--min-adv-usd", type=float, default=0.0, help="liquidity floor for the daily engine: 60-day median dollar volume in USD (0 = off)")
     ap.add_argument("--adv-exception-growth-pct", type=float, default=0.0, help="with --min-adv-usd: keep an illiquid name if its growth composite percentile is at least this (e.g. 95)")
     ap.add_argument("--universe", choices=["core", "nx", "fin", "fin_addon", "us"], default="core", help="daily engine universe: core lane with exclusions (default); nx = no sector/industry exclusions; fin = core + financials lane pooled")
