@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.01986265927553177,40
+AFRM,Credit Services,False,False,-0.018581492826342583,20
+GRAB,Software - Application,False,False,-0.016081180423498154,39
+NET,Software - Infrastructure,False,False,-0.01447085477411747,24
+TEAM,Software - Application,False,False,-0.013912718743085861,24
+MELI,Internet Retail,False,False,-0.011973630636930466,8
+CRWD,Software - Infrastructure,False,False,-0.01152563001960516,40
+CCL,Travel Services,False,False,-0.011507637798786163,22
+RKLB,Aerospace & Defense,False,False,-0.01142440177500248,15
+SOFI,Credit Services,False,False,-0.01111830584704876,20
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010436211712658405,40
+8306.T,Banks - Diversified,False,False,-0.009960885159671307,37
+YMM,Software - Application,False,False,-0.008856287226080894,40
+INSM,Biotechnology,False,False,-0.00811394490301609,37
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008100496605038643,7
+ANET,Computer Hardware,True,False,-0.007930790074169636,13
+ZS,Software - Infrastructure,False,False,-0.007925497367978096,40
+RCL,Travel Services,False,False,-0.007597168907523155,24
+WISE.L,Information Technology Services,False,False,-0.007503175176680088,40
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007288127206265926,18
+AXON,Aerospace & Defense,False,False,-0.006644719280302525,17
+DDOG,Software - Application,False,False,-0.00651135528460145,11
+STT,Asset Management,False,False,-0.006386200897395611,16
+TOST,Software - Infrastructure,False,False,-0.005873563699424267,19
+PGR,Insurance - Property & Casualty,False,False,-0.005724756047129631,30
+3690.HK,Internet Retail,False,False,-0.005536674987524748,17
+NTRS,Asset Management,False,False,-0.005480596330016851,25
+NTRA,Diagnostics & Research,False,False,-0.005471887532621622,22
+FIX,Engineering & Construction,False,False,-0.004972853697836399,7
+ARGX.BR,Biotechnology,False,False,-0.004670414607971907,36
+H,Lodging,False,False,-0.0038236044347286224,8
+KKR,Asset Management,False,False,-0.003810061840340495,11
+CCEP,Beverages - Non-Alcoholic,False,False,-0.003223031759262085,5
+NOW,Software - Application,False,False,-0.002922405954450369,13
+RBA.TO,Specialty Business Services,False,False,-0.0026925290003418922,40
+PWR,Engineering & Construction,False,False,-0.0022217901423573494,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0002001178072532639,1
