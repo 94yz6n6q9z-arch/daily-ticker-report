@@ -1,0 +1,64 @@
+ticker,industry,complex,cyclical,contribution,days_held
+1093.HK,Drug Manufacturers - General,False,False,-0.012574299238622189,28
+REA.AX,Internet Content & Information,False,False,-0.011546283960342407,23
+MRO.L,Specialty Industrial Machinery,False,False,-0.010180393233895302,30
+INF.L,Publishing,False,False,-0.009495710954070091,30
+2331.HK,Leisure,False,False,-0.008196860551834106,21
+DSY.JO,Insurance - Life,False,False,-0.008141729049384594,31
+CSL.AX,Biotechnology,False,False,-0.008075624704360962,19
+ITRK.L,Specialty Business Services,False,False,-0.007871665060520172,20
+SPX.L,Specialty Industrial Machinery,False,False,-0.007820984348654747,30
+REGN,Biotechnology,False,False,-0.007505664136260748,11
+BVT.JO,Conglomerates,False,False,-0.007403107360005379,20
+HDFCBANK.NS,Banks - Regional,False,False,-0.007312647998332977,31
+ISRG,Medical Instruments & Supplies,False,False,-0.006705079693347216,31
+2313.HK,Textile Manufacturing,False,False,-0.006594018079340458,13
+SOON.SW,Medical Devices,False,False,-0.006499798968434334,16
+SIKA.SW,Specialty Chemicals,False,False,-0.006355934776365757,29
+8001.T,Conglomerates,False,False,-0.00633685477077961,27
+MU,Semiconductors,True,True,-0.006035258993506432,7
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.005959750153124332,10
+BNZL.L,Specialty Business Services,False,False,-0.005859722848981619,21
+INFY.NS,Information Technology Services,False,False,-0.005732588469982147,31
+MRVL,Semiconductors,True,True,-0.005639934446662664,9
+H78.SI,Real Estate - Development,False,False,-0.0055872052907943726,23
+AMZN,Internet Retail,False,False,-0.005582009442150593,22
+TER,Semiconductor Equipment & Materials,True,True,-0.005262489430606365,10
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.005225345958024263,20
+6988.T,Specialty Chemicals,False,False,-0.0052220579236745834,18
+AMD,Semiconductors,True,True,-0.005204914137721062,10
+ADM.L,Insurance - Property & Casualty,False,False,-0.005178415682166815,23
+MELI,Internet Retail,False,False,-0.0050842720083892345,31
+CSU.TO,Software - Application,False,False,-0.005081631243228912,30
+STMPA.PA,Semiconductors,True,True,-0.004992312751710415,10
+HARL.TA,Insurance - Diversified,False,False,-0.00471801683306694,17
+SHP.JO,Department Stores,False,False,-0.0046030995436012745,31
+NTAP,Software - Infrastructure,True,True,-0.004257026594132185,7
+ON,Semiconductors,True,True,-0.004100849851965904,10
+AAPL,Consumer Electronics,False,False,-0.00407945504412055,31
+INTC,Semiconductors,True,True,-0.004030745476484299,10
+2328.HK,Insurance - Property & Casualty,False,False,-0.003951061051338911,23
+SWKS,Semiconductors,True,True,-0.003751062322407961,5
+BIMAS.IS,Grocery Stores,False,False,-0.003706948598846793,31
+S63.SI,Aerospace & Defense,False,False,-0.0035961060784757137,30
+MCHP,Semiconductors,True,True,-0.0034442248288542032,10
+LOTB.BR,Packaged Foods,False,False,-0.003426110604777932,12
+CRM,Software - Application,False,False,-0.0031749731861054897,31
+CTSH,Information Technology Services,False,False,-0.003162853652611375,6
+005930.KS,Consumer Electronics,True,True,-0.002994730370119214,9
+ADI,Semiconductors,True,True,-0.0028359126299619675,4
+RR.L,Aerospace & Defense,False,False,-0.0026670233346521854,23
+TXN,Semiconductors,True,True,-0.002497253706678748,10
+8035.T,Semiconductor Equipment & Materials,True,True,-0.002137459348887205,6
+ICE,Financial Data & Stock Exchanges,False,False,-0.0019318272825330496,25
+0066.HK,Railroads,False,False,-0.0013786588096991181,13
+DIE.BR,Auto & Truck Dealerships,False,False,-0.0013643698766827583,13
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0013118683127686381,8
+TATACONSUM.NS,Packaged Foods,False,False,-0.0012585758231580257,31
+HEIA.AS,Beverages - Brewers,False,False,-0.0010188304586336017,4
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0009482298046350479,10
+3998.HK,Apparel Manufacturing,False,False,-0.0005090168560855091,30
+CPI.JO,Banks - Regional,False,False,-0.0001374529820168391,31
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,2.4513574317097664e-05,4
+HEIO.AS,Beverages - Brewers,False,False,6.2264793086797e-05,4
+8697.T,Financial Data & Stock Exchanges,False,False,0.0006570530822500587,4

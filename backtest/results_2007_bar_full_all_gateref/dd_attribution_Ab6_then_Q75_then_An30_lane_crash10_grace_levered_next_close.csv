@@ -1,0 +1,65 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AKBNK.IS,Banks - Regional,False,False,-0.051645427942276,28
+CRDO,Semiconductors,True,True,-0.03326015546917915,11
+YKBNK.IS,Banks - Regional,False,False,-0.03058832697570324,15
+ISCTR.IS,Banks - Regional,False,False,-0.018258264288306236,55
+EQT.ST,Asset Management,False,False,-0.017752312123775482,42
+DELTA.BK,Electrical Equipment & Parts,False,False,-0.016443343833088875,12
+AXON,Aerospace & Defense,False,False,-0.01512795127928257,59
+PME.AX,Health Information Services,False,False,-0.014901507645845413,76
+DPLM.L,Industrial Distribution,False,False,-0.014770649373531342,18
+DDOG,Software - Application,False,False,-0.013858688995242119,42
+STMPA.PA,Semiconductors,True,True,-0.013487504795193672,107
+ZS,Software - Infrastructure,False,False,-0.013238204643130302,42
+NVDA,Semiconductors,True,True,-0.011991802603006363,44
+2331.HK,Leisure,False,False,-0.0116164805367589,40
+AMD,Semiconductors,True,True,-0.01134488545358181,43
+352820.KS,Entertainment,False,False,-0.011149703525006771,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.010700761340558529,36
+ALNY,Biotechnology,False,False,-0.010388973169028759,14
+MCHP,Semiconductors,True,True,-0.009470654651522636,64
+LOTB.BR,Packaged Foods,False,False,-0.008875072933733463,37
+MDB,Software - Infrastructure,False,False,-0.008558306843042374,37
+ENTG,Semiconductor Equipment & Materials,True,True,-0.008482862263917923,44
+2020.HK,Leisure,False,False,-0.008007473312318325,51
+SHOP.TO,Software - Application,False,False,-0.007985194213688374,21
+MPWR,Semiconductors,True,True,-0.007194272708147764,37
+BPE.MI,Banks - Regional,False,False,-0.007171401754021645,8
+DXCM,Medical Devices,False,False,-0.006876682862639427,31
+TEAM,Software - Application,False,False,-0.006557111628353596,21
+6920.T,Semiconductor Equipment & Materials,True,True,-0.006522364914417267,40
+ON,Semiconductors,True,True,-0.0060370503924787045,74
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0059256283566355705,46
+ADI,Semiconductors,True,True,-0.005667288787662983,44
+AMAT,Semiconductor Equipment & Materials,True,True,-0.005219533108174801,44
+CRWD,Software - Infrastructure,False,False,-0.004973785951733589,7
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.004779494367539883,89
+BIMAS.IS,Grocery Stores,False,False,-0.004704099148511887,58
+NOW,Software - Application,False,False,-0.004639261402189732,36
+STX,Computer Hardware,True,True,-0.004193016793578863,35
+SE,Internet Retail,False,False,-0.003938429057598114,8
+0669.HK,Tools & Accessories,False,False,-0.0036189600359648466,28
+FTNT,Software - Infrastructure,False,False,-0.0036013631615787745,56
+IOT,Software - Infrastructure,False,False,-0.0032078202348202467,22
+AVGO,Semiconductors,True,True,-0.0029508103616535664,44
+PGHN.SW,Asset Management,False,False,-0.0028025489300489426,20
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0026660216972231865,40
+MRVL,Semiconductors,True,True,-0.002531209494918585,44
+TER,Semiconductor Equipment & Materials,True,True,-0.00242322008125484,38
+REGN,Biotechnology,False,False,-0.0014052800834178925,44
+NTAP,Software - Infrastructure,True,True,-0.0012691691517829895,43
+LRCX,Semiconductor Equipment & Materials,True,True,-0.0011861328966915607,5
+TXN,Semiconductors,True,True,-0.0009651059517636895,24
+SBILIFE.NS,Insurance - Life,False,False,-0.0004177279770374298,15
+EL.PA,Medical Instruments & Supplies,False,False,0.0003707267460413277,72
+SRT3.DE,Medical Instruments & Supplies,False,False,0.0007000470068305731,1
+ASELS.IS,Aerospace & Defense,False,False,0.003930221311748028,30
+EVO.ST,Gambling,False,False,0.004370774142444134,61
+1209.HK,Real Estate Services,False,False,0.005890638567507267,23
+INDU-A.ST,Asset Management,False,False,0.007482439279556274,37
+INDU-C.ST,Asset Management,False,False,0.007666820660233498,37
+TCELL.IS,Telecom Services,False,False,0.00828580278903246,24
+DNP.WA,Grocery Stores,False,False,0.008308250457048416,71
+ANET,Computer Hardware,True,False,0.010196613147854805,63
+KCHOL.IS,Conglomerates,False,False,0.01027269009500742,38
+WTC.AX,Software - Application,False,False,0.022872650995850563,70

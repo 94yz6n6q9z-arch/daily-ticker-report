@@ -1,0 +1,62 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.02723601832985878,103
+MTZ,Engineering & Construction,False,False,-0.023490477353334427,85
+2313.HK,Textile Manufacturing,False,False,-0.020159129053354263,51
+AAPL,Consumer Electronics,False,False,-0.019786862656474113,115
+MRO.L,Specialty Industrial Machinery,False,False,-0.01764778420329094,72
+0322.HK,Packaged Foods,False,False,-0.015494054183363914,86
+MELI,Internet Retail,False,False,-0.01213366724550724,70
+003670.KS,Electrical Equipment & Parts,False,False,-0.010417421348392963,137
+NFLX,Entertainment,False,False,-0.009213922545313835,79
+GFINBURO.MX,Banks - Regional,False,False,-0.00919418130069971,70
+KOG.OL,Aerospace & Defense,False,False,-0.00820158887654543,70
+2319.HK,Packaged Foods,False,False,-0.007666692603379488,48
+BVI.PA,Consulting Services,False,False,-0.006392802111804485,7
+RHM.DE,Aerospace & Defense,False,False,-0.006258977577090263,69
+ICE,Financial Data & Stock Exchanges,False,False,-0.005781978368759155,6
+FSR.JO,Banks - Diversified,False,False,-0.005596737843006849,70
+TCL.AX,Infrastructure Operations,False,False,-0.005430729128420353,71
+068270.KS,Biotechnology,False,False,-0.0053565893322229385,115
+HLMA.L,Conglomerates,False,False,-0.005258370656520128,81
+CMG,Restaurants,False,False,-0.005197626538574696,3
+ILMN,Diagnostics & Research,False,False,-0.00492209242656827,65
+ITRK.L,Specialty Business Services,False,False,-0.00430516991764307,70
+000270.KS,Auto Manufacturers,False,False,-0.004218147136271,6
+FTNT,Software - Infrastructure,False,False,-0.004099318757653236,62
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.004046420566737652,55
+MOTV3.SA,Infrastructure Operations,False,False,-0.0038926387205719948,70
+DSV.CO,Integrated Freight & Logistics,False,False,-0.003867638763040304,54
+CRH,Building Materials,False,False,-0.0038097526412457228,34
+RENT3.SA,Rental & Leasing Services,False,False,-0.0035195962991565466,44
+MU,Semiconductors,True,True,-0.003467502072453499,17
+009540.KS,Aerospace & Defense,False,False,-0.003460094565525651,14
+GAPB.MX,Airports & Air Services,False,False,-0.003303557401522994,60
+SPSN.SW,Real Estate - Diversified,False,False,-0.0032925677951425314,103
+WBC.AX,Banks - Diversified,False,False,-0.003268101718276739,37
+PRY.MI,Electrical Equipment & Parts,False,False,-0.0032517295330762863,13
+REA.AX,Internet Content & Information,False,False,-0.003162237349897623,43
+ADM.L,Insurance - Property & Casualty,False,False,-0.003022965043783188,50
+CTSH,Information Technology Services,False,False,-0.003013849724084139,32
+SIKA.SW,Specialty Chemicals,False,False,-0.0029754145070910454,55
+SAND.ST,Specialty Industrial Machinery,False,False,-0.002930430928245187,30
+CRM,Software - Application,False,False,-0.0028278855606913567,72
+CSU.TO,Software - Application,False,False,-0.0023060739040374756,104
+SMCI,Computer Hardware,True,True,-0.002191040897741914,30
+MCHP,Semiconductors,True,True,-0.00211203470826149,30
+SHP.JO,Department Stores,False,False,-0.002084634266793728,34
+H78.SI,Real Estate - Development,False,False,-0.0019688010215759277,53
+CSL.AX,Biotechnology,False,False,-0.0019082610961049795,31
+NSIS-B.CO,Specialty Chemicals,False,False,-0.0017018152866512537,68
+NPN.JO,Internet Retail,False,False,-0.0016293267253786325,36
+ADDT-B.ST,Industrial Distribution,False,False,-0.001595792593434453,36
+2338.HK,Auto Manufacturers,False,False,-0.0015728113939985633,6
+PSSA3.SA,Insurance - Diversified,False,False,-0.001475272118113935,14
+SPX.L,Specialty Industrial Machinery,False,False,-0.0013768261997029185,58
+RMS.PA,Luxury Goods,False,False,-0.001192597672343254,27
+INTC,Semiconductors,True,True,-0.001042530289851129,4
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0009605980012565851,21
+QCOM,Semiconductors,True,True,-0.000944268424063921,30
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0007066552061587572,40
+JMT.LS,Food Distribution,False,False,-0.00015391316264867783,98
+REGN,Biotechnology,False,False,0.0013388190418481827,121
+ISRG,Medical Instruments & Supplies,False,False,0.01904950477182865,139
