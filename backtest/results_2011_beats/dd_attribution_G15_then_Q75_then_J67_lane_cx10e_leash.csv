@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024454886093735695,36
+AFRM,Credit Services,False,False,-0.023237034678459167,16
+BZ,Internet Content & Information,False,False,-0.021291490644216537,14
+APP,Advertising Agencies,False,False,-0.02014194428920746,12
+CLS.TO,Electronic Components,True,False,-0.018452113494277,15
+NET,Software - Infrastructure,False,False,-0.016695234924554825,20
+3690.HK,Internet Retail,False,False,-0.014692340046167374,17
+CRWD,Software - Infrastructure,False,False,-0.014429926872253418,36
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.014197133481502533,17
+TEAM,Software - Application,False,False,-0.013725725002586842,20
+IOT,Software - Infrastructure,False,False,-0.013558445498347282,13
+DASH,Internet Retail,False,False,-0.01242311205714941,36
+YMM,Software - Application,False,False,-0.012290297076106071,36
+RKLB,Aerospace & Defense,False,False,-0.01198072824627161,11
+FTNT,Software - Infrastructure,False,False,-0.011870230548083782,36
+AXON,Aerospace & Defense,False,False,-0.01092457678169012,13
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009706953540444374,9
+MELI,Internet Retail,False,False,-0.009527402929961681,8
+8306.T,Banks - Diversified,False,False,-0.009184395894408226,34
+ZS,Software - Infrastructure,False,False,-0.008999618701636791,36
+STT,Asset Management,False,False,-0.007038956508040428,18
+WISE.L,Information Technology Services,False,False,-0.00681765191257,36
+NTRA,Diagnostics & Research,False,False,-0.006578164175152779,18
+RCL,Travel Services,False,False,-0.006189755164086819,20
+PGR,Insurance - Property & Casualty,False,False,-0.005512160249054432,30
+AVGO,Semiconductors,True,True,-0.005300803110003471,7
+OKTA,Software - Infrastructure,False,False,-0.005276114214211702,36
+RBA.TO,Specialty Business Services,False,False,-0.0050537679344415665,36
+ANET,Computer Hardware,True,False,-0.004627438727766275,9
+DDOG,Software - Application,False,False,-0.004623426124453545,7
+ARGX.BR,Biotechnology,False,False,-0.004408304579555988,32
+NOW,Software - Application,False,False,-0.0020668315701186657,9
+FIX,Engineering & Construction,False,False,-0.0007749104406684637,3

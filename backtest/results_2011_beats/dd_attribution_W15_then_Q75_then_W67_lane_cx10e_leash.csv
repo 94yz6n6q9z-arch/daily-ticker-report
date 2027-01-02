@@ -1,0 +1,34 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.023669345304369926,36
+AFRM,Credit Services,False,False,-0.023110434412956238,16
+APP,Advertising Agencies,False,False,-0.020622562617063522,12
+BZ,Internet Content & Information,False,False,-0.019957033917307854,14
+NET,Software - Infrastructure,False,False,-0.016460305079817772,20
+CRWD,Software - Infrastructure,False,False,-0.01417393609881401,36
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.013994086533784866,17
+3690.HK,Internet Retail,False,False,-0.013809300027787685,17
+IOT,Software - Infrastructure,False,False,-0.013694554567337036,13
+TEAM,Software - Application,False,False,-0.013414382934570312,20
+CCL,Travel Services,False,False,-0.01220994908362627,18
+DASH,Internet Retail,False,False,-0.01200899202376604,36
+YMM,Software - Application,False,False,-0.011717637069523335,36
+FTNT,Software - Infrastructure,False,False,-0.011415847577154636,36
+AXON,Aerospace & Defense,False,False,-0.010960293002426624,13
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009984152391552925,15
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009094474837183952,9
+MELI,Internet Retail,False,False,-0.008956389501690865,8
+ZS,Software - Infrastructure,False,False,-0.008704119361937046,36
+8306.T,Banks - Diversified,False,False,-0.008656740188598633,34
+HWM,Aerospace & Defense,False,False,-0.007521538063883781,36
+WISE.L,Information Technology Services,False,False,-0.0067725214175879955,36
+NTRA,Diagnostics & Research,False,False,-0.006684664636850357,18
+RCL,Travel Services,False,False,-0.006269766017794609,20
+PGR,Insurance - Property & Casualty,False,False,-0.005110735073685646,30
+AVGO,Semiconductors,True,True,-0.004967499990016222,7
+ANET,Computer Hardware,True,False,-0.004756821785122156,9
+DDOG,Software - Application,False,False,-0.004750501364469528,7
+RBA.TO,Specialty Business Services,False,False,-0.004687802400439978,36
+OKTA,Software - Infrastructure,False,False,-0.004603574052453041,36
+ARGX.BR,Biotechnology,False,False,-0.004297513980418444,32
+FIX,Engineering & Construction,False,False,-0.0008118730620481074,3
+EME,Engineering & Construction,False,False,0.000685624429024756,2
