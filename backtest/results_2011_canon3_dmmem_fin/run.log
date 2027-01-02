@@ -14,28 +14,28 @@
 [fmp] coverage: symbols 640 | with >=8 quarters: 630 | median first income date: 1997-01-31
 [fund] 635 tickers with >= 4 quarters of FMP fundamentals
 [fx] reporting currencies: {'USD': 546, 'CAD': 23, 'JPY': 20, 'EUR': 17, 'CNY': 10, 'GBP': 8, 'TWD': 3, 'KRW': 2}
-[tech] frames for 1890 tickers in 32s
+[tech] frames for 1890 tickers in 35s
 [complex] index inputs: 63 cyclical names on their own tape
 [prices] dropping 122 tickers with price glitches: ['MRNA', 'TSEM.TA', 'ENLT.TA', 'EQX.TO', '6823.HK', 'ABVX.PA', '2330.TW', '2454.TW', '2317.TW', '2308.TW', '3711.TW', '1120.SR', '2881.TW', '2891.TW', '2383.TW'] …
 [sim] 181 month-ends from 2011-12-30 to 2026-12-31
-[regime] ndxsw: forward returns with daily exposure in 31s; share of days fully invested 90%, out 8%
+[regime] ndxsw: forward returns with daily exposure in 34s; share of days fully invested 90%, out 8%
 [regime] ndxsw_bin: forward returns with daily exposure in 33s; share of days fully invested 92%, out 8%
 [fmp-rev] revision features for 0 tickers in 0s; 0% of rows with a target revision
-[sim] 12/181 dates | scored names at 2012-11-30: 401 | 7s
+[sim] 12/181 dates | scored names at 2012-11-30: 401 | 6s
 [sim] 24/181 dates | scored names at 2013-11-29: 411 | 12s
 [sim] 36/181 dates | scored names at 2014-11-30: 424 | 19s
 [sim] 48/181 dates | scored names at 2015-11-30: 436 | 25s
-[sim] 60/181 dates | scored names at 2016-11-30: 438 | 32s
-[sim] 72/181 dates | scored names at 2017-11-30: 445 | 38s
-[sim] 84/181 dates | scored names at 2018-11-30: 452 | 45s
-[sim] 96/181 dates | scored names at 2019-11-29: 459 | 51s
-[sim] 108/181 dates | scored names at 2020-11-30: 476 | 58s
-[sim] 120/181 dates | scored names at 2021-11-30: 482 | 66s
-[sim] 132/181 dates | scored names at 2022-11-30: 491 | 72s
-[sim] 144/181 dates | scored names at 2023-11-30: 494 | 81s
-[sim] 156/181 dates | scored names at 2024-11-29: 496 | 87s
-[sim] 168/181 dates | scored names at 2025-11-30: 503 | 94s
-[sim] 180/181 dates | scored names at 2026-11-30: 510 | 103s
+[sim] 60/181 dates | scored names at 2016-11-30: 438 | 33s
+[sim] 72/181 dates | scored names at 2017-11-30: 445 | 39s
+[sim] 84/181 dates | scored names at 2018-11-30: 452 | 47s
+[sim] 96/181 dates | scored names at 2019-11-29: 459 | 53s
+[sim] 108/181 dates | scored names at 2020-11-30: 476 | 60s
+[sim] 120/181 dates | scored names at 2021-11-30: 482 | 68s
+[sim] 132/181 dates | scored names at 2022-11-30: 491 | 75s
+[sim] 144/181 dates | scored names at 2023-11-30: 494 | 83s
+[sim] 156/181 dates | scored names at 2024-11-29: 496 | 90s
+[sim] 168/181 dates | scored names at 2025-11-30: 503 | 97s
+[sim] 180/181 dates | scored names at 2026-11-30: 510 | 107s
 [sim] panel rows 290021
 [franchise] relative strength + 2 of 3: 180 names ever flagged; avg per month-end 22.1
 [franchise] RS + growth vs peers (no margin): 132 names ever flagged; avg per month-end 14.8
@@ -49,22 +49,22 @@
 [daily] cyclicals lane: 46 cyclical names; turn-gate open on 26 of them at some point; peak signature seen on 30
 [complex] index: 63 names (live definition: own tape, bad prints masked by day)
 [lever] gc_leverage.windows against the engine: {'V days': True, 'bear-recovery days': True, 'bear window start': True, 'book exposure': True}
-[daily] V-shape stock signals: 2849 candidate trades (2849 with the index exit; 988 bear-recovery trades) in 3s
+[daily] V-shape stock signals: 2849 candidate trades (2849 with the index exit; 988 bear-recovery trades) in 4s
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
 [grace] excuse cr10, 2 session(s): 8 grace starts: [('2023-08-17', 'SMCI'), ('2023-09-12', 'SMCI'), ('2023-09-15', 'SMCI'), ('2023-09-20', 'SMCI'), ('2023-10-19', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
 [grace] excuse cr12, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
 [grace] excuse cr15, 1 session(s): 6 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-03-30', 'MU'), ('2026-03-31', '000660.KS'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
-[daily] G15.Q75.G67 done 160s
+[daily] G15.Q75.G67 done 176s
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
-[daily] G15.U75.G67 done 166s
+[daily] G15.U75.G67 done 182s
 [grace] excuse cr10, 1 session(s): 4 grace starts: [('2023-08-17', 'SMCI'), ('2026-03-26', 'MU'), ('2026-06-05', 'SNDK'), ('2026-06-08', '000660.KS')]
-[daily] G11.G67 done 172s
-[daily] all vectors done in 176s
+[daily] G11.G67 done 189s
+[daily] all vectors done in 193s
 # Backtest — Compounder Score v2.3.0 + state machine
 
-_Run 2027-01-02 02:03 UTC · 181 month-ends 2011-12-30 → 2026-12-31 · 1768 tickers with prices · 635 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
+_Run 2027-01-02 02:32 UTC · 181 month-ends 2011-12-30 → 2026-12-31 · 1768 tickers with prices · 635 with FMP fundamentals · universe = current MSCI World + EM constituents (survivorship-biased, see caveats)_
 
 
 ## 1. Does the score rank future returns? (deciles, pooled over all month-ends)
@@ -1297,4 +1297,4 @@ The trades, G15.Q75.G67 (multiplier under '2x top-quartile'):
 - Estimate revisions (15 of 100 weight) cannot be reconstructed historically; weights are renormalised over the available sub-scores. Moat is approximated by the margin/ROIC sub-scores, no LLM in the backtest.
 - Monthly rebalance at month-end closes, equal weight, no costs, no slippage; 1-month holding for portfolios.
 
-[done] 436s
+[done] 458s
