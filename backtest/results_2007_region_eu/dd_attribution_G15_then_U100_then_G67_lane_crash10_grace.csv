@@ -1,0 +1,27 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TMUS,Telecom Services,False,False,-0.030644766986370087,22
+NFLX,Entertainment,False,False,-0.0226377435028553,31
+MELI,Internet Retail,False,False,-0.020707685500383377,22
+INCY,Biotechnology,False,False,-0.01780669204890728,20
+XPO,Trucking,False,False,-0.017701422795653343,32
+ULTA,Specialty Retail,False,False,-0.015042457729578018,5
+BKNG,Travel Services,False,False,-0.014682671055197716,32
+FTNT,Software - Infrastructure,False,False,-0.014406663365662098,14
+MTZ,Engineering & Construction,False,False,-0.014201676473021507,23
+AMZN,Internet Retail,False,False,-0.013209979981184006,32
+CMG,Restaurants,False,False,-0.012314826250076294,32
+TSLA,Auto Manufacturers,False,False,-0.012252625077962875,23
+CRM,Software - Application,False,False,-0.011615147814154625,24
+ICE,Financial Data & Stock Exchanges,False,False,-0.010691498406231403,6
+ILMN,Diagnostics & Research,False,False,-0.010153450071811676,17
+CHKP,Software - Infrastructure,False,False,-0.009527547284960747,3
+ISRG,Medical Instruments & Supplies,False,False,-0.008174089714884758,32
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006249312311410904,3
+MSCI,Financial Data & Stock Exchanges,False,False,-0.00598091259598732,18
+AAPL,Consumer Electronics,False,False,-0.005215816665440798,17
+GIL.TO,Apparel Manufacturing,False,False,-0.004994145594537258,14
+BN.TO,Asset Management,False,False,-0.0021707669366151094,16
+ADM.L,Insurance - Property & Casualty,False,False,-0.0018783460836857557,3
+INTC,Semiconductors,True,True,-0.0016744538443163037,4
+TDG,Aerospace & Defense,False,False,0.0022188574075698853,32
+REGN,Biotechnology,False,False,0.003426947630941868,32

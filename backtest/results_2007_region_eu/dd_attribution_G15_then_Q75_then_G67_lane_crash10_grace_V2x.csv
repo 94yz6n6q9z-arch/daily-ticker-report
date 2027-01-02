@@ -1,0 +1,37 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.029568040743470192,63
+DXCM,Medical Devices,False,False,-0.02070077322423458,69
+WDAY,Software - Application,False,False,-0.018760066479444504,34
+FTNT,Software - Infrastructure,False,False,-0.014436985366046429,51
+XYZ,Software - Infrastructure,False,False,-0.014328441582620144,51
+CNC,Healthcare Plans,False,False,-0.013909838162362576,67
+DELL,Computer Hardware,True,False,-0.01299374084919691,69
+P,Computer Hardware,True,False,-0.01233743131160736,29
+VEEV,Health Information Services,False,False,-0.011961210519075394,69
+LONN.SW,Diagnostics & Research,False,False,-0.011790698394179344,16
+TEAM,Software - Application,False,False,-0.01097510103136301,44
+VRTX,Biotechnology,False,False,-0.009835445322096348,48
+SOBI.ST,Drug Manufacturers - Specialty & Generic,False,False,-0.009167678654193878,30
+NEM.DE,Software - Application,False,False,-0.008928937837481499,33
+CRM,Software - Application,False,False,-0.008426384069025517,45
+NOW,Software - Application,False,False,-0.008240949362516403,33
+PANW,Software - Infrastructure,False,False,-0.00719598401337862,27
+AMZN,Internet Retail,False,False,-0.006352913100272417,35
+PYPL,Credit Services,False,False,-0.005929235368967056,20
+KKR,Asset Management,False,False,-0.005723894573748112,29
+IPN.PA,Drug Manufacturers - Specialty & Generic,False,False,-0.005555654875934124,21
+AMD,Semiconductors,True,True,-0.005529557354748249,19
+DPLM.L,Industrial Distribution,False,False,-0.00535194668918848,28
+MC.PA,Luxury Goods,False,False,-0.005171887576580048,9
+STMN.SW,Medical Instruments & Supplies,False,False,-0.0049508786760270596,19
+RMS.PA,Luxury Goods,False,False,-0.004111696965992451,9
+AXON,Aerospace & Defense,False,False,-0.003891140455380082,23
+SSNC,Software - Application,False,False,-0.003067587036639452,23
+HLMA.L,Conglomerates,False,False,-0.003034481778740883,22
+ADBE,Software - Application,False,False,-0.0030331630259752274,35
+PGHN.SW,Asset Management,False,False,-0.0030318046920001507,23
+ANET,Computer Hardware,True,False,-0.0015422962605953217,13
+GOOGL,Internet Content & Information,False,False,-0.000937332515604794,23
+NVDA,Semiconductors,True,True,-0.0007979759247973561,17
+NFLX,Entertainment,False,False,-7.058063056319952e-05,4
+MDB,Software - Infrastructure,False,False,0.01020423136651516,41

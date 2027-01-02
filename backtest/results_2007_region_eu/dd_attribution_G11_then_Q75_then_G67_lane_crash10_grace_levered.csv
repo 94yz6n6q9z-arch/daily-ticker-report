@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+ADYEN.AS,Software - Infrastructure,False,False,-0.045992400497198105,15
+SMCI,Computer Hardware,True,True,-0.025829030200839043,15
+DDOG,Software - Application,False,False,-0.01958395354449749,41
+WISE.L,Information Technology Services,False,False,-0.01830613985657692,40
+FTNT,Software - Infrastructure,False,False,-0.017352856695652008,9
+PLTR,Software - Infrastructure,False,False,-0.015936002135276794,40
+SOFI,Credit Services,False,False,-0.01535667572170496,41
+NU,Banks - Regional,False,False,-0.013441434130072594,40
+IFX.DE,Semiconductors,True,True,-0.012903854250907898,9
+BPE.MI,Banks - Regional,False,False,-0.011406730860471725,40
+IOT,Software - Infrastructure,False,False,-0.010736093856394291,41
+DPLM.L,Industrial Distribution,False,False,-0.010528906248509884,40
+LYV,Entertainment,False,False,-0.009947962127625942,41
+MELI,Internet Retail,False,False,-0.009403903037309647,11
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008838756009936333,14
+TOST,Software - Infrastructure,False,False,-0.008445948362350464,21
+ASM.AS,Semiconductor Equipment & Materials,True,True,-0.006429579108953476,37
+PDD,Internet Retail,False,False,-0.006230955012142658,14
+TEAM,Software - Application,False,False,-0.005937910173088312,15
+PANW,Software - Infrastructure,False,False,-0.005533857736736536,41
+ON,Semiconductors,True,True,-0.004603613168001175,37
+ENTG,Semiconductor Equipment & Materials,True,True,-0.004203018732368946,25
+BKNG,Travel Services,False,False,-0.004061705432832241,32
+INDU-A.ST,Asset Management,False,False,-0.003341428469866514,6
+INDU-C.ST,Asset Management,False,False,-0.003257623640820384,6
+ARGX.BR,Biotechnology,False,False,-0.002981828525662422,41
+IBKR,Capital Markets,False,False,-0.0024583088234066963,38
+NOW,Software - Application,False,False,-0.0022881217300891876,41
+UMG.AS,Entertainment,False,False,-0.0012405847664922476,28
+FCNCA,Banks - Regional,False,False,-0.0008797203190624714,17
+ZS,Software - Infrastructure,False,False,-0.0005258343298919499,1
+URI,Rental & Leasing Services,False,False,-0.0003919097362086177,41
+III.L,Asset Management,False,False,0.0005410461453720927,1
+ANET,Computer Hardware,True,False,0.0010587751166895032,35
+CRWD,Software - Infrastructure,False,False,0.0043451860547065735,41

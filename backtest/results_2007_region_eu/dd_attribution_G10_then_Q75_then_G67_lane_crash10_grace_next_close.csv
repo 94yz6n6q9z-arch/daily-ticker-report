@@ -1,0 +1,27 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.04050935059785843,55
+MRO.L,Specialty Industrial Machinery,False,False,-0.02972727082669735,27
+INCY,Biotechnology,False,False,-0.02341603673994541,22
+NFLX,Entertainment,False,False,-0.023124977946281433,33
+JMT.LS,Food Distribution,False,False,-0.020870693027973175,52
+MTZ,Engineering & Construction,False,False,-0.020160570740699768,40
+RHM.DE,Aerospace & Defense,False,False,-0.019943835213780403,23
+HLMA.L,Conglomerates,False,False,-0.019436607137322426,36
+FTNT,Software - Infrastructure,False,False,-0.015479465946555138,16
+MELI,Internet Retail,False,False,-0.014781266450881958,24
+ILMN,Diagnostics & Research,False,False,-0.01442527212202549,19
+SPSN.SW,Real Estate - Diversified,False,False,-0.01128531526774168,59
+CPR.MI,Beverages - Wineries & Distilleries,False,False,-0.010361628606915474,8
+MRK.DE,Drug Manufacturers - Specialty & Generic,False,False,-0.010296287946403027,27
+BVI.PA,Consulting Services,False,False,-0.00856894813477993,7
+CRM,Software - Application,False,False,-0.0074318936094641685,26
+AAPL,Consumer Electronics,False,False,-0.007198416627943516,45
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.006534426938742399,12
+ENTG,Semiconductor Equipment & Materials,True,True,-0.006398389581590891,5
+ISRG,Medical Instruments & Supplies,False,False,-0.005106326658278704,62
+ITRK.L,Specialty Business Services,False,False,-0.004434487782418728,25
+GIL.TO,Apparel Manufacturing,False,False,-0.003940542694181204,16
+ADM.L,Insurance - Property & Casualty,False,False,-0.0025939405895769596,5
+SPX.L,Specialty Industrial Machinery,False,False,-0.002076147124171257,13
+SIKA.SW,Specialty Chemicals,False,False,-0.0018021345604211092,11
+INTC,Semiconductors,True,True,-0.0009302597027271986,4
