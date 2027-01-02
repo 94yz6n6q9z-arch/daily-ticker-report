@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AMD,Semiconductors,True,True,-0.034479379653930664,32
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0319102518260479,58
+TER,Semiconductor Equipment & Materials,True,True,-0.029826629906892776,34
+STMN.SW,Medical Instruments & Supplies,False,False,-0.028109053149819374,32
+MRVL,Semiconductors,True,True,-0.02769284136593342,31
+AMZN,Internet Retail,False,False,-0.025854352861642838,26
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.020869484171271324,21
+ADI,Semiconductors,True,True,-0.017298981547355652,45
+MU,Semiconductors,True,True,-0.016722064465284348,19
+GPN,Specialty Business Services,False,False,-0.016195377334952354,14
+STMPA.PA,Semiconductors,True,True,-0.015337424352765083,24
+9983.T,Apparel Retail,False,False,-0.013248829171061516,14
+ON,Semiconductors,True,True,-0.012894995510578156,12
+AMAT,Semiconductor Equipment & Materials,True,True,-0.012162894941866398,15
+SOON.SW,Medical Devices,False,False,-0.01151662040501833,62
+LRCX,Semiconductor Equipment & Materials,True,True,-0.010797785595059395,8
+CME,Financial Data & Stock Exchanges,False,False,-0.010713688097894192,20
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.01024186797440052,44
+ICE,Financial Data & Stock Exchanges,False,False,-0.009904248639941216,20
+ADM.L,Insurance - Property & Casualty,False,False,-0.008206738159060478,94
+BNP.PA,Banks - Regional,False,False,-0.006135570351034403,16
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.00541569571942091,7
+NTAP,Software - Infrastructure,True,True,-0.0047921910881996155,7
+MELI,Internet Retail,False,False,-0.00453797634691,23
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0031288741156458855,15
+005930.KS,Consumer Electronics,True,True,0.0008434634655714035,54
+ISRG,Medical Instruments & Supplies,False,False,0.0027867374010384083,96
+8697.T,Financial Data & Stock Exchanges,False,False,0.0030362543184310198,77
+SPSN.SW,Real Estate - Diversified,False,False,0.003881639800965786,87
+REGN,Biotechnology,False,False,0.004303671419620514,71
+HARL.TA,Insurance - Diversified,False,False,0.006013511214405298,88
+MCHP,Semiconductors,True,True,0.006330622360110283,61
+INTC,Semiconductors,True,True,0.01725102961063385,58
+CRM,Software - Application,False,False,0.022321563214063644,96
+AAPL,Consumer Electronics,False,False,0.02279231883585453,96
