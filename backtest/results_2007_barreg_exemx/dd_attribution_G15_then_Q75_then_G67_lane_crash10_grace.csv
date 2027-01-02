@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+BKNG,Travel Services,False,False,-0.025314636528491974,56
+MTZ,Engineering & Construction,False,False,-0.023602714762091637,39
+MRO.L,Specialty Industrial Machinery,False,False,-0.020475294440984726,26
+2313.HK,Textile Manufacturing,False,False,-0.02001439407467842,51
+NFLX,Entertainment,False,False,-0.017430735751986504,32
+AAPL,Consumer Electronics,False,False,-0.017418593168258667,84
+0322.HK,Packaged Foods,False,False,-0.015952082350850105,58
+MELI,Internet Retail,False,False,-0.013549380004405975,23
+068270.KS,Biotechnology,False,False,-0.012832476757466793,71
+INCY,Biotechnology,False,False,-0.012283635325729847,21
+FTNT,Software - Infrastructure,False,False,-0.011312481015920639,15
+RHM.DE,Aerospace & Defense,False,False,-0.010574115440249443,22
+003670.KS,Electrical Equipment & Parts,False,False,-0.010155325755476952,93
+HLMA.L,Conglomerates,False,False,-0.009592634625732899,35
+ILMN,Diagnostics & Research,False,False,-0.008948341012001038,18
+MRK.DE,Drug Manufacturers - Specialty & Generic,False,False,-0.008620060980319977,26
+CRM,Software - Application,False,False,-0.008256702683866024,25
+2319.HK,Packaged Foods,False,False,-0.007956113666296005,48
+CPR.MI,Beverages - Wineries & Distilleries,False,False,-0.007414913736283779,13
+BVI.PA,Consulting Services,False,False,-0.006392802111804485,7
+TCL.AX,Infrastructure Operations,False,False,-0.006120811682194471,25
+JMT.LS,Food Distribution,False,False,-0.005535709206014872,51
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.005522196646779776,11
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005339525640010834,4
+CMG,Restaurants,False,False,-0.005197626538574696,3
+REGN,Biotechnology,False,False,-0.005059270188212395,85
+000270.KS,Auto Manufacturers,False,False,-0.004218147136271,6
+SPSN.SW,Real Estate - Diversified,False,False,-0.003800972830504179,58
+CSU.TO,Software - Application,False,False,-0.0037090973928570747,59
+SIKA.SW,Specialty Chemicals,False,False,-0.002651324961334467,10
+ITRK.L,Specialty Business Services,False,False,-0.002101265825331211,24
+SPX.L,Specialty Industrial Machinery,False,False,-0.0016416757134720683,12
+ADM.L,Insurance - Property & Casualty,False,False,-0.0014920920366421342,4
+INTC,Semiconductors,True,True,-0.001261380617506802,4
+RMS.PA,Luxury Goods,False,False,-0.0011925972066819668,27
+H78.SI,Real Estate - Development,False,False,-0.0004483956436160952,8
+ISRG,Medical Instruments & Supplies,False,False,0.01670520193874836,100
