@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+3690.HK,Internet Retail,False,False,-0.020471446216106415,17
+8306.T,Banks - Diversified,False,False,-0.017292866483330727,37
+NET,Software - Infrastructure,False,False,-0.016677699983119965,25
+YMM,Software - Application,False,False,-0.014739308506250381,40
+TEAM,Software - Application,False,False,-0.014677630737423897,25
+RMS.PA,Luxury Goods,False,False,-0.01451428048312664,40
+CRWD,Software - Infrastructure,False,False,-0.014290956780314445,40
+CCL,Travel Services,False,False,-0.013942045159637928,23
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012932226061820984,40
+MELI,Internet Retail,False,False,-0.01268754806369543,8
+SOFI,Credit Services,False,False,-0.012472126632928848,21
+RKLB,Aerospace & Defense,False,False,-0.011971737258136272,16
+AXON,Aerospace & Defense,False,False,-0.011631470173597336,18
+WISE.L,Information Technology Services,False,False,-0.010217413306236267,40
+ANET,Computer Hardware,True,False,-0.009041992947459221,14
+ZS,Software - Infrastructure,False,False,-0.00889264140278101,40
+TOST,Software - Infrastructure,False,False,-0.008773941546678543,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008465811610221863,7
+DDOG,Software - Application,False,False,-0.008155432529747486,12
+STT,Asset Management,False,False,-0.007806554902344942,16
+FIX,Engineering & Construction,False,False,-0.007031253073364496,8
+NTRA,Diagnostics & Research,False,False,-0.006814026739448309,23
+ARGX.BR,Biotechnology,False,False,-0.006703669670969248,37
+RCL,Travel Services,False,False,-0.006566840223968029,25
+NTRS,Asset Management,False,False,-0.006060133688151836,26
+H,Lodging,False,False,-0.0059591857716441154,9
+BCP.LS,Banks - Regional,False,False,-0.00470505328848958,40
+RBA.TO,Specialty Business Services,False,False,-0.004378245212137699,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.004232495091855526,4
+KKR,Asset Management,False,False,-0.0036918562836945057,12
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0005873190239071846,2

@@ -1,0 +1,26 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MTZ,Engineering & Construction,False,False,-0.058300625532865524,85
+BKNG,Travel Services,False,False,-0.05764257162809372,102
+MRO.L,Specialty Industrial Machinery,False,False,-0.05026344209909439,72
+MELI,Internet Retail,False,False,-0.03503122553229332,70
+NFLX,Entertainment,False,False,-0.032428108155727386,79
+ILMN,Diagnostics & Research,False,False,-0.01602066680788994,65
+HEXA-B.ST,Scientific & Technical Instruments,False,False,-0.01099472213536501,55
+CRM,Software - Application,False,False,-0.010372763499617577,72
+SPSN.SW,Real Estate - Diversified,False,False,-0.009597422555088997,103
+PGHN.SW,Asset Management,False,False,-0.009310181252658367,40
+AAPL,Consumer Electronics,False,False,-0.00843079760670662,77
+CRH,Building Materials,False,False,-0.007712740451097488,34
+SIKA.SW,Specialty Chemicals,False,False,-0.007698396220803261,55
+ADM.L,Insurance - Property & Casualty,False,False,-0.007530344650149345,50
+MU,Semiconductors,True,True,-0.0069326842203736305,17
+CTSH,Information Technology Services,False,False,-0.006402840372174978,32
+HNR1.DE,Insurance - Reinsurance,False,False,-0.005543076433241367,34
+SMCI,Computer Hardware,True,True,-0.004659872967749834,30
+MCHP,Semiconductors,True,True,-0.004417387302964926,30
+INTC,Semiconductors,True,True,-0.0026689113583415747,4
+ORA.PA,Telecom Services,False,False,-0.0026289219968020916,37
+QCOM,Semiconductors,True,True,-0.002103511244058609,30
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.001904279924929142,21
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0010554520413279533,40
+ISRG,Medical Instruments & Supplies,False,False,0.007126082666218281,101

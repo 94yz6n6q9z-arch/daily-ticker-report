@@ -1,0 +1,41 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.01801634393632412,35
+AFRM,Credit Services,False,False,-0.016804534941911697,16
+GRAB,Software - Application,False,False,-0.015232168138027191,35
+ADYEN.AS,Software - Infrastructure,False,False,-0.014925956726074219,35
+PLTR,Software - Infrastructure,False,False,-0.013217161409556866,18
+3690.HK,Internet Retail,False,False,-0.012235523201525211,17
+NET,Software - Infrastructure,False,False,-0.011957879178225994,20
+CRWD,Software - Infrastructure,False,False,-0.011338634416460991,35
+8306.T,Banks - Diversified,False,False,-0.010675311088562012,33
+RMS.PA,Luxury Goods,False,False,-0.010457002557814121,35
+YMM,Software - Application,False,False,-0.009998390451073647,35
+IOT,Software - Infrastructure,False,False,-0.009874839335680008,13
+TEAM,Software - Application,False,False,-0.009634898044168949,20
+DASH,Internet Retail,False,False,-0.009541112929582596,35
+CCL,Travel Services,False,False,-0.008889049291610718,18
+RKLB,Aerospace & Defense,False,False,-0.008750898763537407,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.008698894642293453,35
+AXON,Aerospace & Defense,False,False,-0.00810333713889122,13
+III.L,Asset Management,False,False,-0.007725751958787441,35
+MELI,Internet Retail,False,False,-0.00771955493837595,8
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.007185087073594332,15
+ZS,Software - Infrastructure,False,False,-0.006683762185275555,35
+WISE.L,Information Technology Services,False,False,-0.006420671008527279,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.005849399603903294,7
+AXP,Credit Services,False,False,-0.00580939557403326,18
+STT,Asset Management,False,False,-0.00499337911605835,18
+NTRA,Diagnostics & Research,False,False,-0.00477991346269846,18
+RCL,Travel Services,False,False,-0.004440103657543659,20
+BCP.LS,Banks - Regional,False,False,-0.004286875482648611,35
+RBA.TO,Specialty Business Services,False,False,-0.0037371686194092035,35
+ANET,Computer Hardware,True,False,-0.0034417370334267616,9
+DDOG,Software - Application,False,False,-0.0034206463024020195,7
+ARGX.BR,Biotechnology,False,False,-0.003399149514734745,32
+NTRS,Asset Management,False,False,-0.0033880630508065224,21
+6857.T,Semiconductor Equipment & Materials,True,True,-0.002837164793163538,4
+HLMA.L,Conglomerates,False,False,-0.002475293818861246,32
+NOW,Software - Application,False,False,-0.0015445556491613388,9
+FIX,Engineering & Construction,False,False,-0.0005837578210048378,3
+DB1.DE,Financial Data & Stock Exchanges,False,False,0.00045820954255759716,35
+KOG.OL,Aerospace & Defense,False,False,0.00350357498973608,30
