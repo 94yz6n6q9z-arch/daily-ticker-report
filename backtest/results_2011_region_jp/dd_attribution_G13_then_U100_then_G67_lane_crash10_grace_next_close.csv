@@ -1,0 +1,40 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.020612966269254684,35
+AFRM,Credit Services,False,False,-0.01940988376736641,16
+GRAB,Software - Application,False,False,-0.017463086172938347,35
+3690.HK,Internet Retail,False,False,-0.015209410339593887,17
+NET,Software - Infrastructure,False,False,-0.01389717124402523,20
+CRWD,Software - Infrastructure,False,False,-0.012544363737106323,35
+8306.T,Banks - Diversified,False,False,-0.012498823925852776,33
+SOFI,Credit Services,False,False,-0.012295554392039776,16
+YMM,Software - Application,False,False,-0.011827177368104458,35
+TEAM,Software - Application,False,False,-0.01115896925330162,20
+CCL,Travel Services,False,False,-0.010291624814271927,18
+RKLB,Aerospace & Defense,False,False,-0.010000833310186863,11
+MELI,Internet Retail,False,False,-0.00972113385796547,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009411641396582127,35
+AXON,Aerospace & Defense,False,False,-0.009173320606350899,13
+INSM,Biotechnology,False,False,-0.008954230695962906,35
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008374986238777637,15
+ZS,Software - Infrastructure,False,False,-0.007425984367728233,35
+8136.T,Specialty Retail,False,False,-0.007231329567730427,33
+WISE.L,Information Technology Services,False,False,-0.006901194341480732,35
+AXP,Credit Services,False,False,-0.006776133552193642,18
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.00675323698669672,7
+TOST,Software - Infrastructure,False,False,-0.006445906590670347,15
+PGR,Insurance - Property & Casualty,False,False,-0.0063355290330946445,29
+STT,Asset Management,False,False,-0.006164590362459421,16
+NTRA,Diagnostics & Research,False,False,-0.005325533449649811,18
+RCL,Travel Services,False,False,-0.00478346087038517,20
+RBA.TO,Specialty Business Services,False,False,-0.0043795001693069935,35
+ARGX.BR,Biotechnology,False,False,-0.004020506516098976,32
+NTRS,Asset Management,False,False,-0.0039720917120575905,21
+ANET,Computer Hardware,True,False,-0.0038883110973984003,9
+DDOG,Software - Application,False,False,-0.003843504935503006,7
+CCEP,Beverages - Non-Alcoholic,False,False,-0.0034435708075761795,4
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0033023019786924124,4
+NOW,Software - Application,False,False,-0.0017204282339662313,9
+FIX,Engineering & Construction,False,False,-0.0006154573056846857,3
+H,Lodging,False,False,-0.0005425683921203017,4
+PWR,Engineering & Construction,False,False,-0.0004035530728287995,3
+7550.T,Restaurants,False,False,0.0004380224854685366,6

@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.023244796320796013,35
+AFRM,Credit Services,False,False,-0.023064525797963142,16
+GRAB,Software - Application,False,False,-0.01939108967781067,35
+NET,Software - Infrastructure,False,False,-0.016592489555478096,20
+3690.HK,Internet Retail,False,False,-0.016307851299643517,17
+CRWD,Software - Infrastructure,False,False,-0.014349428936839104,35
+TEAM,Software - Application,False,False,-0.013555506244301796,20
+IOT,Software - Infrastructure,False,False,-0.013280611485242844,13
+8306.T,Banks - Diversified,False,False,-0.013163533061742783,33
+YMM,Software - Application,False,False,-0.012672914192080498,35
+CCL,Travel Services,False,False,-0.012405967339873314,18
+DASH,Internet Retail,False,False,-0.012211145833134651,35
+RKLB,Aerospace & Defense,False,False,-0.011649331077933311,11
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010901782661676407,35
+AXON,Aerospace & Defense,False,False,-0.010891806334257126,13
+MELI,Internet Retail,False,False,-0.01045866496860981,8
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.01004377007484436,15
+AXP,Credit Services,False,False,-0.00817529670894146,18
+ZS,Software - Infrastructure,False,False,-0.00813598744571209,35
+WISE.L,Information Technology Services,False,False,-0.007875715382397175,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007834404706954956,7
+8136.T,Specialty Retail,False,False,-0.007665557321161032,33
+PGR,Insurance - Property & Casualty,False,False,-0.0069970544427633286,29
+NTRA,Diagnostics & Research,False,False,-0.006352626718580723,18
+RCL,Travel Services,False,False,-0.005973984487354755,20
+RBA.TO,Specialty Business Services,False,False,-0.004699578508734703,35
+ANET,Computer Hardware,True,False,-0.004536150023341179,9
+DDOG,Software - Application,False,False,-0.0044931089505553246,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003807309316471219,4
+NOW,Software - Application,False,False,-0.002039169892668724,9
+FIX,Engineering & Construction,False,False,-0.000755932298488915,3
+7550.T,Restaurants,False,False,0.00048782239900901914,6
