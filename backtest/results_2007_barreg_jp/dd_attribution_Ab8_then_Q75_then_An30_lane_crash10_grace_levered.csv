@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SMCI,Computer Hardware,True,True,-0.028649862855672836,15
+8136.T,Specialty Retail,False,False,-0.023566685616970062,50
+FTNT,Software - Infrastructure,False,False,-0.02319175750017166,9
+WISE.L,Information Technology Services,False,False,-0.023016314953565598,62
+DDOG,Software - Application,False,False,-0.020397407934069633,54
+OKTA,Software - Infrastructure,False,False,-0.016621101647615433,17
+TEAM,Software - Application,False,False,-0.014430851675570011,37
+LYV,Entertainment,False,False,-0.014051197096705437,62
+SOFI,Credit Services,False,False,-0.013999673537909985,42
+DXCM,Medical Devices,False,False,-0.013538999482989311,11
+MELI,Internet Retail,False,False,-0.01235898956656456,20
+BKNG,Travel Services,False,False,-0.0116716418415308,53
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.01057436689734459,14
+IOT,Software - Infrastructure,False,False,-0.01050855964422226,61
+TOST,Software - Infrastructure,False,False,-0.009795179590582848,21
+6301.T,Farm & Heavy Construction Machinery,False,False,-0.009195561520755291,55
+IBKR,Capital Markets,False,False,-0.008467781357467175,58
+8473.T,Financial Conglomerates,False,False,-0.008371580392122269,27
+URI,Rental & Leasing Services,False,False,-0.008100418373942375,62
+ON,Semiconductors,True,True,-0.00619580689817667,38
+ARGX.BR,Biotechnology,False,False,-0.006093050818890333,63
+ENTG,Semiconductor Equipment & Materials,True,True,-0.0051779854111373425,25
+NVDA,Semiconductors,True,True,-0.004770746920257807,15
+PANW,Software - Infrastructure,False,False,-0.003766573267057538,63
+NOW,Software - Application,False,False,-0.0031111424323171377,63
+ANET,Computer Hardware,True,False,-0.0016026734374463558,57
+NU,Banks - Regional,False,False,-0.0006032711826264858,62
+FCNCA,Banks - Regional,False,False,0.0018153199926018715,39
+ZS,Software - Infrastructure,False,False,0.0020019765943288803,23
+PDD,Internet Retail,False,False,0.006567878182977438,36
+CRWD,Software - Infrastructure,False,False,0.009802592918276787,63

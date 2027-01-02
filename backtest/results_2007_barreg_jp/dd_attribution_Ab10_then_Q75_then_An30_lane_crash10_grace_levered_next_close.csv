@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+REGN,Biotechnology,False,False,-0.05199427902698517,96
+ENTG,Semiconductor Equipment & Materials,True,True,-0.04173758998513222,65
+ICE,Financial Data & Stock Exchanges,False,False,-0.033684492111206055,63
+AMD,Semiconductors,True,True,-0.033165596425533295,39
+TER,Semiconductor Equipment & Materials,True,True,-0.030004695057868958,41
+MRVL,Semiconductors,True,True,-0.029092490673065186,37
+MU,Semiconductors,True,True,-0.026719029992818832,33
+PRU.L,Insurance - Life,False,False,-0.021373510360717773,28
+ADI,Semiconductors,True,True,-0.01884835958480835,48
+6988.T,Specialty Chemicals,False,False,-0.018784839659929276,27
+GPN,Specialty Business Services,False,False,-0.017845330759882927,14
+9983.T,Apparel Retail,False,False,-0.0169165451079607,14
+STMPA.PA,Semiconductors,True,True,-0.016894536092877388,26
+CME,Financial Data & Stock Exchanges,False,False,-0.015683624893426895,20
+AMAT,Semiconductor Equipment & Materials,True,True,-0.015619656071066856,15
+AMZN,Internet Retail,False,False,-0.015518790110945702,28
+TEVA,Drug Manufacturers - Specialty & Generic,False,False,-0.011121341027319431,21
+8035.T,Semiconductor Equipment & Materials,True,True,-0.009875787422060966,22
+MELI,Internet Retail,False,False,-0.007083691656589508,52
+LRCX,Semiconductor Equipment & Materials,True,True,-0.006661206018179655,15
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.006376711186021566,46
+005930.KS,Consumer Electronics,True,True,-0.004931448958814144,61
+NTAP,Software - Infrastructure,True,True,-0.004665688145905733,14
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.004554624669253826,7
+8697.T,Financial Data & Stock Exchanges,False,False,-0.0010759662836790085,77
+ILMN,Diagnostics & Research,False,False,4.9743219278752804e-05,67
+MCHP,Semiconductors,True,True,0.0010637491941452026,71
+ISRG,Medical Instruments & Supplies,False,False,0.011415324173867702,125
+INTC,Semiconductors,True,True,0.01444259937852621,67
+CTSH,Information Technology Services,False,False,0.01854611188173294,122
+CRM,Software - Application,False,False,0.030235715210437775,125
+AAPL,Consumer Electronics,False,False,0.03166847303509712,125

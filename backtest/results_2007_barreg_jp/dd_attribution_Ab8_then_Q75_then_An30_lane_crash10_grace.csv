@@ -1,0 +1,11 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MTZ,Engineering & Construction,False,False,-0.07210022211074829,39
+BKNG,Travel Services,False,False,-0.06497889012098312,55
+NFLX,Entertainment,False,False,-0.058854635804891586,32
+MELI,Internet Retail,False,False,-0.04347521811723709,23
+ILMN,Diagnostics & Research,False,False,-0.030161092057824135,18
+CRM,Software - Application,False,False,-0.02551654353737831,25
+ENTG,Semiconductor Equipment & Materials,True,True,-0.017296697944402695,4
+INTC,Semiconductors,True,True,-0.004113570787012577,4
+AAPL,Consumer Electronics,False,False,0.0022581382654607296,46
+ISRG,Medical Instruments & Supplies,False,False,0.021948911249637604,62
