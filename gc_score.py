@@ -338,6 +338,7 @@ def quarters_from_fmp(income: Optional[list], balance: Optional[list], cashflow:
             q["eps_estimate"] = _f(r.get("epsEstimated") if "epsEstimated" in r else r.get("estimatedEarning"))
             q["revenue_estimate"] = _f(r.get("revenueEstimated"))
             q["revenue_actual"] = _f(r.get("revenueActual"))
+            q["report_date"] = rd
             # the report date is the true availability date for EPS; statements file later
             if q.get("avail_date") is None or rd < q["avail_date"]:
                 q["avail_date_eps"] = rd
@@ -600,7 +601,44 @@ def fundamental_features(quarters: List[Dict[str, Any]], asof: dt.date,
         f["latest_surprise"] = sur[-1]
         f["dual4"] = dual / len(sur)
         f["n_sur"] = len(sur)
+        # beat streaks (Raul, 1 Jan 2027: "strong companies that start beating will accelerate"): consecutive reports, ending at
+        # the latest, with an EPS beat of BEAT_EPS or more and revenue at or above its estimate where one is on file
+        flags = beat_flags(_eps_visible(quarters, asof)[-8:])
+        if flags and flags[-1] is not None:
+            n_ = 0
+            for b_ in reversed(flags):
+                if b_:
+                    n_ += 1
+                else:
+                    break                                   # a miss, or a report without an estimate, ends the streak
+            f["beat_streak"] = n_
+            f["beat_now"] = bool(flags[-1])
+            f["beat_start"] = bool(flags[-1] and len(flags) >= 2 and flags[-2] is False)
     return f
+
+
+BEAT_EPS = 0.05          # an EPS surprise of 5% or more counts as a beat (the bar the dual-beat count has always used)
+
+
+def beat_flags(rows: List[Dict[str, Any]], eps_min: float = BEAT_EPS, rev_min: Optional[float] = 0.0) -> List[Optional[bool]]:
+    """Per report, oldest to newest: True = beat, False = no beat, None = no usable estimate. A beat = EPS surprise >= eps_min
+    and, where a revenue estimate is on file and rev_min is not None, revenue surprise >= rev_min."""
+    out: List[Optional[bool]] = []
+    for q in rows:
+        e, a = q.get("eps_estimate"), q.get("eps_actual")
+        if e is None or a is None or abs(e) <= 0.005:
+            out.append(None)
+            continue
+        s_ = (a - e) / abs(e)
+        if abs(s_) >= 3.0:                                  # a unit or currency mismatch, not a surprise
+            out.append(None)
+            continue
+        ok = s_ >= eps_min
+        re_, ra = q.get("revenue_estimate"), q.get("revenue_actual") or q.get("revenue")
+        if ok and rev_min is not None and re_ is not None and ra is not None and re_ > 0:
+            ok = (ra / re_ - 1.0) >= rev_min
+        out.append(bool(ok))
+    return out
 
 
 def exclusion_reason(sector: Optional[str], industry: Optional[str], feats: Dict[str, Any]) -> Optional[str]:

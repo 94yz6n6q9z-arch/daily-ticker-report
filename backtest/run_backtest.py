@@ -2027,6 +2027,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 configs += [(CANON_LANE, "monthly EW", b) for b in NAME_CAP_LEVERS]
                 _cf2 = [f_ for f_ in os.environ.get("GC_CYC_FILTER", "").split(",") if f_]
                 configs += [(x, "monthly EW", CANON_LEVER) for x in CRASH_CANDIDATES if not _cf2 or any(f_ in x for f_ in _cf2)]
+            if cadence == "daily, 5-day confirmation" and spec not in HEADLINE_SPECS and spec in [x_ for x_ in os.environ.get("GC_LANE_SPECS", "").split(",") if x_]:
+                # a selection variant under the rule as live: the canon lane, unlevered and with the canon leverage
+                configs += [(CANON_LANE, "monthly EW", "storm")] + ([(CANON_LANE, "monthly EW", CANON_LEVER)] if v_trades else [])
             for exit_name, rebal, brk in configs:
                 ent_use, cap_use, cyc_use = ent, None, None
                 if exit_name in CYC_VARIANTS:
@@ -2654,6 +2657,7 @@ def run(args) -> None:
                             "balance_sheet": s.get("balance_sheet", np.nan),
                             "g_q": s.get("g_q", np.nan), "g_ttm": s.get("g_ttm", np.nan), "g_3y": s.get("g_3y", np.nan), "accel": s.get("accel", np.nan),
                             "sue4": s.get("sue4", np.nan), "latest_surprise": s.get("latest_surprise", np.nan), "dual4": s.get("dual4", np.nan),
+                            "beat_streak": s.get("beat_streak", np.nan), "beat_start": float(bool(s.get("beat_start"))) if pd.notna(s.get("beat_start", np.nan)) else np.nan,
                             "n_rev_quarters": s.get("n_rev_quarters", np.nan),
                             "gm_ttm": s.get("gm_ttm", np.nan), "roic": s.get("roic", np.nan),
                             "ttm_revenue": s.get("ttm_revenue", np.nan)})
@@ -2693,6 +2697,14 @@ def run(args) -> None:
         panel.loc[sc_mask, f"dm_sc_{h}"] = panel.loc[sc_mask, f"fwd_{h}"] - sc_mean
     panel.to_parquet(CACHE / "panel.parquet")
     print(f"[sim] panel rows {len(panel)}")
+    if getattr(args, "beats", False):
+        try:
+            import beats_study
+            beats_study.run_study(quarters, panel, closes_ff, spx, RESULTS)
+        except Exception as _e:                                    # the study must never stop the backtest
+            import traceback
+            print(f"[beats] study failed: {_e}")
+            traceback.print_exc()
 
     # ── analyses ──
     md: List[str] = []
@@ -3175,6 +3187,8 @@ if __name__ == "__main__":
     ap.add_argument("--fmp-limit", type=int, default=FMP_LIMIT, help="quarters per FMP statement endpoint (80 = 20y)")
     ap.add_argument("--daily-vectors", default=DEFAULT_DAILY_VECTORS, help="weight vectors for the daily event-driven simulation")
     ap.add_argument("--cyc-filter", default="", help="comma-separated substrings: run only the cyclicals-lane variants whose name contains one of them")
+    ap.add_argument("--lane-specs", default="", help="comma-separated selection specs (from --daily-vectors) that also run under the canon lane and the canon leverage")
+    ap.add_argument("--beats", action="store_true", help="write the earnings-beats study (backtest/beats_study.py) for this run's universe")
     ap.add_argument("--cx-index", choices=["live", "old"], default="live",
                     help="complex index: live = every cyclical name on its own tape, bad prints masked by day (gc_lane.py); old = USD closes of the traded universe (rounds 14-17)")
     ap.add_argument("--usd", action=argparse.BooleanOptionalAction, default=True,
@@ -3188,6 +3202,8 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if getattr(args, "cyc_filter", ""):
         os.environ["GC_CYC_FILTER"] = args.cyc_filter
+    if getattr(args, "lane_specs", ""):
+        os.environ["GC_LANE_SPECS"] = args.lane_specs
     RESULTS = Path(args.results_dir)
     RESULTS.mkdir(parents=True, exist_ok=True)
     FMP_LIMIT = int(args.fmp_limit)

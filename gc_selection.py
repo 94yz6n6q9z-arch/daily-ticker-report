@@ -18,6 +18,10 @@ V = cheapness (−EV/Sales); C = cash conversion (TTM FCF / net income); P = gro
 (75% G + 25% R); E = growth incl. gross-profit growth (level, durability, P equal); K = quality with cash conversion
 (40% profitability, 30% C, 15% ROIC, 15% earnings quality); S = R with a bonus of 15 points when revisions were ≥5% two
 quarters in a row ("strong").
+Beats (Raul, 1 Jan 2027: "strong companies that start beating will accelerate"; columns beat_streak / beat_start from
+gc_score.fund_features): U = the earnings-quality sub-score on its own (average surprise, dual beats, latest surprise);
+W = beat-boosted growth (75% G + 25% U); J = growth with a bonus of 15 points for two or more beats in a row; N = growth with a
+bonus of 15 points for a name that has just started beating (beat at the latest report, none at the one before).
 """
 from __future__ import annotations
 
@@ -32,9 +36,10 @@ GROWTH_W = np.array([50.0, 50.0, 0.0, 0.0, 0.0, 0.0])
 QUALITY_W = np.array([0.0, 0.0, 25.0, 5.0, 5.0, 0.0])
 BLEND_W = np.array([30.0, 30.0, 25.0, 5.0, 5.0, 0.0])
 METRICS = {"G": GROWTH_W, "Q": QUALITY_W, "B": BLEND_W}
-_TOKEN = re.compile(r"^([GQBMVCPRHEKS])(\d+)$")
-_GATE = re.compile(r"^[GQBMVCPRHEKS]\d+(?:[.+][GQBMVCPRHEKS]\d+)*$")
-EXTRA_COLS = ("mom12_1", "dd252", "ev_sales", "cash_conv", "gp_growth", "pt_rev_90", "grade_breadth_90", "rev_strong")
+_TOKEN = re.compile(r"^([GQBMVCPRHEKSUWJN])(\d+)$")
+_GATE = re.compile(r"^[GQBMVCPRHEKSUWJN]\d+(?:[.+][GQBMVCPRHEKSUWJN]\d+)*$")
+EXTRA_COLS = ("mom12_1", "dd252", "ev_sales", "cash_conv", "gp_growth", "pt_rev_90", "grade_breadth_90", "rev_strong",
+              "beat_streak", "beat_start")
 
 
 def is_gated(spec: str) -> bool:
@@ -115,6 +120,15 @@ def metric_values(letter: str, S0: np.ndarray, A: np.ndarray, dc: np.ndarray, ex
         ok = np.isfinite(parts)
         den = (ok * w).sum(axis=1)
         return np.where(den > 0, (np.where(ok, parts, 0.0) * w).sum(axis=1) / np.where(den > 0, den, 1.0), np.nan)
+    if letter == "U":
+        return np.where(A[:, 4], S0[:, 4].astype(float), np.nan)
+    if letter in ("W", "J", "N"):
+        g = _pct_u(composite(S0, A, GROWTH_W), dc)
+        if letter == "W":
+            u = np.where(A[:, 4], S0[:, 4].astype(float), np.nan)
+            return np.where(np.isfinite(u), 0.75 * g + 0.25 * u, g)          # no estimates on file → plain growth
+        flag = (col("beat_streak") >= 2) if letter == "J" else (col("beat_start") > 0)
+        return g + 15.0 * np.where(flag, 1.0, 0.0)
     raise ValueError(f"unknown metric {letter}")
 
 
