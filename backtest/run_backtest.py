@@ -1122,6 +1122,16 @@ except ImportError:
     pass
 CYC_VARIANTS[CANON_LANE]["attrib"] = "lane crash10 grace"
 CRASH_CANDIDATES = (crash_lane_name(8), crash_lane_name(10), "Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt; PCB excuse in NASDAQ crashes 10% only, 1-session grace")
+# one-session flickers of the breaker (22 Apr 2024, 21 Nov 2025, 2 Jul 2026) sell unbranded cyclicals that are then not bought back:
+# the canon with a leash that only sells from the breaker's Nth consecutive session on (the entry block does not wait)
+LEASH_WAIT_CANDIDATES = []
+for _n in (2, 3, 5):
+    _v = _crash_lane(10, grace=1)
+    _v["leash"] = {**_v["leash"], "after": _n}
+    _nm = crash_lane_name(10, 1) + f"; leash-wait {_n} sessions"
+    CYC_VARIANTS[_nm] = _v
+    LEASH_WAIT_CANDIDATES.append(_nm)
+CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(LEASH_WAIT_CANDIDATES)
 DELAY_CHECK = DELAY_CHECK + tuple(x for x in CRASH_CANDIDATES if x not in DELAY_CHECK)
 
 
