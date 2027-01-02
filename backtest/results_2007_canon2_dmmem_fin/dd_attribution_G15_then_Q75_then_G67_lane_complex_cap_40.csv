@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+MRVL,Semiconductors,True,True,-0.034357182681560516,20
+BE,Electrical Equipment & Parts,False,False,-0.027603304013609886,18
+DDOG,Software - Application,False,False,-0.026632804423570633,79
+MU,Semiconductors,True,True,-0.02520304173231125,23
+PLTR,Software - Infrastructure,False,False,-0.0248386450111866,18
+KLAC,Semiconductor Equipment & Materials,True,True,-0.02211245708167553,22
+TER,Semiconductor Equipment & Materials,True,True,-0.020799748599529266,43
+VRT,Electrical Equipment & Parts,False,False,-0.019286315888166428,22
+AMAT,Semiconductor Equipment & Materials,True,True,-0.018636014312505722,40
+LRCX,Semiconductor Equipment & Materials,True,True,-0.01845727115869522,23
+ENTG,Semiconductor Equipment & Materials,True,True,-0.01670304499566555,36
+SNOW,Software - Application,False,False,-0.01565360650420189,76
+8035.T,Semiconductor Equipment & Materials,True,True,-0.014756995253264904,48
+ADI,Semiconductors,True,True,-0.014023889787495136,5
+ANET,Computer Hardware,True,False,-0.013842642307281494,2
+NVDA,Semiconductors,True,True,-0.013022947125136852,41
+APH,Electronic Components,True,False,-0.012595297768712044,77
+AFRM,Credit Services,False,False,-0.01094819512218237,61
+LITE,Communication Equipment,False,False,-0.008081171661615372,20
+FIX,Engineering & Construction,False,False,-0.00755829643458128,28
+IHG.L,Lodging,False,False,-0.006787940394133329,60
+TEAM,Software - Application,False,False,-0.006733423098921776,63
+8306.T,Banks - Diversified,False,False,-0.005284098908305168,95
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.005112422630190849,13
+ARGX.BR,Biotechnology,False,False,-0.005019249860197306,75
+STX,Computer Hardware,True,True,-0.004359148442745209,57
+IOT,Software - Infrastructure,False,False,-0.0022835286799818277,38
+000660.KS,Semiconductors,True,True,-0.0022739004343748093,2
+AMD,Semiconductors,True,True,0.0018501020967960358,76
+LLY,Drug Manufacturers - General,False,False,0.008259250782430172,101
+CRWD,Software - Infrastructure,False,False,0.025408392772078514,87
