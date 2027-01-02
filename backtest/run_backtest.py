@@ -1151,6 +1151,46 @@ _flicker("; leash-wait 2 sessions + re-buy", {"after": 2, "rebuy": True})
 for _t in (12, 15):
     _flicker("", rule=f"dd{_t}c10", name=crash_lane_name(10, 1).replace("breaker 10% ex", f"breaker {_t}% ex"))
 CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(FLICKER_CANDIDATES)
+# Raul, 1 Jan 2027 (23:53 MTY): "10% is too shallow … their ATR is likely a lot higher. Don't want to limit it by holding an extra
+# day but by tolerating lower lows … a special circuit breaker … I would have thought we tolerate even a 25% drop, at least. Do the
+# numbers and suggest the number." More room for a cyclical on the way up (names carry "room:" so one filter token selects them):
+#   basket  — the basket still blocks buys at 10%, but sells only once it is X% under its high (then: first close under the 50-day)
+#   both    — buys and sales both at a basket level of X%
+#   share   — with the basket 10% down, a share is sold when it closes X% under its own 250-session high (instead of under its 50-day)
+#   50d+X   — … when it is under its 50-day AND X% under its own high
+#   ATR     — … when it closes k ATRs (14 sessions) under its own high
+#   always  — no basket condition for the sale: the share's own stop (X% or k ATRs under its high) is always on; the basket only blocks buys
+ROOM_CANDIDATES: List[str] = []
+
+
+def _room(suffix: str, leash_extra: Optional[Dict[str, object]] = None, rule: Optional[str] = None) -> None:
+    v = _crash_lane(10, grace=1, rule=rule)
+    if leash_extra:
+        v["leash"] = {**v["leash"], **leash_extra}
+    nm = crash_lane_name(10, 1) + "; room: " + suffix
+    CYC_VARIANTS[nm] = v
+    ROOM_CANDIDATES.append(nm)
+
+
+_v0 = _crash_lane(10, grace=1)                      # reference: the basket only blocks buys, it never sells (the normal exit and the PCB do)
+_v0.pop("leash")
+CYC_VARIANTS[crash_lane_name(10, 1) + "; room: the brake only blocks buys"] = _v0
+ROOM_CANDIDATES.append(crash_lane_name(10, 1) + "; room: the brake only blocks buys")
+for _x in (15, 20, 25, 30):
+    _room(f"sells only once the basket is {_x}% down", {"rule": f"dd{_x}c10"})
+for _x in (20, 25):
+    _room(f"basket brake at {_x}% for buys and sales", rule=f"dd{_x}c10")
+for _x in (15, 20, 25, 30):
+    _room(f"sells a share {_x}% under its high", {"mode": "dd", "dd": _x / 100.0})
+for _x in (15, 20, 25):
+    _room(f"sells a share under its 50-day and {_x}% under its high", {"mode": "sma50+dd", "dd": _x / 100.0})
+for _k in (4, 5, 6, 8):
+    _room(f"sells a share {_k} ATR under its high", {"mode": "atr", "atr_k": float(_k)})
+for _x in (25, 30):
+    _room(f"always-on stop {_x}% under its high", {"mode": "dd", "dd": _x / 100.0, "always": True})
+for _k in (5, 6, 8):
+    _room(f"always-on stop {_k} ATR under its high", {"mode": "atr", "atr_k": float(_k), "always": True})
+CRASH_CANDIDATES = CRASH_CANDIDATES + tuple(ROOM_CANDIDATES)
 # beat entries: the canon plus "bought on the first sessions after a report whose EPS beat the estimate by X% (revenue at or above
 # its own estimate), if the name is on the list and in a buy state that day" — no five-session wait for those
 BEAT_ENTRY_CANDIDATES = []
@@ -1308,6 +1348,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     dist20_d = ((_ret1 <= -0.015) & (_volr >= 1.3)).astype(float).rolling(20, min_periods=1).sum().values
     hi90_d = _px.rolling(90, min_periods=20).max().values
     dd250_d = (_px / _px.rolling(250, min_periods=20).max() - 1.0).values
+    hi250_d = _px.rolling(250, min_periods=20).max().values
     sma50_d = _px.rolling(50, min_periods=30).mean().values
     _idx = _px.rolling(90, min_periods=20).apply(lambda a: float(np.argmax(a[::-1])), raw=True)   # sessions since the 90-day high
     hi90_age_d = _idx.fillna(0).values
@@ -1404,7 +1445,7 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
     cx_ok_by["dd10l"] = ~_cx_latch(0.10, excuse_latch)
     for _c in CRASH_LEVELS:
         cx_ok_by[f"dd10c{_c}"] = ~_cx_latch(0.10, excuse_by[f"cr{_c}"])
-    for _thr, _lab in ((0.12, "dd12c10"), (0.15, "dd15c10")):        # a deeper breaker threshold under the canon's crash excuse
+    for _thr, _lab in ((0.12, "dd12c10"), (0.15, "dd15c10"), (0.20, "dd20c10"), (0.25, "dd25c10"), (0.30, "dd30c10")):   # a deeper breaker threshold under the canon's crash excuse
         cx_ok_by[_lab] = ~_cx_latch(_thr, excuse_by["cr10"])
     def _runlen1(b: np.ndarray) -> np.ndarray:
         out = np.zeros(len(b), dtype=int); n_ = 0
@@ -1825,7 +1866,17 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 xo = pos & ex[i] & (vm <= 0)
                 if leash is not None and leash["on"][i]:
                     # complex breaker on: cyclicals that never branded are sold on the first close under their 50-day (or first Caution day)
-                    lcond = (px_d[i] < sma50_d[i]) if leash.get("mode", "sma50") == "sma50" else exitm.values[i]
+                    _lm = leash.get("mode", "sma50")
+                    if _lm == "sma50":
+                        lcond = px_d[i] < sma50_d[i]
+                    elif _lm == "dd":                       # the share's own close X or more under its 250-session closing high
+                        lcond = dd250_d[i] <= -float(leash["dd"])
+                    elif _lm == "sma50+dd":                 # under the 50-day AND X or more under its high
+                        lcond = (px_d[i] < sma50_d[i]) & (dd250_d[i] <= -float(leash["dd"]))
+                    elif _lm == "atr":                      # k ATRs (14 sessions) under its 250-session closing high
+                        lcond = px_d[i] <= hi250_d[i] - float(leash["atr_k"]) * atr_d[i]
+                    else:
+                        lcond = exitm.values[i]
                     lz = pos & cyc & np.nan_to_num(lcond, nan=False).astype(bool) & (vm <= 0)
                     if leash.get("exempt_branded", True):
                         lz &= ~cyc_armed
@@ -2216,8 +2267,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                         cyc_use = {"trim_mult": cv.get("trim_mult"), "trim_scope": cv.get("trim_scope"), "attrib": cv.get("attrib")}
                     if cv.get("leash") and cyc_use is not None:
                         lz_ = cv["leash"]
-                        cyc_use["leash"] = {"on": (cx_run_by[lz_["rule"]] >= int(lz_.get("after", 1))), "mode": lz_.get("mode", "sma50"),
-                                            "exempt_branded": bool(lz_.get("exempt_branded", True))}
+                        cyc_use["leash"] = {"on": (np.ones(len(cal), dtype=bool) if lz_.get("always") else (cx_run_by[lz_["rule"]] >= int(lz_.get("after", 1)))),
+                                            "mode": lz_.get("mode", "sma50"), "exempt_branded": bool(lz_.get("exempt_branded", True)),
+                                            **{k_: lz_[k_] for k_ in ("dd", "atr_k") if k_ in lz_}}
                         _gate_d = cyc_upcycle_by_proven.get(cv.get("proven", 0.20), cyc_upcycle_m)
                         if lz_.get("spare_gate"):
                             cyc_use["leash"]["spare"] = np.asarray(_gate_d, dtype=bool)          # the up-cycle gate is open: the leash does not sell
