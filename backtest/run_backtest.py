@@ -2181,7 +2181,9 @@ def daily_event_sims(panel: pd.DataFrame, tech: Dict[str, pd.DataFrame], closes_
                 if (cadence == "daily, 5-day confirmation" and rebal == "monthly EW" and exit_name in DELAY_CHECK
                         and (brk == "storm" or ((brk == PREV_CANON_LEVER or brk in NAME_CAP_LEVERS) and exit_name == CANON_LANE))):
                     # sanity check: the same rule with every trade one close later than decided
-                    r_d, tr_d, npos_d = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_use, delay=1, name_cap=ncap)
+                    # its own attribution file: the delayed run used to overwrite the file of the run at the signal's close
+                    cyc_d = ({**cyc_use, "attrib": f'{cyc_use["attrib"]} next close'} if (cyc_use is not None and cyc_use.get("attrib")) else cyc_use)
+                    r_d, tr_d, npos_d = simulate(ent_use, ex, expo_prev, rebal, lever, vmult, vset, fresh2x, sticky, core_key, cap_use, cyc_d, delay=1, name_cap=ncap)
                     st_d = _dstats(r_d)
                     st_d.update({"Trades": len(tr_d), "Win rate": (tr_d["ret"] > 0).mean() if len(tr_d) else np.nan, "Avg trade": tr_d["ret"].mean() if len(tr_d) else np.nan,
                                  "Median trade": tr_d["ret"].median() if len(tr_d) else np.nan, "P(trade +50%)": (tr_d["ret"] >= 0.5).mean() if len(tr_d) else np.nan,
