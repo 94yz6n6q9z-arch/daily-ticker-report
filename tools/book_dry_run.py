@@ -216,7 +216,7 @@ def main() -> None:
     ap.add_argument("--prices", choices=["yahoo", "cache"], default="yahoo")
     ap.add_argument("--feed", action="store_true")
     ap.add_argument("--compare", default=None)
-    ap.add_argument("--variant", default="Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt")
+    ap.add_argument("--variant", default="Caution/Exit; lane; breaker 10% ex NASDAQ crashes 10%: block + leash (50-day), branded exempt; 1-session grace before a crash is confirmed")
     ap.add_argument("--no-leverage", action="store_true", help="run the book without the leverage rules (GC_LEVERAGE=0)")
     ap.add_argument("--lever-check", action="store_true", help="run the book twice, with and without the leverage rules, and check the "
                     "levered curve day by day against the windows (leverage_check.md)")
@@ -302,16 +302,21 @@ def main() -> None:
         sp.to_csv(out / "breaker_spells.csv", index=False)
         lines.append(f"complex index: {int(lane.cx['n'].iloc[-1])} names today (of {len(lane.cyc_all)} cyclical names in the cache; left out for bad prints: {lane.glitch}); "
                      f"lane universe {len(lane.universe)} names; statements for {len(lane.feed)} ({lane.feed_meta})\n")
-        lines.append("## Breaker spells (exogenous market falls excused) since 2024\n")
+        lines.append("## Breaker spells (only a real NASDAQ-100 crash is excused) since 2024\n")
         lines.append(sp[sp["to"].astype(str) >= "2024-01-01"].to_string(index=False) + "\n")
         sh = lane.shock[lane.shock]
         mf = lane.market_fall[lane.market_fall]
-        lines.append(f"Market-fall days by the PCB's S&P test since 2025: {len([d for d in mf.index if d.year >= 2025])}, of which excused (no storm bear) "
-                     f"{len([d for d in sh.index if d.year >= 2025])}; since 2008: {len([d for d in mf.index if d.year >= 2008])}, excused {len([d for d in sh.index if d.year >= 2008])}; "
-                     f"storm-bear sessions in the window: {int(lane.bear_prev.sum())} (regime on file: {lane.bear_known})\n")
+        cr = lane.crash[lane.crash]
+        n08 = int((lane.us_days.year >= 2008).sum())
+        lines.append(f"Sessions since 2008: {n08:,}. Market-fall days by the PCB's S&P test: {len([d for d in mf.index if d.year >= 2008]):,}. "
+                     f"Real-crash days (NASDAQ-100 10%+ under its 250-session high, today or yesterday): {len([d for d in cr.index if d.year >= 2008]):,}, "
+                     f"of which excused (no storm bear): {len([d for d in sh.index if d.year >= 2008]):,} "
+                     f"({len([d for d in sh.index if d.year >= 2008]) / max(n08, 1):.1%} of sessions); since 2025: crash days {len([d for d in cr.index if d.year >= 2025])}, "
+                     f"excused {len([d for d in sh.index if d.year >= 2025])}. Storm-bear sessions in the window: {int(lane.bear_prev.sum())} "
+                     f"(regime on file: {lane.bear_known}; NASDAQ-100 on file: {lane.crash_known})\n")
         lines.append("## Brands, excuses and PCB exits in the log\n")
         for e in book["log"]:
-            if e["action"] in ("BRAND", "EXCUSED", "LAPSE", "BREAKER", "RULE", "LEVERAGE") or (e["action"] == "SELL" and ("PCB" in e["detail"] or "breaker" in e["detail"])) \
+            if e["action"] in ("BRAND", "EXCUSED", "GRACE", "LAPSE", "BREAKER", "RULE", "LEVERAGE") or (e["action"] == "SELL" and ("PCB" in e["detail"] or "breaker" in e["detail"])) \
                     or (e["action"] == "BUY" and ("re-buy" in e["detail"] or "gate" in e["detail"])):
                 lines.append(f"- {e['date']} {e['action']} {e['ticker']} — {e['detail']}")
         lines.append("\n## Lane state per name\n")
