@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.024588271975517273,35
+AFRM,Credit Services,False,False,-0.022998763248324394,15
+GRAB,Software - Application,False,False,-0.018745997920632362,35
+NET,Software - Infrastructure,False,False,-0.016778144985437393,19
+CRWD,Software - Infrastructure,False,False,-0.015513826161623001,35
+TEAM,Software - Application,False,False,-0.014854678884148598,19
+DASH,Internet Retail,False,False,-0.013481062836945057,35
+RKLB,Aerospace & Defense,False,False,-0.012918715365231037,10
+MELI,Internet Retail,False,False,-0.012327158823609352,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.012003661133348942,35
+CCL,Travel Services,False,False,-0.011646931059658527,17
+IOT,Software - Infrastructure,False,False,-0.011623909696936607,12
+YMM,Software - Application,False,False,-0.011591054499149323,35
+8306.T,Banks - Diversified,False,False,-0.011213154532015324,33
+ZS,Software - Infrastructure,False,False,-0.009826608002185822,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008465256541967392,7
+RCL,Travel Services,False,False,-0.008096362464129925,19
+AXON,Aerospace & Defense,False,False,-0.007803099695593119,12
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.00778598990291357,14
+WISE.L,Information Technology Services,False,False,-0.007695348002016544,35
+AXP,Credit Services,False,False,-0.007460346445441246,17
+PGR,Insurance - Property & Casualty,False,False,-0.006335318088531494,30
+NTRA,Diagnostics & Research,False,False,-0.00616894057020545,17
+6857.T,Semiconductor Equipment & Materials,True,True,-0.005917812697589397,4
+3690.HK,Internet Retail,False,False,-0.005473401863127947,17
+ANET,Computer Hardware,True,False,-0.0049015069380402565,8
+NTRS,Asset Management,False,False,-0.004772690590471029,20
+RBA.TO,Specialty Business Services,False,False,-0.0043425969779491425,35
+DDOG,Software - Application,False,False,-0.004120848141610622,6
+ARGX.BR,Biotechnology,False,False,-0.0039035938680171967,31
+NOW,Software - Application,False,False,-0.0023588479962199926,8
+FIX,Engineering & Construction,False,False,0.0003797286481130868,2
