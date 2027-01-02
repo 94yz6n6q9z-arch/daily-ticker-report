@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.023073900490999222,40
+3690.HK,Internet Retail,False,False,-0.020505815744400024,17
+AFRM,Credit Services,False,False,-0.0201082993298769,21
+8306.T,Banks - Diversified,False,False,-0.017325516790151596,37
+NET,Software - Infrastructure,False,False,-0.015721742063760757,25
+YMM,Software - Application,False,False,-0.014834780246019363,40
+TEAM,Software - Application,False,False,-0.013627760112285614,25
+CRWD,Software - Infrastructure,False,False,-0.013387821614742279,40
+CCL,Travel Services,False,False,-0.013101688586175442,23
+MELI,Internet Retail,False,False,-0.012766173109412193,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01230565458536148,40
+RKLB,Aerospace & Defense,False,False,-0.011673538014292717,16
+SOFI,Credit Services,False,False,-0.01159210130572319,21
+AXON,Aerospace & Defense,False,False,-0.01115554291754961,18
+WISE.L,Information Technology Services,False,False,-0.009851374663412571,40
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009482283145189285,18
+PGR,Insurance - Property & Casualty,False,False,-0.00892766285687685,29
+ZS,Software - Infrastructure,False,False,-0.008891863748431206,40
+ANET,Computer Hardware,True,False,-0.008870991878211498,14
+TOST,Software - Infrastructure,False,False,-0.008313154801726341,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.008202112279832363,7
+DDOG,Software - Application,False,False,-0.007990843616425991,12
+STT,Asset Management,False,False,-0.007348375394940376,16
+FIX,Engineering & Construction,False,False,-0.006986191496253014,8
+NTRA,Diagnostics & Research,False,False,-0.006367262452840805,23
+ARGX.BR,Biotechnology,False,False,-0.006292805541306734,37
+RCL,Travel Services,False,False,-0.005900240503251553,25
+H,Lodging,False,False,-0.005900045856833458,9
+NTRS,Asset Management,False,False,-0.00569785013794899,26
+RBA.TO,Specialty Business Services,False,False,-0.004360814578831196,40
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.0006000009016133845,2
