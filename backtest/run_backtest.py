@@ -2456,9 +2456,12 @@ def run(args) -> None:
         print(f"[regime] {rname}: forward returns with daily exposure in {time.time() - t_r:.0f}s; "
               f"share of days fully invested {(reg_expo[rname] >= 1).mean():.0%}, out {(reg_expo[rname] <= 0).mean():.0%}")
 
-    sector_map = dict(zip(uni["Ticker"], uni["Sector"]))
-    ysector_map = dict(zip(uni["Ticker"], uni["yf_sector"]))
-    industry_map = dict(zip(uni["Ticker"], uni["industry"]))
+    # a missing label is None, never NaN: a name the nightly layer has not described yet (BRK-B, new on 1 Jan 2027) crashed the
+    # exclusion test with a float, and NaN is truthy in "a or b"
+    _lab = lambda v: v if isinstance(v, str) and v.strip() else None          # noqa: E731
+    sector_map = {t: _lab(v) for t, v in zip(uni["Ticker"], uni["Sector"])}
+    ysector_map = {t: _lab(v) for t, v in zip(uni["Ticker"], uni["yf_sector"])}
+    industry_map = {t: _lab(v) for t, v in zip(uni["Ticker"], uni["industry"])}
     name_map = dict(zip(uni["Ticker"], uni["Company"]))
 
     # revisions proxy per (date, ticker)

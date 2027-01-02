@@ -604,8 +604,8 @@ def fundamental_features(quarters: List[Dict[str, Any]], asof: dt.date,
 
 
 def exclusion_reason(sector: Optional[str], industry: Optional[str], feats: Dict[str, Any]) -> Optional[str]:
-    s = (sector or "").strip().lower()
-    i = (industry or "").strip().lower()
+    s = (sector if isinstance(sector, str) else "").strip().lower()          # NaN / None: no label
+    i = (industry if isinstance(industry, str) else "").strip().lower()
     if s in EXCLUDED_SECTORS:
         return f"sector:{sector}"
     if lane_for(sector, industry) == "financials":
