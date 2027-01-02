@@ -1,0 +1,31 @@
+ticker,industry,complex,cyclical,contribution,days_held
+AFRM,Credit Services,False,False,-0.023420020937919617,20
+MELI,Internet Retail,False,False,-0.02187217026948929,8
+8306.T,Banks - Diversified,False,False,-0.021107133477926254,37
+NET,Software - Infrastructure,False,False,-0.018801311030983925,24
+TEAM,Software - Application,False,False,-0.018050113692879677,24
+CRWD,Software - Infrastructure,False,False,-0.0176253579556942,40
+RBLX,Electronic Gaming & Multimedia,False,False,-0.016869153827428818,40
+ZS,Software - Infrastructure,False,False,-0.014739005826413631,40
+CCL,Travel Services,False,False,-0.014280004426836967,22
+SOFI,Credit Services,False,False,-0.014276061207056046,20
+RKLB,Aerospace & Defense,False,False,-0.013802869245409966,15
+WISE.L,Information Technology Services,False,False,-0.011364771053195,40
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.009656880050897598,7
+ANET,Computer Hardware,True,False,-0.009469805285334587,13
+RCL,Travel Services,False,False,-0.009128738194704056,24
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008967563509941101,18
+STT,Asset Management,False,False,-0.008084772154688835,16
+AXON,Aerospace & Defense,False,False,-0.008037127554416656,17
+DDOG,Software - Application,False,False,-0.00792732648551464,11
+TOST,Software - Infrastructure,False,False,-0.0072414022870361805,19
+RBA.TO,Specialty Business Services,False,False,-0.006819646805524826,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.006775620859116316,4
+NTRS,Asset Management,False,False,-0.006593667436391115,25
+NTRA,Diagnostics & Research,False,False,-0.006210089661180973,22
+ARGX.BR,Biotechnology,False,False,-0.005871091037988663,36
+FIX,Engineering & Construction,False,False,-0.005789514631032944,7
+H,Lodging,False,False,-0.004581225570291281,8
+267260.KS,Electrical Equipment & Parts,False,False,-0.003035302273929119,16
+PWR,Engineering & Construction,False,False,-0.002610821509733796,7
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0002320743806194514,1

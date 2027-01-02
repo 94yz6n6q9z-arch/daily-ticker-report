@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.023430146276950836,35
+GRAB,Software - Application,False,False,-0.020602071657776833,35
+AFRM,Credit Services,False,False,-0.02058362029492855,16
+3690.HK,Internet Retail,False,False,-0.017125656828284264,17
+8306.T,Banks - Diversified,False,False,-0.01514977402985096,33
+NET,Software - Infrastructure,False,False,-0.01487976498901844,20
+CRWD,Software - Infrastructure,False,False,-0.0140966372564435,35
+YMM,Software - Application,False,False,-0.01400244701653719,35
+DASH,Internet Retail,False,False,-0.012287816032767296,35
+TEAM,Software - Application,False,False,-0.012179257348179817,20
+IOT,Software - Infrastructure,False,False,-0.011865679174661636,13
+RBLX,Electronic Gaming & Multimedia,False,False,-0.011122902855277061,35
+CCL,Travel Services,False,False,-0.0110368262976408,18
+MELI,Internet Retail,False,False,-0.010644536465406418,8
+003230.KS,Packaged Foods,False,False,-0.010616756975650787,34
+RKLB,Aerospace & Defense,False,False,-0.010442733764648438,11
+AXON,Aerospace & Defense,False,False,-0.009592379443347454,13
+ZS,Software - Infrastructure,False,False,-0.008977528661489487,35
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.00890815258026123,15
+009540.KS,Aerospace & Defense,False,False,-0.008620340377092361,29
+WISE.L,Information Technology Services,False,False,-0.008269749581813812,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007013863418251276,7
+TOST,Software - Infrastructure,False,False,-0.006761209573596716,15
+RBA.TO,Specialty Business Services,False,False,-0.005652600899338722,35
+NTRA,Diagnostics & Research,False,False,-0.005481611471623182,18
+RCL,Travel Services,False,False,-0.005269256886094809,20
+ARGX.BR,Biotechnology,False,False,-0.004520919639617205,32
+NTRS,Asset Management,False,False,-0.004463771358132362,21
+DDOG,Software - Application,False,False,-0.004058199003338814,7
+ANET,Computer Hardware,True,False,-0.004049928858876228,9
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0034021290484815836,4
+267260.KS,Electrical Equipment & Parts,False,False,-0.0022572858724743128,12
+NOW,Software - Application,False,False,-0.0018129191594198346,9
+FIX,Engineering & Construction,False,False,-0.0006798157119192183,3
