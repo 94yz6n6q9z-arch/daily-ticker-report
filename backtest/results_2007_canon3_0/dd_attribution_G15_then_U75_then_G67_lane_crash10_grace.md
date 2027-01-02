@@ -1,49 +1,49 @@
-# worst drawdown -32.5%: 2025-02-07 → 2025-04-07
+# worst drawdown -31.1%: 2025-02-10 → 2025-04-08
 
-sum of daily contributions over the episode -36.6% (arithmetic; the compounded fall is -32.5%)
+sum of daily contributions over the episode -34.6% (arithmetic; the compounded fall is -31.1%)
 
-semis complex -1.2% (1 names), everything else -35.4% (23 names)
+semis complex -1.2% (1 names), everything else -33.3% (23 names)
 
 | industry | contribution | names |
 |---|---:|---:|
-| Software - Infrastructure | -7.1% | 4 |
-| Internet Retail | -6.5% | 2 |
+| Software - Infrastructure | -7.2% | 4 |
 | Software - Application | -6.1% | 3 |
-| Aerospace & Defense | -3.1% | 2 |
-| Travel Services | -2.6% | 2 |
-| Electronic Gaming & Multimedia | -2.0% | 1 |
-| Asset Management | -1.9% | 2 |
-| Credit Services | -1.7% | 1 |
-| Furnishings, Fixtures & Appliances | -1.4% | 1 |
-| Engineering & Construction | -1.4% | 2 |
+| Internet Retail | -4.2% | 2 |
+| Travel Services | -3.1% | 2 |
+| Aerospace & Defense | -2.9% | 2 |
+| Electronic Gaming & Multimedia | -2.1% | 1 |
+| Asset Management | -2.0% | 2 |
+| Credit Services | -1.9% | 1 |
 | Computer Hardware | -1.2% | 1 |
+| Furnishings, Fixtures & Appliances | -1.2% | 1 |
+| Engineering & Construction | -1.0% | 2 |
 | Diagnostics & Research | -0.9% | 1 |
-| Lodging | -0.8% | 1 |
-| Drug Manufacturers - Specialty & Generic | +0.1% | 1 |
+| Lodging | -0.6% | 1 |
+| Drug Manufacturers - Specialty & Generic | -0.0% | 1 |
 
 | ticker | industry | cyclical | contribution | days held |
 |---|---|---|---:|---:|
-| 3690.HK | Internet Retail |  | -4.0% | 17 |
-| YMM | Software - Application |  | -3.2% | 41 |
-| MELI | Internet Retail |  | -2.4% | 8 |
-| NET | Software - Infrastructure |  | -2.2% | 25 |
+| MELI | Internet Retail |  | -2.8% | 8 |
+| YMM | Software - Application |  | -2.7% | 41 |
+| NET | Software - Infrastructure |  | -2.4% | 24 |
+| TEAM | Software - Application |  | -2.4% | 24 |
+| RBLX | Electronic Gaming & Multimedia |  | -2.1% | 41 |
 | CRWD | Software - Infrastructure |  | -2.1% | 41 |
-| RBLX | Electronic Gaming & Multimedia |  | -2.0% | 41 |
-| TEAM | Software - Application |  | -1.9% | 25 |
-| CCL | Travel Services |  | -1.9% | 23 |
-| SOFI | Credit Services |  | -1.7% | 21 |
-| RKLB | Aerospace & Defense |  | -1.7% | 16 |
-| ZS | Software - Infrastructure |  | -1.6% | 41 |
-| AXON | Aerospace & Defense |  | -1.5% | 18 |
-| SN | Furnishings, Fixtures & Appliances |  | -1.4% | 18 |
-| TOST | Software - Infrastructure |  | -1.2% | 20 |
-| ANET | Computer Hardware |  | -1.2% | 14 |
+| SOFI | Credit Services |  | -1.9% | 20 |
+| CCL | Travel Services |  | -1.9% | 22 |
+| RKLB | Aerospace & Defense |  | -1.9% | 15 |
+| ZS | Software - Infrastructure |  | -1.8% | 41 |
+| 3690.HK | Internet Retail |  | -1.4% | 17 |
+| ANET | Computer Hardware |  | -1.2% | 13 |
+| RCL | Travel Services |  | -1.2% | 24 |
+| SN | Furnishings, Fixtures & Appliances |  | -1.2% | 18 |
 | STT | Asset Management |  | -1.1% | 16 |
-| DDOG | Software - Application |  | -1.1% | 12 |
-| FIX | Engineering & Construction |  | -0.9% | 8 |
-| NTRA | Diagnostics & Research |  | -0.9% | 23 |
-| NTRS | Asset Management |  | -0.8% | 26 |
-| H | Lodging |  | -0.8% | 9 |
-| RCL | Travel Services |  | -0.7% | 25 |
-| PWR | Engineering & Construction |  | -0.5% | 8 |
-| UTHR | Drug Manufacturers - Specialty & Generic |  | +0.1% | 2 |
+| DDOG | Software - Application |  | -1.0% | 11 |
+| AXON | Aerospace & Defense |  | -1.0% | 17 |
+| TOST | Software - Infrastructure |  | -0.9% | 19 |
+| NTRS | Asset Management |  | -0.9% | 25 |
+| NTRA | Diagnostics & Research |  | -0.9% | 22 |
+| FIX | Engineering & Construction |  | -0.7% | 7 |
+| H | Lodging |  | -0.6% | 8 |
+| PWR | Engineering & Construction |  | -0.3% | 7 |
+| UTHR | Drug Manufacturers - Specialty & Generic |  | -0.0% | 1 |
