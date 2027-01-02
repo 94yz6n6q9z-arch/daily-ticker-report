@@ -1,0 +1,30 @@
+ticker,industry,complex,cyclical,contribution,days_held
+TEAM,Software - Application,False,False,-0.058716580271720886,80
+OKTA,Software - Infrastructure,False,False,-0.0412483885884285,66
+META,Internet Content & Information,False,False,-0.027830300852656364,111
+VEEV,Health Information Services,False,False,-0.020955629646778107,35
+MDB,Software - Infrastructure,False,False,-0.019537433981895447,34
+ADSK,Software - Application,False,False,-0.019319402053952217,30
+SE,Internet Retail,False,False,-0.01769460365176201,90
+TWLO,Software - Infrastructure,False,False,-0.016778288409113884,18
+PANW,Software - Infrastructure,False,False,-0.01613791286945343,66
+IBKR,Capital Markets,False,False,-0.015817297622561455,17
+CRM,Software - Application,False,False,-0.015503639355301857,42
+SHOP.TO,Software - Application,False,False,-0.01473887450993061,130
+PWR,Engineering & Construction,False,False,-0.014131132513284683,9
+FTNT,Software - Infrastructure,False,False,-0.013382027857005596,76
+AXON,Aerospace & Defense,False,False,-0.013287193141877651,4
+WDAY,Software - Application,False,False,-0.012270973064005375,11
+INCY,Biotechnology,False,False,-0.01159115694463253,23
+WAB,Railroads,False,False,-0.008748606778681278,72
+GOOGL,Internet Content & Information,False,False,-0.00833398848772049,84
+MCHP,Semiconductors,True,True,-0.005509760696440935,5
+NVDA,Semiconductors,True,True,-0.003172564087435603,54
+8035.T,Semiconductor Equipment & Materials,True,True,-0.0031557800248265266,6
+HDFCBANK.NS,Banks - Regional,False,False,-0.0020351004786789417,65
+AMAT,Semiconductor Equipment & Materials,True,True,-0.0017063680570572615,11
+URI,Rental & Leasing Services,False,False,-0.0009222617372870445,73
+KLAC,Semiconductor Equipment & Materials,True,True,0.0005184782203286886,50
+INTC,Semiconductors,True,True,0.0019941236823797226,82
+AMD,Semiconductors,True,True,0.02029445394873619,81
+QCOM,Semiconductors,True,True,0.059166379272937775,124
