@@ -1,12 +1,12 @@
 [universe] ADR_MAP: +101 mappings from config/adr_map_auto.csv (129 total)
 [dry-run] 138 names to price (64 cyclical); ADR map 129; prices: cache
 [dry-run] prices for 137 of 138 names; missing: ['^NDX']
-[dry-run] book 2025-05-30 -> 2026-12-31 in 14s: value +208.5%, 10 positions, 85 buys, 75 sells; lane on: True
+[dry-run] book 2025-05-30 -> 2026-12-31 in 26s: value +248.4%, 10 positions, 85 buys, 75 sells; lane on: True
 # Lane check
 
 complex index: 63 names today (of 64 cyclical names in the cache; left out for bad prints: ['ASML.AS', 'TSEM.TA']); lane universe 40 names; statements for 38 ({'fetched_at': '2027-01-01T22:33:56+00:00', 'age_days': 0, 'missing': False, 'n': 38})
 
-## Breaker spells (shock days excused) since 2024
+## Breaker spells (exogenous market falls excused) since 2024
 
       from         to  sessions   deepest
 2024-08-16 2025-01-21       107 -0.218408
@@ -16,11 +16,12 @@ complex index: 63 names today (of 64 cyclical names in the cache; left out for b
 2026-07-07 2026-09-30        61 -0.308288
 2026-10-08 2026-12-31        59 -0.424542
 
-S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-13', '2025-01-14', '2025-01-15', '2025-02-21', '2025-02-24', '2025-02-27', '2025-02-28', '2025-03-03', '2025-03-04', '2025-03-05', '2025-03-06', '2025-03-07', '2025-03-10', '2025-03-11', '2025-03-12', '2025-03-13', '2025-03-14', '2025-03-17', '2025-03-18', '2025-03-19', '2025-03-20', '2025-03-21', '2025-03-24', '2025-03-25', '2025-03-26', '2025-03-27', '2025-03-28', '2025-03-31', '2025-04-01', '2025-04-02', '2025-04-03', '2025-04-04', '2025-04-07', '2025-04-08', '2025-04-09', '2025-04-10', '2025-04-11', '2025-04-14', '2025-04-15', '2025-04-16', '2025-04-17', '2025-04-21', '2025-04-22', '2025-04-23', '2025-04-24', '2025-04-25', '2025-04-28', '2025-04-29', '2025-04-30', '2025-05-01', '2025-05-02', '2025-05-06', '2025-05-07', '2025-05-08', '2025-08-01', '2025-08-04', '2025-10-10', '2025-10-13', '2025-11-13', '2025-11-14', '2025-11-17', '2025-11-18', '2025-11-19', '2025-11-20', '2025-11-21', '2025-11-24', '2026-01-20', '2026-01-21', '2026-02-12', '2026-02-13', '2026-03-06', '2026-03-09', '2026-03-11', '2026-03-12', '2026-03-13', '2026-03-16', '2026-03-17']
+Market-fall days by the PCB's S&P test since 2025: 141, of which excused (no storm bear) 141; since 2008: 2142, excused 1532; storm-bear sessions in the window: 1355 (regime on file: True)
 
 ## Brands, excuses and PCB exits in the log
 
 - 2025-05-30 BREAKER  — complex breaker on at the start (since 2025-05-05; cyclical index -13% from its 250-session high)
+- 2025-06-02 LEVERAGE  — multipliers changed with the weights: BZ x1 → x2, DASH x1 → x2, HOOD x1 → x2, NET x1 → x2, PLTR x1 → x2, RBLX x1 → x2, ZS x1 → x1.9
 - 2025-06-06 BREAKER  — complex breaker OFF — the cyclical index is back within 10% of its 250-session high: cyclical buys allowed again
 - 2025-06-13 BUY KLAC — up-cycle gate open and 5th session in a buy state (Breakout); 1/11 of the book
 - 2025-06-16 BUY 000660.KS — up-cycle gate open and 5th session in a buy state (Breakout); 1/11 of the book
@@ -43,21 +44,25 @@ S&P shock days since 2025: ['2025-01-02', '2025-01-03', '2025-01-10', '2025-01-1
 - 2026-02-24 BRAND 000660.KS — branded: 4x in 126 sessions at its 3-year high (close 983,718.00); now on the PCB stop, first stop 688,602.60
 - 2026-02-24 SELL WDC — PCB stop broken: close 270.14 under the stop 275.61 (-9% from the highest close 296.09; branded 2025-10-06); +257.5% since 2025-08-05
 - 2026-03-17 BUY WDC — re-buy: close above the high it was sold from by 2%+; 1/20 of the book
-- 2026-03-26 EXCUSED MU — close under the PCB stop (367.96) on a market-shock day — excused, position kept
-- 2026-03-30 EXCUSED MU — close under the PCB stop (355.13) on a market-shock day — excused, position kept
-- 2026-03-31 EXCUSED 000660.KS — close under the PCB stop (824,558.42) on a market-shock day — excused, position kept
+- 2026-03-26 EXCUSED MU — close under the PCB stop (367.96) in an exogenous market fall (the S&P 500 itself in a drawdown, no storm bear) — excused, position kept
+- 2026-03-30 EXCUSED MU — close under the PCB stop (355.13) in an exogenous market fall (the S&P 500 itself in a drawdown, no storm bear) — excused, position kept
+- 2026-03-31 EXCUSED 000660.KS — close under the PCB stop (824,558.42) in an exogenous market fall (the S&P 500 itself in a drawdown, no storm bear) — excused, position kept
 - 2026-05-28 BUY NTAP — up-cycle gate open and 5th session in a buy state (Breakout); 1/22 of the book
-- 2026-06-05 EXCUSED SNDK — close under the PCB stop (196.71) on a market-shock day — excused, position kept
-- 2026-06-08 EXCUSED 000660.KS — close under the PCB stop (1,880,876.80) on a market-shock day — excused, position kept
+- 2026-06-05 EXCUSED SNDK — close under the PCB stop (196.71) in an exogenous market fall (the S&P 500 itself in a drawdown, no storm bear) — excused, position kept
+- 2026-06-08 EXCUSED 000660.KS — close under the PCB stop (1,880,876.80) in an exogenous market fall (the S&P 500 itself in a drawdown, no storm bear) — excused, position kept
 - 2026-06-17 BRAND WDC — branded: 4x in 126 sessions at its 3-year high (close 711.52); now on the PCB stop, first stop 498.07
 - 2026-07-01 SELL 000660.KS — PCB stop broken: close 2,510,832.50 under the stop 2,523,192.93 (-12% from the highest close 2,862,937.50; branded 2026-02-24); +936.6% since 2025-06-16
 - 2026-07-01 SELL MU — PCB stop broken: close 1,031.76 under the stop 1,092.68 (-15% from the highest close 1,212.94; branded 2026-02-02); +792.8% since 2025-08-21
 - 2026-07-02 BREAKER  — complex breaker ON — the cyclical index is -11% from its 250-session high: no new cyclical buys, unbranded cyclicals sell on the first close under their 50-day
 - 2026-07-02 SELL STX — complex breaker on and the close (818.45) is under the 50-day (837.93); +441.4% since 2025-07-24
-- 2026-07-02 SELL NVMI.TA — complex breaker on and the close (149,300.00) is under the 50-day (152,854.
+- 2026-07-02 SELL NVMI.TA — complex breaker on and the close (149,300.00) is under the 50-day (152,854.60); +68.9% since 2025-07-25
+- 2026-07-02 SELL ADI — complex breaker on and the close (374.83) is under the 50-day (405.59); +49.5% since 2025-08-26
+- 2026-07-02 SELL MPWR — complex breaker on and the close (1,286.26) is under the 50-day (1,537.85); +51.2% since 2025-09-09
+- 2026-07-02 SELL TER — complex breaker on and the close (368.71) is under the 50-day (384.22); +108.6% since 2025-11-11
+- 2026-07-02 SELL SNDK — PCB stop broken: close 218.12 under the stop 254.03 (-25% from the highest close 291.88; b
 # Parity: live lane code vs the backtest's trades
 
-Backtest variant: Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt
+Backtest variant: Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt
 
 Cyclical trades entered from 2025-05-30: backtest 28, live replay 23; same ticker and entry day: 17; of those with the same exit day: 17.
 

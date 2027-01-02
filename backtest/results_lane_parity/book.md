@@ -8,9 +8,11 @@ _as of 2026-12-31, replay from 2025-05-30; prices: cache_
 
 NASDAQ storm-warning: **0.5× NASDAQ-100** since 2026-11-20 (score 45, regime LONG, as of 2026-12-31). Back to 1×: a close at or above 28,102 (+3.1% from today, within 10% of the 2-year peak of 31,225) with the 50-day line rising (falling now: it turns up on a close above 29,823 tomorrow; a close at 28,102 lifts it in 9 trading days).
 
-Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. Today is a market-shock day by the S&P test: a close under a PCB stop is excused while it holds above the floor.
+Leverage: none — the storm strategy is not in a recovery trade. (2x needs one: the whole book inside a storm V-shape trade; names bought inside a bear-recovery window; never more than 25% of the book in one levered name.)
 
-The rule's book since 30 May 2025: **+208.5%** (vs S&P +22.3%); 10 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
+Cyclicals: complex breaker **ON** since 08 Oct 2026 — the cyclical index (63 names) is 36% under its 250-session high (on at 10%, off once back within 10%). No new cyclical buys; unbranded cyclicals sell on the first close under their 50-day; branded names stay on the PCB stop. Up-cycle gate (statements to 31 Dec): open on 30 of 40 lane names: 000660.KS, 005930.KS, 2303.TW, 2330.TW, 285A.T, 8035.T, ADI, ALAB, AMAT, AMD, ASML.AS, AVGO, CRDO, ENTG…. Today is an excused market fall — the S&P 500 is itself in a drawdown by the PCB's market test (4 daily sigmas under its 250-session high, or a -2 sigma day) and the storm strategy is not in a bear posture: a close under a PCB stop is excused while it holds above the floor, and the complex breaker cannot switch on today.
+
+The rule's book since 30 May 2025: **+248.4%** (vs S&P +22.3%); 10 positions at 50% exposure, 50% cash; list locked 2026-12-31 with 36 names.
 
 ## 5) The book
 
@@ -44,7 +46,7 @@ The rule's book since 30 May 2025: **+208.5%** (vs S&P +22.3%); 10 positions at 
 | MPWR | Monolithic Power Systems,  | Technology | 97 | 68 | Caution | locked | -19% |
 | MRVL | Marvell Technology, Inc. | Technology | 97 | 87 | Exit | locked | -51% |
 | SNOW | Snowflake Inc. | Technology | 97 | 91 | Caution | locked | -17% |
-| LRCX | Lam Research Corporation | Technology | 96 | 79 | Exit | locked | -60% |
+| LRCX | Lam Research Corporation | Technology | 96 | 78 | Exit | locked | -60% |
 | NET | Cloudflare, Inc. | Technology | 96 | 54 | Confirmed trend (24d) | held | -3% |
 | STX | Seagate Technology Holding | Technology | 95 | 88 | Exit | locked | -45% |
 | VRT | Vertiv Holdings, LLC | Industrials | 95 | 84 | Exit | locked | -53% |
@@ -61,11 +63,11 @@ The rule's book since 30 May 2025: **+208.5%** (vs S&P +22.3%); 10 positions at 
 | FIX | Comfort Systems USA, Inc. | Industrials | 92 | 73 | Exit | locked | -44% |
 | MELI | MercadoLibre, Inc. | Consumer Cyclica | 92 | 70 | Exit | locked | -36% |
 | DASH | DoorDash, Inc. | Consumer Cyclica | 91 | 52 | Exit | locked | -28% |
-| SE | Sea Limited | Consumer Cyclica | 91 | 56 | Exit | locked | -49% |
+| SE | Sea Limited | Consumer Cyclica | 91 | 55 | Exit | locked | -49% |
 | BE | Bloom Energy Corporation | Industrials | 91 | 44 | Exit | locked | -41% |
 | AMD | Advanced Micro Devices, In | Technology | 90 | 55 | Caution | locked | -29% |
 | ORCL | Oracle Corporation | Technology | 90 | 50 | Exit | locked | -55% |
-| LLY | Eli Lilly and Company | Healthcare | 90 | 87 | Confirmed trend (55d) | held | -8% |
+| LLY | Eli Lilly and Company | Healthcare | 90 | 86 | Confirmed trend (55d) | held | -8% |
 | CIEN | Ciena Corporation | Technology | 90 | 49 | Exit | locked | -60% |
 
 **Candidates:**
@@ -83,7 +85,7 @@ The rule's book since 30 May 2025: **+208.5%** (vs S&P +22.3%); 10 positions at 
 | MPWR | Monolithic Power Systems,  | 97 | 68 | Caution — cyclical, not eligible: complex breaker on | -19% |
 | MRVL | Marvell Technology, Inc. | 97 | 87 | Exit — cyclical, not eligible: complex breaker on | -51% |
 | SNOW | Snowflake Inc. | 97 | 91 | Caution — not eligible | -17% |
-| LRCX | Lam Research Corporation | 96 | 79 | Exit — cyclical, not eligible: complex breaker on | -60% |
+| LRCX | Lam Research Corporation | 96 | 78 | Exit — cyclical, not eligible: complex breaker on | -60% |
 | STX | Seagate Technology Holding | 95 | 88 | Exit — cyclical, not eligible: complex breaker on | -45% |
 | VRT | Vertiv Holdings, LLC | 95 | 84 | Exit — not eligible | -53% |
 | CRWD | CrowdStrike Holdings, Inc. | 95 | 40 | Confirmed trend, day 24 — past day 5 of this run (fresh runs only): waits for a new run | -4% |
@@ -98,7 +100,7 @@ The rule's book since 30 May 2025: **+208.5%** (vs S&P +22.3%); 10 positions at 
 | FIX | Comfort Systems USA, Inc. | 92 | 73 | Exit — not eligible | -44% |
 | MELI | MercadoLibre, Inc. | 92 | 70 | Exit — not eligible | -36% |
 | DASH | DoorDash, Inc. | 91 | 52 | Exit — not eligible | -28% |
-| SE | Sea Limited | 91 | 56 | Exit — not eligible | -49% |
+| SE | Sea Limited | 91 | 55 | Exit — not eligible | -49% |
 | BE | Bloom Energy Corporation | 91 | 44 | Exit — not eligible | -41% |
 | AMD | Advanced Micro Devices, In | 90 | 55 | Caution — cyclical, not eligible: complex breaker on | -29% |
 | ORCL | Oracle Corporation | 90 | 50 | Exit — not eligible | -55% |

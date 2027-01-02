@@ -1,6 +1,6 @@
 # Parity: live lane code vs the backtest's trades
 
-Backtest variant: Caution/Exit; lane; breaker 10% ex shocks: block + leash (50-day), branded exempt
+Backtest variant: Caution/Exit; lane; breaker 10% ex exogenous falls: block + leash (50-day), branded exempt
 
 Cyclical trades entered from 2025-05-30: backtest 28, live replay 23; same ticker and entry day: 17; of those with the same exit day: 17.
 
