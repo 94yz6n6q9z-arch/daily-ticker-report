@@ -1,0 +1,33 @@
+ticker,industry,complex,cyclical,contribution,days_held
+FTNT,Software - Infrastructure,False,False,-0.07027475535869598,54
+MTZ,Engineering & Construction,False,False,-0.06310439109802246,39
+MELI,Internet Retail,False,False,-0.055191345512866974,59
+NFLX,Entertainment,False,False,-0.05030209943652153,32
+CRM,Software - Application,False,False,-0.04575084149837494,92
+STX,Computer Hardware,True,True,-0.029688388109207153,82
+ILMN,Diagnostics & Research,False,False,-0.025604164227843285,18
+BKNG,Travel Services,False,False,-0.025249898433685303,169
+ICE,Financial Data & Stock Exchanges,False,False,-0.020574666559696198,6
+TDG,Aerospace & Defense,False,False,-0.01701611466705799,27
+GOOGL,Internet Content & Information,False,False,-0.015541529282927513,99
+ENTG,Semiconductor Equipment & Materials,True,True,-0.014134670607745647,4
+CTSH,Information Technology Services,False,False,-0.013414023444056511,22
+VRTX,Biotechnology,False,False,-0.011384231969714165,27
+WDC,Computer Hardware,True,True,-0.010041996836662292,9
+AMZN,Internet Retail,False,False,-0.009984875097870827,57
+QCOM,Semiconductors,True,True,-0.008429480716586113,39
+0700.HK,Internet Content & Information,False,False,-0.007795174606144428,32
+FFIV,Software - Infrastructure,False,False,-0.007338063791394234,42
+REGN,Biotechnology,False,False,-0.006885805167257786,1
+PRU.L,Insurance - Life,False,False,-0.005713659804314375,7
+AVGO,Semiconductors,True,True,-0.00409725634381175,11
+DHR,Diagnostics & Research,False,False,-0.0034962098579853773,17
+INTC,Semiconductors,True,True,-0.003350973129272461,4
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,-0.0025154389441013336,68
+LVS,Resorts & Casinos,False,False,0.004776108078658581,78
+ULTA,Specialty Retail,False,False,0.004836604930460453,156
+ASML.AS,Semiconductor Equipment & Materials,True,True,0.005382513161748648,62
+LYB,Specialty Chemicals,False,False,0.009760506451129913,103
+CMG,Restaurants,False,False,0.043295733630657196,154
+ISRG,Medical Instruments & Supplies,False,False,0.06292268633842468,266
+AAPL,Consumer Electronics,False,False,0.08256550133228302,319
