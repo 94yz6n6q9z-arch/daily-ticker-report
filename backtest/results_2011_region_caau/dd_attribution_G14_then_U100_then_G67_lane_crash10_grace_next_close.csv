@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.0199199840426445,40
+GRAB,Software - Application,False,False,-0.019618887454271317,39
+PME.AX,Health Information Services,False,False,-0.017247911542654037,37
+3690.HK,Internet Retail,False,False,-0.01724475622177124,17
+8306.T,Banks - Diversified,False,False,-0.015065083280205727,37
+NET,Software - Infrastructure,False,False,-0.013160113245248795,25
+YMM,Software - Application,False,False,-0.01244826428592205,40
+CRWD,Software - Infrastructure,False,False,-0.011772789061069489,40
+TEAM,Software - Application,False,False,-0.011739394627511501,25
+CCL,Travel Services,False,False,-0.011294905096292496,23
+RBLX,Electronic Gaming & Multimedia,False,False,-0.010923757217824459,40
+MELI,Internet Retail,False,False,-0.01057211309671402,8
+SOFI,Credit Services,False,False,-0.009975261054933071,21
+INSM,Biotechnology,False,False,-0.009666664525866508,36
+RKLB,Aerospace & Defense,False,False,-0.009512938559055328,16
+AXON,Aerospace & Defense,False,False,-0.009321803227066994,18
+WISE.L,Information Technology Services,False,False,-0.008751604706048965,40
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008087158203125,18
+ZS,Software - Infrastructure,False,False,-0.007713913917541504,40
+ANET,Computer Hardware,True,False,-0.007406489923596382,14
+CSU.TO,Software - Application,False,False,-0.007205778267234564,37
+TOST,Software - Infrastructure,False,False,-0.0071509843692183495,20
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.006900647655129433,7
+DDOG,Software - Application,False,False,-0.006500184535980225,12
+STT,Asset Management,False,False,-0.006328454241156578,16
+FIX,Engineering & Construction,False,False,-0.006013522855937481,8
+NTRA,Diagnostics & Research,False,False,-0.0054334234446287155,23
+ARGX.BR,Biotechnology,False,False,-0.005431105382740498,37
+RCL,Travel Services,False,False,-0.005372568964958191,25
+NTRS,Asset Management,False,False,-0.005019425414502621,26
+H,Lodging,False,False,-0.0049261911772191525,9
+REA.AX,Internet Content & Information,False,False,-0.0040562888607382774,26
+RBA.TO,Specialty Business Services,False,False,-0.003992628306150436,40
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0033913657534867525,4
+KKR,Asset Management,False,False,-0.003116438165307045,12
+NOW,Software - Application,False,False,-0.0024605586659163237,14
+UTHR,Drug Manufacturers - Specialty & Generic,False,False,0.000523783324752003,2

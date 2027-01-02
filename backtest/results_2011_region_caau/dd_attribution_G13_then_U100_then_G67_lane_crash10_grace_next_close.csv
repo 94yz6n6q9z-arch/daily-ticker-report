@@ -1,0 +1,35 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.02342177741229534,35
+GRAB,Software - Application,False,False,-0.020317567512392998,35
+PME.AX,Health Information Services,False,False,-0.018119897693395615,32
+3690.HK,Internet Retail,False,False,-0.01747184991836548,17
+NET,Software - Infrastructure,False,False,-0.015577640384435654,20
+8306.T,Banks - Diversified,False,False,-0.014586849138140678,33
+CRWD,Software - Infrastructure,False,False,-0.014562813565135002,35
+YMM,Software - Application,False,False,-0.013769067823886871,35
+SOFI,Credit Services,False,False,-0.013706434518098831,16
+CCL,Travel Services,False,False,-0.011508869007229805,18
+RKLB,Aerospace & Defense,False,False,-0.011131402105093002,11
+MELI,Internet Retail,False,False,-0.010572059080004692,8
+AXON,Aerospace & Defense,False,False,-0.010279975831508636,13
+RBLX,Electronic Gaming & Multimedia,False,False,-0.01022175420075655,8
+INSM,Biotechnology,False,False,-0.00997052900493145,35
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.009324833750724792,15
+ZS,Software - Infrastructure,False,False,-0.008622998371720314,35
+WISE.L,Information Technology Services,False,False,-0.008278108201920986,35
+CSU.TO,Software - Application,False,False,-0.008024117909371853,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007528161630034447,7
+TOST,Software - Infrastructure,False,False,-0.007168818265199661,15
+STT,Asset Management,False,False,-0.00688709132373333,16
+REA.AX,Internet Content & Information,False,False,-0.005967351142317057,21
+NTRA,Diagnostics & Research,False,False,-0.005919965915381908,18
+RCL,Travel Services,False,False,-0.0055473605170845985,20
+RBA.TO,Specialty Business Services,False,False,-0.005235577002167702,35
+ARGX.BR,Biotechnology,False,False,-0.0046171098947525024,32
+NTRS,Asset Management,False,False,-0.004510542377829552,21
+ANET,Computer Hardware,True,False,-0.004301716573536396,9
+DDOG,Software - Application,False,False,-0.00428357720375061,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0036380228120833635,4
+NOW,Software - Application,False,False,-0.0018939952133223414,9
+FIX,Engineering & Construction,False,False,-0.0006936021964065731,3
+H,Lodging,False,False,-0.000572979508433491,4

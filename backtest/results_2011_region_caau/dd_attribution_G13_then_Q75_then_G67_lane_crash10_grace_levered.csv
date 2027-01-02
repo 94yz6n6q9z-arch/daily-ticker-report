@@ -1,0 +1,38 @@
+ticker,industry,complex,cyclical,contribution,days_held
+DDOG,Software - Application,False,False,-0.040070101618766785,85
+PLTR,Software - Infrastructure,False,False,-0.03320241719484329,18
+BE,Electrical Equipment & Parts,False,False,-0.026070352643728256,18
+SNOW,Software - Application,False,False,-0.020848974585533142,76
+VRT,Electrical Equipment & Parts,False,False,-0.02034079283475876,28
+6857.T,Semiconductor Equipment & Materials,True,True,-0.01484806090593338,15
+TEAM,Software - Application,False,False,-0.014670797623693943,63
+MRVL,Semiconductors,True,True,-0.014147482812404633,7
+WDC,Computer Hardware,True,True,-0.013630553148686886,11
+8306.T,Banks - Diversified,False,False,-0.012881096452474594,101
+AFRM,Credit Services,False,False,-0.010970463976264,61
+8035.T,Semiconductor Equipment & Materials,True,True,-0.01078216452151537,23
+LITE,Communication Equipment,False,False,-0.01062442921102047,20
+APH,Electronic Components,True,False,-0.010587558150291443,108
+CLS.TO,Electronic Components,True,False,-0.00954764150083065,18
+ON,Semiconductors,True,True,-0.0091698057949543,9
+005930.KS,Consumer Electronics,True,True,-0.009059589356184006,9
+ATZ.TO,Apparel Retail,False,False,-0.008508920669555664,45
+ASML.AS,Semiconductor Equipment & Materials,True,True,-0.008294468745589256,25
+ENTG,Semiconductor Equipment & Materials,True,True,-0.007880914956331253,6
+SNDK,Computer Hardware,True,True,-0.0067189354449510574,9
+CRDO,Semiconductors,True,True,-0.006259685382246971,13
+IHG.L,Lodging,False,False,-0.006053204648196697,66
+MCHP,Semiconductors,True,True,-0.006019441410899162,9
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.005857497453689575,9
+ARGX.BR,Biotechnology,False,False,-0.005810626782476902,86
+FIX,Engineering & Construction,False,False,-0.005278876516968012,34
+ADI,Semiconductors,True,True,-0.0050796521827578545,9
+TER,Semiconductor Equipment & Materials,True,True,-0.004569514188915491,4
+IOT,Software - Infrastructure,False,False,-0.004311203956604004,38
+AMAT,Semiconductor Equipment & Materials,True,True,-0.003419538727030158,20
+MU,Semiconductors,True,True,-0.002728427527472377,8
+HSBA.L,Banks - Diversified,False,False,-0.0026536667719483376,79
+000660.KS,Semiconductors,True,True,-0.0018858788534998894,8
+ANET,Computer Hardware,True,False,0.005353868007659912,108
+LLY,Drug Manufacturers - General,False,False,0.01114022545516491,101
+NTAP,Software - Infrastructure,True,True,0.022827982902526855,93

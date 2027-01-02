@@ -1,0 +1,42 @@
+ticker,industry,complex,cyclical,contribution,days_held
+SHOP.TO,Software - Application,False,False,-0.020720966160297394,35
+GRAB,Software - Application,False,False,-0.01850111037492752,35
+AFRM,Credit Services,False,False,-0.017825664952397346,16
+PME.AX,Health Information Services,False,False,-0.016552001237869263,32
+3690.HK,Internet Retail,False,False,-0.01620214432477951,17
+8306.T,Banks - Diversified,False,False,-0.014042188413441181,33
+PLTR,Software - Infrastructure,False,False,-0.01362951286137104,18
+YMM,Software - Application,False,False,-0.012992652133107185,35
+NET,Software - Infrastructure,False,False,-0.012691070325672626,20
+CRWD,Software - Infrastructure,False,False,-0.012549369595944881,35
+SOFI,Credit Services,False,False,-0.01129471231251955,16
+TEAM,Software - Application,False,False,-0.010165522806346416,20
+MELI,Internet Retail,False,False,-0.010157641023397446,8
+RBLX,Electronic Gaming & Multimedia,False,False,-0.009554477408528328,35
+CCL,Travel Services,False,False,-0.009471769444644451,18
+INSM,Biotechnology,False,False,-0.009390907362103462,35
+RKLB,Aerospace & Defense,False,False,-0.009134024381637573,11
+AXON,Aerospace & Defense,False,False,-0.00830630213022232,13
+ZS,Software - Infrastructure,False,False,-0.007913286797702312,35
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.0077600060030817986,15
+WISE.L,Information Technology Services,False,False,-0.007153959013521671,35
+CSU.TO,Software - Application,False,False,-0.007152907084673643,35
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.006274693179875612,7
+AXP,Credit Services,False,False,-0.006228805519640446,18
+TOST,Software - Infrastructure,False,False,-0.005901426076889038,15
+STT,Asset Management,False,False,-0.005688871257007122,16
+NTRA,Diagnostics & Research,False,False,-0.004923601634800434,18
+RBA.TO,Specialty Business Services,False,False,-0.004861125722527504,35
+REA.AX,Internet Content & Information,False,False,-0.004802200943231583,21
+RCL,Travel Services,False,False,-0.0042894757352769375,20
+ARGX.BR,Biotechnology,False,False,-0.0039746821857988834,32
+CCEP,Beverages - Non-Alcoholic,False,False,-0.0037252826150506735,4
+NTRS,Asset Management,False,False,-0.0036235819570720196,21
+ANET,Computer Hardware,True,False,-0.0035361526533961296,9
+DDOG,Software - Application,False,False,-0.0035102060064673424,7
+6857.T,Semiconductor Equipment & Materials,True,True,-0.003088935511186719,4
+NOW,Software - Application,False,False,-0.0015574181452393532,9
+KKR,Asset Management,False,False,-0.0013062312500551343,7
+FIX,Engineering & Construction,False,False,-0.0005622695898637176,3
+H,Lodging,False,False,-0.0004984320839866996,4
+PWR,Engineering & Construction,False,False,-0.0003699224325828254,3
