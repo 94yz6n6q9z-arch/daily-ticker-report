@@ -1,0 +1,32 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.023308472707867622,38
+TSLA,Auto Manufacturers,False,False,-0.02204897627234459,9
+WDAY,Software - Application,False,False,-0.02089732512831688,42
+DXCM,Medical Devices,False,False,-0.02074691839516163,77
+ULTA,Specialty Retail,False,False,-0.015000564977526665,66
+WTC.AX,Software - Application,False,False,-0.014855301938951015,39
+CNC,Healthcare Plans,False,False,-0.014838616363704205,75
+CVNA,Auto & Truck Dealerships,False,False,-0.013622051104903221,31
+P,Computer Hardware,True,False,-0.01303786039352417,37
+VEEV,Health Information Services,False,False,-0.012604541145265102,77
+FTNT,Software - Infrastructure,False,False,-0.012505311518907547,59
+TEAM,Software - Application,False,False,-0.010980214923620224,52
+VRTX,Biotechnology,False,False,-0.010599038563668728,56
+DELL,Computer Hardware,True,False,-0.010072682052850723,77
+AMZN,Internet Retail,False,False,-0.008675375953316689,43
+CRM,Software - Application,False,False,-0.008251174353063107,53
+PANW,Software - Infrastructure,False,False,-0.008211315609514713,35
+PYPL,Credit Services,False,False,-0.008125053718686104,28
+KKR,Asset Management,False,False,-0.005552278365939856,37
+ANET,Computer Hardware,True,False,-0.005487158428877592,21
+KLAC,Semiconductor Equipment & Materials,True,True,-0.0037899028975516558,4
+PGHN.SW,Asset Management,False,False,-0.003517415840178728,31
+ALL.AX,Gambling,False,False,-0.0033607962541282177,10
+ADBE,Software - Application,False,False,-0.0033198813907802105,43
+MPWR,Semiconductors,True,True,-0.003221523016691208,8
+GOOGL,Internet Content & Information,False,False,-0.0030868258327245712,31
+NVDA,Semiconductors,True,True,-0.002337310230359435,25
+MONC.MI,Apparel Manufacturing,False,False,-0.0014837627531960607,5
+AMD,Semiconductors,True,True,-0.00035011221189051867,27
+NFLX,Entertainment,False,False,0.00012578070163726807,12
+TWLO,Software - Infrastructure,False,False,0.011979586444795132,78

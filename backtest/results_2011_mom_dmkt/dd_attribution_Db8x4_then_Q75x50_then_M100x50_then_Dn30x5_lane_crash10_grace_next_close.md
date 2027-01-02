@@ -1,0 +1,48 @@
+# worst drawdown -29.0%: 2018-09-13 → 2018-12-21
+
+sum of daily contributions over the episode -30.8% (arithmetic; the compounded fall is -29.0%)
+
+semis complex -2.8% (5 names), everything else -28.0% (19 names)
+
+| industry | contribution | names |
+|---|---:|---:|
+| Software - Application | -8.1% | 5 |
+| Software - Infrastructure | -7.7% | 4 |
+| Medical Devices | -3.1% | 1 |
+| Healthcare Plans | -2.6% | 1 |
+| Health Information Services | -2.3% | 1 |
+| Computer Hardware | -1.9% | 2 |
+| Asset Management | -1.6% | 2 |
+| Biotechnology | -1.2% | 1 |
+| Semiconductors | -0.9% | 3 |
+| Aerospace & Defense | -0.6% | 1 |
+| Credit Services | -0.5% | 1 |
+| Internet Content & Information | -0.2% | 1 |
+| Gambling | -0.1% | 1 |
+
+| ticker | industry | cyclical | contribution | days held |
+|---|---|---|---:|---:|
+| WDAY | Software - Application |  | -3.9% | 34 |
+| DXCM | Medical Devices |  | -3.1% | 70 |
+| OKTA | Software - Infrastructure |  | -2.7% | 37 |
+| CNC | Healthcare Plans |  | -2.6% | 68 |
+| VEEV | Health Information Services |  | -2.3% | 70 |
+| XYZ | Software - Infrastructure |  | -2.2% | 52 |
+| FTNT | Software - Infrastructure |  | -1.8% | 52 |
+| P | Computer Hardware |  | -1.7% | 30 |
+| TEAM | Software - Application |  | -1.7% | 44 |
+| VRTX | Biotechnology |  | -1.2% | 49 |
+| CRM | Software - Application |  | -1.2% | 46 |
+| KKR | Asset Management |  | -1.1% | 30 |
+| PANW | Software - Infrastructure |  | -1.0% | 28 |
+| AMD | Semiconductors | yes | -0.9% | 20 |
+| ADBE | Software - Application |  | -0.8% | 36 |
+| AXON | Aerospace & Defense |  | -0.6% | 24 |
+| NOW | Software - Application |  | -0.5% | 34 |
+| PYPL | Credit Services |  | -0.5% | 10 |
+| PGHN.SW | Asset Management |  | -0.5% | 24 |
+| GOOGL | Internet Content & Information |  | -0.2% | 24 |
+| ANET | Computer Hardware |  | -0.1% | 14 |
+| NVDA | Semiconductors | yes | -0.1% | 18 |
+| ALL.AX | Gambling |  | -0.1% | 3 |
+| MPWR | Semiconductors | yes | +0.0% | 1 |

@@ -1,0 +1,24 @@
+ticker,industry,complex,cyclical,contribution,days_held
+OKTA,Software - Infrastructure,False,False,-0.03459284082055092,38
+WDAY,Software - Application,False,False,-0.02931327559053898,34
+DXCM,Medical Devices,False,False,-0.028807463124394417,69
+CNC,Healthcare Plans,False,False,-0.020033463835716248,67
+XYZ,Software - Infrastructure,False,False,-0.018951818346977234,51
+P,Computer Hardware,True,False,-0.018346764147281647,29
+FTNT,Software - Infrastructure,False,False,-0.01811152696609497,51
+TEAM,Software - Application,False,False,-0.01616698130965233,44
+VEEV,Health Information Services,False,False,-0.01561817992478609,69
+VRTX,Biotechnology,False,False,-0.012776531279087067,48
+NOW,Software - Application,False,False,-0.011864724569022655,33
+CRM,Software - Application,False,False,-0.011297470889985561,45
+PANW,Software - Infrastructure,False,False,-0.010813576169312,27
+AMD,Semiconductors,True,True,-0.009061357006430626,19
+KKR,Asset Management,False,False,-0.0083841010928154,29
+PYPL,Credit Services,False,False,-0.00788047630339861,10
+AXON,Aerospace & Defense,False,False,-0.006612875964492559,23
+PGHN.SW,Asset Management,False,False,-0.004869918338954449,23
+ADBE,Software - Application,False,False,-0.004416284151375294,35
+ANET,Computer Hardware,True,False,-0.0023609392810612917,13
+GOOGL,Internet Content & Information,False,False,-0.0017865694826468825,23
+NVDA,Semiconductors,True,True,-0.0013676267117261887,17
+ALL.AX,Gambling,False,False,-7.447093958035111e-05,2

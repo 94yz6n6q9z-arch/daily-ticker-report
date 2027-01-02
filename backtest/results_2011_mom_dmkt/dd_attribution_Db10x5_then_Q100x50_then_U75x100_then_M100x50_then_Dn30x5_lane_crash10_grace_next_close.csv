@@ -1,0 +1,36 @@
+ticker,industry,complex,cyclical,contribution,days_held
+PME.AX,Health Information Services,False,False,-0.01667332649230957,32
+3690.HK,Internet Retail,False,False,-0.015575962141156197,17
+NET,Software - Infrastructure,False,False,-0.01469187717884779,20
+CRWD,Software - Infrastructure,False,False,-0.014086522161960602,35
+8306.T,Banks - Diversified,False,False,-0.013539353385567665,33
+SOFI,Credit Services,False,False,-0.01288587599992752,16
+YMM,Software - Application,False,False,-0.012714476324617863,35
+RMS.PA,Luxury Goods,False,False,-0.0121568962931633,31
+TEAM,Software - Application,False,False,-0.011847679503262043,20
+RBLX,Electronic Gaming & Multimedia,False,False,-0.0108569310978055,35
+CCL,Travel Services,False,False,-0.01082477904856205,18
+RKLB,Aerospace & Defense,False,False,-0.010744955390691757,11
+AXON,Aerospace & Defense,False,False,-0.009936954826116562,13
+MELI,Internet Retail,False,False,-0.00970806647092104,8
+D05.SI,Banks - Regional,False,False,-0.008912120014429092,34
+SN,"Furnishings, Fixtures & Appliances",False,False,-0.008740858174860477,15
+ZS,Software - Infrastructure,False,False,-0.008492225781083107,35
+WISE.L,Information Technology Services,False,False,-0.007932493463158607,35
+8136.T,Specialty Retail,False,False,-0.007738297805190086,33
+NVMI.TA,Semiconductor Equipment & Materials,True,True,-0.007081156130880117,7
+TOST,Software - Infrastructure,False,False,-0.00677233561873436,15
+STT,Asset Management,False,False,-0.006346929352730513,16
+NTRA,Diagnostics & Research,False,False,-0.005720931105315685,18
+BCP.LS,Banks - Regional,False,False,-0.005658491514623165,35
+RCL,Travel Services,False,False,-0.005399166606366634,20
+RBA.TO,Specialty Business Services,False,False,-0.004842263646423817,35
+ANET,Computer Hardware,True,False,-0.004195926710963249,9
+DDOG,Software - Application,False,False,-0.0041871340945363045,7
+NTRS,Asset Management,False,False,-0.004183358512818813,21
+ARGX.BR,Biotechnology,False,False,-0.00415005162358284,32
+6857.T,Semiconductor Equipment & Materials,True,True,-0.0035304315388202667,4
+LUMI.TA,Banks - Regional,False,False,-0.0023228332865983248,28
+FIX,Engineering & Construction,False,False,-0.0006774394423700869,3
+H,Lodging,False,False,-0.0005913741770200431,4
+PWR,Engineering & Construction,False,False,-0.0004413871793076396,3
