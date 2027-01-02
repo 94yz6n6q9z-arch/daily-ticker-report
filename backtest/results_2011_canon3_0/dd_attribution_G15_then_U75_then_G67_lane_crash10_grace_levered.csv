@@ -1,33 +1,33 @@
 ticker,industry,complex,cyclical,contribution,days_held
-FTNT,Software - Infrastructure,False,False,-0.02408537082374096,10
-SMCI,Computer Hardware,True,True,-0.02322111651301384,16
-ABNB,Travel Services,False,False,-0.02252291515469551,58
-AFRM,Credit Services,False,False,-0.022431546822190285,35
-DASH,Internet Retail,False,False,-0.02183203399181366,63
-LRCX,Semiconductor Equipment & Materials,True,True,-0.018831634894013405,63
-TSLA,Auto Manufacturers,False,False,-0.018506744876503944,57
-DDOG,Software - Application,False,False,-0.018438711762428284,55
-SOFI,Credit Services,False,False,-0.017083633691072464,43
-NTRA,Diagnostics & Research,False,False,-0.015571877360343933,7
-IOT,Software - Infrastructure,False,False,-0.015525102615356445,62
-TEAM,Software - Application,False,False,-0.014806225895881653,36
-MPWR,Semiconductors,True,True,-0.014647016301751137,35
-BKNG,Travel Services,False,False,-0.0145777128636837,53
-DXCM,Medical Devices,False,False,-0.014266565442085266,12
-LYV,Entertainment,False,False,-0.012972738593816757,63
-WDAY,Software - Application,False,False,-0.011021501384675503,63
-ON,Semiconductors,True,True,-0.010761895217001438,61
-FIX,Engineering & Construction,False,False,-0.010430430993437767,62
-NVDA,Semiconductors,True,True,-0.010265186429023743,18
-MELI,Internet Retail,False,False,-0.009393328800797462,20
-KLAC,Semiconductor Equipment & Materials,True,True,-0.00915294885635376,63
-URI,Rental & Leasing Services,False,False,-0.007427454460412264,63
-NET,Software - Infrastructure,False,False,-0.007336183451116085,22
-ENTG,Semiconductor Equipment & Materials,True,True,-0.006815538741648197,26
-ANET,Computer Hardware,True,False,-0.00644357455894351,56
-PANW,Software - Infrastructure,False,False,-0.006053531542420387,63
-TOST,Software - Infrastructure,False,False,-0.005840586964040995,21
-AXON,Aerospace & Defense,False,False,-0.0043360223062336445,2
-ZS,Software - Infrastructure,False,False,0.0030462746508419514,22
-CRWD,Software - Infrastructure,False,False,0.009004215709865093,63
-PDD,Internet Retail,False,False,0.011170431971549988,35
+SMCI,Computer Hardware,True,True,-0.027663229033350945,15
+AFRM,Credit Services,False,False,-0.022779274731874466,36
+FTNT,Software - Infrastructure,False,False,-0.022066164761781693,9
+DASH,Internet Retail,False,False,-0.02124262973666191,63
+ABNB,Travel Services,False,False,-0.019857196137309074,57
+DDOG,Software - Application,False,False,-0.01975684054195881,54
+LRCX,Semiconductor Equipment & Materials,True,True,-0.019208446145057678,62
+TSLA,Auto Manufacturers,False,False,-0.016574492678046227,57
+SOFI,Credit Services,False,False,-0.014652388170361519,42
+LYV,Entertainment,False,False,-0.014140067622065544,62
+TEAM,Software - Application,False,False,-0.014075190760195255,37
+MPWR,Semiconductors,True,True,-0.013956855982542038,34
+DXCM,Medical Devices,False,False,-0.01285734586417675,11
+MELI,Internet Retail,False,False,-0.012258883565664291,20
+BKNG,Travel Services,False,False,-0.012189730070531368,53
+NTRA,Diagnostics & Research,False,False,-0.011943359859287739,7
+ON,Semiconductors,True,True,-0.01172916404902935,60
+IOT,Software - Infrastructure,False,False,-0.011673718690872192,61
+WDAY,Software - Application,False,False,-0.010898953303694725,62
+URI,Rental & Leasing Services,False,False,-0.00924160610884428,62
+TOST,Software - Infrastructure,False,False,-0.009232550859451294,21
+KLAC,Semiconductor Equipment & Materials,True,True,-0.009143701754510403,63
+FIX,Engineering & Construction,False,False,-0.008902075700461864,61
+NVDA,Semiconductors,True,True,-0.007490337826311588,19
+ENTG,Semiconductor Equipment & Materials,True,True,-0.005429196171462536,25
+PANW,Software - Infrastructure,False,False,-0.004739056807011366,63
+ANET,Computer Hardware,True,False,-0.003518601879477501,57
+AXON,Aerospace & Defense,False,False,-0.0026830770075321198,3
+NET,Software - Infrastructure,False,False,0.0009270149748772383,22
+ZS,Software - Infrastructure,False,False,0.00226301746442914,23
+PDD,Internet Retail,False,False,0.006483190692961216,36
+CRWD,Software - Infrastructure,False,False,0.009173905476927757,63
